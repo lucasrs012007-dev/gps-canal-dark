@@ -2,10 +2,20 @@
 
 Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, focado em demonstração ao vivo do **StudioStick IA** e conversão por comentários com a palavra-chave `"EU QUERO"` no Instagram Reels, TikTok e YouTube Shorts.
 
+## Links Oficiais (Vercel + Cakto)
+
+- **Prévia Grátis (Vercel)**: `https://gps-canal-dark-mvpanimador.vercel.app/`
+- **Checkout Cakto Plano Básico (R$ 37,00)**: `https://pay.cakto.com.br/36ncn5u_1388968`
+- **Checkout Cakto Plano Pro (R$ 67,00)**: `https://pay.cakto.com.br/eba7pgr`
+- **URL de Entrega Plano Básico (configurar na Cakto)**: `https://gps-canal-dark-mvpanimador.vercel.app/acesso-basico-st37.html`
+- **URL de Entrega Plano Pro (configurar na Cakto)**: `https://gps-canal-dark-mvpanimador.vercel.app/acesso-pro-st67.html`
+
 ## Resumo de Produção
 
-- **Produto**: StudioStick IA (ferramenta web que roda no celular e no PC, cria animações 2D verticais 9:16 de ideias `"E se..."` com boneco expressivo, painel HUD viral e prévia grátis de 10 segundos na hora).
-- **Planos pagos**: Plano Básico (R$ 37) e Plano Pro (R$ 67, com 65s Full HD, Voz IA Realista, legendas e sem marca d'água).
+- **Produto**: StudioStick IA (ferramenta web 100% no navegador que roda no celular e no PC, cria animações 2D verticais 9:16 de ideias `"E se..."` com boneco expressivo, painel HUD viral e prévia grátis de 10 segundos na hora).
+- **Planos pagos (pagamento único)**:
+  - **Plano Básico (R$ 37)**: StudioStick IA desbloqueado sem marca d'água, todos os 3 estilos visuais liberados, exportação de vídeo direto no navegador (WebM/MP4), Guia Rápido de Voz IA Gratuita e Pack com 20 Roteiros Virais `"E se..."`.
+  - **Plano Pro (R$ 67)**: Tudo do Plano Básico + Kit da Fábrica Completa 65s Full HD (estrutura determinística com HUD viral e legendas sincronizadas), 4 Prompts Mestres copiáveis de roteiro e cenas em 12 blocos + modelo JSON e acesso vitalício às atualizações de novos bonecos e estilos.
 - **Formato dos vídeos**: 25 a 30 segundos (entre 65 e 80 palavras faladas por roteiro), gravando a tela real da ferramenta sem cortes longos.
 - **CTA fixa nos 5 vídeos**: `"Comenta EU QUERO que eu te mando o acesso"`
 - **Regra de edição**: legendas grandes e legíveis (máximo de 2 linhas na tela), ritmo rápido na fala e início imediato sem saudação.
@@ -31,8 +41,8 @@ Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, fo
 
 #### 15-24s Prova do resultado + recursos Pro
 - **Na tela**: Dê play na animação vertical 9:16 mostrando o boneco expressivo reagindo e o painel HUD viral rodando; nos últimos 4 segundos, deslize até o card dos planos (Básico R$ 37 e Pro R$ 67) destacando os itens do Plano Pro.
-- **Texto na tela**: `Pro: 65s Full HD + Voz IA + Legendas`
-- **Fala**: "O boneco sai expressivo com painel viral na tela. E no Plano Pro são 65 segundos Full HD, voz IA realista, legendas e sem marca d'água."
+- **Texto na tela**: `Pro: Sem marca d'água + Kit Fábrica 65s`
+- **Fala**: "O boneco sai expressivo com painel viral na tela. E no Plano Pro você libera exportação limpa sem marca d'água, pack de roteiros e o Kit da Fábrica 65 segundos."
 
 #### 24-30s CTA
 - **Na tela**: Volte para a animação rodando em tela cheia com chamada fixa centralizada na parte inferior (`Comenta EU QUERO`).
@@ -58,8 +68,8 @@ Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, fo
 
 #### 15-24s Prova do resultado + recursos Pro
 - **Na tela**: Deixe a prévia tocar em tela cheia destacando as expressões do boneco e os alertas do painel HUD; depois mostre rapidamente a tela de upgrade destacando o Plano Pro.
-- **Texto na tela**: `No Pro: 65s Full HD + Voz IA Realista`
-- **Fala**: "O boneco já reage junto com o painel viral. E no Plano Pro são 65 segundos Full HD, voz IA realista, legendas e sem marca d'água."
+- **Texto na tela**: `No Pro: Limpo + 3 Estilos + Kit Fábrica 65s`
+- **Fala**: "O boneco já reage junto com o painel viral. E nos planos pagos você libera os 3 estilos, exportação limpa, guia de voz IA grátis e o Kit Fábrica 65s."
 
 #### 24-30s CTA
 - **Na tela**: Corte de volta para o boneco animando na tela 9:16 com legenda fixa de ação.
@@ -84,9 +94,9 @@ Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, fo
 - **Fala**: "O StudioStick IA roda no celular e no PC. Eu digito uma ideia de E se, clico em Gerar Animação Agora e a prévia grátis de 10 segundos sai na hora."
 
 #### 15-24s Prova do resultado + recursos Pro
-- **Na tela**: Mostre o boneco em ação junto com os alertas do painel HUD viral no enquadramento 9:16 e passe pelo box do Plano Pro com 65s Full HD, Voz IA Realista, legendas e exportação limpa.
-- **Texto na tela**: `Pro: 65s Full HD + Voz IA + Sem marca d'água`
-- **Fala**: "Boneco expressivo e painel viral prontos pra Reels e Shorts. No Plano Pro você libera 65 segundos Full HD, voz IA realista, legendas e sem marca d'água."
+- **Na tela**: Mostre o boneco em ação junto com os alertas do painel HUD viral no enquadramento 9:16 e passe pelo box do Plano Pro com exportação limpa, 3 estilos, Pack 20 Roteiros e Kit Fábrica 65s Full HD.
+- **Texto na tela**: `Pro: Sem marca d'água + Pack 20 + Kit 65s`
+- **Fala**: "Boneco expressivo e painel viral prontos pra Reels e Shorts. No Plano Pro você libera exportação limpa, 20 roteiros virais, guia de voz IA grátis e o Kit Fábrica 65s."
 
 #### 24-30s CTA
 - **Na tela**: Feche com o vídeo rodando em loop no formato vertical e chamada em destaque na parte de baixo.
@@ -112,8 +122,8 @@ Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, fo
 
 #### 15-24s Prova do resultado + recursos Pro
 - **Na tela**: Tela cheia na animação 9:16 mostrando o boneco em desespero com o celular e o painel HUD viral disparando alertas; depois mostre rapidamente a oferta dos planos (Básico R$ 37 e Pro R$ 67) focando nos recursos do Plano Pro.
-- **Texto na tela**: `Olha o resultado / Pro: 65s Full HD`
-- **Fala**: "Olha a cara do boneco com o painel viral na tela. No Plano Pro são 65 segundos Full HD, voz IA realista, legendas e sem marca d'água."
+- **Texto na tela**: `Olha o resultado / Pro: Kit Fábrica 65s`
+- **Fala**: "Olha a cara do boneco com o painel viral na tela. No Plano Pro você baixa sem marca d'água e leva o Kit Fábrica 65s com prompts mestres e pack de roteiros."
 
 #### 24-30s CTA
 - **Na tela**: Deixe a reação mais engraçada do boneco em loop com o texto de comando centralizado.
@@ -138,9 +148,9 @@ Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, fo
 - **Fala**: "Agora eu entro no StudioStick IA, digito uma ideia de E se, clico em Gerar Animação Agora e a prévia grátis de 10 segundos já abre pronta."
 
 #### 15-24s Prova do resultado + recursos Pro
-- **Na tela**: Exiba a animação vertical rodando com o boneco expressivo reagindo e o painel HUD viral sincronizado; em seguida, passe pelos recursos do Plano Pro (65s Full HD, Voz IA Realista, legendas e zero marca d'água).
-- **Texto na tela**: `Pro: 65s Full HD + Voz IA + Legendas`
-- **Fala**: "Boneco expressivo e painel viral já sincronizados. No Plano Pro você baixa 65 segundos Full HD, voz IA realista, legendas e sem marca d'água."
+- **Na tela**: Exiba a animação vertical rodando com o boneco expressivo reagindo e o painel HUD viral sincronizado; em seguida, passe pelos recursos do Plano Pro (exportação limpa no navegador, 3 estilos visuais, Pack 20 Roteiros e Kit Fábrica 65s Full HD).
+- **Texto na tela**: `Pro: Sem marca d'água + Kit Fábrica 65s`
+- **Fala**: "Boneco expressivo e painel viral já sincronizados. No Plano Pro você baixa sem marca d'água no navegador e recebe o Kit da Fábrica 65s completo."
 
 #### 24-30s CTA
 - **Na tela**: Finalize com o vídeo pronto rodando em tela cheia e chamada fixa na parte inferior.
@@ -151,9 +161,10 @@ Guia pronto para gravação de tela (celular ou PC) em formato vertical 9:16, fo
 
 ## Parte 2: 3 Mensagens de Resposta no Direct (ManyChat ou Manual)
 
-Substitua os placeholders antes de ativar na automação ou salvar nas respostas rápidas do Instagram:
-- `[LINK_PREVIA_GRATIS]`: URL da página do StudioStick IA com teste grátis de 10 segundos.
-- `[LINK_CHECKOUT_CAKTO]`: URL do checkout da Cakto com os planos pagos.
+Mensagens já configuradas com os links reais de produção da Vercel e dos checkouts oficiais da Cakto:
+- **Prévia Grátis**: `https://gps-canal-dark-mvpanimador.vercel.app/`
+- **Checkout Plano Básico (R$ 37)**: `https://pay.cakto.com.br/36ncn5u_1388968`
+- **Checkout Plano Pro (R$ 67)**: `https://pay.cakto.com.br/eba7pgr`
 
 ### Mensagem 1: Entrega imediata após o comentário "EU QUERO"
 **Quando usar**: Disparar logo após o comentário `"EU QUERO"` (automação no ManyChat ou envio manual).
@@ -162,16 +173,15 @@ Substitua os placeholders antes de ativar na automação ou salvar nas respostas
 Oi! Vi seu comentário pedindo o acesso ao StudioStick IA.
 
 Aqui você já consegue testar de graça agora mesmo, direto do celular ou do PC:
-[LINK_PREVIA_GRATIS]
+https://gps-canal-dark-mvpanimador.vercel.app/
 
 É só digitar qualquer ideia de "E se..." e clicar em gerar pra ver sua prévia grátis de 10 segundos na hora.
 
-Se curtir o resultado e quiser produzir vídeos completos pra postar, tem dois planos liberados:
-- Plano Básico: R$ 37
-- Plano Pro: R$ 67 (vídeos de 65s em Full HD, Voz IA Realista, legendas e sem marca d'água)
-
-Link direto pros planos:
-[LINK_CHECKOUT_CAKTO]
+Se curtir o resultado e quiser baixar limpo sem marca d'água pra postar, tem dois planos em pagamento único:
+- Plano Básico (R$ 37): estúdio sem marca d'água, 3 estilos visuais, exportação no navegador, Guia de Voz IA Grátis e Pack com 20 Roteiros Virais
+  https://pay.cakto.com.br/36ncn5u_1388968
+- Plano Pro (R$ 67): tudo do Básico + Kit da Fábrica 65s Full HD, 4 Prompts Mestres em 12 blocos e acesso vitalício às atualizações
+  https://pay.cakto.com.br/eba7pgr
 
 Se tiver qualquer dúvida enquanto testa, pode me chamar por aqui.
 ```
@@ -185,10 +195,11 @@ Funciona sim direto no navegador do celular e também no PC, sem precisar instal
 E você não precisa saber desenhar nem editar vídeo. Só escreve a ideia de "E se...", clica em gerar e o StudioStick IA monta o boneco expressivo, o painel viral e a animação vertical 9:16 sozinho.
 
 Testa sua prévia grátis de 10 segundos por aqui primeiro:
-[LINK_PREVIA_GRATIS]
+https://gps-canal-dark-mvpanimador.vercel.app/
 
-Quando quiser liberar o vídeo completo de 65s em Full HD, com Voz IA Realista, legendas e sem marca d'água (Plano Básico R$ 37 ou Plano Pro R$ 67), o acesso completo está aqui:
-[LINK_CHECKOUT_CAKTO]
+Quando quiser liberar o estúdio sem marca d'água, exportação direta no navegador, Pack com 20 Roteiros Virais e Guia de Voz IA Grátis:
+- Plano Básico (R$ 37): https://pay.cakto.com.br/36ncn5u_1388968
+- Plano Pro (R$ 67, com Kit Fábrica 65s Full HD + Prompts Mestres + atualizações vitalícias): https://pay.cakto.com.br/eba7pgr
 ```
 
 ### Mensagem 3: Follow-up curto (24h depois da prévia grátis)
@@ -197,13 +208,14 @@ Quando quiser liberar o vídeo completo de 65s em Full HD, com Voz IA Realista, 
 ```text
 Oi! Vi que você testou a prévia grátis de 10 segundos no StudioStick IA ontem. O que achou do resultado?
 
-Se você quiser transformar essas ideias em vídeos prontos pra postar no Reels, TikTok e Shorts, no plano pago você libera até 65 segundos em Full HD, Voz IA Realista, legendas e exportação sem marca d'água (Plano Básico por R$ 37 ou Plano Pro por R$ 67).
+Se você quiser transformar essas ideias em vídeos limpos prontos pra postar no Reels, TikTok e Shorts, no acesso pago (pagamento único) você libera o estúdio sem marca d'água, os 3 estilos visuais, exportação direta no navegador, Guia de Voz IA Grátis e Pack com 20 Roteiros Virais.
 
 Se quiser rodar mais um teste antes:
-[LINK_PREVIA_GRATIS]
+https://gps-canal-dark-mvpanimador.vercel.app/
 
-Ou se já quiser liberar o acesso completo agora:
-[LINK_CHECKOUT_CAKTO]
+Ou se já quiser liberar seu acesso agora:
+- Plano Básico (R$ 37): https://pay.cakto.com.br/36ncn5u_1388968
+- Plano Pro (R$ 67, inclui Kit Fábrica 65s Full HD + Prompts Mestres): https://pay.cakto.com.br/eba7pgr
 
 Qualquer dúvida sobre qual plano faz mais sentido pro seu perfil, só responder aqui.
 ```

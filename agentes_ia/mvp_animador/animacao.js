@@ -1128,7 +1128,7 @@
   }
 
   // ------------------------------------------------ fundo e marca dagua
-  function drawBackground(ctx, theme, presetId, t, climaxK, reducedMotion) {
+  function drawBackground(ctx, theme, presetId, t, climaxK, reducedMotion, showWatermark) {
     var pal = theme.palette;
     var g = ctx.createLinearGradient(0, 0, 0, H);
 
@@ -1208,21 +1208,23 @@
       ctx.restore();
     }
 
-    // marca dagua diagonal translucida obrigatoria no fundo
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.rotate(-26 * RAD);
-    ctx.font = '800 34px ' + FONT_UI;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
-    for (var row = -3; row <= 3; row++) {
-      var offsetX = (row % 2) * 140;
-      for (var col = -1; col <= 1; col++) {
-        ctx.fillText('STUDIOSTICK IA', col * 340 + offsetX, row * 150);
+    // marca dagua diagonal translucida no modo previa gratis
+    if (showWatermark !== false) {
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-26 * RAD);
+      ctx.font = '800 34px ' + FONT_UI;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
+      for (var row = -3; row <= 3; row++) {
+        var offsetX = (row % 2) * 140;
+        for (var col = -1; col <= 1; col++) {
+          ctx.fillText('STUDIOSTICK IA', col * 340 + offsetX, row * 150);
+        }
       }
+      ctx.restore();
     }
-    ctx.restore();
   }
 
   // ------------------------------------------------ props animados por tema
@@ -1652,33 +1654,36 @@
   }
 
   // ------------------------------------------------ elementos de HUD (4 lados)
-  function drawWatermarkBadge(ctx, presetId, t) {
+  function drawWatermarkBadge(ctx, presetId, t, showWatermark) {
     ctx.save();
     var bx = 16;
     var by = 14;
     var bh = 28;
     ctx.font = '800 12px ' + FONT_UI;
-    var label = 'PREVIA GRATIS';
-    var tw = ctx.measureText(label).width;
-    var bw = tw + 30;
 
-    roundRect(ctx, bx, by, bw, bh, 14);
-    ctx.fillStyle = 'rgba(11, 15, 25, 0.80)';
-    ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(255, 212, 0, 0.82)';
-    ctx.stroke();
+    if (showWatermark !== false) {
+      var label = 'PREVIA GRATIS';
+      var tw = ctx.measureText(label).width;
+      var bw = tw + 30;
 
-    // ponto indicador vetorial (nunca emoji)
-    ctx.beginPath();
-    ctx.arc(bx + 13, by + bh / 2, 4, 0, Math.PI * 2);
-    ctx.fillStyle = COLORS.accent;
-    ctx.fill();
+      roundRect(ctx, bx, by, bw, bh, 14);
+      ctx.fillStyle = 'rgba(11, 15, 25, 0.80)';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(255, 212, 0, 0.82)';
+      ctx.stroke();
 
-    ctx.fillStyle = COLORS.white;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(label, bx + 22, by + bh / 2 + 0.5);
+      // ponto indicador vetorial (nunca emoji)
+      ctx.beginPath();
+      ctx.arc(bx + 13, by + bh / 2, 4, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.accent;
+      ctx.fill();
+
+      ctx.fillStyle = COLORS.white;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + 22, by + bh / 2 + 0.5);
+    }
 
     // cronometro discreto extra no preset Suspense Noir
     if (presetId === 'suspense_noir') {
@@ -2087,10 +2092,11 @@
     { t: 8.2, pose: 'shock_closeup', expr: 'panic', dur: 0.30, ease: 'inout' }
   ];
 
-  function renderFrame(ctx, compiled, tRaw, reducedMotion) {
+  function renderFrame(ctx, compiled, tRaw, reducedMotion, showWatermark) {
     var t = clamp(tRaw, 0, DURATION);
     var theme = compiled.theme;
     var presetId = compiled.presetId;
+    var isPreview = showWatermark !== false;
 
     // desaceleracao dramatica no Ato 4 (8.2s - 10.0s) mantendo vida sutil
     var animT = t <= 8.2 ? t : 8.2 + (t - 8.2) * 0.24;
@@ -2165,7 +2171,7 @@
     ctx.scale(zoom, zoom);
     ctx.translate(-W / 2, -H * 0.48);
 
-    drawBackground(ctx, theme, presetId, animT, climaxK, reducedMotion);
+    drawBackground(ctx, theme, presetId, animT, climaxK, reducedMotion, isPreview);
     drawThemeProps(ctx, theme, animT, intensity, 'back');
 
     // sombra no chao sob o boneco
@@ -2243,8 +2249,8 @@
       reducedMotion: reducedMotion
     });
 
-    // medidor vertical a direita (Ato 2 e Ato 3, suaviza no Ato 4)
-    var rulerAlpha = t < 8.2
+    // medidor vertical a direita (Ato 2 e Ato 3, suaviza no Ato 4 da previa)
+    var rulerAlpha = (!isPreview || t < 8.2)
       ? easeOutCubic(invLerp(2.35, 2.85, t))
       : lerp(1, 0.38, easeOutCubic(invLerp(8.2, 8.7, t)));
     drawVerticalMeter(ctx, {
@@ -2258,7 +2264,7 @@
 
     // faixa de alerta pulsante no Ato 3
     if (t >= 5.6) {
-      var alertAlpha = t < 8.2 ? 1 : lerp(1, 0, easeOutCubic(invLerp(8.2, 8.55, t)));
+      var alertAlpha = (!isPreview || t < 8.2) ? 1 : lerp(1, 0, easeOutCubic(invLerp(8.2, 8.55, t)));
       drawAlertBanner(ctx, {
         t: t,
         t0: 5.6,
@@ -2268,22 +2274,23 @@
       });
     }
 
-    // legendas cineticas no terco inferior (desaparecem antes do cartao do Ato 4)
-    var captionAlpha = t < 8.0 ? 1 : lerp(1, 0, invLerp(8.0, 8.2, t));
+    // legendas cineticas no terco inferior (permanecem limpas no modo desbloqueado)
+    var captionAlpha = (!isPreview || t < 8.0) ? 1 : lerp(1, 0, invLerp(8.0, 8.2, t));
     drawKineticCaptions(ctx, compiled.captions, t, captionAlpha);
 
-    // gancho de venda da previa (8.2s - 10.0s)
-    if (t >= 8.2) {
+    // gancho de venda da previa (apenas no modo previa gratis)
+    if (isPreview && t >= 8.2) {
       drawAct4Overlay(ctx, act4K);
     }
 
-    // selo obrigatorio PREVIA GRATIS sempre legivel no topo
-    drawWatermarkBadge(ctx, presetId, t);
+    // selo PREVIA GRATIS (omitido no modo desbloqueado) + cronometro noir
+    drawWatermarkBadge(ctx, presetId, t, isPreview);
   }
 
   // ------------------------------------------------ fabrica do player
   function createPlayer(canvasElement, callbacks) {
     var cb = callbacks || {};
+    var showWatermark = cb.watermark !== false;
     var ctx = null;
 
     if (canvasElement && typeof canvasElement.getContext === 'function') {
@@ -2385,7 +2392,7 @@
     function drawNow() {
       if (!ctx || state.destroyed) return;
       if (!compiled) compile(state.tema, state.presetId);
-      renderFrame(ctx, compiled, state.currentTime, reducedMotion);
+      renderFrame(ctx, compiled, state.currentTime, reducedMotion, showWatermark);
     }
 
     function tick(ts) {
@@ -2483,7 +2490,8 @@
         presetId: state.presetId,
         currentTime: state.currentTime,
         duration: DURATION,
-        playing: state.playing
+        playing: state.playing,
+        watermark: showWatermark
       };
     }
 
