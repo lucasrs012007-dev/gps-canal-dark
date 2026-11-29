@@ -1,0 +1,155 @@
+{
+  "titulo": "E se cada mentira do Zeca dobrasse o tamanho dele?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "pausa_max_interna": 0.15,
+  "pausa_entre_segmentos": 0.15,
+  "cauda_final": 0.25,
+  "zona_climax_seg": "mentira14",
+  "pronuncias_tts": {},
+  "youtube": {
+    "titulo": "E se cada mentira do Zeca dobrasse o tamanho dele? #Shorts",
+    "descricao": "Uma mentirinha inocente e o Zeca fica maior que a Terra! Veja o Zeca crescer de 1,70 metro até 28.500 quilômetros a cada mentira clássica: tô saindo agora, segunda começo a dieta, li os termos, não comi o pudim, até jogar basquete com o planeta Terra.\n\nCoitado do Zeca! Deixa nos comentários o que o Zeca tem que fazer no próximo vídeo!\n\n#Shorts #zeca #curiosidades #ese #humor #ciencia",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se voce",
+      "mentira tamanho",
+      "curiosidades",
+      "ciencia",
+      "humor",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "hook",
+      "fala": "Uma mentirinha inocente... e o Zeca fica maior que a Terra!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "ding", "palavra": "mentirinha", "offset": -0.04, "ganho": 0.65 },
+        { "tipo": "whoosh", "palavra": "Zeca", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "boom", "palavra": "maior", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "explosao", "palavra": "Terra", "offset": -0.05, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "regra",
+      "fala": "Esse é o Zeca. Ele tem um e setenta, mas cada mentira dobra o tamanho dele.",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "ding", "palavra": "Zeca", "offset": -0.04, "ganho": 0.7 },
+        { "tipo": "stamp", "palavra": "dobra", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "mentira1",
+      "fala": "Mentira 1: tô saindo agora! Três metros e quarenta, furando o teto!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "whoosh_curto", "palavra": "saindo", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "cristal", "palavra": "furando", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "boom_leve", "palavra": "teto", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "mentira2",
+      "fala": "Mentira 2: já arrumei o quarto! Quase sete metros, explodindo o telhado!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "whoosh", "palavra": "sete", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "explosao", "palavra": "explodindo", "offset": -0.05, "ganho": 0.9 },
+        { "tipo": "cristal", "palavra": "telhado", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "mentira4",
+      "fala": "Mentira 4: o trânsito parou! Vinte e sete metros, maior que o prédio!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "alarme_curto", "palavra": "trânsito", "offset": -0.05, "ganho": 0.7 },
+        { "tipo": "boom_leve", "palavra": "maior", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "stamp", "palavra": "prédio", "offset": -0.04, "ganho": 0.8 }
+      ]
+    },
+    {
+      "id": "mentira7",
+      "fala": "Mentira 7: segunda começo a dieta! Mais de duzentos metros, cercado de helicópteros!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "whoosh", "palavra": "duzentos", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "vento", "palavra": "helicópteros", "offset": -0.06, "ganho": 0.85 },
+        { "tipo": "sirene", "palavra": "cercado", "offset": -0.05, "ganho": 0.75 }
+      ]
+    },
+    {
+      "id": "mentira10",
+      "fala": "Mentira 10: li os termos! Quase dois quilômetros, com avião desviando do nariz!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "tique", "palavra": "termos", "offset": -0.04, "ganho": 0.7 },
+        { "tipo": "jato", "palavra": "avião", "offset": -0.08, "ganho": 0.9 },
+        { "tipo": "whoosh", "palavra": "desviando", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "mentira14",
+      "fala": "Mentira 14: não comi o pudim! Vinte e oito quilômetros, encostando no espaço!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "drone", "ancora": "inicio", "offset": 0.0, "ganho": 0.7, "ate_fim": true },
+        { "tipo": "susto", "palavra": "pudim", "offset": -0.05, "ganho": 0.75 },
+        { "tipo": "trovao", "palavra": "espaço", "offset": -0.06, "ganho": 0.9 }
+      ]
+    },
+    {
+      "id": "fita",
+      "fala": "Em pânico, o Zeca passa fita na boca e jura não mentir mais.",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "susto", "palavra": "pânico", "offset": -0.05, "ganho": 0.75 },
+        { "tipo": "whoosh_curto", "palavra": "fita", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "stamp", "palavra": "boca", "offset": -0.04, "ganho": 0.75 }
+      ]
+    },
+    {
+      "id": "mae_nasa",
+      "fala": "Parece salvo... até a mãe chamar no rádio: Zeca, lavou a louça?",
+      "pausa_depois": 0.30,
+      "sfx": [
+        { "tipo": "riser", "palavra": "rádio", "offset": 0.0, "ganho": 0.85, "ate_fim": true },
+        { "tipo": "alarme_curto", "palavra": "mãe", "offset": -0.04, "ganho": 0.7 },
+        { "tipo": "susto", "palavra": "louça", "offset": -0.05, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "planeta",
+      "fala": "No susto ele inventa dez desculpas! Mentira 24: vinte e oito mil quilômetros, jogando basquete com a Terra!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": -0.1, "ganho": 1.0 },
+        { "tipo": "sonic_boom", "palavra": "desculpas", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "boom", "palavra": "basquete", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "explosao", "palavra": "Terra", "offset": -0.05, "ganho": 1.0 }
+      ]
+    },
+    {
+      "id": "cta_zeca",
+      "fala": "Coitado do Zeca! Deixa nos comentários o que o Zeca tem que fazer no próximo vídeo!",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "boom_leve", "ancora": "inicio", "offset": -0.05, "ganho": 0.65 },
+        { "tipo": "ding", "palavra": "comentários", "offset": -0.04, "ganho": 0.75 }
+      ]
+    }
+  ]
+}
