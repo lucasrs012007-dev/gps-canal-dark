@@ -1,0 +1,158 @@
+{
+  "titulo": "E se o corpo do Zeca se curasse 100x mais rápido?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "pausa_max_interna": 0.15,
+  "pausa_entre_segmentos": 0.15,
+  "cauda_final": 0.25,
+  "zona_climax_seg": "celula_1000x",
+  "pronuncias_tts": {},
+  "youtube": {
+    "titulo": "E se o corpo do Zeca se curasse 100x mais rápido? #Shorts",
+    "descricao": "Zeca quebrou o braço e explodiu o gesso em três segundos! Acompanhe a regeneração celular do Zeca acelerar de 10 vezes até 10.000 vezes: agulha da vacina entortando, 15 pizzas por hora, febre de 42 graus igual chaleira, armadura de osso e um gigante de energia verde iluminando a cidade inteira.\n\nNo próximo vídeo vocês querem ver o Zeca congelando tudo que toca ou virando um ímã gigante? Comenta 1, 2 ou manda sua ideia aqui embaixo!\n\n#Shorts #zeca #curiosidades #ese #humor #ciencia",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se voce",
+      "cura 100x",
+      "regeneracao",
+      "curiosidades",
+      "ciencia",
+      "humor",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "hook",
+      "fala": "Zeca quebrou o braço... e explodiu o gesso em três segundos!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "cristal", "palavra": "quebrou", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "explosao", "palavra": "explodiu", "offset": -0.05, "ganho": 1.0 },
+        { "tipo": "boom", "palavra": "gesso", "offset": -0.04, "ganho": 0.9 },
+        { "tipo": "ding", "palavra": "três", "offset": -0.04, "ganho": 0.75 }
+      ]
+    },
+    {
+      "id": "regra",
+      "fala": "Esse é o Zeca, agora com cura celular 100 vezes mais rápida.",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "ding", "palavra": "Zeca", "offset": -0.04, "ganho": 0.7 },
+        { "tipo": "stamp", "palavra": "100", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "corte_10x",
+      "fala": "Em 10 vezes, arranhão fecha num segundo e a agulha da vacina entorta!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "whoosh_curto", "palavra": "fecha", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "tique", "palavra": "agulha", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "cristal", "palavra": "entorta", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "academia_50x",
+      "fala": "Em 50 vezes, uma flexão dobra o músculo e rasga a camisa!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "pouso", "palavra": "flexão", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "boom_leve", "palavra": "dobra", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "whoosh", "palavra": "rasga", "offset": -0.05, "ganho": 0.9 }
+      ]
+    },
+    {
+      "id": "fome_100x",
+      "fala": "Em 100 vezes, a energia some e ele devora 15 pizzas por hora!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "alarme_curto", "palavra": "some", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "whoosh", "palavra": "devora", "offset": -0.04, "ganho": 0.8 },
+        { "tipo": "stamp", "palavra": "pizzas", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "febre_250x",
+      "fala": "Em 250 vezes, ele ferve a 42 graus, soltando vapor igual chaleira!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "fogo", "palavra": "ferve", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "alarme_curto", "palavra": "graus", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "vento", "palavra": "vapor", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "osso_500x",
+      "fala": "Em 500 vezes, cada batida cria osso extra e vira armadura de pedra!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "stamp", "palavra": "batida", "offset": -0.04, "ganho": 0.8 },
+        { "tipo": "boom_leve", "palavra": "armadura", "offset": -0.05, "ganho": 0.9 },
+        { "tipo": "pouso", "palavra": "pedra", "offset": -0.04, "ganho": 0.9 }
+      ]
+    },
+    {
+      "id": "celula_1000x",
+      "fala": "Em 1.000 vezes, células multiplicam sem freio e o Zeca brilha igual reator!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "drone", "ancora": "inicio", "offset": 0.0, "ganho": 0.72, "ate_fim": true },
+        { "tipo": "alarme", "palavra": "multiplicam", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "trovao", "palavra": "reator", "offset": -0.06, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "trava",
+      "fala": "Em pânico, Zeca entra na banheira de gelo e jura não se machucar.",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "susto", "palavra": "pânico", "offset": -0.05, "ganho": 0.75 },
+        { "tipo": "cristal", "palavra": "gelo", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "tique", "palavra": "jura", "offset": -0.04, "ganho": 0.65 }
+      ]
+    },
+    {
+      "id": "suspense",
+      "fala": "Parece seguro... até ele morder a própria língua sem querer!",
+      "pausa_depois": 0.30,
+      "sfx": [
+        { "tipo": "riser", "palavra": "morder", "offset": 0.0, "ganho": 0.88, "ate_fim": true },
+        { "tipo": "susto", "palavra": "língua", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "alarme_curto", "palavra": "querer", "offset": -0.04, "ganho": 0.8 }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Turbo de 10.000 vezes: Zeca vira um gigante de energia verde iluminando a cidade!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": -0.1, "ganho": 1.0 },
+        { "tipo": "sonic_boom", "palavra": "gigante", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "boom", "palavra": "energia", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "explosao", "palavra": "cidade", "offset": -0.05, "ganho": 1.0 }
+      ]
+    },
+    {
+      "id": "cta_zeca",
+      "fala": "No próximo vídeo vocês querem ver o Zeca congelando tudo que toca ou virando um ímã gigante? Comenta 1, 2 ou manda sua ideia aqui embaixo!",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "boom_leve", "ancora": "inicio", "offset": -0.05, "ganho": 0.65 },
+        { "tipo": "cristal", "palavra": "congelando", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "ding", "palavra": "ímã", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "stamp", "palavra": "Comenta", "offset": -0.04, "ganho": 0.75 }
+      ]
+    }
+  ]
+}

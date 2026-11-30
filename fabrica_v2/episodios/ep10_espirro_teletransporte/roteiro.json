@@ -1,0 +1,159 @@
+{
+  "titulo": "E se cada espirro do Zeca teletransportasse ele pra qualquer lugar?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "pausa_max_interna": 0.15,
+  "pausa_entre_segmentos": 0.15,
+  "cauda_final": 0.25,
+  "zona_climax_seg": "espirro6",
+  "pronuncias_tts": {},
+  "youtube": {
+    "titulo": "E se cada espirro do Zeca teletransportasse ele pra qualquer lugar? #Shorts",
+    "descricao": "Zeca espirrou na sala e caiu de pijama no meio da Antártida! Acompanhe a saga caótica do Zeca sendo teletransportado pelo planeta inteiro a cada espirro: Antártida, topo de Tóquio, final de futebol, Saara, Oceano Pacífico com tubarão, vulcão ativo e até a Lua a 384.400 km de casa.\n\nNo próximo vídeo vocês querem ver o Zeca lendo a mente da escola ou ficando invisível sem querer? Comenta 1, 2 ou manda sua ideia aqui embaixo!\n\n#Shorts #zeca #curiosidades #ese #humor #teletransporte",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "espirro teletransporte",
+      "curiosidades",
+      "ciencia",
+      "humor",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "hook",
+      "fala": "Zeca espirrou na sala... e caiu de pijama no meio da Antártida!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "whoosh", "palavra": "espirrou", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "boom", "palavra": "caiu", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "vento", "palavra": "Antártida", "offset": -0.06, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "regra",
+      "fala": "Esse é o Zeca. Agora cada espirro joga ele num ponto aleatório do planeta!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "ding", "palavra": "Zeca", "offset": -0.04, "ganho": 0.7 },
+        { "tipo": "whoosh_curto", "palavra": "espirro", "offset": -0.04, "ganho": 0.8 },
+        { "tipo": "stamp", "palavra": "planeta", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "espirro1",
+      "fala": "Espirro 1: quase cinco mil quilômetros, congelando com pinguins olhando torto!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "whoosh", "palavra": "cinco", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "vento", "palavra": "congelando", "offset": -0.06, "ganho": 0.85 },
+        { "tipo": "susto", "palavra": "pinguins", "offset": -0.04, "ganho": 0.75 }
+      ]
+    },
+    {
+      "id": "espirro2",
+      "fala": "Espirro 2: dezoito mil quilômetros, equilibrando no para-raios em Tóquio!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "whoosh", "palavra": "dezoito", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "vento", "palavra": "equilibrando", "offset": -0.06, "ganho": 0.85 },
+        { "tipo": "trovao", "palavra": "Tóquio", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "espirro3",
+      "fala": "Espirro 3: surge de pijama na final de futebol e leva cartão vermelho!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "flashes", "palavra": "final", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "alarme_curto", "palavra": "cartão", "offset": -0.05, "ganho": 0.8 },
+        { "tipo": "stamp", "palavra": "vermelho", "offset": -0.04, "ganho": 0.9 }
+      ]
+    },
+    {
+      "id": "espirro4",
+      "fala": "Espirro 4: cai no Saara com um camelo mastigando o capuz!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "pouso", "palavra": "cai", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "susto", "palavra": "camelo", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "whoosh_curto", "palavra": "capuz", "offset": -0.04, "ganho": 0.75 }
+      ]
+    },
+    {
+      "id": "espirro5",
+      "fala": "Espirro 5: setenta e um por cento é oceano! Cai no Pacífico com tubarão!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "stamp", "palavra": "oceano", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "boom_leve", "palavra": "Cai", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "susto", "palavra": "tubarão", "offset": -0.05, "ganho": 0.9 }
+      ]
+    },
+    {
+      "id": "espirro6",
+      "fala": "Espirro 6: aparece num vulcão ativo, com lava borbulhando nos pés!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.05, "ganho": 0.6 },
+        { "tipo": "drone", "ancora": "inicio", "offset": 0.0, "ganho": 0.7, "ate_fim": true },
+        { "tipo": "fogo", "palavra": "vulcão", "offset": -0.05, "ganho": 0.9 },
+        { "tipo": "explosao", "palavra": "lava", "offset": -0.05, "ganho": 0.9 }
+      ]
+    },
+    {
+      "id": "trava",
+      "fala": "Em pânico, Zeca volta pra casa, põe prendedor no nariz e entra numa bolha!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "whoosh", "palavra": "volta", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "pouso", "palavra": "casa", "offset": -0.04, "ganho": 0.8 },
+        { "tipo": "stamp", "palavra": "prendedor", "offset": -0.04, "ganho": 0.8 },
+        { "tipo": "cristal", "palavra": "bolha", "offset": -0.05, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "suspense",
+      "fala": "Parece salvo... até o gato derrubar o pote de pimenta na entrada de ar!",
+      "pausa_depois": 0.30,
+      "sfx": [
+        { "tipo": "ding", "palavra": "salvo", "offset": -0.04, "ganho": 0.65 },
+        { "tipo": "riser", "palavra": "pimenta", "offset": 0.0, "ganho": 0.85, "ate_fim": true },
+        { "tipo": "alarme_curto", "palavra": "gato", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "susto", "palavra": "ar", "offset": -0.05, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Cinco espirros seguidos! Espirro 12: trezentos e oitenta mil quilômetros, fincando bandeira na Lua!",
+      "pausa_depois": 0.15,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": -0.1, "ganho": 1.0 },
+        { "tipo": "sonic_boom", "palavra": "seguidos", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "boom", "palavra": "bandeira", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "explosao", "palavra": "Lua", "offset": -0.05, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "cta_zeca",
+      "fala": "No próximo vídeo vocês querem ver o Zeca lendo a mente da escola ou ficando invisível sem querer? Comenta 1, 2 ou manda sua ideia aqui embaixo!",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "boom_leve", "ancora": "inicio", "offset": -0.05, "ganho": 0.65 },
+        { "tipo": "ding", "palavra": "mente", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "whoosh_curto", "palavra": "invisível", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "stamp", "palavra": "Comenta", "offset": -0.04, "ganho": 0.8 }
+      ]
+    }
+  ]
+}
