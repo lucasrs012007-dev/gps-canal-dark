@@ -1,0 +1,130 @@
+{
+  "titulo": "E se o Zeca nunca mais tirasse o fone de ouvido por 1 ano inteiro?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 44.0,
+  "duracao_max": 48.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.10,
+  "cauda_final": 0.10,
+  "loop_visual": false,
+  "zona_climax_seg": "montagem",
+  "zona_suspense_seg": "silencio_twist",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "pronuncias_tts": {},
+  "youtube": {
+    "titulo": "E se o Zeca nunca mais tirasse o fone de ouvido por 1 ano inteiro? #Shorts",
+    "descricao": "Zeca entrou no chuveiro de fone e jurou nunca mais tirar! Do Dia 1 ignorando a mae ate a festa de bacterias na Semana 1, o berro no silencio da sala de aula, o zumbido do Dia 30 e o resultado bizarro de 1 ano depois na clinica.\n\nManda pro seu amigo que dorme de fone!\n\n#Shorts #zeca #ese #fonedeouvido #curiosidades #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "fone de ouvido",
+      "1 ano de fone",
+      "curiosidades",
+      "humor",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "hook",
+      "fala": "Zeca entrou no chuveiro de fone... e jurou nunca mais tirar!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.90 },
+        { "tipo": "pop", "palavra": "fone", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "vine_boom", "palavra": "tirar", "offset": -0.04, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "regra",
+      "fala": "Dia 1: música no talo, audição 100 por cento, ignorando a mãe chamando!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.04, "ganho": 0.65 },
+        { "tipo": "ding", "palavra": "100", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "alarme_curto", "palavra": "mãe", "offset": -0.04, "ganho": 0.70 }
+      ]
+    },
+    {
+      "id": "degrau_1",
+      "fala": "Semana 1: a espuma gruda, e bactérias fazem festa no suor do fone!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": -0.04, "ganho": 0.65 },
+        { "tipo": "pop", "palavra": "gruda", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "boing", "palavra": "bactérias", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "pop", "palavra": "festa", "offset": -0.04, "ganho": 0.80 }
+      ]
+    },
+    {
+      "id": "quebra_15s",
+      "fala": "Na aula em silêncio, a professora chama... Zeca berra: OI?! Achando que sussurrou e todos congelam!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "tique", "palavra": "silêncio", "offset": -0.04, "ganho": 0.60 },
+        { "tipo": "record_scratch", "palavra": "OI", "offset": -0.05, "ganho": 0.95 },
+        { "tipo": "vine_boom", "palavra": "congelam", "offset": -0.04, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "montagem",
+      "fala": "Dia 30: zumbido agudo eterno! Dia 120: ônibus buzina e Zeca dança! Dia 240: bateria morta e audição em 25 por cento!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "tique", "palavra": "30", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "whoosh_curto", "palavra": "120", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "sirene", "palavra": "ônibus", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "whoosh_curto", "palavra": "240", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "alarme_curto", "palavra": "bateria", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "vine_boom", "palavra": "25", "offset": -0.04, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "falsa_saida",
+      "fala": "Zeca puxa o fone com força... mas soldou feito chiclete e volta estalando na cabeça!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "whoosh_curto", "palavra": "puxa", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "record_scratch", "palavra": "soldou", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "boing", "palavra": "volta", "offset": -0.04, "ganho": 0.95 },
+        { "tipo": "stamp", "palavra": "cabeça", "offset": -0.04, "ganho": 0.90 }
+      ]
+    },
+    {
+      "id": "silencio_twist",
+      "fala": "1 ano depois... o médico puxa o fone com uma pinça...",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "boom_leve", "ancora": "inicio", "offset": 0.0, "ganho": 0.85 },
+        { "tipo": "drone", "palavra": "médico", "offset": 0.0, "ganho": 0.65, "ate_fim": true },
+        { "tipo": "riser", "palavra": "pinça", "offset": -0.05, "ganho": 0.85, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Quando sai, a cabeça do Zeca virou um amendoim... e ele só escuta o grave ecoando!",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pop", "palavra": "sai", "offset": -0.03, "ganho": 0.90 },
+        { "tipo": "vine_boom", "palavra": "amendoim", "offset": -0.04, "ganho": 1.0 },
+        { "tipo": "boing", "palavra": "grave", "offset": -0.04, "ganho": 0.80 }
+      ]
+    },
+    {
+      "id": "fecho_loop",
+      "fala": "Manda pro seu amigo que dorme de fone!",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "whoosh_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.75 },
+        { "tipo": "vine_boom", "palavra": "fone", "offset": -0.04, "ganho": 0.95 }
+      ]
+    }
+  ]
+}

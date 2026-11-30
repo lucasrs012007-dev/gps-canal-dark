@@ -1,0 +1,136 @@
+{
+  "titulo": "E se o Zeca pegasse 5 estrelas de procurado na vida real por uma besteira?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 44.0,
+  "duracao_max": 48.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.10,
+  "cauda_final": 0.08,
+  "loop_visual": true,
+  "zona_climax_seg": "montagem",
+  "zona_suspense_seg": "silencio_twist",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "pronuncias_tts": {
+    "SWAT": "Suóti"
+  },
+  "youtube": {
+    "titulo": "E se o Zeca pegasse 5 estrelas de procurado por pisar na grama? #Shorts",
+    "descricao": "O Zeca ignorou uma placa de nao pise na grama e acabou com 5 estrelas de procurado na vida real: viaturas, plantao ao vivo na TV, helicoptero, SWAT na padaria, tanque na esquina e um disfarce desastroso na barbearia.\n\nNo proximo episodio voce quer ver: 1 (Buraco na Terra) ou 2 (Pulmao de Golfinho)? Comenta 1 ou 2 aqui embaixo!\n\n#Shorts #zeca #ese #curiosidades #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "5 estrelas",
+      "procurado",
+      "humor",
+      "animacao",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "hook",
+      "fala": "5 estrelas de procurado! Só porque ele pisou na grama!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "sirene", "ancora": "inicio", "offset": 0.0, "ganho": 0.75 },
+        { "tipo": "vine_boom", "palavra": "procurado", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "pop", "palavra": "pisou", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "record_scratch", "palavra": "grama", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "regra",
+      "fala": "O Zeca ignora a placa do parque e acende uma estrela na hora!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "whoosh_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "pop", "palavra": "placa", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "ding", "palavra": "acende", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "alarme_curto", "palavra": "estrela", "offset": -0.04, "ganho": 0.80 }
+      ]
+    },
+    {
+      "id": "degrau_1",
+      "fala": "Duas estrelas! O guarda chama reforço, viaturas cercam o bairro e Zeca salta de skate!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "alarme_curto", "palavra": "guarda", "offset": -0.04, "ganho": 0.75 },
+        { "tipo": "sirene", "palavra": "viaturas", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "boing", "palavra": "salta", "offset": -0.04, "ganho": 0.95 },
+        { "tipo": "whoosh", "palavra": "skate", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "quebra_15s",
+      "fala": "Plantão ao vivo! O jornal chama de vilão supremo e Zeca grita: foi só a grama!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "record_scratch", "ancora": "inicio", "offset": 0.0, "ganho": 0.95 },
+        { "tipo": "flashes", "palavra": "jornal", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "pop", "palavra": "vilão", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "vine_boom", "palavra": "grama", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "montagem",
+      "fala": "3 estrelas: bloqueio na avenida com helicóptero! 4 estrelas: SWAT desce de corda na padaria! 5 estrelas: tanque na esquina e caça no céu!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "sirene", "palavra": "bloqueio", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "whoosh_curto", "palavra": "SWAT", "offset": -0.05, "ganho": 0.85 },
+        { "tipo": "boom_leve", "palavra": "padaria", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "vine_boom", "palavra": "tanque", "offset": -0.04, "ganho": 0.95 },
+        { "tipo": "sonic_boom", "palavra": "caça", "offset": -0.04, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "falsa_saida",
+      "fala": "Zeca entra na barbearia pra zerar tudo, mas sai de moletom vermelho e o bigode cai!",
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "whoosh_curto", "palavra": "entra", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "ding", "palavra": "zerar", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "record_scratch", "palavra": "vermelho", "offset": -0.04, "ganho": 0.95 },
+        { "tipo": "boing", "palavra": "bigode", "offset": -0.04, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "silencio_twist",
+      "fala": "Encurralado no beco, cercado por holofotes e lasers, ninguém nem respira...",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "drone", "ancora": "inicio", "offset": 0.0, "ganho": 0.70, "ate_fim": true },
+        { "tipo": "susto", "palavra": "holofotes", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "riser", "palavra": "lasers", "offset": 0.0, "ganho": 0.85, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "O general puxa o megafone, mostra a foto da folha e cobra multa de 2 reais!",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.10,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pop", "palavra": "foto", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "vine_boom", "palavra": "multa", "offset": -0.04, "ganho": 0.95 },
+        { "tipo": "stamp", "palavra": "reais", "offset": -0.04, "ganho": 0.95 }
+      ]
+    },
+    {
+      "id": "fecho_loop",
+      "fala": "E foi assim que o Zeca pegou...",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "whoosh_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.70 },
+        { "tipo": "pop", "palavra": "Zeca", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "whoosh", "palavra": "pegou", "offset": 0.04, "ganho": 0.85 }
+      ]
+    }
+  ]
+}

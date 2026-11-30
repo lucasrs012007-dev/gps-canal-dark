@@ -35,6 +35,8 @@
     ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
   }
 
+  const SAFE_TV = { left: 54, right: 900, top: 124, bottom: 1340, cardsMaxY: 880, minPropFont: 34 };
+
   /** Formata numero no padrao pt-BR (virgula decimal, ponto de milhar). */
   function fmtNum(v, dec) {
     const s = v.toFixed(dec);
@@ -58,6 +60,21 @@
     return Math.exp(Math.log(v0) + (Math.log(v1) - Math.log(v0)) * k);
   }
 
+  /** Estrela vetorial 5 pontas para HUD estilo procurado (zero emoji). */
+  function drawStar(ctx, cx, cy, outerR, fill, stroke) {
+    const innerR = outerR * 0.44;
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = stroke || COLORS.ink; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+
   // --------------------------------------------------------------- top bar
   /**
    * o: {t, day, dayT, label, value, alert, alpha, y}
@@ -68,11 +85,11 @@
     if (a <= 0.01) return;
     const y = o.y || 132;
     ctx.save(); ctx.globalAlpha = a;
-    const padX = 26, gap = 24, h = 150;
+    const padX = 26, gap = 24, h = 154;
     ctx.font = `64px ${FONT_DISPLAY}`;
     const dayTxt = 'DIA ' + o.day;
     const dayW = Math.max(ctx.measureText('DIA 00').width, ctx.measureText(dayTxt).width) + 44;
-    ctx.font = `34px ${FONT_DISPLAY}`;
+    ctx.font = `38px ${FONT_DISPLAY}`;
     const labW = ctx.measureText(o.label).width;
     ctx.font = `76px ${FONT_DISPLAY}`;
     const valW = Math.max(ctx.measureText(o.value).width, ctx.measureText('000 km').width);
@@ -98,15 +115,103 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(dayTxt, 0, 3);
     ctx.restore();
-    // rotulo (linha pequena) e valor (linha grande): pilha sem colisao
+    // rotulo (>= 38px) e valor (76px): pilha sem colisao
     const rx = bx + dayW + gap;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.font = `34px ${FONT_DISPLAY}`;
+    ctx.font = `38px ${FONT_DISPLAY}`;
     ctx.fillStyle = o.alert ? '#FF8A92' : COLORS.label;
-    ctx.fillText(o.label, rx, y + 52);
+    ctx.fillText(o.label, rx, y + 54);
     ctx.font = `76px ${FONT_DISPLAY}`;
     ctx.fillStyle = o.alert ? (pulse > 0.5 ? '#FFFFFF' : '#FFC2C6') : COLORS.white;
-    ctx.fillText(o.value, rx, y + 130);
+    ctx.fillText(o.value, rx, y + 134);
+    ctx.restore();
+  }
+
+  /**
+   * HUD TV-First v3 (sem regua lateral de 22px):
+   * Centralizado no topo seguro, rotulo >= 38px, valor 72px, barra de 10 blocos ou 5 estrelas integradas.
+   * o: {t, badge, badgeT, badgeBg, badgeCol, label, value, progress (0..1), stars (0..5), starsMax (5), alert, alpha, y}
+   */
+  function drawTopBarTV(ctx, o) {
+    const a = o.alpha === undefined ? 1 : o.alpha;
+    if (a <= 0.01) return;
+    const y = o.y || 124;
+    const hasMeter = o.progress !== undefined && o.progress !== null;
+    const hasStars = o.stars !== undefined && o.stars !== null;
+    const h = (hasMeter || hasStars) ? 186 : 156;
+    const padX = 28, gap = 26;
+    ctx.save(); ctx.globalAlpha = a;
+
+    const badgeTxt = String(o.badge || 'ZECA');
+    ctx.font = `52px ${FONT_DISPLAY}`;
+    const badgeW = Math.max(220, ctx.measureText(badgeTxt).width + 44);
+    ctx.font = `38px ${FONT_DISPLAY}`;
+    const labW = ctx.measureText(String(o.label || '')).width;
+    ctx.font = `72px ${FONT_DISPLAY}`;
+    const valTxt = String(o.value || '');
+    const valW = Math.max(ctx.measureText(valTxt).width, 280);
+    const rightW = Math.max(labW, valW, hasStars ? 290 : 280);
+    const totalW = Math.min(972, padX + badgeW + gap + rightW + padX);
+    const x = (W - totalW) / 2;
+    const pulse = o.alert ? 0.5 + 0.5 * Math.sin((o.t || 0) * Math.PI * 2 * 2.5) : 0;
+
+    // caixa com borda completa nos 4 lados
+    roundRect(ctx, x, y, totalW, h, 30);
+    ctx.fillStyle = 'rgba(11,15,25,0.88)'; ctx.fill();
+    ctx.lineWidth = o.alert ? 6 : 4;
+    ctx.strokeStyle = o.alert ? `rgba(255,46,59,${0.65 + 0.35 * pulse})` : COLORS.border;
+    ctx.stroke();
+
+    // selo esquerdo com pop
+    const pk = clamp(((o.t || 0) - (o.badgeT === undefined ? -9 : o.badgeT)) / 0.26, 0, 1);
+    const ps = pk < 1 ? 0.65 + 0.35 * easeOutBack(pk) : 1;
+    const bx = x + padX, by = y + 22, bh = h - 44;
+    ctx.save(); ctx.translate(bx + badgeW / 2, by + bh / 2); ctx.scale(ps, ps);
+    roundRect(ctx, -badgeW / 2, -bh / 2, badgeW, bh, 20);
+    ctx.fillStyle = o.badgeBg || (o.alert ? COLORS.alert : COLORS.accent); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = COLORS.ink; ctx.stroke();
+    ctx.fillStyle = o.badgeCol || (o.alert ? '#FFFFFF' : COLORS.ink);
+    ctx.font = `52px ${FONT_DISPLAY}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(badgeTxt, 0, 3);
+    ctx.restore();
+
+    // coluna direita: rotulo 38px + valor 72px (com folga p/ acentos) + medidor integrado (sem regua lateral)
+    const rx = bx + badgeW + gap;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `38px ${FONT_DISPLAY}`;
+    ctx.fillStyle = o.alert ? '#FF9AA2' : COLORS.label;
+    ctx.fillText(String(o.label || ''), rx, y + 46);
+
+    ctx.font = `72px ${FONT_DISPLAY}`;
+    ctx.fillStyle = o.alert ? (pulse > 0.5 ? '#FFFFFF' : '#FFD400') : COLORS.white;
+    ctx.fillText(valTxt, rx, y + 126);
+
+    if (hasStars) {
+      const sMax = o.starsMax || 5;
+      const activeN = clamp(Math.round(o.stars), 0, sMax);
+      for (let i = 0; i < sMax; i++) {
+        const on = i < activeN;
+        const sx = rx + 22 + i * 54;
+        const sy = y + 155;
+        const blinkStar = on && o.alert && pulse > 0.5;
+        drawStar(ctx, sx, sy, on ? 20 : 17, on ? (blinkStar ? '#FFFFFF' : '#FFD400') : 'rgba(255,255,255,0.16)', COLORS.ink);
+      }
+    } else if (hasMeter) {
+      const p = clamp(o.progress, 0, 1);
+      const blocks = 10, bw = 24, bgap = 7, by0 = y + 143, bh0 = 22;
+      const filled = Math.round(p * blocks);
+      for (let i = 0; i < blocks; i++) {
+        const bx0 = rx + i * (bw + bgap);
+        roundRect(ctx, bx0, by0, bw, bh0, 5);
+        if (i < filled) {
+          ctx.fillStyle = (o.alert && filled <= 3) ? COLORS.alert : (i >= 8 ? COLORS.alert : (i >= 5 ? COLORS.accent : '#2ED573'));
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        }
+        ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
@@ -125,12 +230,12 @@
     const k = clamp((o.t - o.t0) / 0.22, 0, 1);
     if (k <= 0) return;
     const a = (o.alpha === undefined ? 1 : o.alpha);
-    const y = o.y || 312;
+    const y = o.y || 322;
     const pulse = 0.5 + 0.5 * Math.sin((o.t - o.t0) * Math.PI * 2 * 3);
     ctx.save(); ctx.globalAlpha = a;
     ctx.font = `52px ${FONT_DISPLAY}`;
     const tw = ctx.measureText(o.text).width;
-    const w = tw + 130, h = 88, x = (W - w) / 2;
+    const w = Math.min(972, tw + 130), h = 88, x = (W - w) / 2;
     ctx.translate(W / 2, y + h / 2); ctx.scale(0.7 + 0.3 * easeOutBack(k), 0.7 + 0.3 * easeOutBack(k)); ctx.translate(-W / 2, -(y + h / 2));
     roundRect(ctx, x, y, w, h, 22);
     ctx.fillStyle = `rgba(${150 + 105 * pulse | 0},20,32,0.92)`; ctx.fill();
@@ -141,12 +246,12 @@
     ctx.restore();
   }
 
-  // ---------------------------------------------------------------- regua
+  // ---------------------------------------------------------------- regua (legado ep01..ep04)
   const RULER_MARKS = [
     { m: 1, txt: '1 m' }, { m: 10, txt: '10 m' }, { m: 100, txt: '100 m' },
     { m: 1000, txt: '1 km' }, { m: 10000, txt: '10 km' }, { m: 100000, txt: '100 km' }
   ];
-  /** Regua vertical logaritmica (0,3 m .. 200 km) na borda direita: a grandeza constante do video. */
+  /** Regua vertical logaritmica (mantida apenas por retrocompatibilidade com ep01..ep04). */
   function drawRuler(ctx, o) {
     const a = o.alpha === undefined ? 1 : o.alpha;
     if (a <= 0.01) return;
@@ -193,10 +298,10 @@
       if (/[\.\!\?\:]/.test(w.pont || '') || (/,/.test(w.pont || '') && cur.length >= 2)) flush();
     }
     flush();
-    return chunks.map((ws, i) => ({
+    return chunks.map((ws) => ({
       words: ws,
       t0: ws[0].t0 - 0.04,
-      t1: (i + 1 < chunks.length + 1) ? null : null
+      t1: null
     })).map((c, i, arr) => {
       const next = arr[i + 1];
       const last = c.words[c.words.length - 1];
@@ -205,7 +310,7 @@
     });
   }
 
-  /** o: {y, size, maxW, hidden} */
+  /** o: {y, size, maxW, hidden}. Destaque automatico + pop 1.15x em numeros e palavras com '!'. */
   function drawCaptions(ctx, chunks, t, o) {
     o = o || {};
     let c = null;
@@ -217,7 +322,7 @@
     ctx.font = `${size}px ${FONT_CAPTION}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
-    const toks = c.words.map((w, i) => {
+    const toks = c.words.map((w) => {
       const txt = (w.texto + (/[!?]/.test(w.pont || '') ? w.pont.replace(/[^!?]/g, '') : '')).toLocaleUpperCase('pt-BR');
       const m = ctx.measureText(txt);
       const inked = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0);
@@ -243,24 +348,42 @@
       let x = -ln.w / 2;
       const yy = (li - (lines.length - 1) / 2) * lh;
       for (const tk of ln.toks) {
-        const active = t >= tk.w.t0 - 0.02 && (t < tk.w.t1 + 0.12 || tk === ln.toks[ln.toks.length - 1] && li === lines.length - 1);
         const nextIdx = c.words.indexOf(tk.w) + 1;
         const nextStart = nextIdx < c.words.length ? c.words[nextIdx].t0 - 0.02 : Infinity;
         const isActive = t >= tk.w.t0 - 0.02 && t < nextStart;
-        const pop = isActive ? 1 + 0.06 * Math.max(0, 1 - (t - tk.w.t0) / 0.14) : 1;
+        const hasNum = /\d/.test(tk.txt);
+        const hasBang = /!/.test(tk.txt);
+        const isEmph = hasNum || hasBang;
+        let pop = 1;
+        if (isActive) {
+          const decay = Math.max(0, 1 - (t - tk.w.t0) / 0.18);
+          pop = isEmph ? (1.06 + 0.09 * decay) : (1 + 0.06 * decay);
+        } else if (isEmph) {
+          pop = 1.03;
+        }
+        let fill = COLORS.white;
+        if (isActive) {
+          fill = hasBang ? '#FF7A29' : COLORS.accent;
+        } else if (hasNum) {
+          fill = '#38F8B8';
+        } else if (hasBang) {
+          fill = '#FFD400';
+        }
         ctx.save();
         ctx.translate(x + tk.width / 2, yy); ctx.scale(pop, pop);
         ctx.textAlign = 'center';
         ctx.lineWidth = 18; ctx.strokeStyle = COLORS.ink; ctx.strokeText(tk.txt, 0, 0);
-        ctx.fillStyle = isActive ? COLORS.accent : COLORS.white;
+        ctx.fillStyle = fill;
         ctx.fillText(tk.txt, 0, 0);
         ctx.restore();
         x += tk.width + space;
-        void active;
       }
     });
     ctx.restore();
   }
 
-  root.HUD = { drawTopBar, drawAlert, drawRuler, drawCaptions, buildChunks, fmtAlt, fmtNum, roll, roundRect, warnIcon, COLORS, FONT_DISPLAY, FONT_CAPTION };
+  root.HUD = {
+    drawTopBar, drawTopBarTV, drawStar, drawAlert, drawRuler, drawCaptions, buildChunks,
+    fmtAlt, fmtNum, roll, roundRect, warnIcon, COLORS, FONT_DISPLAY, FONT_CAPTION, SAFE_TV
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

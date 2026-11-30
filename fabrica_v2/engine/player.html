@@ -18,37 +18,152 @@
 <script src="hud.js"></script>
 <script>
 /*
- * player.html : player deterministico. Contrato para captura headless:
+ * player.html : player deterministico v3. Contrato para captura headless:
  *   window.READY (Promise), window.__ready (bool), window.renderAt(t), window.getDuration(),
- *   window.getVisualEvents() (auditoria de ritmo), window.getSceneAt(t).
+ *   window.getVisualEvents() (auditoria honesta de ritmo visual sem legendas),
+ *   window.getSceneAt(t), window.FX (punchIn, impactFrame, smearTrail, freezeFrame).
  * Nada depende de relogio: cada quadro e funcao pura de t.
  */
 (function () {
   'use strict';
+  const W = 1080, H = 1920;
   const cv = document.getElementById('c');
   const ctx = cv.getContext('2d');
+  const bufPrev = document.createElement('canvas'); bufPrev.width = W; bufPrev.height = H;
+  const ctxPrev = bufPrev.getContext('2d');
+  const bufNext = document.createElement('canvas'); bufNext.width = W; bufNext.height = H;
+  const ctxNext = bufNext.getContext('2d');
   const F = 1 / 30;
   let TS = null, S = null, ORDER = [], RANGES = {}, KEYS = {}, CHUNKS = [], DUR = 40;
+  let PAYOFF_SEG = 'twist_b', SUSPENSE_SEG = 'twist_a';
 
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const eOut = k => 1 - Math.pow(1 - k, 3);
   const norm = s => String(s).normalize('NFC').toLocaleLowerCase('pt-BR');
 
+  // ------------------------------------------------------------- window.FX v3
+  const FX = {
+    /**
+     * Zoom punch-in brusco em 2 quadros sobre (tx, ty) com retorno suave.
+     * Uso dentro de sc.draw(ctx, t, S, st): FX.punchIn(ctx, t, tBeat, 0.24, 540, 780, 1.65);
+     */
+    punchIn(c, t, t0, dur, tx, ty, z) {
+      dur = dur || 0.24;
+      tx = tx === undefined ? 540 : tx;
+      ty = ty === undefined ? 780 : ty;
+      z = z === undefined ? 1.65 : z;
+      const dt = t - t0;
+      if (dt < 0 || dt >= dur) return 1;
+      const atk = 2 * F;
+      let k;
+      if (dt < atk) {
+        k = eOut(dt / atk);
+      } else {
+        k = 1 - eOut((dt - atk) / Math.max(1e-4, dur - atk));
+      }
+      const sc = 1 + (z - 1) * k;
+      c.translate(W / 2, H / 2);
+      c.scale(sc, sc);
+      c.translate(-(W / 2 + (tx - W / 2) * k), -(H / 2 + (ty - H / 2) * k));
+      return sc;
+    },
+
+    /** Compoe lista de punch-ins [{t, dur, x, y, z}] num objeto de camera {x, y, z, r, shake}. */
+    punchCam(t, baseCam, list) {
+      const out = Object.assign({ x: 540, y: 960, z: 1, r: 0, shake: 0 }, baseCam || {});
+      if (!list || !list.length) return out;
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        const dur = p.dur || 0.24;
+        const dt = t - p.t;
+        if (dt >= 0 && dt < dur) {
+          const atk = 2 * F;
+          const k = dt < atk ? eOut(dt / atk) : 1 - eOut((dt - atk) / Math.max(1e-4, dur - atk));
+          const tz = p.z || 1.65;
+          out.z *= 1 + (tz - 1) * k;
+          out.x += ((p.x === undefined ? 540 : p.x) - out.x) * k;
+          out.y += ((p.y === undefined ? 780 : p.y) - out.y) * k;
+          out.shake = Math.max(out.shake, (p.shake || 10) * k);
+        }
+      }
+      return out;
+    },
+
+    /** Impact frame P&B de 1 a 2 quadros (alto contraste estilo anime/cartoon). */
+    impactFrame(c, t, t0, frames) {
+      frames = frames || 2;
+      const dt = t - t0;
+      if (dt < 0 || dt >= frames * F) return false;
+      const step = Math.floor(dt / F);
+      c.save();
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = step % 2 === 0 ? '#FFFFFF' : '#0B0F19';
+      c.fillRect(0, 0, W, H);
+      // raios radiais de impacto alto contraste
+      c.translate(W / 2, H * 0.48);
+      c.strokeStyle = step % 2 === 0 ? '#0B0F19' : '#FFFFFF';
+      c.lineCap = 'round';
+      for (let i = 0; i < 24; i++) {
+        const ang = (i / 24) * Math.PI * 2 + step * 0.13;
+        c.lineWidth = (i % 3 === 0) ? 18 : 8;
+        c.beginPath();
+        c.moveTo(Math.cos(ang) * 190, Math.sin(ang) * 190);
+        c.lineTo(Math.cos(ang) * 1200, Math.sin(ang) * 1200);
+        c.stroke();
+      }
+      c.restore();
+      return true;
+    },
+
+    /** Rastro de velocidade (smear trail) deterministico: desenha afterimages antes do sujeito. */
+    smearTrail(c, drawFn, count, dx, dy, alpha) {
+      count = count || 3;
+      alpha = alpha === undefined ? 0.34 : alpha;
+      for (let i = count; i >= 1; i--) {
+        const k = i / count;
+        c.save();
+        c.globalAlpha = alpha * (1 - k * 0.72);
+        c.translate(-dx * k, -dy * k);
+        drawFn(c, k);
+        c.restore();
+      }
+      drawFn(c, 0);
+    },
+
+    /** Congelamento deterministico de tempo (pre-punchline): congela t em t0 durante dur (padrao 0.18s). */
+    freezeFrame(t, t0, dur) {
+      dur = dur === undefined ? 0.18 : dur;
+      if (t >= t0 && t < t0 + dur) return t0;
+      return t;
+    }
+  };
+  window.FX = FX;
+
   function buildContext(ts) {
+    window.__CURRENT_TS = ts;
     const segs = {};
     ts.segmentos.forEach(s => { segs[s.id] = s; });
     ORDER = ts.segmentos.map(s => s.id).filter(id => window.SCENES[id]);
     const missing = ts.segmentos.map(s => s.id).filter(id => !window.SCENES[id]);
     if (missing.length) throw new Error('Segmentos sem cena: ' + missing.join(', '));
-    const drop = (ts.sfx || []).find(x => x.tipo === 'drop' && x.seg === 'twist_b');
+
+    PAYOFF_SEG = ts.zona_payoff_seg || ts.payoff_seg || (segs.payoff ? 'payoff' : 'twist_b');
+    SUSPENSE_SEG = ts.zona_suspense_seg || (segs.suspense ? 'suspense' : (segs.silencio_twist ? 'silencio_twist' : 'twist_a'));
+
+    const drop = (ts.sfx || []).find(x => x.tipo === 'drop' && x.seg === PAYOFF_SEG);
     ORDER.forEach((id, i) => {
       let st = i === 0 ? 0 : segs[id].t0 - 0.1;
-      if (id === 'twist_b' && drop) st = drop.t; // corte seco no impacto do payoff
-      RANGES[id] = { start: st };
+      if (id === PAYOFF_SEG && drop) st = drop.t; // corte seco no impacto do payoff
+      RANGES[id] = { start: Math.max(0, st) };
     });
     ORDER.forEach((id, i) => { RANGES[id].end = i + 1 < ORDER.length ? RANGES[ORDER[i + 1]].start : ts.duracao; });
 
     const words = ts.palavras;
     S = {
       ts,
+      words,
+      payoffSeg: PAYOFF_SEG,
+      suspenseSeg: SUSPENSE_SEG,
       seg: id => segs[id],
       start: id => RANGES[id].start,
       end: id => RANGES[id].end,
@@ -76,38 +191,130 @@
     return ORDER[0];
   }
 
-  function vignette() {
-    const g = ctx.createRadialGradient(540, 960, 620, 540, 960, 1250);
+  function vignette(targetCtx) {
+    const g = targetCtx.createRadialGradient(540, 960, 620, 540, 960, 1250);
     g.addColorStop(0, 'rgba(5,8,20,0)'); g.addColorStop(1, 'rgba(5,8,20,0.42)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, W, H);
+  }
+
+  function renderSceneLayer(targetCtx, id, t) {
+    const sc = window.SCENES[id];
+    const st = window.Beto.track(KEYS[id], t);
+    targetCtx.save();
+    targetCtx.setTransform(1, 0, 0, 1, 0, 0);
+    targetCtx.globalAlpha = 1; targetCtx.globalCompositeOperation = 'source-over';
+    targetCtx.fillStyle = '#0B0F19'; targetCtx.fillRect(0, 0, W, H);
+    targetCtx.save(); sc.draw(targetCtx, t, S, st); targetCtx.restore();
+    vignette(targetCtx);
+    targetCtx.restore();
+  }
+
+  function renderHudAndCaptions(targetCtx, id, t) {
+    const sc = window.SCENES[id];
+    const h = sc.hud(S, t) || {};
+    if (h.ruler) window.HUD.drawRuler(targetCtx, { meters: h.ruler.meters, alert: h.ruler.alert, alpha: 1 });
+    if (typeof h.customHud === 'function') h.customHud(targetCtx, t);
+    if (h.bar) window.HUD.drawTopBar(targetCtx, Object.assign({ t }, h.bar));
+    if (h.barTV) window.HUD.drawTopBarTV(targetCtx, Object.assign({ t }, h.barTV));
+    if (h.alert) window.HUD.drawAlert(targetCtx, { t, t0: h.alert.t0, text: h.alert.text, y: h.alert.y || 318 });
+    window.HUD.drawCaptions(targetCtx, CHUNKS, t, { y: 1440, size: 92, maxW: 880 });
+  }
+
+  function drawMotionBlurStreaks(targetCtx, horizontal, alpha) {
+    targetCtx.save();
+    targetCtx.globalAlpha = alpha;
+    targetCtx.fillStyle = '#FFFFFF';
+    for (let i = 0; i < 16; i++) {
+      if (horizontal) {
+        const y = ((i * 127) % H);
+        targetCtx.fillRect(0, y, W, 6 + (i % 3) * 4);
+      } else {
+        const x = ((i * 73) % W);
+        targetCtx.fillRect(x, 0, 6 + (i % 3) * 4, H);
+      }
+    }
+    targetCtx.restore();
   }
 
   function renderAt(t) {
     t = Math.max(0, Math.min(DUR - 1e-4, t));
     const id = sceneAt(t);
+    const idx = ORDER.indexOf(id);
     const sc = window.SCENES[id];
-    const st = window.Beto.track(KEYS[id], t);
+    const since = t - RANGES[id].start;
+    const transDur = 4 * F;
+    const trans = sc.transition || sc.trans || 'flash';
+
+    // Loop visual invisivel (whip_up nos ultimos 5 quadros conectando ao frame 0.0s)
+    const lastId = ORDER[ORDER.length - 1];
+    const loopDur = 5 * F;
+    const enableLoopWhip = Boolean(TS && (TS.loop_visual || (window.SCENES[lastId] && window.SCENES[lastId].loopWhip)));
+    if (enableLoopWhip && t >= DUR - loopDur && ORDER.length > 1) {
+      const k = eOut(clamp((t - (DUR - loopDur)) / loopDur, 0, 1));
+      renderSceneLayer(ctxPrev, id, t);
+      renderHudAndCaptions(ctxPrev, id, t);
+      renderSceneLayer(ctxNext, ORDER[0], 0);
+      renderHudAndCaptions(ctxNext, ORDER[0], 0);
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#0B0F19'; ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(bufPrev, 0, -H * k);
+      ctx.drawImage(bufNext, 0, H * (1 - k));
+      drawMotionBlurStreaks(ctx, false, 0.22 * Math.sin(k * Math.PI));
+      ctx.restore();
+      return;
+    }
+
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#0B0F19'; ctx.fillRect(0, 0, 1080, 1920);
-    ctx.save(); sc.draw(ctx, t, S, st); ctx.restore();
-    vignette();
-    // flash de impacto no corte entre capitulos (decai em 4 quadros)
-    const since = t - RANGES[id].start;
-    if (RANGES[id].start > 0 && since < 0.13) {
-      ctx.globalAlpha = (id === 'twist_b' ? 0.6 : 0.3) * (1 - since / 0.13);
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1080, 1920); ctx.globalAlpha = 1;
+
+    if (idx > 0 && since < transDur && (trans === 'whip_left' || trans === 'whip_up' || trans === 'zoom_through')) {
+      const k = eOut(clamp(since / transDur, 0, 1));
+      const prevId = ORDER[idx - 1];
+      renderSceneLayer(ctxPrev, prevId, Math.max(0, RANGES[id].start - F));
+      renderSceneLayer(ctxNext, id, t);
+      ctx.fillStyle = '#0B0F19'; ctx.fillRect(0, 0, W, H);
+      if (trans === 'whip_left') {
+        ctx.drawImage(bufPrev, -W * k, 0);
+        ctx.drawImage(bufNext, W * (1 - k), 0);
+        drawMotionBlurStreaks(ctx, true, 0.22 * Math.sin(k * Math.PI));
+      } else if (trans === 'whip_up') {
+        ctx.drawImage(bufPrev, 0, -H * k);
+        ctx.drawImage(bufNext, 0, H * (1 - k));
+        drawMotionBlurStreaks(ctx, false, 0.22 * Math.sin(k * Math.PI));
+      } else {
+        // zoom_through
+        ctx.save();
+        ctx.globalAlpha = 1 - k;
+        const sPrev = 1 + 0.85 * k;
+        ctx.translate(W / 2, H / 2); ctx.scale(sPrev, sPrev); ctx.translate(-W / 2, -H / 2);
+        ctx.drawImage(bufPrev, 0, 0);
+        ctx.restore();
+        ctx.save();
+        ctx.globalAlpha = k;
+        const sNext = 0.78 + 0.22 * k;
+        ctx.translate(W / 2, H / 2); ctx.scale(sNext, sNext); ctx.translate(-W / 2, -H / 2);
+        ctx.drawImage(bufNext, 0, 0);
+        ctx.restore();
+      }
+    } else {
+      renderSceneLayer(ctx, id, t);
+      if (idx > 0 && since < 0.13) {
+        if (trans === 'impact_bw') {
+          FX.impactFrame(ctx, since, 0, 2);
+        } else if (trans !== 'cut') {
+          ctx.globalAlpha = (id === PAYOFF_SEG ? 0.6 : 0.3) * (1 - since / 0.13);
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+        }
+      }
     }
-    const h = sc.hud(S, t) || {};
-    if (h.ruler) window.HUD.drawRuler(ctx, { meters: h.ruler.meters, alert: h.ruler.alert, alpha: 1 });
-    if (typeof h.customHud === 'function') h.customHud(ctx, t);
-    if (h.bar) window.HUD.drawTopBar(ctx, Object.assign({ t }, h.bar));
-    if (h.alert) window.HUD.drawAlert(ctx, { t, t0: h.alert.t0, text: h.alert.text, y: 312 });
-    window.HUD.drawCaptions(ctx, CHUNKS, t, { y: 1440, size: 92, maxW: 880 });
+
+    renderHudAndCaptions(ctx, id, t);
     ctx.restore();
   }
 
+  /** Auditoria honesta de ritmo: conta APENAS eventos visuais reais (cenas, poses e eventos de cena), sem legendas. */
   function getVisualEvents() {
     const ev = [];
     ORDER.forEach(id => {
@@ -115,8 +322,11 @@
       KEYS[id].forEach(k => ev.push(k.t));
       (window.SCENES[id].ev ? window.SCENES[id].ev(S) : []).forEach(x => ev.push(x));
     });
-    CHUNKS.forEach(c => ev.push(c.t0));
     return ev.filter(x => x >= 0 && x <= DUR).sort((a, b) => a - b);
+  }
+
+  function getCaptionEvents() {
+    return CHUNKS.map(c => c.t0).filter(x => x >= 0 && x <= DUR).sort((a, b) => a - b);
   }
 
   function loadScript(src) {
@@ -153,6 +363,7 @@
   window.renderAt = renderAt;
   window.getDuration = () => DUR;
   window.getVisualEvents = getVisualEvents;
+  window.getCaptionEvents = getCaptionEvents;
   window.getSceneAt = sceneAt;
   window.getRanges = () => RANGES;
 })();

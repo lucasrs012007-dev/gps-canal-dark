@@ -69,7 +69,8 @@
   const E0 = {
     browL: 0, browR: 0, browY: 0, lid: 0, eyeOpen: 1, pupil: 1, px: 0, py: 0,
     mouthW: 34, mouthOpen: 0, mouthCurve: 0.3, mouthSkew: 0, teeth: 0, tongue: 0,
-    blush: 0, sweat: 0, frost: 0, shiver: 0, sparkle: 0
+    blush: 0, sweat: 0, frost: 0, shiver: 0, sparkle: 0,
+    bug: 0, jawDrop: 0, dizzy: 0
   };
   function X(o) { return Object.assign({}, E0, o); }
   const EXPR = {
@@ -82,7 +83,10 @@
     panic: X({ browL: 28, browR: 28, browY: -12, eyeOpen: 1.3, pupil: 0.5, px: -2, mouthW: 40, mouthOpen: 0.55, mouthCurve: -0.8, teeth: 1, sweat: 1 }),
     freezing: X({ browL: 22, browR: 22, browY: -6, eyeOpen: 0.95, pupil: 0.62, mouthW: 40, mouthOpen: 0.32, mouthCurve: -0.5, teeth: 1, frost: 1, shiver: 1 }),
     curious: X({ browL: -4, browR: 20, browY: -8, eyeOpen: 1.08, pupil: 0.9, px: 5, py: 3, mouthW: 18, mouthOpen: 0.28, mouthCurve: 0 }),
-    determined: X({ browL: -16, browR: -16, browY: 4, lid: 0.18, pupil: 0.95, mouthW: 40, mouthCurve: 0.55, mouthSkew: 0.25, teeth: 1, mouthOpen: 0.18 })
+    determined: X({ browL: -16, browR: -16, browY: 4, lid: 0.18, pupil: 0.95, mouthW: 40, mouthCurve: 0.55, mouthSkew: 0.25, teeth: 1, mouthOpen: 0.18 }),
+    bug_eyes: X({ browL: 26, browR: 26, browY: -24, eyeOpen: 1.58, pupil: 0.26, bug: 1, mouthW: 28, mouthOpen: 0.82, mouthCurve: -0.25, teeth: 0, tongue: 0.55, sweat: 0.85 }),
+    jaw_drop: X({ browL: 24, browR: 24, browY: -20, eyeOpen: 1.44, pupil: 0.42, jawDrop: 1, mouthW: 48, mouthOpen: 1.65, mouthCurve: -0.35, teeth: 1, tongue: 1, sweat: 0.55 }),
+    dizzy: X({ browL: -12, browR: 16, browY: -8, eyeOpen: 1.15, pupil: 0.8, dizzy: 1, mouthW: 34, mouthOpen: 0.42, mouthCurve: -0.45, tongue: 0.88, blush: 0.5 })
   };
 
   // --------------------------------------------------------------- helpers
@@ -96,6 +100,33 @@
     return o;
   }
   function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+
+  /** Squash-and-stretch deterministico para impactos e saltos (amp > 0 estica; amp < 0 achata). */
+  function squashPop(t, t0, dur, amp) {
+    dur = dur || 0.26;
+    amp = amp === undefined ? 0.24 : amp;
+    const k = (t - t0) / Math.max(1e-4, dur);
+    if (k < 0 || k > 1.2) return 1;
+    const v = 1 + amp * Math.exp(-k * 4.5) * Math.sin(k * Math.PI * 2.5);
+    return clamp(v, 0.72, 1.35);
+  }
+
+  /** Lip-sync deterministico lendo [w.t0, w.t1] de TS.palavras (devolve abertura 0..0.95). */
+  function lipSyncOpen(words, t, segFilter) {
+    if (!words || !words.length) return 0;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (segFilter && w.seg !== segFilter) continue;
+      if (t >= w.t0 && t <= w.t1) {
+        const dur = Math.max(0.06, w.t1 - w.t0);
+        const k = clamp((t - w.t0) / dur, 0, 1);
+        const syl = Math.max(1, Math.min(4, Math.round((w.texto || '').length / 3)));
+        const wave = Math.abs(Math.sin(k * Math.PI * syl));
+        return clamp(0.18 + 0.72 * wave, 0.15, 0.92);
+      }
+    }
+    return 0;
+  }
 
   /** Piscada deterministica: devolve 0..1 (1 = olho fechado). */
   function blinkAmount(t, seed) {
@@ -212,9 +243,9 @@
   // ------------------------------------------------------------------ face
   function drawFace(ctx, ex, t, blink, opts) {
     const R = D.headR;
-    const shiver = ex.shiver * Math.sin(t * 90) * 1.6;
+    const shiver = (ex.shiver + (ex.bug || 0) * 0.55) * Math.sin(t * 90) * 1.6;
     ctx.save(); ctx.translate(shiver, 0);
-    const eyeY = -6 + ex.browY * 0.1, eyeDX = 26;
+    const eyeY = -6 + ex.browY * 0.1, eyeDX = 26 + (ex.bug || 0) * 3;
     // blush e frio
     if (ex.blush > 0.01) {
       ctx.globalAlpha = 0.45 * ex.blush; ctx.fillStyle = PAL.blush;
@@ -223,17 +254,40 @@
     }
     for (const side of [-1, 1]) {
       const cx = side * eyeDX + (opts.look || 0) * 4, cy = eyeY;
-      const rx = 17, ry = 20 * ex.eyeOpen;
+      const rx = 17 + (ex.bug || 0) * 6.5, ry = 20 * ex.eyeOpen;
       const lid = clamp(Math.max(ex.lid, blink), 0, 1);
       ctx.save();
       ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fillStyle = PAL.eye; ctx.fill();
       ctx.clip();
-      const pr = 9.5 * ex.pupil;
-      const ppx = cx + ex.px + (opts.look || 0) * 6, ppy = cy + ex.py;
-      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ppx, ppy, pr, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(ppx - pr * 0.35, ppy - pr * 0.4, Math.max(2, pr * 0.32), 0, Math.PI * 2); ctx.fill();
-      if (ex.sparkle > 0.3) { ctx.beginPath(); ctx.arc(ppx + pr * 0.4, ppy + pr * 0.35, 2.2, 0, Math.PI * 2); ctx.fill(); }
+      if ((ex.dizzy || 0) > 0.45) {
+        // espiral cartoon giratoria (dizzy)
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(side * t * 6.5);
+        ctx.strokeStyle = INK; ctx.lineWidth = 3.8; ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 4.5; a += 0.25) {
+          const sr = (a / (Math.PI * 4.5)) * (rx * 0.78);
+          const sx = Math.cos(a) * sr, sy = Math.sin(a) * sr;
+          if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        if ((ex.bug || 0) > 0.4) {
+          // micro-veias comicas de choque nas bordas dos olhos saltados
+          ctx.strokeStyle = 'rgba(232,50,42,0.75)'; ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx - rx + 2, cy - 4); ctx.lineTo(cx - rx + 9, cy - 1); ctx.lineTo(cx - rx + 5, cy + 4);
+          ctx.moveTo(cx + rx - 2, cy - 3); ctx.lineTo(cx + rx - 9, cy + 1);
+          ctx.stroke();
+        }
+        const pr = 9.5 * ex.pupil;
+        const bugJit = (ex.bug || 0) * Math.sin(t * 58 + side) * 1.4;
+        const ppx = cx + ex.px + (opts.look || 0) * 6 + bugJit, ppy = cy + ex.py;
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ppx, ppy, pr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(ppx - pr * 0.35, ppy - pr * 0.4, Math.max(2, pr * 0.32), 0, Math.PI * 2); ctx.fill();
+        if (ex.sparkle > 0.3) { ctx.beginPath(); ctx.arc(ppx + pr * 0.4, ppy + pr * 0.35, 2.2, 0, Math.PI * 2); ctx.fill(); }
+      }
       if (lid > 0.01) { // palpebra cobre de cima para baixo
         const ly = cy - ry + 2 * ry * lid;
         ctx.fillStyle = PAL.skin; ctx.fillRect(cx - rx - 2, cy - ry - 4, rx * 2 + 4, ly - (cy - ry) + 4);
@@ -241,7 +295,7 @@
       }
       ctx.restore();
       ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 5 + (ex.bug || 0) * 1.5; ctx.stroke();
       // sobrancelha
       const bAng = (side < 0 ? ex.browL : ex.browR) * RAD;
       const by = cy - ry - 12 + ex.browY * 0.6;
@@ -253,24 +307,36 @@
     // nariz
     ctx.strokeStyle = INK; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(-2, 14); ctx.quadraticCurveTo(7, 20, 0, 24); ctx.stroke();
-    // boca
+    // boca + lip-sync deterministico opcional (opts.lipSync)
     const mw = ex.mouthW, mo = ex.mouthOpen, my = 40, c = ex.mouthCurve * 10, sk = ex.mouthSkew * 8;
     const chatter = ex.frost > 0.5 ? Math.abs(Math.sin(t * 38)) * 0.25 : 0;
-    const open = Math.max(0, mo - chatter);
+    let open = Math.max(0, mo - chatter);
+    if (opts.lipSync) {
+      const lsWords = Array.isArray(opts.lipSync)
+        ? opts.lipSync
+        : (opts.lipSync.words || (root.__CURRENT_TS && root.__CURRENT_TS.palavras) || null);
+      const lsSeg = (opts.lipSync && typeof opts.lipSync === 'object' && !Array.isArray(opts.lipSync)) ? opts.lipSync.seg : null;
+      const lsVal = lipSyncOpen(lsWords, t, lsSeg);
+      open = lsVal > 0 ? Math.max(lsVal, open * 0.45) : Math.min(open, 0.08);
+    }
     if (open > 0.12) {
-      const h = 30 * open;
+      const jawBoost = 1 + (ex.jawDrop || 0) * 0.42;
+      const h = 30 * open * jawBoost;
       const pathM = () => {
         ctx.beginPath();
         ctx.moveTo(-mw / 2, my - c + sk);
         ctx.quadraticCurveTo(0, my - c * 0.2 - h * 0.2, mw / 2, my - c - sk);
-        ctx.quadraticCurveTo(mw * 0.42, my + h, 0, my + h * 1.05);
-        ctx.quadraticCurveTo(-mw * 0.42, my + h, -mw / 2, my - c + sk);
+        ctx.quadraticCurveTo(mw * 0.44, my + h, 0, my + h * 1.08);
+        ctx.quadraticCurveTo(-mw * 0.44, my + h, -mw / 2, my - c + sk);
         ctx.closePath();
       };
       pathM(); ctx.fillStyle = PAL.mouth; ctx.fill();
       ctx.save(); pathM(); ctx.clip();
-      if (ex.tongue > 0.05) { ctx.fillStyle = PAL.tongue; ctx.beginPath(); ctx.ellipse(0, my + h * 1.0, mw * 0.32, h * 0.42 * ex.tongue + 2, 0, 0, Math.PI * 2); ctx.fill(); }
-      if (ex.teeth > 0.05) { ctx.fillStyle = PAL.teeth; ctx.fillRect(-mw / 2, my - c - 12, mw, 12 + Math.min(9, h * 0.22)); }
+      if (ex.tongue > 0.05) {
+        const wag = (ex.dizzy || 0) > 0.4 ? Math.sin(t * 16) * 5 : 0;
+        ctx.fillStyle = PAL.tongue; ctx.beginPath(); ctx.ellipse(wag, my + h * 1.0, mw * 0.34, h * 0.42 * ex.tongue + 2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      if (ex.teeth > 0.05) { ctx.fillStyle = PAL.teeth; ctx.fillRect(-mw / 2, my - c - 12, mw, 12 + Math.min(10, h * 0.22)); }
       ctx.restore();
       pathM(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
     } else {
@@ -481,5 +547,5 @@
     ctx.restore();
   }
 
-  root.Beto = { draw, track, POSES, EXPR, PAL, INK, DIM: D, STAND_PELVIS, HEIGHT_UNITS, blinkAmount, drawPointingHand, mixObj };
+  root.Beto = { draw, track, POSES, EXPR, PAL, INK, DIM: D, STAND_PELVIS, HEIGHT_UNITS, blinkAmount, drawPointingHand, mixObj, lipSyncOpen, squashPop };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -157,6 +157,7 @@ def main() -> None:
     ap.add_argument("--stills", default="", help="lista de tempos (s) separados por virgula")
     ap.add_argument("--dir-stills", default="/tmp/fabrica_v2_check")
     ap.add_argument("--auditoria", action="store_true")
+    ap.add_argument("--estrito", action="store_true", help="falha (exit 1) na --auditoria se houver gap visual > 2.0s")
     ap.add_argument("--inicio", type=float, default=0.0)
     ap.add_argument("--fim", type=float, default=None)
     ap.add_argument("--qualidade-jpeg", type=float, default=0.95)
@@ -184,9 +185,13 @@ def main() -> None:
             gaps = [(b - a, a) for a, b in zip(ev, ev[1:])]
             gaps.append((dur - ev[-1], ev[-1]))
             maior = max(gaps)
-            print(f"Eventos visuais: {len(ev)} | maior intervalo sem mudanca: {maior[0]:.2f}s (a partir de {maior[1]:.2f}s)")
+            status = "PASS (<= 2.0s)" if maior[0] <= 2.0 else "ALERTA (> 2.0s sem plano/acao nova)"
+            print(f"Eventos visuais reais (sem legendas): {len(ev)} | maior gap visual: {maior[0]:.2f}s (em {maior[1]:.2f}s) | {status}")
             for g, a in sorted(gaps, reverse=True)[:5]:
-                print(f"  {g:.2f}s em {a:.2f}s")
+                marca = " [! >2.0s]" if g > 2.0 else ""
+                print(f"  {g:.2f}s em {a:.2f}s{marca}")
+            if args.estrito and maior[0] > 2.0:
+                raise SystemExit(f"AUDITORIA ESTRITA FALHOU: gap visual de {maior[0]:.2f}s em {maior[1]:.2f}s (> 2.0s).")
             return
 
         if args.stills:
