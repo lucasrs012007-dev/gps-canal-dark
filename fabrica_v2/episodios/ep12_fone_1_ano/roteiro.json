@@ -6,8 +6,9 @@
   "duracao_alvo": 44.0,
   "duracao_max": 48.0,
   "pausa_max_interna": 0.09,
-  "pausa_entre_segmentos": 0.10,
-  "cauda_final": 0.10,
+  "pausa_entre_segmentos": 0.18,
+  "pausa_pos_payoff": 0.40,
+  "cauda_final": 0.24,
   "loop_visual": false,
   "zona_climax_seg": "montagem",
   "zona_suspense_seg": "silencio_twist",
@@ -33,7 +34,7 @@
     {
       "id": "hook",
       "fala": "Zeca entrou no chuveiro de fone... e jurou nunca mais tirar!",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.18,
       "sfx": [
         { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.90 },
         { "tipo": "pop", "palavra": "fone", "offset": -0.04, "ganho": 0.80 },
@@ -43,7 +44,7 @@
     {
       "id": "regra",
       "fala": "Dia 1: música no talo, audição 100 por cento, ignorando a mãe chamando!",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.18,
       "sfx": [
         { "tipo": "badge", "ancora": "inicio", "offset": -0.04, "ganho": 0.65 },
         { "tipo": "ding", "palavra": "100", "offset": -0.04, "ganho": 0.75 },
@@ -53,7 +54,7 @@
     {
       "id": "degrau_1",
       "fala": "Semana 1: a espuma gruda, e bactérias fazem festa no suor do fone!",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.18,
       "sfx": [
         { "tipo": "badge", "ancora": "inicio", "offset": -0.04, "ganho": 0.65 },
         { "tipo": "pop", "palavra": "gruda", "offset": -0.04, "ganho": 0.85 },
@@ -64,7 +65,7 @@
     {
       "id": "quebra_15s",
       "fala": "Na aula em silêncio, a professora chama... Zeca berra: OI?! Achando que sussurrou e todos congelam!",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.18,
       "sfx": [
         { "tipo": "tique", "palavra": "silêncio", "offset": -0.04, "ganho": 0.60 },
         { "tipo": "record_scratch", "palavra": "OI", "offset": -0.05, "ganho": 0.95 },
@@ -74,7 +75,7 @@
     {
       "id": "montagem",
       "fala": "Dia 30: zumbido agudo eterno! Dia 120: ônibus buzina e Zeca dança! Dia 240: bateria morta e audição em 25 por cento!",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.18,
       "sfx": [
         { "tipo": "tique", "palavra": "30", "offset": -0.04, "ganho": 0.75 },
         { "tipo": "whoosh_curto", "palavra": "120", "offset": -0.05, "ganho": 0.85 },
@@ -87,7 +88,7 @@
     {
       "id": "falsa_saida",
       "fala": "Zeca puxa o fone com força... mas soldou feito chiclete e volta estalando na cabeça!",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.18,
       "sfx": [
         { "tipo": "whoosh_curto", "palavra": "puxa", "offset": -0.04, "ganho": 0.75 },
         { "tipo": "record_scratch", "palavra": "soldou", "offset": -0.04, "ganho": 0.85 },
@@ -98,7 +99,7 @@
     {
       "id": "silencio_twist",
       "fala": "1 ano depois... o médico puxa o fone com uma pinça...",
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.0,
       "sfx": [
         { "tipo": "boom_leve", "ancora": "inicio", "offset": 0.0, "ganho": 0.85 },
         { "tipo": "drone", "palavra": "médico", "offset": 0.0, "ganho": 0.65, "ate_fim": true },
@@ -109,7 +110,7 @@
       "id": "payoff",
       "fala": "Quando sai, a cabeça do Zeca virou um amendoim... e ele só escuta o grave ecoando!",
       "silencio_pre": 0.22,
-      "pausa_depois": 0.10,
+      "pausa_depois": 0.40,
       "sfx": [
         { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
         { "tipo": "pop", "palavra": "sai", "offset": -0.03, "ganho": 0.90 },

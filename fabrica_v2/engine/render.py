@@ -190,8 +190,31 @@ def main() -> None:
             for g, a in sorted(gaps, reverse=True)[:5]:
                 marca = " [! >2.0s]" if g > 2.0 else ""
                 print(f"  {g:.2f}s em {a:.2f}s{marca}")
-            if args.estrito and maior[0] > 2.0:
-                raise SystemExit(f"AUDITORIA ESTRITA FALHOU: gap visual de {maior[0]:.2f}s em {maior[1]:.2f}s (> 2.0s).")
+
+            layout = cdp.js("window.auditLayout ? window.auditLayout() : null") or {}
+            overlaps = layout.get("overlaps") or []
+            has_poll = bool(layout.get("hasPoll"))
+            poll_dur = layout.get("pollDuration")
+            min_poll = float(layout.get("minPollDuration") or 2.8)
+            ov_status = "PASS (0 sobreposicoes)" if not overlaps else f"ALERTA ({len(overlaps)} sobreposicao(oes) no topo)"
+            print(f"Auditoria HUD superior x tarjas/textos: {ov_status}")
+            for ov in overlaps[:8]:
+                print(f"  [OVERLAP] t={ov['t']:.2f}s cena={ov['scene']} tipo={ov['kind']} texto={ov['label']!r} box={ov['box']} topbar={ov['topbar']}")
+            if has_poll:
+                poll_ok = poll_dur is not None and poll_dur >= min_poll
+                p_status = f"PASS (>= {min_poll:.1f}s)" if poll_ok else f"ALERTA (< {min_poll:.1f}s)"
+                print(f"Enquete visual final: {poll_dur:.2f}s visiveis | {p_status}")
+
+            if args.estrito:
+                erros = []
+                if maior[0] > 2.0:
+                    erros.append(f"gap visual de {maior[0]:.2f}s em {maior[1]:.2f}s (> 2.0s)")
+                if overlaps:
+                    erros.append(f"{len(overlaps)} sobreposicao(oes) com HUD superior")
+                if has_poll and (poll_dur is None or poll_dur < min_poll):
+                    erros.append(f"enquete final visivel por apenas {poll_dur}s (< {min_poll:.1f}s)")
+                if erros:
+                    raise SystemExit("AUDITORIA ESTRITA FALHOU: " + "; ".join(erros))
             return
 
         if args.stills:

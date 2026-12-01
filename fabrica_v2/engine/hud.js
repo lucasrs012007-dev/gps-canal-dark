@@ -35,7 +35,30 @@
     ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
   }
 
-  const SAFE_TV = { left: 54, right: 900, top: 124, bottom: 1340, cardsMaxY: 880, minPropFont: 34 };
+  const SAFE_TV = {
+    left: 54,
+    right: 900,
+    top: 124,
+    topBarBottom: 310,
+    belowTopBarY: 332,
+    bottom: 1340,
+    cardsMaxY: 880,
+    minPropFont: 34,
+    minPollDuration: 2.8
+  };
+
+  let FRAME_BOXES = [];
+  function resetFrameBoxes() { FRAME_BOXES = []; }
+  function registerBox(kind, x, y, w, h, label) {
+    FRAME_BOXES.push({ kind, x, y, w, h, label: label ? String(label) : '' });
+  }
+  function getFrameBoxes() { return FRAME_BOXES.slice(); }
+  function activeTopBarBox() {
+    for (let i = FRAME_BOXES.length - 1; i >= 0; i--) {
+      if (FRAME_BOXES[i].kind === 'topbar') return FRAME_BOXES[i];
+    }
+    return null;
+  }
 
   /** Formata numero no padrao pt-BR (virgula decimal, ponto de milhar). */
   function fmtNum(v, dec) {
@@ -96,6 +119,7 @@
     const rightW = Math.max(labW, valW);
     const totalW = padX + dayW + gap + rightW + padX;
     const x = (W - totalW) / 2;
+    registerBox('topbar', x, y, totalW, h, dayTxt);
     const pulse = o.alert ? 0.5 + 0.5 * Math.sin(o.t * Math.PI * 2 * 2.2) : 0;
     // painel
     roundRect(ctx, x, y, totalW, h, 30);
@@ -153,6 +177,7 @@
     const rightW = Math.max(labW, valW, hasStars ? 290 : 280);
     const totalW = Math.min(972, padX + badgeW + gap + rightW + padX);
     const x = (W - totalW) / 2;
+    registerBox('topbar', x, y, totalW, h, badgeTxt);
     const pulse = o.alert ? 0.5 + 0.5 * Math.sin((o.t || 0) * Math.PI * 2 * 2.5) : 0;
 
     // caixa com borda completa nos 4 lados
@@ -225,17 +250,20 @@
     ctx.restore();
   }
 
-  /** Faixa de alerta pulsante com borda completa. o: {t, t0, text, y, alpha} */
+  /** Faixa de alerta pulsante com borda completa abaixo da zona segura do HUD superior. o: {t, t0, text, y, alpha} */
   function drawAlert(ctx, o) {
     const k = clamp((o.t - o.t0) / 0.22, 0, 1);
     if (k <= 0) return;
     const a = (o.alpha === undefined ? 1 : o.alpha);
-    const y = o.y || 322;
+    const tb = activeTopBarBox();
+    const minY = tb ? Math.max(SAFE_TV.belowTopBarY, tb.y + tb.h + 18) : SAFE_TV.belowTopBarY;
+    const y = (o.y === undefined || o.y === null) ? minY : o.y;
     const pulse = 0.5 + 0.5 * Math.sin((o.t - o.t0) * Math.PI * 2 * 3);
     ctx.save(); ctx.globalAlpha = a;
     ctx.font = `52px ${FONT_DISPLAY}`;
     const tw = ctx.measureText(o.text).width;
     const w = Math.min(972, tw + 130), h = 88, x = (W - w) / 2;
+    registerBox('alert', x, y, w, h, o.text);
     ctx.translate(W / 2, y + h / 2); ctx.scale(0.7 + 0.3 * easeOutBack(k), 0.7 + 0.3 * easeOutBack(k)); ctx.translate(-W / 2, -(y + h / 2));
     roundRect(ctx, x, y, w, h, 22);
     ctx.fillStyle = `rgba(${150 + 105 * pulse | 0},20,32,0.92)`; ctx.fill();
@@ -243,6 +271,32 @@
     warnIcon(ctx, x + 50, y + h / 2, 52, COLORS.accent);
     ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(o.text, x + 92, y + h / 2 + 3);
+    ctx.restore();
+  }
+
+  /** Sub-placa/tarja centralizada respeitando obrigatoriamente a zona segura vertical abaixo de drawTopBarTV. */
+  function drawBanner(ctx, o) {
+    const a = o.alpha === undefined ? 1 : o.alpha;
+    if (a <= 0.01) return;
+    const tb = activeTopBarBox();
+    const minY = tb ? Math.max(SAFE_TV.belowTopBarY, tb.y + tb.h + 18) : SAFE_TV.belowTopBarY;
+    const y = o.clampSafe === false ? (o.y || minY) : Math.max(minY, o.y || minY);
+    const size = Math.max(SAFE_TV.minPropFont, o.fontSize || 48);
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.font = `${size}px ${FONT_DISPLAY}`;
+    const txt = String(o.text || '');
+    const tw = ctx.measureText(txt).width;
+    const w = Math.min(846, Math.max(o.minW || 320, tw + 72));
+    const h = o.h || (size + 34);
+    const x = o.x !== undefined ? o.x : (W - w) / 2;
+    registerBox('banner', x, y, w, h, txt);
+    roundRect(ctx, x, y, w, h, o.radius || 20);
+    ctx.fillStyle = o.bg || 'rgba(11,15,25,0.90)'; ctx.fill();
+    ctx.lineWidth = o.lineWidth || 5;
+    ctx.strokeStyle = o.border || COLORS.accent; ctx.stroke();
+    ctx.fillStyle = o.color || COLORS.accent;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, x + w / 2, y + h / 2 + 2);
     ctx.restore();
   }
 
@@ -383,7 +437,8 @@
   }
 
   root.HUD = {
-    drawTopBar, drawTopBarTV, drawStar, drawAlert, drawRuler, drawCaptions, buildChunks,
+    drawTopBar, drawTopBarTV, drawStar, drawAlert, drawBanner, drawRuler, drawCaptions, buildChunks,
+    resetFrameBoxes, registerBox, getFrameBoxes,
     fmtAlt, fmtNum, roll, roundRect, warnIcon, COLORS, FONT_DISPLAY, FONT_CAPTION, SAFE_TV
   };
 })(typeof window !== 'undefined' ? window : globalThis);

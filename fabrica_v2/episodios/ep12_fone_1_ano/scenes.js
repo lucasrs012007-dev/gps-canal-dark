@@ -93,6 +93,16 @@
   }
   function plaque(ctx, x, y, w, h, bg, borderCol, txt, txtCol, size) {
     const sz = Math.max(38, size || 42);
+    if (HUD.registerBox && ctx.getTransform) {
+      const m = ctx.getTransform();
+      if (Math.abs(m.a) > 0.25 && Math.abs(m.d) > 0.25) {
+        const sx = m.a * (x - w / 2) + m.e;
+        const sy = m.d * (y - h / 2) + m.f;
+        const sw = Math.abs(m.a) * w;
+        const sh = Math.abs(m.d) * h;
+        if (sy < 540) HUD.registerBox('banner', sx, sy, sw, sh, txt);
+      }
+    }
     ctx.save();
     rr(ctx, x - w / 2, y - h / 2, w, h, 22);
     ctx.fillStyle = bg; ctx.fill();
@@ -395,11 +405,12 @@
   /** Titulo gigante TV-legivel ja 100% visivel no frame t = 0.0s (Hook). */
   function drawHookTitle(ctx, cx, cy, t) {
     const pulse = 1 + 0.025 * Math.sin(t * 10);
+    const bw = 760, bh = 136;
+    if (HUD.registerBox) HUD.registerBox('banner', cx - bw / 2, cy - bh / 2, bw, bh, '1 ANO DE FONE!');
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-0.018);
     ctx.scale(pulse, pulse);
-    const bw = 760, bh = 136;
     rr(ctx, -bw / 2, -bh / 2, bw, bh, 26);
     ctx.fillStyle = 'rgba(11,15,25,0.92)'; ctx.fill();
     ctx.lineWidth = 8; ctx.strokeStyle = '#22D3EE'; ctx.stroke();
@@ -911,19 +922,10 @@
       // Notas musicais eletricas voando em t = 0.0s
       drawMusicNote(ctx, 195, 735 + Math.sin(t * 7) * 24, 1.15, '#FFD400', -0.2);
       drawMusicNote(ctx, 755, 845 + Math.cos(t * 8) * 24, 1.05, '#F472B6', 0.24);
-      drawMusicNote(ctx, 235, 995 + Math.sin(t * 9 + 1) * 18, 0.92, '#22D3EE', 0.14);
-
-      // Cadeado vermelho simbolico de "NUNCA TIRAR" quando ele jura!
-      if (t >= tTir - 0.05) {
-        const lk = eBack(clamp((t - (tTir - 0.05)) / 0.22, 0, 1));
-        ctx.save(); ctx.translate(725, 680); ctx.scale(lk, lk);
-        plaque(ctx, 0, 0, 290, 86, '#991B1B', '#FFD400', 'TRAVADO!', '#FFD400', 44);
-        ctx.restore();
-      }
       ctx.restore();
 
-      // TITULO GIGANTE TV-LEGIVEL JA 100% VISIVEL NO FRAME 0.0s (zona segura x=54..900, y<=880)!
-      drawHookTitle(ctx, 490, 405, t);
+      // TITULO GIGANTE TV-LEGIVEL JA 100% VISIVEL NO FRAME 0.0s (abaixo da zona segura HUD.SAFE_TV.belowTopBarY = 332)
+      drawHookTitle(ctx, 490, 416, t);
     }
   };
 
@@ -1023,14 +1025,15 @@
       drawMusicNote(ctx, 180, 825 + Math.sin(t * 8) * 18, 0.96, '#FFD400', -0.18);
       drawMusicNote(ctx, 480, 650 + Math.cos(t * 9) * 18, 0.92, '#F472B6', 0.2);
 
-      // Medidor de volume MAX na zona segura (y=405, x=54..900)
+      ctx.restore();
+
+      // Placa complementar em espaco de tela abaixo do HUD superior (nunca sobe com zoom da camera!)
       const volK = eBack(clamp((t - tMus) / 0.22, 0, 1));
       if (volK > 0.05) {
-        ctx.save(); ctx.translate(475, 402); ctx.scale(volK, volK);
-        plaque(ctx, 0, 0, 490, 86, 'rgba(11,15,25,0.92)', '#2ED573', 'VOLUME NO TALO: 100%', '#2ED573', 42);
+        ctx.save(); ctx.translate(480, 392); ctx.scale(volK, volK);
+        plaque(ctx, 0, 0, 460, 86, 'rgba(11,15,25,0.92)', '#2ED573', 'MÚSICA NO TALO!', '#2ED573', 44);
         ctx.restore();
       }
-      ctx.restore();
     }
   };
 
@@ -1106,17 +1109,34 @@
         ctx.restore();
       }
 
-      // Lupa microscopica gigante mostrando a BALADA DAS BACTERIAS dentro do fone!
+      // Lupa microscopica ancorada por feixe de zoom diretamente a concha do fone do Zeca!
       const loupeK = eBack(clamp((t - (tBac - 0.04)) / 0.28, 0, 1));
       if (loupeK > 0.02) {
+        const earX = zx + 74 * scZ, earY = 1005;
+        ctx.save();
+        ctx.globalAlpha = 0.32 * clamp(loupeK, 0, 1);
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath();
+        ctx.moveTo(earX, earY);
+        ctx.lineTo(575 - 120 * loupeK, 845 - 230 * loupeK);
+        ctx.lineTo(575 - 180 * loupeK, 845 + 205 * loupeK);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.85 * clamp(loupeK, 0, 1);
+        ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 5; ctx.setLineDash([14, 10]);
+        ctx.beginPath();
+        ctx.moveTo(earX, earY); ctx.lineTo(575 - 120 * loupeK, 845 - 230 * loupeK);
+        ctx.moveTo(earX, earY); ctx.lineTo(575 - 180 * loupeK, 845 + 205 * loupeK);
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.restore();
         drawDiscoLoupe(ctx, 575, 845, 278, t, loupeK);
       }
 
-      // Placa segura no topo abaixo do HUD (x=54..900, y<=880)
+      // Placa segura no topo abaixo do HUD (x=54..900, y>=332)
       if (t >= tBac - 0.04) {
-        plaque(ctx, 480, 405, 580, 86, 'rgba(11,15,25,0.92)', '#A3E635', 'BALADA DE BACTÉRIAS!', '#A3E635', 46);
+        plaque(ctx, 480, 406, 580, 86, 'rgba(11,15,25,0.92)', '#A3E635', 'BALADA DE BACTÉRIAS!', '#A3E635', 46);
       } else {
-        plaque(ctx, 480, 405, 540, 86, 'rgba(11,15,25,0.92)', '#FACC15', 'ESPUMA GRUDANDO!', '#FACC15', 46);
+        plaque(ctx, 480, 406, 540, 86, 'rgba(11,15,25,0.92)', '#FACC15', 'ESPUMA GRUDANDO!', '#FACC15', 46);
       }
       ctx.restore();
     }
@@ -1263,6 +1283,7 @@
         S.c('montagem', 'zumbido'),
         S.c('montagem', '120'),
         S.c('montagem', 'ônibus'),
+        S.c('montagem', 'buzina'),
         S.c('montagem', 'dança'),
         S.c('montagem', '240'),
         S.c('montagem', 'bateria'),
@@ -1288,7 +1309,7 @@
       const aud = Math.round(HUD.roll(t, t240, t25 + 0.2, 38, 25, 'lin'));
       return {
         barTV: { badge: 'DIA 240', badgeT: t240, label: 'AUDIÇÃO', value: aud + '%', progress: aud / 100, alert: true },
-        alert: { t0: t240, text: 'BATERIA MORTA E FUNDIDO!', y: 332 }
+        alert: { t0: t240, text: 'FONE FUNDIU NO CRÂNIO!', y: 332 }
       };
     },
     draw(ctx, t, S, st) {
@@ -1401,12 +1422,23 @@
 
       speedLines(ctx, 495, 880, 26, 180, 1100, '#FF2E3B', 0.25, -t * 1.6);
 
-      // Bateria gigante 0% piscando na zona segura (y=525)
-      drawDeadBattery(ctx, 495, 525, 1.05, t);
-
       // Zeca em panico com o fone morto e fundido na cabeca!
       const zx = 495, scZ = 1.14;
       const sq = B.squashPop(t, t25, 0.26, -0.22);
+
+      // Feixe de diagnostico ancorando a bateria 0% diretamente a concha do fone!
+      const ledX = zx + 88 * scZ, ledY = 852;
+      ctx.save();
+      ctx.strokeStyle = '#FF2E3B'; ctx.lineWidth = 6; ctx.setLineDash([14, 10]);
+      ctx.beginPath(); ctx.moveTo(ledX, ledY); ctx.lineTo(540, 610); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#FF2E3B';
+      ctx.beginPath(); ctx.arc(ledX, ledY, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Bateria 0% conectada ao LED do fone (abaixo do alerta y=420 -> y=545)
+      drawDeadBattery(ctx, 495, 545, 0.98, t);
+
       contactShadow(ctx, zx, 1286, 134, 0.4);
       drawZeca(ctx, st, {
         x: zx, y: pelvisFromFeet(1282, scZ), scale: scZ, squash: sq, t,
@@ -1512,17 +1544,15 @@
         drawActor(ctx);
       }
 
-      // Efeito comico "PLAC!" explodindo quando o fone volta na cabeca!
+      // Efeito comico "PLAC!" explodindo quando o fone volta na cabeca (sem placa duplicada abaixo do alerta!)
       if (t >= tVol) {
         const pk = eBack(clamp((t - tVol) / 0.18, 0, 1));
         ctx.save(); ctx.translate(495, 575); ctx.scale(pk, pk);
         drawStarburst(ctx, 0, 0, 12, 175, 118, '#FFD400', INK, Math.sin(t * 20) * 0.08);
         label(ctx, 'PLAC!!', 0, 6, 82, '#DC2626', 'center', HUD.FONT_CAPTION);
         ctx.restore();
-      } else if (t >= tSol - 0.04) {
-        plaque(ctx, 480, 520, 560, 86, 'rgba(11,15,25,0.92)', '#F472B6', 'SOLDOU IGUAL CHICLETE!', '#FBCFE8', 42);
-      } else {
-        plaque(ctx, 480, 405, 490, 84, 'rgba(11,15,25,0.92)', '#FFD400', 'PUXANDO COM TUDO!', '#FFD400', 44);
+      } else if (t < tSol - 0.04) {
+        plaque(ctx, 480, 408, 490, 84, 'rgba(11,15,25,0.92)', '#FFD400', 'PUXANDO COM TUDO!', '#FFD400', 44);
       }
       ctx.restore();
     }
@@ -1706,7 +1736,7 @@
           badge: 'DIA 365', badgeT: s0,
           label: 'AUDIÇÃO', value: '12%', progress: 0.12, alert: true
         },
-        alert: t >= tAme ? { t0: tAme, text: 'CABEÇA DE AMENDOIM!', y: 332 } : null
+        alert: t >= tAme ? { t0: tAme, text: 'EFEITO PERMANENTE!', y: 332 } : null
       };
     },
     draw(ctx, t, S, st) {
@@ -1773,9 +1803,17 @@
         drawLooseHeadphone(ctx, fx, fy, 0.92, flyK * 4.5, t);
       }
 
-      // Card comparativo AMENDOIM na zona segura (x=196 -> 68..324, y=645 -> 525..765)!
+      // Card comparativo AMENDOIM ancorado a cabeca amassada do Zeca por linha tracejada!
       if (t >= tAme - 0.04) {
         const pk = eBack(clamp((t - (tAme - 0.04)) / 0.22, 0, 1));
+        ctx.save();
+        ctx.globalAlpha = clamp(pk, 0, 1);
+        ctx.strokeStyle = '#FFD400'; ctx.lineWidth = 6; ctx.setLineDash([14, 10]);
+        ctx.beginPath(); ctx.moveTo(318, 695); ctx.lineTo(445, 792); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#FFD400';
+        ctx.beginPath(); ctx.arc(445, 792, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
         drawPeanutCard(ctx, 198, 655, pk, t);
       }
 
@@ -1840,63 +1878,90 @@
 
       speedLines(ctx, 510, 960, 28, 200, 1160, '#FFD400', 0.24, t * 1.1);
 
+      // Piso da cena final para ancorar cama e personagem sem nada flutuando solto!
+      ctx.fillStyle = '#0F172A'; ctx.fillRect(-160, 1264, W + 320, 760);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(-160, 1264); ctx.lineTo(W + 160, 1264); ctx.stroke();
+
+      // Cama ancorada no piso a esquerda com travesseiro pousado em cima (zero prop flutuando!)
+      const zFloat = Math.sin(t * 7) * 10;
+      ctx.save();
+      // Cabeceira e pes da cama apoiados no piso y=1264
+      rr(ctx, 74, 1020, 32, 244, 10); outlined(ctx, '#78350F', 6);
+      rr(ctx, 74, 1148, 280, 62, 14); outlined(ctx, '#1E3A8A', 6);
+      rr(ctx, 74, 1210, 280, 26, 8); outlined(ctx, '#92400E', 6);
+      rr(ctx, 320, 1210, 26, 54, 6); outlined(ctx, '#78350F', 6);
+      // Cobertor azul dobrado sobre o colchao
+      rr(ctx, 184, 1142, 174, 72, 16); outlined(ctx, '#38BDF8', 6);
+      // Travesseiro fofo apoiado no colchao encostado na cabeceira
+      ctx.save();
+      ctx.translate(154, 1126);
+      ctx.rotate(-0.12);
+      ctx.beginPath();
+      ctx.moveTo(-54, -26); ctx.quadraticCurveTo(0, -36, 54, -26);
+      ctx.quadraticCurveTo(64, 0, 54, 26); ctx.quadraticCurveTo(0, 36, -54, 26);
+      ctx.quadraticCurveTo(-64, 0, -54, -26); ctx.closePath();
+      outlined(ctx, '#F8FAFC', 6);
+      ctx.strokeStyle = '#60A5FA'; ctx.lineWidth = 4;
+      for (let sx = -26; sx <= 26; sx += 18) { ctx.beginPath(); ctx.moveTo(sx, -22); ctx.lineTo(sx, 22); ctx.stroke(); }
+      ctx.restore();
+      ctx.restore();
+      label(ctx, 'ZZZ', 164, 1018 - zFloat * 0.6, 50, '#7DD3FC', 'center', HUD.FONT_CAPTION);
+
       // Zeca heroi centralizado apontando com fone torto + lipSync: true!
       const zx = 505, scZ = 1.22;
       const sq = B.squashPop(t, tAmi, 0.24, 0.16) * B.squashPop(t, tFon, 0.24, 0.22);
       glow(ctx, zx, 980, 320, 'rgba(255,212,0,A)', 0.30);
-      contactShadow(ctx, zx, 1272, 155, 0.38);
+      contactShadow(ctx, zx, 1268, 155, 0.38);
 
       drawZeca(ctx, st, {
-        x: zx, y: pelvisFromFeet(1268, scZ), scale: scZ, squash: sq, t,
+        x: zx, y: pelvisFromFeet(1264, scZ), scale: scZ, squash: sq, t,
         lipSync: { seg: 'fecho_loop' },
         rim: { color: '#FFD400', dir: [0, -1] }
       }, { bass: 0.9, tilt: 0.24, soundWaves: 0.9, neonCol: '#22D3EE' });
 
-      // Travesseiro fofo + letras "ZZZ" flutuando a esquerda reforçando "dorme de fone"!
-      const zFloat = Math.sin(t * 7) * 14;
-      ctx.save();
-      ctx.translate(205, 860 + zFloat);
-      ctx.rotate(-0.14);
-      ctx.beginPath();
-      ctx.moveTo(-64, -36); ctx.quadraticCurveTo(0, -48, 64, -36);
-      ctx.quadraticCurveTo(76, 0, 64, 36); ctx.quadraticCurveTo(0, 48, -64, 36);
-      ctx.quadraticCurveTo(-76, 0, -64, -36); ctx.closePath();
-      outlined(ctx, '#F8FAFC', 6);
-      ctx.strokeStyle = '#60A5FA'; ctx.lineWidth = 5;
-      for (let sx = -32; sx <= 32; sx += 22) { ctx.beginPath(); ctx.moveTo(sx, -32); ctx.lineTo(sx, 32); ctx.stroke(); }
-      ctx.restore();
-      label(ctx, 'ZZZ', 210, 775 - zFloat * 0.6, 54, '#7DD3FC', 'center', HUD.FONT_CAPTION);
-
-      // Notas musicais + icone de compartilhar pulsando para onde o Zeca aponta na direita!
-      const popR = eBack(clamp((t - (tAmi - 0.1)) / 0.22, 0, 1));
+      // Smartphone ancorado diretamente sob o dedo apontando do Zeca (x=760, y=930)!
+      const popR = eBack(clamp((t - (tAmi - 0.14)) / 0.22, 0, 1));
       if (popR > 0.05) {
         ctx.save();
-        ctx.translate(805, 875 - zFloat * 0.5);
+        ctx.translate(788, 936);
+        ctx.rotate(0.08);
         ctx.scale(popR, popR);
-        ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); outlined(ctx, '#0F172A', 7);
-        ctx.lineWidth = 4; ctx.strokeStyle = '#FFD400'; ctx.stroke();
-        drawSharePlane(ctx, 2, 2, 0.96, t);
+        // Corpo do smartphone tocado pela mao direita do Zeca
+        rr(ctx, -74, -124, 148, 248, 24); outlined(ctx, '#0F172A', 7);
+        rr(ctx, -60, -102, 120, 198, 14); ctx.fillStyle = '#1E293B'; ctx.fill();
+        // Botao circular de compartilhar dentro da tela do celular
+        ctx.beginPath(); ctx.arc(0, -10, 48, 0, Math.PI * 2); outlined(ctx, '#0B0F19', 5);
+        ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFD400'; ctx.stroke();
+        drawSharePlane(ctx, 2, -8, 0.72, t);
+        label(ctx, 'ENVIAR', 0, 66, 34, '#FFD400', 'center', HUD.FONT_DISPLAY);
         ctx.restore();
-        drawMusicNote(ctx, 795, 745 + zFloat, 0.96, '#FFD400', 0.22);
+        // Onda de toque no contato do dedo com a tela do celular
+        ctx.save();
+        ctx.strokeStyle = '#FFD400'; ctx.lineWidth = 5;
+        ctx.globalAlpha = 0.55 + 0.35 * Math.sin(t * 16);
+        ctx.beginPath(); ctx.arc(712, 926, 26 + Math.sin(t * 16) * 8, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
 
-      // Badge visual grande de ZOEIRA SOCIAL na zona segura (x=82..890, y=354..554, borda completa nos 4 lados, fonte >= 50px!)
+      // Badge visual complementar de ZOEIRA SOCIAL na zona segura (registrado para auditoria!)
       const cardK = eBack(clamp((t - s0) / 0.20, 0, 1));
       const pulse = t >= tFon ? (1.03 + 0.03 * Math.sin(t * 18)) : 1.0;
+      const cw = 780, ch = 188;
+      if (HUD.registerBox) HUD.registerBox('banner', 486 - cw / 2, 446 - ch / 2, cw, ch, 'MARCA ESSE AMIGO!');
       ctx.save();
-      ctx.translate(486, 454);
+      ctx.translate(486, 446);
       ctx.scale(cardK * pulse, cardK * pulse);
-      const cw = 808, ch = 200;
       rr(ctx, -cw / 2, -ch / 2, cw, ch, 28);
       ctx.fillStyle = 'rgba(11,15,25,0.94)'; ctx.fill();
       ctx.lineWidth = 8; ctx.strokeStyle = '#FFD400'; ctx.stroke();
       rr(ctx, -cw / 2 + 9, -ch / 2 + 9, cw - 18, ch - 18, 20);
       ctx.lineWidth = 3.5; ctx.strokeStyle = '#22D3EE'; ctx.stroke();
 
-      drawSharePlane(ctx, -304, 0, 1.08, t);
-      label(ctx, 'MANDA PRO AMIGO', 46, -34, 58, '#FFD400', 'center', HUD.FONT_DISPLAY);
-      label(ctx, 'QUE DORME DE FONE!', 46, 38, 52, '#FFFFFF', 'center', HUD.FONT_DISPLAY);
+      drawSharePlane(ctx, -292, 0, 1.04, t);
+      label(ctx, 'MARCA ESSE AMIGO!', 48, -32, 56, '#FFD400', 'center', HUD.FONT_DISPLAY);
+      label(ctx, 'DO FONE 24 HORAS', 48, 36, 48, '#FFFFFF', 'center', HUD.FONT_DISPLAY);
       ctx.restore();
     }
   };

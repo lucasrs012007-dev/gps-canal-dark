@@ -38,6 +38,8 @@ BUILD = EP_DIR / "build"
 SR = 48000
 FPS = 30
 CAUDA_FINAL_PADRAO = 0.25
+CAUDA_FINAL_MIN = 0.22
+MARGEM_ATAQUE = 0.06
 
 
 # ---------------------------------------------------------------------------
@@ -796,10 +798,14 @@ def _derivar_segmentos_contiguos(
         ws_b = por_seg[cfg_segs[i + 1]["id"]]
         fim_a = ws_a[-1]["t1"]
         ini_b = ws_b[0]["t0"]
-        meio = round((fim_a + ini_b) / 2.0, 4)
+        # Mantem margem de ataque de 0.06s antes da primeira palavra do segmento seguinte
+        if ini_b - fim_a >= MARGEM_ATAQUE + 0.02:
+            alvo = round(ini_b - MARGEM_ATAQUE, 4)
+        else:
+            alvo = round((fim_a + ini_b) / 2.0, 4)
         min_borda = round(max(bordas[i] + 0.05, ws_a[-1]["t0"] + 0.03), 4)
         max_borda = round(min(dur_total - 0.05, ws_b[0]["t1"] - 0.03), 4)
-        meio = max(min_borda, min(meio, max_borda))
+        meio = max(min_borda, min(alvo, max_borda))
         bordas[i + 1] = meio
         if ws_a[-1]["t1"] > meio:
             ws_a[-1]["t1"] = meio
@@ -999,22 +1005,25 @@ def sintetizar_lote_gemini(
     dur_fala = len(voz) / SR
     palavras, matched, total, ratio = _alinhar_com_stats(canonicos_flat, w_words, dur_fala, fon_map=fon_map)
 
-    # Compressao de pausas internas e entre segmentos tambem no modo gemini/batch
+    # Compressao de pausas internas preservando 0.06s de ataque e fronteiras de segmento
     pmax_cfg = float(cfg.get("pausa_max_interna", 0.09))
     voz, palavras = comprimir_pausas(voz, palavras, pmax_cfg)
+
+    # Timing comico nas trocas de segmento (0.16s..0.22s) e 0.40s apos punchline do payoff
+    voz, palavras = aplicar_pausas_comicas(voz, palavras, cfg)
 
     # Silencio dramatico deterministico antes de segmentos marcados com silencio_pre
     voz, palavras = inserir_silencios_pre(voz, palavras, cfg)
 
-    # Ajuste deterministico de velocidade via FFmpeg atempo (1.08 a 1.16)
-    cauda = float(cfg.get("cauda_final", CAUDA_FINAL_PADRAO))
+    # Cauda final segura >= 0.22s e trava de atempo (41s..46s sem voz metralhadora)
+    cauda = max(CAUDA_FINAL_MIN, float(cfg.get("cauda_final", CAUDA_FINAL_PADRAO)))
     fator_atempo = calcular_fator_atempo(cfg, palavras, cauda)
     if fator_atempo != 1.0:
         voz, palavras = aplicar_atempo_ffmpeg(voz, palavras, fator_atempo)
 
     dur_fala = len(voz) / SR
     fim_fala = palavras[-1]["t1"] if palavras else dur_fala
-    dur = max(fim_fala + cauda, min(dur_fala, fim_fala + cauda + 0.06))
+    dur = max(fim_fala + cauda, min(dur_fala, fim_fala + cauda + 0.08))
     dur = round(np.ceil(dur * FPS) / FPS, 4)
     segmentos = _derivar_segmentos_contiguos(cfg["segmentos"], palavras, dur)
 
@@ -1031,23 +1040,24 @@ def sintetizar_lote_gemini(
 
 
 # ---------------------------------------------------------------------------
-# 3. Compressao de pausas internas, silencio_pre e calibracao atempo
+# 3. Compressao de pausas internas, pausas comicas, silencio_pre e atempo
 # ---------------------------------------------------------------------------
 def comprimir_pausas(audio: np.ndarray, palavras: list[dict], pausa_max: float) -> tuple[np.ndarray, list[dict]]:
     if not palavras:
         return audio, palavras
-    if pausa_max < 0.14:
-        pos_fala = min(0.055, pausa_max * 0.58)
-        pre_fala = min(0.035, pausa_max * 0.42)
-    else:
-        pos_fala, pre_fala = 0.09, 0.06  # mantem a cauda da palavra e o ataque da proxima
+    pre_fala = MARGEM_ATAQUE  # 0.06s de margem antes de cada palavra para nunca cortar silaba inicial
+    pos_fala = max(0.055, min(0.09, pausa_max * 0.65)) if pausa_max < 0.14 else 0.09
+    limite_interno = max(pausa_max, pos_fala + pre_fala)
     faixas: list[list[float]] = []
-    ini = max(0.0, palavras[0]["t0"] - 0.03)
+    ini = max(0.0, palavras[0]["t0"] - pre_fala)
     for a, b in zip(palavras, palavras[1:]):
-        if b["t0"] - a["t1"] > pausa_max:
+        # Preserva fronteiras entre segmentos para aplicar_pausas_comicas e inserir_silencios_pre
+        if a.get("seg") != b.get("seg"):
+            continue
+        if b["t0"] - a["t1"] > limite_interno:
             faixas.append([ini, a["t1"] + pos_fala])
             ini = max(a["t1"] + pos_fala, b["t0"] - pre_fala)
-    faixas.append([ini, min(len(audio) / SR, palavras[-1]["t1"] + 0.16)])
+    faixas.append([ini, min(len(audio) / SR, palavras[-1]["t1"] + 0.28)])
 
     pedacos, offsets, acum = [], [], 0.0
     fade = int(0.003 * SR)
@@ -1083,8 +1093,7 @@ def comprimir_pausas(audio: np.ndarray, palavras: list[dict], pausa_max: float) 
     return np.concatenate(pedacos), novas
 
 
-def inserir_silencios_pre(audio: np.ndarray, palavras: list[dict], cfg: dict) -> tuple[np.ndarray, list[dict]]:
-    """Garante silencio dramatico exato (ex: 0.22s) antes de segmentos com silencio_pre > 0."""
+def _alvos_silencio_pre(cfg: dict) -> dict[str, float]:
     alvos: dict[str, float] = {}
     for seg in cfg.get("segmentos", []):
         sp = float(seg.get("silencio_pre", 0.0) or 0.0)
@@ -1093,6 +1102,86 @@ def inserir_silencios_pre(audio: np.ndarray, palavras: list[dict], cfg: dict) ->
     payoff_id = cfg.get("zona_payoff_seg")
     if payoff_id and payoff_id not in alvos and float(cfg.get("silencio_pre", 0.0) or 0.0) > 0.01:
         alvos[payoff_id] = float(cfg["silencio_pre"])
+    return alvos
+
+
+def aplicar_pausas_comicas(audio: np.ndarray, palavras: list[dict], cfg: dict) -> tuple[np.ndarray, list[dict]]:
+    """Preserva pausas curtas de 0.16s..0.22s nas trocas de segmento e 0.40s apos o payoff."""
+    if not palavras or cfg.get("duracao_alvo") is None:
+        return audio, palavras
+    seg_cfgs = {s["id"]: s for s in cfg.get("segmentos", [])}
+    payoff_id = cfg.get("zona_payoff_seg") or ("payoff" if "payoff" in seg_cfgs else "twist_b")
+    sil_pre_alvos = _alvos_silencio_pre(cfg)
+    p_seg_padrao = float(cfg.get("pausa_entre_segmentos", 0.18))
+    p_pos_payoff = float(cfg.get("pausa_pos_payoff", 0.40))
+
+    novas = [dict(p) for p in palavras]
+    audio_out = audio.copy()
+    for i in range(1, len(novas)):
+        seg_a = novas[i - 1].get("seg")
+        seg_b = novas[i].get("seg")
+        if not seg_a or not seg_b or seg_a == seg_b:
+            continue
+        if seg_b in sil_pre_alvos:
+            # Fronteira de silencio_pre tratada por inserir_silencios_pre
+            continue
+        cfg_a = seg_cfgs.get(seg_a, {})
+        if seg_a == payoff_id:
+            alvo = max(0.40, float(cfg_a.get("pausa_depois", p_pos_payoff)))
+        else:
+            bruto = float(cfg_a.get("pausa_depois", p_seg_padrao))
+            alvo = max(0.16, min(0.22, bruto))
+
+        prev_t1 = novas[i - 1]["t1"]
+        cur_t0 = novas[i]["t0"]
+        gap_atual = max(0.0, cur_t0 - prev_t1)
+
+        if gap_atual < alvo - 0.012:
+            falta = alvo - gap_atual
+            corte_t = max(prev_t1 + 0.03, cur_t0 - MARGEM_ATAQUE)
+            corte_t = min(cur_t0 - 0.01, corte_t) if cur_t0 > prev_t1 + 0.04 else (prev_t1 + cur_t0) * 0.5
+            corte = min(len(audio_out), max(0, int(round(corte_t * SR))))
+            sil = np.zeros(int(round(falta * SR)), dtype=np.float32)
+            fade = min(int(0.004 * SR), corte, len(audio_out) - corte)
+            esq = audio_out[:corte].copy()
+            dir_ = audio_out[corte:].copy()
+            if fade > 1:
+                rampa = np.linspace(1.0, 0.0, fade, dtype=np.float32)
+                esq[-fade:] *= rampa
+                dir_[:fade] *= rampa[::-1]
+            audio_out = np.concatenate([esq, sil, dir_])
+            delta = len(sil) / SR
+            for j in range(i, len(novas)):
+                novas[j]["t0"] = round(novas[j]["t0"] + delta, 4)
+                novas[j]["t1"] = round(novas[j]["t1"] + delta, 4)
+        elif gap_atual > alvo + 0.04:
+            # Remove excesso apenas no miolo do silencio, preservando 0.06s de cauda e 0.06s de ataque
+            corte_ini = prev_t1 + MARGEM_ATAQUE
+            corte_fim = cur_t0 - MARGEM_ATAQUE
+            disponivel = corte_fim - corte_ini
+            remover = min(gap_atual - alvo, max(0.0, disponivel - 0.02))
+            if remover > 0.015:
+                s0 = min(len(audio_out), max(0, int(round(corte_ini * SR))))
+                s1 = min(len(audio_out), max(s0, int(round((corte_ini + remover) * SR))))
+                if s1 > s0:
+                    fade = min(int(0.004 * SR), s0, len(audio_out) - s1)
+                    esq = audio_out[:s0].copy()
+                    dir_ = audio_out[s1:].copy()
+                    if fade > 1:
+                        rampa = np.linspace(1.0, 0.0, fade, dtype=np.float32)
+                        esq[-fade:] *= rampa
+                        dir_[:fade] *= rampa[::-1]
+                    audio_out = np.concatenate([esq, dir_])
+                    delta = (s1 - s0) / SR
+                    for j in range(i, len(novas)):
+                        novas[j]["t0"] = round(novas[j]["t0"] - delta, 4)
+                        novas[j]["t1"] = round(novas[j]["t1"] - delta, 4)
+    return audio_out, novas
+
+
+def inserir_silencios_pre(audio: np.ndarray, palavras: list[dict], cfg: dict) -> tuple[np.ndarray, list[dict]]:
+    """Garante silencio dramatico exato (ex: 0.22s) antes de segmentos com silencio_pre > 0."""
+    alvos = _alvos_silencio_pre(cfg)
     if not alvos or not palavras:
         return audio, palavras
 
@@ -1108,7 +1197,10 @@ def inserir_silencios_pre(audio: np.ndarray, palavras: list[dict], cfg: dict) ->
         falta = sp - gap_atual
         if falta <= 0.015:
             continue
-        corte = int(round(max(0.0, cur_t0 - 0.015) * SR))
+        # Respeita margem de ataque de 0.06s antes da primeira palavra do segmento alvo
+        corte_t = max(prev_t1 + 0.03, cur_t0 - MARGEM_ATAQUE)
+        corte_t = min(cur_t0 - 0.01, corte_t) if cur_t0 > prev_t1 + 0.04 else (prev_t1 + cur_t0) * 0.5
+        corte = int(round(max(0.0, corte_t) * SR))
         corte = min(len(audio_out), max(0, corte))
         sil = np.zeros(int(round(falta * SR)), dtype=np.float32)
         fade = min(int(0.004 * SR), corte, len(audio_out) - corte)
@@ -1127,31 +1219,40 @@ def inserir_silencios_pre(audio: np.ndarray, palavras: list[dict], cfg: dict) ->
 
 
 def calcular_fator_atempo(cfg: dict, palavras: list[dict], cauda: float) -> float:
-    """Calcula fator atempo deterministico (1.08 a 1.16) para atingir duracao_alvo dentro de +-1.0s."""
+    """Calibra atempo sem voz metralhadora: <=45s nunca acelera, >46s acelera, <40s desacelera ate 0.95 (alvo 41s..46s)."""
     if not palavras:
         return 1.0
-    dur_atual = palavras[-1]["t1"] + cauda
+    cauda_ef = max(CAUDA_FINAL_MIN, float(cauda))
+    dur_atual = palavras[-1]["t1"] + cauda_ef
     alvo = cfg.get("duracao_alvo")
     teto = cfg.get("duracao_max")
-    tmin = float(cfg.get("atempo_min", 1.08))
     tmax = float(cfg.get("atempo_max", 1.16))
 
     if alvo is not None:
         alvo_f = float(alvo)
-        bruto = dur_atual / max(1.0, alvo_f)
-        fator = max(tmin, min(tmax, bruto))
-        if teto is not None and (dur_atual / fator) > float(teto):
-            fator = min(1.25, dur_atual / float(teto))
-        return round(fator, 4)
+        # Trava dura: NUNCA acelerar (atempo > 1.0) se o audio ja estiver <= 45s; so acelerar acima de 46s
+        if dur_atual > 46.0:
+            bruto = dur_atual / max(41.0, min(45.5, alvo_f))
+            fator = max(1.01, min(tmax, bruto))
+            teto_ef = min(46.0, float(teto)) if teto is not None else 46.0
+            if (dur_atual / fator) > teto_ef:
+                fator = min(1.22, dur_atual / max(41.0, teto_ef - 0.1))
+            return round(fator, 4)
+        # Desaceleracao suave ate 0.95 se ficar abaixo de 40s (evita video curto/corrido demais)
+        if dur_atual < 40.0:
+            bruto = dur_atual / 41.5
+            fator = max(0.95, min(0.995, bruto))
+            return round(fator, 4)
+        return 1.0
 
     # Retrocompatibilidade segura com ep01..ep10: evita estouro acima de 65s sem acelerar alem do necessario
     if dur_atual > 64.5:
-        return round(max(tmin, min(tmax, dur_atual / 63.0)), 4)
+        return round(max(1.02, min(tmax, dur_atual / 63.0)), 4)
     return 1.0
 
 
 def aplicar_atempo_ffmpeg(voz: np.ndarray, palavras: list[dict], fator: float) -> tuple[np.ndarray, list[dict]]:
-    """Acelera voz via FFmpeg atempo preservando timbre e reescalando todos os timestamps."""
+    """Ajusta velocidade da voz via FFmpeg atempo preservando timbre e reescalando todos os timestamps."""
     if abs(fator - 1.0) < 1e-4:
         return voz, palavras
     ent = BUILD / "voz_pre_atempo.wav"
@@ -1179,13 +1280,18 @@ def aplicar_atempo_ffmpeg(voz: np.ndarray, palavras: list[dict], fator: float) -
 
 
 def remover_silencio_inicial_ffmpeg(voz: np.ndarray) -> tuple[np.ndarray, float]:
-    """FFmpeg silenceremove no inicio: garante fala imediata em 0.0s e devolve o deslocamento medido."""
+    """FFmpeg silenceremove no inicio preservando 0.06s de ataque antes da primeira silaba."""
     ent, sai = BUILD / "voz_bruta.wav", BUILD / "voz_sr.wav"
     gravar_wav(ent, voz)
     filtro = "silenceremove=start_periods=1:start_duration=0:start_threshold=-42dB:detection=peak"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ent), "-af", filtro, "-ar", str(SR), str(sai)], check=True)
-    nova = decodificar(sai)
-    removido = (len(voz) - len(nova)) / SR
+    aparada = decodificar(sai)
+    onset = max(0, len(voz) - len(aparada))
+    margem = int(round(MARGEM_ATAQUE * SR))
+    ini = max(0, onset - margem)
+    nova = voz[ini:].copy()
+    gravar_wav(sai, nova)
+    removido = ini / SR
     return nova, max(0.0, removido)
 
 
@@ -1617,6 +1723,24 @@ def achar_palavra(palavras: list[dict], seg_id: str, alvo: str) -> dict:
     raise SystemExit(f"Palavra-ancora '{alvo}' nao encontrada no segmento '{seg_id}'.")
 
 
+def mutar_janelas_silencio(trilha: np.ndarray, janelas: list[tuple[float, float]]) -> None:
+    """Silencia completamente qualquer cauda de SFX/transicao dentro das janelas de silencio_pre."""
+    if not janelas:
+        return
+    n = trilha.shape[0]
+    fade = int(0.008 * SR)
+    for a, b in janelas:
+        s0 = max(0, min(n, int(round(a * SR))))
+        s1 = max(s0, min(n, int(round((b - 0.004) * SR))))
+        if s1 <= s0:
+            continue
+        f_out = min(fade, s0)
+        if f_out > 1:
+            r = np.linspace(1.0, 0.0, f_out, dtype=np.float32)
+            trilha[s0 - f_out:s0] *= r[:, None] if trilha.ndim == 2 else r
+        trilha[s0:s1] = 0.0
+
+
 def main() -> None:
     global EP_DIR, BUILD
     ap = argparse.ArgumentParser()
@@ -1652,8 +1776,12 @@ def main() -> None:
         )
     else:
         pedacos, palavras, segmentos, cursor = [], [], [], 0.0
-        for seg in cfg["segmentos"]:
+        payoff_id_cfg = cfg.get("zona_payoff_seg") or "payoff"
+        eh_v3 = cfg.get("duracao_alvo") is not None
+        for idx_s, seg in enumerate(cfg["segmentos"]):
             sil_pre = float(seg.get("silencio_pre", 0.0) or 0.0)
+            if sil_pre <= 0.01 and seg["id"] == payoff_id_cfg:
+                sil_pre = float(cfg.get("silencio_pre", 0.0) or 0.0)
             if sil_pre > 0.01 and cursor > 0.0:
                 pedacos.append(np.zeros(int(round(sil_pre * SR)), dtype=np.float32))
                 cursor += len(pedacos[-1]) / SR
@@ -1669,10 +1797,23 @@ def main() -> None:
                                  "t1": cursor + p["t1"], "seg": seg["id"]})
             dur_seg = len(audio_c) / SR
             segmentos.append({"id": seg["id"], "fala": seg["fala"], "t0": cursor, "t1": cursor + dur_seg})
-            pausa = float(seg.get("pausa_depois", cfg.get("pausa_entre_segmentos", 0.15)))
+            prox = cfg["segmentos"][idx_s + 1] if idx_s + 1 < len(cfg["segmentos"]) else None
+            prox_sil = bool(prox and (float(prox.get("silencio_pre", 0.0) or 0.0) > 0.01 or (prox["id"] == payoff_id_cfg and float(cfg.get("silencio_pre", 0.0) or 0.0) > 0.01)))
+            if prox is None or prox_sil:
+                pausa = 0.0
+            elif eh_v3 and seg["id"] == payoff_id_cfg:
+                pausa = max(0.40, float(seg.get("pausa_depois", cfg.get("pausa_pos_payoff", 0.40))))
+            elif eh_v3:
+                bruto = float(seg.get("pausa_depois", cfg.get("pausa_entre_segmentos", 0.18)))
+                pausa = max(0.16, min(0.22, bruto))
+            else:
+                pausa = float(seg.get("pausa_depois", cfg.get("pausa_entre_segmentos", 0.15)))
             pedacos.append(audio_c)
-            pedacos.append(np.zeros(int(round(pausa * SR)), dtype=np.float32))
-            cursor += dur_seg + len(pedacos[-1]) / SR
+            if pausa > 0.0:
+                pedacos.append(np.zeros(int(round(pausa * SR)), dtype=np.float32))
+                cursor += dur_seg + len(pedacos[-1]) / SR
+            else:
+                cursor += dur_seg
 
         voz = np.concatenate(pedacos)
         voz, removido = remover_silencio_inicial_ffmpeg(voz)
@@ -1683,7 +1824,7 @@ def main() -> None:
             s["t0"] = round(max(0.0, s["t0"] - removido), 4)
             s["t1"] = round(max(0.0, s["t1"] - removido), 4)
 
-        cauda = float(cfg.get("cauda_final", CAUDA_FINAL_PADRAO))
+        cauda = max(CAUDA_FINAL_MIN, float(cfg.get("cauda_final", CAUDA_FINAL_PADRAO)))
         fator_atempo = calcular_fator_atempo(cfg, palavras, cauda)
         if fator_atempo != 1.0:
             voz, palavras = aplicar_atempo_ffmpeg(voz, palavras, fator_atempo)
@@ -1699,35 +1840,10 @@ def main() -> None:
     voz = voz / pico * 0.89
     gravar_wav(BUILD / "voz.wav", voz)
 
-    # SFX nas palavras-ancora (ganho base 0.25 para impacto real sem abafar a voz)
+    # Calcula zonas de silencio_pre ANTES de mixar SFX e cama (para silencio real sem vazamento de whoosh)
     seg_por_id = {s["id"]: s for s in segmentos}
-    sfx_tl = []
-    trilha = np.zeros((n, 2), dtype=np.float32)
-    for seg in cfg["segmentos"]:
-        for d in seg.get("sfx", []):
-            s = seg_por_id[seg["id"]]
-            if "palavra" in d:
-                base_t = achar_palavra(palavras, seg["id"], d["palavra"])["t0"]
-            elif d.get("ancora") == "fim":
-                base_t = s["t1"]
-            else:
-                base_t = s["t0"]
-            t = max(0.0, base_t + float(d.get("offset", 0.0)))
-            fn = SFX[d["tipo"]]
-            som = fn(max(0.2, s["t1"] - t)) if d.get("ate_fim") else fn()
-            somar(trilha, som, t, float(d.get("ganho", 1.0)) * 0.25)
-            sfx_tl.append({"tipo": d["tipo"], "t": round(t, 4), "seg": seg["id"]})
-
-    # ducking leve no barramento de SFX durante fala ativa (voz sempre limpa em primeiro plano)
-    env_voz = np.abs(voz)
-    jan = int(0.05 * SR)
-    env_voz = np.convolve(env_voz, np.ones(jan) / jan, mode="same")
-    env_voz = env_voz / (env_voz.max() + 1e-9)
-    duck_sfx = (1.0 - 0.35 * np.clip(env_voz * 4.0, 0.0, 1.0)).astype(np.float32)
-    trilha *= duck_sfx[:, None]
-
-    # cama: zonas dinamicas sem hardcode (suporta zona_suspense_seg / zona_payoff_seg com fallback twist_a/twist_b)
     ganhos_zona: list[tuple[float, float, float]] = []
+    janelas_silencio: list[tuple[float, float]] = []
     climax_id = cfg.get("zona_climax_seg")
     seg_climax = seg_por_id.get(climax_id) if climax_id else (seg_por_id.get("dia28") or seg_por_id.get("dia19"))
     if seg_climax:
@@ -1745,23 +1861,70 @@ def main() -> None:
         ini_sil = min(fim_ta, max(0.0, tb["t0"] - sil_pre_payoff)) if sil_pre_payoff > 0 else fim_ta
         if tb["t0"] > ini_sil:
             ganhos_zona.append((ini_sil, tb["t0"], 0.0))
+            janelas_silencio.append((ini_sil, tb["t0"]))
         ganhos_zona.append((tb["t0"], dur, 1.25))
-    # Silencio total da cama tambem em qualquer outro segmento com silencio_pre > 0
     for seg in cfg["segmentos"]:
         sp = float(seg.get("silencio_pre", 0.0) or 0.0)
         if sp > 0.01 and seg["id"] in seg_por_id and seg["id"] != payoff_id:
             t_seg = seg_por_id[seg["id"]]["t0"]
-            ganhos_zona.append((max(0.0, t_seg - sp), t_seg, 0.0))
+            jan_s = (max(0.0, t_seg - sp), t_seg)
+            ganhos_zona.append((jan_s[0], jan_s[1], 0.0))
+            janelas_silencio.append(jan_s)
+
+    # SFX nas palavras-ancora (ganho base 0.25); suprime SFX de transicao dentro de janelas de silencio_pre
+    sfx_transicao = {"whoosh", "whoosh_curto"}
+    sfx_tl = []
+    sfx_pre_sil: list[tuple[np.ndarray, float, float]] = []
+    sfx_pos_sil: list[tuple[np.ndarray, float, float]] = []
+    trilha = np.zeros((n, 2), dtype=np.float32)
+    for seg in cfg["segmentos"]:
+        for d in seg.get("sfx", []):
+            s = seg_por_id[seg["id"]]
+            if "palavra" in d:
+                base_t = achar_palavra(palavras, seg["id"], d["palavra"])["t0"]
+            elif d.get("ancora") == "fim":
+                base_t = s["t1"]
+            else:
+                base_t = s["t0"]
+            t = max(0.0, base_t + float(d.get("offset", 0.0)))
+            dentro_sil = any((a - 0.04) <= t < (b - 0.004) for a, b in janelas_silencio)
+            if dentro_sil and d["tipo"] in sfx_transicao:
+                continue
+            fn = SFX[d["tipo"]]
+            som = fn(max(0.2, s["t1"] - t)) if d.get("ate_fim") else fn()
+            ganho_sfx = float(d.get("ganho", 1.0)) * 0.25
+            eh_impacto_pos = any(abs(t - b) <= 0.025 for _, b in janelas_silencio)
+            if eh_impacto_pos:
+                sfx_pos_sil.append((som, t, ganho_sfx))
+            else:
+                sfx_pre_sil.append((som, t, ganho_sfx))
+            sfx_tl.append({"tipo": d["tipo"], "t": round(t, 4), "seg": seg["id"]})
+
+    for som, t, g in sfx_pre_sil:
+        somar(trilha, som, t, g)
+    # Silencio real: corta tambem qualquer cauda de SFX/whoosh/riser durante silencio_pre
+    mutar_janelas_silencio(trilha, janelas_silencio)
+    for som, t, g in sfx_pos_sil:
+        somar(trilha, som, t, g)
+
+    # ducking leve no barramento de SFX durante fala ativa (voz sempre limpa em primeiro plano)
+    env_voz = np.abs(voz)
+    jan = int(0.05 * SR)
+    env_voz = np.convolve(env_voz, np.ones(jan) / jan, mode="same")
+    env_voz = env_voz / (env_voz.max() + 1e-9)
+    duck_sfx = (1.0 - 0.35 * np.clip(env_voz * 4.0, 0.0, 1.0)).astype(np.float32)
+    trilha *= duck_sfx[:, None]
 
     zonas = {"ganhos": ganhos_zona}
     cama = gerar_cama(dur, voz, zonas) * 0.16
+    mutar_janelas_silencio(cama, janelas_silencio)
     trilha[:, 0] += cama
     trilha[:, 1] += cama
     trilha[:, 0] += voz
     trilha[:, 1] += voz
-    # fim suave curto (respeita loop_visual / cauda_final <= 0.10 sem cortar a ultima silaba)
-    cauda_out = float(cfg.get("cauda_final", CAUDA_FINAL_PADRAO))
-    fade_s = 0.025 if cfg.get("loop_visual") or cauda_out <= 0.10 else 0.08
+    # fim suave no limite da cauda segura (>= 0.22s) sem nunca cortar a ultima silaba
+    cauda_out = max(CAUDA_FINAL_MIN, float(cfg.get("cauda_final", CAUDA_FINAL_PADRAO)))
+    fade_s = 0.025 if cfg.get("loop_visual") else 0.05
     fade = min(int(fade_s * SR), max(1, n // 4))
     trilha[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)[:, None]
     trilha /= max(1.0, float(np.max(np.abs(trilha))) / 0.98)
