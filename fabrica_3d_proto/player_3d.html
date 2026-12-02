@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, initial-scale=1.0">
+  <title>Fabrica 3D Studio Player</title>
+  <style>
+    :root {
+      --stage-w: 1080px;
+      --stage-h: 1920px;
+      --bg-top: #cad5e2;
+      --bg-mid: #dde5ef;
+      --bg-horizon: #ebf0f6;
+      --bg-floor: #d3dde8;
+      --halo-core: rgba(255, 255, 255, 0.72);
+      --halo-mid: rgba(232, 241, 252, 0.28);
+      --vignette-edge: rgba(28, 38, 54, 0.20);
+      --floor-mist: rgba(202, 214, 228, 0.45);
+    }
+
+    [data-bg="dark"] {
+      --bg-top: #090c12;
+      --bg-mid: #121824;
+      --bg-horizon: #1b2536;
+      --bg-floor: #0c1018;
+      --halo-core: rgba(110, 152, 216, 0.30);
+      --halo-mid: rgba(62, 92, 142, 0.14);
+      --vignette-edge: rgba(3, 5, 9, 0.62);
+      --floor-mist: rgba(10, 14, 22, 0.55);
+    }
+
+    [data-bg="warm"] {
+      --bg-top: #dcd0bc;
+      --bg-mid: #eee4d2;
+      --bg-horizon: #f7f0e3;
+      --bg-floor: #e1d3bc;
+      --halo-core: rgba(255, 248, 232, 0.76);
+      --halo-mid: rgba(246, 228, 198, 0.30);
+      --vignette-edge: rgba(68, 48, 28, 0.22);
+      --floor-mist: rgba(212, 194, 166, 0.42);
+    }
+
+    [data-bg="teal"] {
+      --bg-top: #0b1f26;
+      --bg-mid: #14343e;
+      --bg-horizon: #1d4a57;
+      --bg-floor: #0e262e;
+      --halo-core: rgba(124, 218, 232, 0.28);
+      --halo-mid: rgba(64, 156, 174, 0.14);
+      --vignette-edge: rgba(4, 14, 18, 0.54);
+      --floor-mist: rgba(10, 32, 38, 0.50);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: var(--stage-w);
+      height: var(--stage-h);
+      overflow: hidden;
+      background: var(--bg-floor);
+    }
+
+    #stage {
+      position: relative;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        var(--bg-top) 0%,
+        var(--bg-mid) 36%,
+        var(--bg-horizon) 68%,
+        var(--bg-floor) 100%
+      );
+    }
+
+    /* Cyclorama soft backlight halo behind subject */
+    #stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse 66% 42% at 50% 44%,
+          var(--halo-core) 0%,
+          var(--halo-mid) 46%,
+          rgba(0, 0, 0, 0) 78%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0) 64%,
+          var(--floor-mist) 100%
+        );
+    }
+
+    /* Subtle perimeter studio vignette */
+    #stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 82% 76% at 50% 48%,
+        rgba(0, 0, 0, 0) 56%,
+        var(--vignette-edge) 100%
+      );
+    }
+
+    #viewport {
+      position: absolute;
+      inset: 0;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      display: block;
+      z-index: 1;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage" data-bg="studio">
+    <canvas id="viewport" width="1080" height="1920"></canvas>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from './vendor/GLTFLoader.js';
+    import { RGBELoader } from './vendor/RGBELoader.js';
+    import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+    const STAGE_WIDTH = 1080;
+    const STAGE_HEIGHT = 1920;
+    const ASPECT = STAGE_WIDTH / STAGE_HEIGHT;
+    const TARGET_CHARACTER_HEIGHT = 1.85;
+    const DEFAULT_PROP_TARGET_HEIGHT = 1.48;
+
+    const BG_PRESETS = {
+      studio: {
+        keyColor: 0xfff6ea,
+        keyIntensity: 2.55,
+        keyClayScale: 0.88,
+        hemiSky: 0xdbe7f7,
+        hemiGround: 0x8a96a8,
+        hemiIntensity: 0.85,
+        hemiClayScale: 1.12,
+        fillColor: 0xc9ddff,
+        fillIntensity: 0.65,
+        fillClayScale: 1.15,
+        rimColor: 0xffffff,
+        rimIntensity: 1.85,
+        rimClayScale: 1.75,
+        kickerColor: 0xd8ebff,
+        kickerIntensity: 0.85,
+        kickerClayScale: 1.85,
+        shadowOpacity: 0.34,
+        shadowColor: 0x1c2636,
+        envIntensityPbr: 0.85,
+        envIntensityClay: 0.54,
+        exposurePbr: 1.06,
+        exposureClay: 1.02
+      },
+      dark: {
+        keyColor: 0xffe9cf,
+        keyIntensity: 2.85,
+        keyClayScale: 0.86,
+        hemiSky: 0x6c87b5,
+        hemiGround: 0x1a2030,
+        hemiIntensity: 0.48,
+        hemiClayScale: 1.18,
+        fillColor: 0x7ca2e0,
+        fillIntensity: 0.56,
+        fillClayScale: 1.15,
+        rimColor: 0xb8d8ff,
+        rimIntensity: 2.85,
+        rimClayScale: 1.55,
+        kickerColor: 0xffd9b0,
+        kickerIntensity: 1.10,
+        kickerClayScale: 1.72,
+        shadowOpacity: 0.44,
+        shadowColor: 0x04060a,
+        envIntensityPbr: 0.68,
+        envIntensityClay: 0.42,
+        exposurePbr: 1.04,
+        exposureClay: 1.00
+      },
+      warm: {
+        keyColor: 0xfff2dc,
+        keyIntensity: 2.55,
+        keyClayScale: 0.90,
+        hemiSky: 0xfff3df,
+        hemiGround: 0xb59a7b,
+        hemiIntensity: 0.90,
+        hemiClayScale: 1.16,
+        fillColor: 0xdbe8ff,
+        fillIntensity: 0.60,
+        fillClayScale: 1.18,
+        rimColor: 0xfff7e6,
+        rimIntensity: 2.05,
+        rimClayScale: 1.68,
+        kickerColor: 0xffe3ba,
+        kickerIntensity: 0.95,
+        kickerClayScale: 1.85,
+        shadowOpacity: 0.32,
+        shadowColor: 0x3b2a1a,
+        envIntensityPbr: 0.82,
+        envIntensityClay: 0.52,
+        exposurePbr: 1.05,
+        exposureClay: 1.02
+      },
+      teal: {
+        keyColor: 0xfff1e0,
+        keyIntensity: 2.72,
+        keyClayScale: 0.88,
+        hemiSky: 0x7ccbd6,
+        hemiGround: 0x193740,
+        hemiIntensity: 0.62,
+        hemiClayScale: 1.16,
+        fillColor: 0x7cd2de,
+        fillIntensity: 0.64,
+        fillClayScale: 1.14,
+        rimColor: 0xc8fbff,
+        rimIntensity: 2.55,
+        rimClayScale: 1.62,
+        kickerColor: 0xffe3c4,
+        kickerIntensity: 1.05,
+        kickerClayScale: 1.76,
+        shadowOpacity: 0.38,
+        shadowColor: 0x06151a,
+        envIntensityPbr: 0.74,
+        envIntensityClay: 0.48,
+        exposurePbr: 1.06,
+        exposureClay: 1.01
+      }
+    };
+
+    const VALID_LOOKS = new Set(['pbr', 'clay']);
+    const VALID_CAMS = new Set(['hero', 'closeup', 'orbit', 'lowangle']);
+
+    function parseFloatParam(params, key, fallback) {
+      const raw = params.get(key);
+      if (raw === null || raw.trim() === '') return fallback;
+      const parsed = Number.parseFloat(raw);
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function clamp(value, minVal, maxVal) {
+      return Math.min(maxVal, Math.max(minVal, value));
+    }
+
+    function parseConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const model = (params.get('model') || 'assets/RobotExpressive.glb').trim();
+      const propRaw = params.get('prop');
+      const prop = propRaw && propRaw.trim() !== '' ? propRaw.trim() : null;
+      const animParam = params.get('anim');
+
+      const lookRaw = (params.get('look') || 'pbr').trim().toLowerCase();
+      const look = VALID_LOOKS.has(lookRaw) ? lookRaw : 'pbr';
+
+      const camRaw = (params.get('cam') || 'hero').trim().toLowerCase();
+      const cam = VALID_CAMS.has(camRaw) ? camRaw : 'hero';
+
+      const bgRaw = (params.get('bg') || 'studio').trim().toLowerCase();
+      const bg = Object.prototype.hasOwnProperty.call(BG_PRESETS, bgRaw) ? bgRaw : 'studio';
+
+      const hdriRaw = params.get('hdri');
+      const hdri = hdriRaw !== null && hdriRaw.trim() !== '' ? hdriRaw.trim() : 'assets/studio.hdr';
+
+      const shake = clamp(parseFloatParam(params, 'shake', 0), 0, 1);
+      const propX = parseFloatParam(params, 'propX', -0.95);
+      const propZ = parseFloatParam(params, 'propZ', -1.85);
+      const propScale = Math.max(0.05, parseFloatParam(params, 'propScale', 1.0));
+      const propRotY = parseFloatParam(params, 'propRotY', 28);
+      const rotY = parseFloatParam(params, 'rotY', 0);
+      const initialTime = Math.max(0, parseFloatParam(params, 't', 0));
+
+      return {
+        model,
+        prop,
+        animParam,
+        look,
+        cam,
+        bg,
+        hdri,
+        shake,
+        propX,
+        propZ,
+        propScale,
+        propRotY,
+        rotY,
+        initialTime
+      };
+    }
+
+    // Deterministic seamless tileable micro-clay bump texture (pure harmonic synthesis)
+    function createDeterministicClayBumpTexture() {
+      const size = 128;
+      const data = new Uint8Array(size * size * 4);
+      const tau = Math.PI * 2;
+
+      for (let y = 0; y < size; y++) {
+        const v = y / size;
+        for (let x = 0; x < size; x++) {
+          const u = x / size;
+          const n1 = Math.sin(tau * (u * 3 + v * 2) + 0.4) * Math.cos(tau * (v * 3 - u * 1) + 1.1);
+          const n2 = Math.sin(tau * (u * 7 - v * 5) + 2.2) * 0.55;
+          const n3 = Math.cos(tau * (u * 11 + v * 13) + 0.8) * 0.30;
+          const n4 = Math.sin(tau * (u * 19 - v * 17) + 1.7) * 0.15;
+          const val = clamp(Math.round(((n1 + n2 + n3 + n4) * 0.25 + 0.5) * 255), 0, 255);
+          const idx = (y * size + x) * 4;
+          data[idx] = val;
+          data[idx + 1] = val;
+          data[idx + 2] = val;
+          data[idx + 3] = 255;
+        }
+      }
+
+      const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(6, 6);
+      texture.magFilter = THREE.LinearFilter;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.generateMipmaps = true;
+      texture.needsUpdate = true;
+      return texture;
+    }
+
+    function createClayMaterial(origMat, clayBumpTexture, hasVertexNormals = true) {
+      const hasAlbedoMap = Boolean(origMat && origMat.map);
+      const baseColor = origMat && origMat.color
+        ? origMat.color.clone()
+        : new THREE.Color(0xd8cfc4);
+
+      if (hasAlbedoMap) {
+        baseColor.lerp(new THREE.Color(0xf5ede2), 0.12);
+      } else {
+        const hsl = { h: 0, s: 0, l: 0 };
+        baseColor.getHSL(hsl);
+        if (hsl.l < 0.12) {
+          // Preserve crisp matte charcoal for pupils, eyebrows, tires, and dark accents
+          hsl.s = Math.min(0.35, hsl.s * 0.65);
+          hsl.l = clamp(hsl.l * 0.85 + 0.025, 0.035, 0.13);
+          baseColor.setHSL(hsl.h, hsl.s, hsl.l);
+        } else {
+          hsl.s = Math.min(0.72, hsl.s * 0.80);
+          hsl.l = clamp(hsl.l * 0.90 + 0.06, 0.14, 0.85);
+          baseColor.setHSL(hsl.h, hsl.s, hsl.l);
+          baseColor.lerp(new THREE.Color(0xf2e6d5), 0.07);
+        }
+      }
+
+      const hasNormalMap = Boolean(origMat && origMat.normalMap);
+      const isFlat = Boolean((origMat && origMat.flatShading) || !hasVertexNormals);
+      const useBump = !hasNormalMap && !isFlat;
+      const clayMat = new THREE.MeshStandardMaterial({
+        name: origMat && origMat.name ? origMat.name + '_clay' : 'clay_material',
+        color: baseColor,
+        map: hasAlbedoMap ? origMat.map : null,
+        roughness: 0.78,
+        metalness: 0.02,
+        envMapIntensity: 0.55,
+        flatShading: isFlat,
+        bumpMap: useBump ? clayBumpTexture : null,
+        bumpScale: useBump ? 0.0028 : 0,
+        normalMap: hasNormalMap ? origMat.normalMap : null,
+        normalScale: hasNormalMap && origMat.normalScale
+          ? origMat.normalScale.clone().multiplyScalar(0.65)
+          : new THREE.Vector2(0.65, 0.65),
+        transparent: Boolean(origMat && origMat.transparent),
+        opacity: origMat && typeof origMat.opacity === 'number' ? origMat.opacity : 1.0,
+        alphaTest: origMat && typeof origMat.alphaTest === 'number' ? origMat.alphaTest : 0.0,
+        side: origMat && typeof origMat.side === 'number' ? origMat.side : THREE.FrontSide,
+        vertexColors: Boolean(origMat && origMat.vertexColors)
+      });
+
+      if (origMat && origMat.emissive) {
+        clayMat.emissive.copy(origMat.emissive);
+        const origIntensity = typeof origMat.emissiveIntensity === 'number' ? origMat.emissiveIntensity : 1.0;
+        clayMat.emissiveIntensity = origIntensity * 0.25;
+      }
+
+      return clayMat;
+    }
+
+    function prepareModelMeshes(root, lookMode, clayBumpTexture, skinnedMeshesOut) {
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        obj.frustumCulled = false;
+
+        if (obj.isSkinnedMesh) {
+          skinnedMeshesOut.push(obj);
+        }
+
+        if (lookMode === 'clay' && obj.material) {
+          const hasNormals = Boolean(obj.geometry && obj.geometry.attributes && obj.geometry.attributes.normal);
+          if (Array.isArray(obj.material)) {
+            obj.material = obj.material.map((m) => createClayMaterial(m, clayBumpTexture, hasNormals));
+          } else {
+            obj.material = createClayMaterial(obj.material, clayBumpTexture, hasNormals);
+          }
+        }
+      });
+    }
+
+    function computePreciseBounds(root) {
+      root.updateMatrixWorld(true);
+      root.traverse((obj) => {
+        if (obj.isSkinnedMesh && obj.skeleton) {
+          obj.skeleton.update();
+          obj.boundingBox = null;
+        }
+      });
+      const box = new THREE.Box3();
+      box.expandByObject(root, true);
+      return box;
+    }
+
+    function selectAnimationClip(animations, animParam) {
+      if (!Array.isArray(animations) || animations.length === 0) {
+        return null;
+      }
+
+      if (animParam !== null && animParam.trim() !== '') {
+        const trimmed = animParam.trim();
+        if (/^\d+$/.test(trimmed)) {
+          const idx = Number.parseInt(trimmed, 10);
+          if (idx >= 0 && idx < animations.length) {
+            return animations[idx];
+          }
+          return animations[0];
+        }
+
+        const needle = trimmed.toLowerCase();
+        const exact = animations.find((clip) => (clip.name || '').toLowerCase() === needle);
+        if (exact) return exact;
+
+        const partial = animations.find((clip) => (clip.name || '').toLowerCase().includes(needle));
+        if (partial) return partial;
+      }
+
+      const idleExact = animations.find((clip) => (clip.name || '').toLowerCase() === 'idle');
+      if (idleExact) return idleExact;
+
+      const idlePartial = animations.find((clip) => (clip.name || '').toLowerCase().includes('idle'));
+      if (idlePartial) return idlePartial;
+
+      return animations[0];
+    }
+
+    function collectSceneStats(roots) {
+      let meshes = 0;
+      let triangles = 0;
+      const boneSet = new Set();
+
+      for (const root of roots) {
+        if (!root) continue;
+        root.traverse((obj) => {
+          if (obj.isBone) {
+            boneSet.add(obj);
+          }
+          if (obj.isMesh && obj.geometry) {
+            meshes += 1;
+            const geom = obj.geometry;
+            const instanceCount = obj.isInstancedMesh ? obj.count : 1;
+            if (geom.index) {
+              triangles += Math.floor(geom.index.count / 3) * instanceCount;
+            } else if (geom.attributes && geom.attributes.position) {
+              triangles += Math.floor(geom.attributes.position.count / 3) * instanceCount;
+            }
+          }
+          if (obj.isSkinnedMesh && obj.skeleton && Array.isArray(obj.skeleton.bones)) {
+            for (const b of obj.skeleton.bones) {
+              boneSet.add(b);
+            }
+          }
+        });
+      }
+
+      return { meshes, triangles, bones: boneSet.size };
+    }
+
+    function getRendererDescription(renderer) {
+      try {
+        const gl = renderer.getContext();
+        if (gl) {
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          if (ext) {
+            const unmasked = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+            if (unmasked) return 'Three.js r' + THREE.REVISION + ' | ' + String(unmasked);
+          }
+          const basic = gl.getParameter(gl.RENDERER);
+          if (basic) return 'Three.js r' + THREE.REVISION + ' | ' + String(basic);
+        }
+      } catch (_err) {
+        // Fallback descriptor when WebGL debug info is unavailable
+      }
+      return 'Three.js r' + THREE.REVISION + ' | WebGLRenderer';
+    }
+
+    function fitShadowFrustum(keyLight, bounds) {
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      bounds.getCenter(center);
+      bounds.getSize(size);
+
+      const radius = Math.max(1.8, Math.hypot(size.x, size.y, size.z) * 0.65);
+      keyLight.target.position.set(center.x, Math.max(0.6, center.y * 0.65), center.z);
+      keyLight.target.updateMatrixWorld(true);
+
+      const shadowCam = keyLight.shadow.camera;
+      shadowCam.left = -radius;
+      shadowCam.right = radius;
+      shadowCam.top = radius;
+      shadowCam.bottom = -radius;
+      shadowCam.near = 0.5;
+      shadowCam.far = Math.max(14, radius * 5.0);
+      shadowCam.updateProjectionMatrix();
+    }
+
+    // Strict deterministic global state contract
+    window.__ready = false;
+    window.__error = null;
+
+    let resolveReady;
+    let rejectReady;
+    window.READY = new Promise((resolve, reject) => {
+      resolveReady = resolve;
+      rejectReady = reject;
+    });
+    // Prevent spurious unhandledrejection console noise if caller polls window.__error instead of awaiting READY
+    window.READY.catch(() => {});
+
+    const config = parseConfig();
+    const stageEl = document.getElementById('stage');
+    const canvasEl = document.getElementById('viewport');
+    stageEl.setAttribute('data-bg', config.bg);
+
+    const state = {
+      renderer: null,
+      scene: null,
+      camera: null,
+      characterMixer: null,
+      characterClipDuration: 0,
+      propMixer: null,
+      propClipDuration: 0,
+      skinnedMeshes: [],
+      characterBounds: {
+        width: 0.9,
+        height: TARGET_CHARACTER_HEIGHT,
+        depth: 0.7,
+        fitScale: 1.0
+      },
+      meta: {
+        model: config.model,
+        prop: config.prop,
+        look: config.look,
+        cam: config.cam,
+        anim: null,
+        animations: [],
+        meshes: 0,
+        triangles: 0,
+        bones: 0,
+        hdriLoaded: false,
+        renderer: 'Three.js r' + THREE.REVISION
+      }
+    };
+
+    function updateCameraForTime(camera, t) {
+      const h = state.characterBounds.height;
+      const fit = state.characterBounds.fitScale;
+      const camPos = new THREE.Vector3();
+      const target = new THREE.Vector3();
+      let fov = 36;
+
+      // Smooth asymptotic push-in that works cleanly for both short clips and long sequences
+      const pushProgress = 1.0 - Math.exp(-t * 0.14);
+
+      if (config.cam === 'closeup') {
+        fov = 30;
+        const dist = (2.28 - 0.18 * pushProgress) * Math.max(1.0, fit * 0.92);
+        const swayX = Math.sin(t * 0.72) * 0.045;
+        const swayY = Math.sin(t * 1.15 + 0.4) * 0.018;
+        camPos.set(0.14 + swayX, h * 0.84 + swayY, dist);
+        target.set(0.0, h * 0.80, 0.0);
+      } else if (config.cam === 'orbit') {
+        fov = 36;
+        const orbitPeriod = 8.0;
+        const angle = (t / orbitPeriod) * Math.PI * 2 + 0.32;
+        const radius = 4.55 * fit;
+        camPos.set(
+          Math.sin(angle) * radius,
+          h * 0.64 + Math.sin(angle * 2.0) * 0.08,
+          Math.cos(angle) * radius
+        );
+        target.set(0.0, h * 0.51, 0.0);
+      } else if (config.cam === 'lowangle') {
+        fov = 40;
+        const sweepX = -0.44 + Math.sin(t * 0.55) * 0.24;
+        const dist = (3.28 - 0.20 * pushProgress) * fit;
+        camPos.set(sweepX, 0.34 + Math.sin(t * 0.9) * 0.02, dist);
+        target.set(0.0, h * 0.56, 0.0);
+      } else {
+        // Default: hero 9:16 American-to-full framing with gentle studio breathing and push-in
+        fov = 36;
+        const dist = (4.85 - 0.28 * pushProgress) * fit;
+        const driftX = Math.sin(t * 0.62) * 0.085;
+        const breathY = Math.sin(t * 1.08 + 0.3) * 0.022;
+        camPos.set(0.28 + driftX, h * 0.63 + breathY, dist);
+        target.set(0.0, h * 0.51, 0.0);
+      }
+
+      if (camera.fov !== fov) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+
+      // Deterministic sinusoidal impact shake (zero Math.random)
+      let roll = 0;
+      if (config.shake > 0) {
+        const s = config.shake;
+        const posAmp = 0.085 * s * (config.cam === 'closeup' ? 0.55 : 1.0);
+        const targetAmp = 0.045 * s;
+        const rollAmp = 0.045 * s;
+
+        const sx = (
+          Math.sin(t * 47.3) * 0.55 +
+          Math.sin(t * 89.7 + 1.3) * 0.30 +
+          Math.cos(t * 131.1 + 2.4) * 0.15
+        );
+        const sy = (
+          Math.cos(t * 53.9 + 0.7) * 0.55 +
+          Math.sin(t * 97.3 + 2.1) * 0.30 +
+          Math.sin(t * 143.7 + 0.4) * 0.15
+        );
+        const sz = (
+          Math.sin(t * 37.1 + 1.1) * 0.65 +
+          Math.cos(t * 73.5 + 2.7) * 0.35
+        );
+
+        camPos.x += sx * posAmp;
+        camPos.y += sy * posAmp;
+        camPos.z += sz * posAmp * 0.5;
+        target.x += sx * targetAmp;
+        target.y += sy * targetAmp;
+
+        roll = (
+          Math.sin(t * 41.1 + 0.5) * 0.65 +
+          Math.cos(t * 79.3 + 1.9) * 0.35
+        ) * rollAmp;
+      }
+
+      camera.position.copy(camPos);
+      camera.lookAt(target);
+      if (roll !== 0) {
+        camera.rotateZ(roll);
+      }
+      camera.updateMatrixWorld(true);
+    }
+
+    function setTime(t) {
+      const safeT = Number.isFinite(t) ? Math.max(0, Number(t)) : 0;
+
+      if (state.characterMixer) {
+        state.characterMixer.setTime(state.characterClipDuration > 0 ? safeT : 0);
+      }
+      if (state.propMixer) {
+        state.propMixer.setTime(state.propClipDuration > 0 ? safeT : 0);
+      }
+
+      if (state.scene) {
+        state.scene.updateMatrixWorld(true);
+      }
+      for (const sm of state.skinnedMeshes) {
+        if (sm.skeleton) {
+          sm.skeleton.update();
+        }
+      }
+
+      if (state.camera) {
+        updateCameraForTime(state.camera, safeT);
+      }
+      if (state.renderer && state.scene && state.camera) {
+        state.renderer.render(state.scene, state.camera);
+      }
+
+      return safeT;
+    }
+
+    function getMeta() {
+      return {
+        model: state.meta.model,
+        prop: state.meta.prop,
+        look: state.meta.look,
+        cam: state.meta.cam,
+        anim: state.meta.anim,
+        animations: state.meta.animations.slice(),
+        meshes: state.meta.meshes,
+        triangles: state.meta.triangles,
+        bones: state.meta.bones,
+        hdriLoaded: state.meta.hdriLoaded,
+        renderer: state.meta.renderer
+      };
+    }
+
+    window.setTime = setTime;
+    window.getMeta = getMeta;
+
+    async function setupEnvironment(renderer, scene, hdriPath) {
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      pmremGenerator.compileEquirectangularShader();
+
+      let hdriLoaded = false;
+
+      if (hdriPath && hdriPath.toLowerCase() !== 'none') {
+        try {
+          const rgbeLoader = new RGBELoader();
+          const hdrTexture = await rgbeLoader.loadAsync(hdriPath);
+          hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+          const envRT = pmremGenerator.fromEquirectangular(hdrTexture);
+          scene.environment = envRT.texture;
+          hdrTexture.dispose();
+          hdriLoaded = true;
+        } catch (_err) {
+          hdriLoaded = false;
+        }
+      }
+
+      if (!hdriLoaded) {
+        const roomEnv = new RoomEnvironment();
+        const envRT = pmremGenerator.fromScene(roomEnv, 0.04);
+        scene.environment = envRT.texture;
+        roomEnv.dispose();
+      }
+
+      pmremGenerator.dispose();
+      return hdriLoaded;
+    }
+
+    async function init() {
+      const preset = BG_PRESETS[config.bg];
+      const isClay = config.look === 'clay';
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvasEl,
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+        powerPreference: 'high-performance'
+      });
+
+      renderer.setPixelRatio(1);
+      renderer.setSize(STAGE_WIDTH, STAGE_HEIGHT, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = isClay ? preset.exposureClay : preset.exposurePbr;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+      scene.environmentIntensity = isClay ? preset.envIntensityClay : preset.envIntensityPbr;
+
+      const camera = new THREE.PerspectiveCamera(36, ASPECT, 0.05, 100);
+
+      state.renderer = renderer;
+      state.scene = scene;
+      state.camera = camera;
+      state.meta.renderer = getRendererDescription(renderer);
+
+      // Infinite shadow-catching studio floor (only permitted geometric plane)
+      const floorGeo = new THREE.PlaneGeometry(40, 40);
+      const floorMat = new THREE.ShadowMaterial({
+        color: preset.shadowColor,
+        opacity: preset.shadowOpacity,
+        depthWrite: false
+      });
+      const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+      floorMesh.rotation.x = -Math.PI / 2;
+      floorMesh.position.y = 0;
+      floorMesh.receiveShadow = true;
+      floorMesh.name = 'studio_shadow_floor';
+      scene.add(floorMesh);
+
+      // Cinematographic 3-point studio lighting (Key + Fill + Rim + Kicker)
+      const keyLight = new THREE.DirectionalLight(
+        preset.keyColor,
+        preset.keyIntensity * (isClay ? preset.keyClayScale : 1.0)
+      );
+      keyLight.position.set(2.9, 4.8, 3.3);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.bias = -0.00035;
+      keyLight.shadow.normalBias = 0.02;
+      keyLight.shadow.radius = 2.5;
+      scene.add(keyLight);
+      scene.add(keyLight.target);
+
+      const hemiFill = new THREE.HemisphereLight(
+        preset.hemiSky,
+        preset.hemiGround,
+        preset.hemiIntensity * (isClay ? preset.hemiClayScale : 1.0)
+      );
+      hemiFill.position.set(0, 6, 0);
+      scene.add(hemiFill);
+
+      const fillLight = new THREE.DirectionalLight(
+        preset.fillColor,
+        preset.fillIntensity * (isClay ? preset.fillClayScale : 1.0)
+      );
+      fillLight.position.set(-3.4, 2.3, 2.5);
+      fillLight.castShadow = false;
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(
+        preset.rimColor,
+        preset.rimIntensity * (isClay ? preset.rimClayScale : 1.0)
+      );
+      rimLight.position.set(-2.2, 3.3, -3.7);
+      rimLight.castShadow = false;
+      scene.add(rimLight);
+
+      const rimKicker = new THREE.DirectionalLight(
+        preset.kickerColor,
+        preset.kickerIntensity * (isClay ? preset.kickerClayScale : 1.0)
+      );
+      rimKicker.position.set(2.5, 2.5, -3.2);
+      rimKicker.castShadow = false;
+      scene.add(rimKicker);
+
+      // Load HDRI reflections (or clean RoomEnvironment fallback)
+      state.meta.hdriLoaded = await setupEnvironment(renderer, scene, config.hdri);
+
+      const gltfLoader = new GLTFLoader();
+      const clayBumpTexture = isClay ? createDeterministicClayBumpTexture() : null;
+
+      // Load primary character model (.glb)
+      let mainGltf;
+      try {
+        mainGltf = await gltfLoader.loadAsync(config.model);
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        throw new Error('Failed to load model "' + config.model + '": ' + msg);
+      }
+
+      const characterModel = mainGltf.scene;
+      prepareModelMeshes(characterModel, config.look, clayBumpTexture, state.skinnedMeshes);
+
+      const animations = Array.isArray(mainGltf.animations) ? mainGltf.animations : [];
+      state.meta.animations = animations.map((clip, idx) => clip.name || ('clip_' + idx));
+
+      const selectedClip = selectAnimationClip(animations, config.animParam);
+      if (selectedClip) {
+        const mixer = new THREE.AnimationMixer(characterModel);
+        const action = mixer.clipAction(selectedClip);
+        action.loop = THREE.LoopRepeat;
+        action.clampWhenFinished = false;
+        action.play();
+        mixer.setTime(0);
+        state.characterMixer = mixer;
+        state.characterClipDuration = selectedClip.duration || 0;
+        state.meta.anim = selectedClip.name || state.meta.animations[0];
+      }
+
+      // Wrap character inside pivot so normalization cannot be overwritten by root animation tracks
+      const characterPivot = new THREE.Group();
+      characterPivot.name = 'character_pivot';
+      const characterTurn = new THREE.Group();
+      characterTurn.name = 'character_turn';
+      characterTurn.rotation.y = THREE.MathUtils.degToRad(config.rotY);
+      characterTurn.add(characterModel);
+      characterPivot.add(characterTurn);
+      scene.add(characterPivot);
+
+      // Measure initial posed bounds and normalize height to 1.85, centered on XZ, feet grounded at y = 0
+      const rawCharBox = computePreciseBounds(characterPivot);
+      if (!rawCharBox.isEmpty()) {
+        const rawSize = new THREE.Vector3();
+        const rawCenter = new THREE.Vector3();
+        rawCharBox.getSize(rawSize);
+        rawCharBox.getCenter(rawCenter);
+
+        const normScale = rawSize.y > 1e-4 ? TARGET_CHARACTER_HEIGHT / rawSize.y : 1.0;
+        characterPivot.scale.setScalar(normScale);
+        characterPivot.position.set(
+          -rawCenter.x * normScale,
+          -rawCharBox.min.y * normScale,
+          -rawCenter.z * normScale
+        );
+      }
+
+      const finalCharBox = computePreciseBounds(characterPivot);
+      const finalCharSize = new THREE.Vector3(0.9, TARGET_CHARACTER_HEIGHT, 0.7);
+      if (!finalCharBox.isEmpty()) {
+        finalCharBox.getSize(finalCharSize);
+      }
+
+      const maxHorizontal = Math.max(finalCharSize.x, finalCharSize.z);
+      const horizontalFit = maxHorizontal > 1.12 ? (maxHorizontal / 1.12) : 1.0;
+      state.characterBounds = {
+        width: finalCharSize.x,
+        height: finalCharSize.y > 1e-4 ? finalCharSize.y : TARGET_CHARACTER_HEIGHT,
+        depth: finalCharSize.z,
+        fitScale: clamp(horizontalFit, 1.0, 2.6)
+      };
+
+      const combinedShadowBounds = finalCharBox.clone();
+      const loadedRoots = [characterPivot];
+
+      // Optional secondary real .glb prop grounded at y = 0
+      if (config.prop) {
+        let propGltf;
+        try {
+          propGltf = await gltfLoader.loadAsync(config.prop);
+        } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
+          throw new Error('Failed to load prop "' + config.prop + '": ' + msg);
+        }
+
+        const propModel = propGltf.scene;
+        prepareModelMeshes(propModel, config.look, clayBumpTexture, state.skinnedMeshes);
+
+        if (Array.isArray(propGltf.animations) && propGltf.animations.length > 0) {
+          const propClip = propGltf.animations[0];
+          const propMixer = new THREE.AnimationMixer(propModel);
+          const propAction = propMixer.clipAction(propClip);
+          propAction.loop = THREE.LoopRepeat;
+          propAction.clampWhenFinished = false;
+          propAction.play();
+          propMixer.setTime(0);
+          state.propMixer = propMixer;
+          state.propClipDuration = propClip.duration || 0;
+        }
+
+        const propPivot = new THREE.Group();
+        propPivot.name = 'prop_pivot';
+        const propTurn = new THREE.Group();
+        propTurn.name = 'prop_turn';
+        propTurn.rotation.y = THREE.MathUtils.degToRad(config.propRotY);
+        propTurn.add(propModel);
+        propPivot.add(propTurn);
+        scene.add(propPivot);
+
+        const rawPropBox = computePreciseBounds(propPivot);
+        if (!rawPropBox.isEmpty()) {
+          const propSize = new THREE.Vector3();
+          const propCenter = new THREE.Vector3();
+          rawPropBox.getSize(propSize);
+          rawPropBox.getCenter(propCenter);
+
+          const refDim = Math.max(propSize.y, propSize.x * 0.5, propSize.z * 0.5);
+          const basePropScale = refDim > 1e-4 ? DEFAULT_PROP_TARGET_HEIGHT / refDim : 1.0;
+          const appliedScale = basePropScale * config.propScale;
+
+          propPivot.scale.setScalar(appliedScale);
+          propPivot.position.set(
+            config.propX - propCenter.x * appliedScale,
+            -rawPropBox.min.y * appliedScale,
+            config.propZ - propCenter.z * appliedScale
+          );
+        } else {
+          propPivot.position.set(config.propX, 0, config.propZ);
+          propPivot.scale.setScalar(config.propScale);
+        }
+
+        const finalPropBox = computePreciseBounds(propPivot);
+        if (!finalPropBox.isEmpty()) {
+          combinedShadowBounds.union(finalPropBox);
+        }
+        loadedRoots.push(propPivot);
+      }
+
+      fitShadowFrustum(keyLight, combinedShadowBounds);
+
+      const stats = collectSceneStats(loadedRoots);
+      state.meta.meshes = stats.meshes;
+      state.meta.triangles = stats.triangles;
+      state.meta.bones = stats.bones;
+
+      // Render initial deterministic frame at t = initialTime (default 0)
+      setTime(config.initialTime);
+
+      window.__ready = true;
+      resolveReady(getMeta());
+    }
+
+    init().catch((err) => {
+      const message = err && err.message ? err.message : String(err);
+      window.__error = message;
+      window.__ready = false;
+      rejectReady(err instanceof Error ? err : new Error(message));
+    });
+  </script>
+</body>
+</html>
