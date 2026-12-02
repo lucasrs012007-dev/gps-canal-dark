@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Fabrica 3D Proto: Zeca 3D Modular</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0a101b;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0a101b;
+    }
+    #stage canvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage" data-bg="dark"></div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from './vendor/GLTFLoader.js';
+    import { RGBELoader } from './vendor/RGBELoader.js';
+    import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+    const WIDTH = 1080;
+    const HEIGHT = 1920;
+    const TARGET_CHAR_HEIGHT = 1.85;
+
+    const VALID_EXPRS = new Set(['neutral', 'shock', 'angry', 'happy']);
+    const VALID_PROPS = new Set(['none', 'helmet', 'crossbow', 'dagger']);
+    const VALID_CAMS = new Set(['hero', 'closeup', 'orbit', 'lowangle']);
+    const VALID_BGS = new Set(['dark', 'studio', 'warm', 'teal']);
+    const VALID_LOOKS = new Set(['pbr', 'clay']);
+    const VALID_OUTFITS = new Set(['zeca', 'original']);
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function smoothstep(x) { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); }
+    function hash(n) {
+      const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    function parseNum(raw, fallback) {
+      if (raw === null || raw === '') return fallback;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function parseParams() {
+      const q = new URLSearchParams(window.location.search);
+      const exprRaw = (q.get('expr') || 'neutral').toLowerCase();
+      const propRaw = (q.get('prop') || 'none').toLowerCase();
+      const camRaw = (q.get('cam') || 'hero').toLowerCase();
+      const bgRaw = (q.get('bg') || 'dark').toLowerCase();
+      const lookRaw = (q.get('look') || 'pbr').toLowerCase();
+      const outfitRaw = (q.get('outfit') || 'zeca').toLowerCase();
+      return {
+        model: q.get('model') || 'assets/KayKit_Rogue_Hooded.glb',
+        helmetModel: q.get('helmetModel') || 'assets/DamagedHelmet.glb',
+        hdri: q.get('hdri') || 'assets/studio.hdr',
+        anim: q.get('anim') || 'Idle',
+        expr: VALID_EXPRS.has(exprRaw) ? exprRaw : 'neutral',
+        prop: VALID_PROPS.has(propRaw) ? propRaw : 'none',
+        cam: VALID_CAMS.has(camRaw) ? camRaw : 'hero',
+        bg: VALID_BGS.has(bgRaw) ? bgRaw : 'dark',
+        look: VALID_LOOKS.has(lookRaw) ? lookRaw : 'pbr',
+        outfit: VALID_OUTFITS.has(outfitRaw) ? outfitRaw : 'zeca',
+        cape: q.get('cape') === '1',
+        rotY: parseNum(q.get('rotY'), 0),
+        shake: clamp(parseNum(q.get('shake'), 0), 0, 1),
+        t: parseNum(q.get('t'), 0)
+      };
+    }
+
+    /** Deterministic periodic blink in [0, 1] with zero randomness. */
+    function blinkAmount(t) {
+      const cycle = 2.9;
+      const idx = Math.floor((t + 1.15) / cycle);
+      const local = ((t + 1.15) % cycle + cycle) % cycle;
+      const center = 1.65 + hash(idx * 7.3 + 11) * 0.45;
+      const dist = Math.abs(local - center);
+      return dist < 0.085 ? 1.0 - dist / 0.085 : 0.0;
+    }
+
+    /**
+     * Remaps green tunic/hood pixels in KayKit's palette texture to Zeca's signature red hoodie
+     * deterministically on an offscreen canvas. When eraseOriginalEyes is true (applied only to
+     * Rogue_Head_Hooded), paints over the tiny dark eye UV swatch (u=256..384, v=0..128) with the
+     * exact face skin tone so deterministic expressions render with zero double-eye artifacts.
+     */
+    function buildZecaRedTexture(origTexture, eraseOriginalEyes) {
+      if (!origTexture || !origTexture.image) return origTexture;
+      const img = origTexture.image;
+      const w = img.width || 1024;
+      const h = img.height || 1024;
+      const cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      const c = cv.getContext('2d');
+      c.drawImage(img, 0, 0, w, h);
+      const dataObj = c.getImageData(0, 0, w, h);
+      const d = dataObj.data;
+      const eyeU0 = Math.floor(w * 0.25);
+      const eyeU1 = Math.floor(w * 0.38);
+      const eyeV0 = 0;
+      const eyeV1 = Math.floor(h * 0.14);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          if (eraseOriginalEyes && x >= eyeU0 && x <= eyeU1 && y >= eyeV0 && y <= eyeV1 && r < 95 && g < 95 && b < 95) {
+            d[i] = 244;
+            d[i + 1] = 178;
+            d[i + 2] = 138;
+            continue;
+          }
+          // Detect KayKit emerald/forest green clothing swatches without touching warm skin or brown leather
+          if (g > r * 1.18 && g > b * 1.02 && g > 40) {
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const nr = clamp(Math.round(138 + lum * 135), 95, 242);
+            const ng = clamp(Math.round(18 + lum * 42), 14, 68);
+            const nb = clamp(Math.round(20 + lum * 36), 16, 62);
+            d[i] = nr;
+            d[i + 1] = ng;
+            d[i + 2] = nb;
+          }
+        }
+      }
+      c.putImageData(dataObj, 0, 0);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.flipY = origTexture.flipY;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = origTexture.wrapS;
+      tex.wrapT = origTexture.wrapT;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    /**
+     * Creates a gently curved decal surface (no primitive body parts) that wraps cleanly
+     * around the front of the head bone for razor-sharp deterministic facial expressions.
+     */
+    function createCurvedFacePlane(width, height, bendRadius) {
+      const geo = new THREE.PlaneGeometry(width, height, 16, 8);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const angle = x / bendRadius;
+        const nx = Math.sin(angle) * bendRadius;
+        const nz = (Math.cos(angle) - 1.0) * bendRadius - (y * y) * 0.22;
+        pos.setXYZ(i, nx, y, nz);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /** Deterministic 512x384 CanvasTexture painter for Zeca 3D facial expressions. */
+    function createFaceExpressionRig() {
+      const cv = document.createElement('canvas');
+      cv.width = 512;
+      cv.height = 384;
+      const ctx = cv.getContext('2d');
+      const texture = new THREE.CanvasTexture(cv);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = 4;
+
+      const mat = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4
+      });
+      const mesh = new THREE.Mesh(createCurvedFacePlane(0.66, 0.46, 0.50), mat);
+      mesh.name = 'Zeca_Face_Expression_Decal';
+      mesh.renderOrder = 5;
+
+      function paint(expr, t) {
+        ctx.clearRect(0, 0, 512, 384);
+        const ink = '#0B0F19';
+        const blink = expr === 'shock' ? 0.0 : blinkAmount(t);
+        const breath = Math.sin(t * 4.4);
+        const jitter = expr === 'shock' ? Math.sin(t * 58) * 3.0 : (expr === 'angry' ? Math.sin(t * 40) * 1.4 : 0);
+
+        // Aligned to exact head-bone vertex coords: eyes at y~0.355, nose clear at y~0.255, mouth at y~0.145
+        const eyeLX = 132 + jitter;
+        const eyeRX = 380 + jitter;
+        const eyeY = 148;
+
+        // Warm rosy cheeks for happy expression
+        if (expr === 'happy') {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 96, 118, 0.52)';
+          ctx.beginPath(); ctx.ellipse(86, 214, 34, 20, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(426, 214, 34, 20, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // Expressive cartoon eyes
+        function drawEye(cx, cy, side) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          if (expr === 'happy') {
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(0, 14, 34, Math.PI * 1.12, Math.PI * 1.88);
+            ctx.stroke();
+            ctx.fillStyle = '#FFD400';
+            ctx.beginPath(); ctx.arc(side * 24, -22, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            return;
+          }
+
+          const rx = expr === 'shock' ? 46 : 36;
+          const ry = (expr === 'shock' ? 52 : 40) * clamp(1.0 - blink * 0.92, 0.08, 1.0);
+
+          // White sclera + bold ink outline
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          if (ry > 10) {
+            const pupilR = expr === 'shock' ? 11 : (expr === 'angry' ? 16 : 18);
+            const px = expr === 'angry' ? -side * 5 : Math.sin(t * 2.1) * 3;
+            const py = expr === 'shock' ? Math.cos(t * 34) * 2.5 : 2;
+            ctx.fillStyle = ink;
+            ctx.beginPath(); ctx.arc(px, py, pupilR, 0, Math.PI * 2); ctx.fill();
+
+            // Studio specular catchlight inside pupil
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(px - pupilR * 0.36, py - pupilR * 0.36, Math.max(4, pupilR * 0.34), 0, Math.PI * 2); ctx.fill();
+            if (expr === 'shock') {
+              ctx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+              ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.ellipse(0, 0, rx - 8, ry - 8, 0, 0, Math.PI * 2); ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        drawEye(eyeLX, eyeY, -1);
+        drawEye(eyeRX, eyeY, 1);
+
+        // Eyebrows placed cleanly between eyes and hood brim
+        ctx.save();
+        ctx.strokeStyle = '#3B1E12';
+        ctx.lineWidth = expr === 'angry' ? 22 : 17;
+        ctx.lineCap = 'round';
+        if (expr === 'neutral') {
+          ctx.beginPath(); ctx.moveTo(92, 92 + breath * 2); ctx.quadraticCurveTo(132, 78 + breath * 2, 174, 90); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(338, 90); ctx.quadraticCurveTo(380, 78 + breath * 2, 420, 92 + breath * 2); ctx.stroke();
+        } else if (expr === 'shock') {
+          ctx.beginPath(); ctx.moveTo(86, 82); ctx.quadraticCurveTo(132, 54, 178, 78); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(334, 78); ctx.quadraticCurveTo(380, 54, 426, 82); ctx.stroke();
+          // Animated blue panic sweat drop on right cheek/temple
+          const dropY = 144 + ((t * 52) % 24);
+          ctx.fillStyle = '#38BDF8';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(454, dropY - 22);
+          ctx.bezierCurveTo(472, dropY + 2, 472, dropY + 22, 454, dropY + 22);
+          ctx.bezierCurveTo(436, dropY + 22, 436, dropY + 2, 454, dropY - 22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (expr === 'angry') {
+          ctx.strokeStyle = '#2B110B';
+          ctx.beginPath(); ctx.moveTo(88, 86); ctx.lineTo(182, 122); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(424, 86); ctx.lineTo(330, 122); ctx.stroke();
+        } else if (expr === 'happy') {
+          ctx.beginPath(); ctx.moveTo(92, 86 + breath * 2); ctx.quadraticCurveTo(132, 68, 174, 88); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(338, 88); ctx.quadraticCurveTo(380, 68, 420, 86 + breath * 2); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Mouth positioned cleanly BELOW the sculpted 3D nose (canvas y=310 -> local y~0.145)
+        const mouthY = 310;
+        ctx.save();
+        ctx.translate(256 + jitter * 0.5, mouthY);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (expr === 'neutral') {
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 13;
+          ctx.beginPath();
+          ctx.moveTo(-46, -4);
+          ctx.quadraticCurveTo(0, 20 + breath * 3, 50, -8);
+          ctx.stroke();
+        } else if (expr === 'happy') {
+          const openH = 36 + Math.abs(Math.sin(t * 7)) * 8;
+          ctx.fillStyle = '#5B1018';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(-60, -14);
+          ctx.quadraticCurveTo(0, -6, 60, -14);
+          ctx.quadraticCurveTo(52, openH, 0, openH + 6);
+          ctx.quadraticCurveTo(-52, openH, -60, -14);
+          ctx.closePath();
+          ctx.fill();
+          // White upper teeth strip
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.rect(-48, -11, 96, 15);
+          ctx.fill();
+          // Pink tongue
+          ctx.fillStyle = '#F472B6';
+          ctx.beginPath();
+          ctx.ellipse(0, openH - 6, 28, 13, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (expr === 'shock') {
+          const wob = 1.0 + Math.sin(t * 24) * 0.08;
+          ctx.fillStyle = '#4A0F12';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 11;
+          ctx.beginPath();
+          ctx.ellipse(0, 4, 34 * wob, 40 * wob, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#E5646A';
+          ctx.beginPath();
+          ctx.ellipse(0, 24, 20, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (expr === 'angry') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(-58, 12);
+          ctx.quadraticCurveTo(0, -12, 58, 12);
+          ctx.lineTo(50, 32);
+          ctx.quadraticCurveTo(0, 14, -50, 32);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Gritted teeth vertical bars
+          ctx.lineWidth = 5;
+          for (const tx of [-26, 0, 26]) {
+            ctx.beginPath(); ctx.moveTo(tx, -2); ctx.lineTo(tx, 24); ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        texture.needsUpdate = true;
+      }
+
+      paint('neutral', 0);
+      return { mesh, paint };
+    }
+
+    function applyStudioMaterials(root, outfit, look, eraseHeadEyes) {
+      const textureCache = new Map();
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        obj.frustumCulled = false;
+
+        const orig = obj.material;
+        const isHead = obj.name.includes('Head');
+        const eraseEyesHere = Boolean(eraseHeadEyes && isHead);
+        let map = orig.map || null;
+        if (map && (outfit === 'zeca' || eraseEyesHere)) {
+          const cacheKey = map.uuid + '|' + outfit + '|' + (eraseEyesHere ? 'noeye' : 'orig');
+          if (!textureCache.has(cacheKey)) {
+            if (outfit === 'zeca') {
+              textureCache.set(cacheKey, buildZecaRedTexture(map, eraseEyesHere));
+            } else {
+              // Keep original green outfit but still erase eye dots if face rig active
+              const img = map.image;
+              const w = img.width || 1024;
+              const h = img.height || 1024;
+              const cv = document.createElement('canvas');
+              cv.width = w; cv.height = h;
+              const c = cv.getContext('2d');
+              c.drawImage(img, 0, 0, w, h);
+              const dataObj = c.getImageData(0, 0, w, h);
+              const d = dataObj.data;
+              for (let y = 0; y < Math.floor(h * 0.14); y++) {
+                for (let x = Math.floor(w * 0.25); x <= Math.floor(w * 0.38); x++) {
+                  const i = (y * w + x) * 4;
+                  if (d[i] < 95 && d[i + 1] < 95 && d[i + 2] < 95) {
+                    d[i] = 244; d[i + 1] = 178; d[i + 2] = 138;
+                  }
+                }
+              }
+              c.putImageData(dataObj, 0, 0);
+              const tex = new THREE.CanvasTexture(cv);
+              tex.flipY = map.flipY;
+              tex.colorSpace = THREE.SRGBColorSpace;
+              tex.anisotropy = 4;
+              tex.needsUpdate = true;
+              textureCache.set(cacheKey, tex);
+            }
+          }
+          map = textureCache.get(cacheKey);
+        }
+
+        if (look === 'clay') {
+          obj.material = new THREE.MeshStandardMaterial({
+            name: (orig.name || 'zeca') + '_clay',
+            color: new THREE.Color(0xf6efe6),
+            map,
+            roughness: 0.78,
+            metalness: 0.02,
+            envMapIntensity: 0.62
+          });
+        } else {
+          // Satin studio PBR finish matching DamagedHelmet reflection quality without clearcoat overhead
+          obj.material = new THREE.MeshStandardMaterial({
+            name: (orig.name || 'zeca') + '_studio_pbr',
+            color: new THREE.Color(0xffffff),
+            map,
+            roughness: 0.44,
+            metalness: 0.06,
+            envMapIntensity: 0.95
+          });
+        }
+      });
+    }
+
+    /** Builds the studio radial-gradient + vignette backdrop once inside WebGL (alpha: false). */
+    function createStudioBackdropTexture(bgName) {
+      const cw = 540;
+      const ch = 960;
+      const cv = document.createElement('canvas');
+      cv.width = cw;
+      cv.height = ch;
+      const c = cv.getContext('2d');
+
+      const palettes = {
+        dark: ['#20304b', '#101829', '#060a12'],
+        studio: ['#eef4fc', '#d2dfef', '#9bb0ca'],
+        warm: ['#faf0e2', '#e4d1b8', '#b89d7d'],
+        teal: ['#194652', '#0e2b36', '#06151d']
+      };
+      const pal = palettes[bgName] || palettes.dark;
+
+      const gBase = c.createRadialGradient(cw * 0.5, ch * 0.42, cw * 0.05, cw * 0.5, ch * 0.42, ch * 0.68);
+      gBase.addColorStop(0.0, pal[0]);
+      gBase.addColorStop(0.54, pal[1]);
+      gBase.addColorStop(1.0, pal[2]);
+      c.fillStyle = gBase;
+      c.fillRect(0, 0, cw, ch);
+
+      // Subtle central studio key-light halo behind character
+      const gHalo = c.createRadialGradient(cw * 0.5, ch * 0.46, 0, cw * 0.5, ch * 0.46, cw * 0.62);
+      gHalo.addColorStop(0.0, 'rgba(255, 255, 255, 0.14)');
+      gHalo.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+      c.fillStyle = gHalo;
+      c.fillRect(0, 0, cw, ch);
+
+      // Subtle cinematic edge vignette
+      const gVig = c.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.36, cw * 0.5, ch * 0.5, ch * 0.66);
+      gVig.addColorStop(0.0, 'rgba(0, 0, 0, 0.0)');
+      gVig.addColorStop(1.0, 'rgba(0, 0, 0, 0.34)');
+      c.fillStyle = gVig;
+      c.fillRect(0, 0, cw, ch);
+
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function computeCameraPose(camMode, t, charHeight, shakeAmt, trackX) {
+      const cx = Number.isFinite(trackX) ? trackX : 0;
+      const centerY = charHeight * 0.50;
+      const headY = charHeight * 0.72;
+      const pos = new THREE.Vector3();
+      const target = new THREE.Vector3(cx, centerY, 0);
+
+      if (camMode === 'closeup') {
+        const k = smoothstep(t / 1.4);
+        pos.set(cx + Math.sin(t * 0.55) * 0.10, headY + 0.03, 2.78 - k * 0.16);
+        target.set(cx, headY - 0.03, 0);
+      } else if (camMode === 'orbit') {
+        const ang = 0.25 + t * 0.72;
+        const rad = 3.95;
+        pos.set(cx + Math.sin(ang) * rad, charHeight * 0.58 + Math.sin(t * 1.1) * 0.08, Math.cos(ang) * rad);
+        target.set(cx, centerY + 0.04, 0);
+      } else if (camMode === 'lowangle') {
+        const k = smoothstep(t / 1.6);
+        pos.set(cx - 0.16 + k * 0.08, charHeight * 0.34, 4.35 - k * 0.18);
+        target.set(cx, charHeight * 0.56, 0);
+      } else {
+        // hero portrait 9:16
+        const k = smoothstep(t / 1.8);
+        pos.set(cx + Math.sin(t * 0.5) * 0.10, charHeight * 0.56, 4.25 - k * 0.18);
+        target.set(cx, centerY + 0.04, 0);
+      }
+
+      if (shakeAmt > 0.001) {
+        const decay = Math.exp(-t * 1.8);
+        const amp = shakeAmt * 0.075 * decay;
+        pos.x += Math.sin(t * 53.0) * amp;
+        pos.y += Math.cos(t * 47.0) * amp * 0.7;
+      }
+      return { pos, target };
+    }
+
+    window.__ready = false;
+    window.__error = null;
+
+    const params = parseParams();
+    const stage = document.getElementById('stage');
+    stage.setAttribute('data-bg', params.bg);
+
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let mixer = null;
+    let rootPivot = null;
+    let trackBone = null;
+    let skinnedMeshes = [];
+    let faceRig = null;
+    let meta = null;
+
+    function loadGLTF(loader, url) {
+      return new Promise((resolve, reject) => {
+        loader.load(url, resolve, undefined, (err) => reject(err || new Error('Failed to load ' + url)));
+      });
+    }
+
+    function loadHDRI(pmrem, url) {
+      return new Promise((resolve) => {
+        if (!url || url === 'none') { resolve(null); return; }
+        const rgbe = new RGBELoader();
+        rgbe.load(url, (tex) => {
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          const envRT = pmrem.fromEquirectangular(tex);
+          tex.dispose();
+          resolve(envRT.texture);
+        }, undefined, () => resolve(null));
+      });
+    }
+
+    function collectStats(obj) {
+      let meshes = 0, triangles = 0;
+      const bones = new Set();
+      obj.traverse((n) => {
+        if (n.isMesh && n.visible && n.geometry) {
+          meshes += 1;
+          const idx = n.geometry.index;
+          const pos = n.geometry.attributes.position;
+          if (idx) triangles += Math.floor(idx.count / 3);
+          else if (pos) triangles += Math.floor(pos.count / 3);
+        }
+        if (n.isBone) bones.add(n.uuid);
+      });
+      return { meshes, triangles, bones: bones.size };
+    }
+
+    async function init() {
+      renderer = new THREE.WebGLRenderer({ alpha: false, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(WIDTH, HEIGHT, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = params.bg === 'dark' ? 1.16 : 1.06;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      stage.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+      scene.background = createStudioBackdropTexture(params.bg);
+      camera = new THREE.PerspectiveCamera(34, WIDTH / HEIGHT, 0.08, 100);
+
+      // Environment reflections: studio.hdr with automatic RoomEnvironment fallback
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      let envTex = await loadHDRI(pmrem, params.hdri);
+      const hdriLoaded = Boolean(envTex);
+      if (!envTex) {
+        envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      }
+      scene.environment = envTex;
+      scene.environmentIntensity = params.look === 'clay' ? 0.65 : 1.15;
+      pmrem.dispose();
+
+      // 3-Point Studio Lighting + Strong Rim Light (same cinematic standard as DamagedHelmet)
+      const isDark = params.bg === 'dark' || params.bg === 'teal';
+      const hemi = new THREE.HemisphereLight(isDark ? 0xcce0ff : 0xffffff, isDark ? 0x202636 : 0x5c4f43, isDark ? 0.52 : 0.72);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xfff4e4, isDark ? 2.35 : 2.15);
+      keyLight.position.set(2.8, 4.8, 3.6);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 0.5;
+      keyLight.shadow.camera.far = 16;
+      keyLight.shadow.camera.left = -2.4;
+      keyLight.shadow.camera.right = 2.4;
+      keyLight.shadow.camera.top = 3.2;
+      keyLight.shadow.camera.bottom = -1.2;
+      keyLight.shadow.bias = -0.00035;
+      keyLight.shadow.normalBias = 0.02;
+      keyLight.shadow.radius = 2.5;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xa8d4ff, isDark ? 0.95 : 0.78);
+      fillLight.position.set(-3.4, 2.2, 2.2);
+      scene.add(fillLight);
+
+      // Strong cinematic rim light carving Zeca's silhouette + helmet edges
+      const rimLight = new THREE.DirectionalLight(params.bg === 'teal' ? 0x67e8f9 : 0xffe4b8, isDark ? 3.1 : 2.35);
+      rimLight.position.set(-2.2, 3.4, -3.5);
+      scene.add(rimLight);
+
+      const kickerLight = new THREE.DirectionalLight(0x38bdf8, isDark ? 1.55 : 0.75);
+      kickerLight.position.set(2.8, 2.6, -2.8);
+      scene.add(kickerLight);
+
+      // Compact studio shadow-catcher right beneath Zeca (avoids shading empty 40x40 floor pixels)
+      const shadowPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.8, 4.8),
+        new THREE.ShadowMaterial({ opacity: isDark ? 0.48 : 0.30 })
+      );
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = 0;
+      shadowPlane.receiveShadow = true;
+      scene.add(shadowPlane);
+
+      // Load KayKit stylized rigged base character
+      const loader = new GLTFLoader();
+      const gltf = await loadGLTF(loader, params.model);
+      const modelScene = gltf.scene;
+
+      // Clean modular visibility: hide stacked default RPG weapons & cape unless requested
+      const hiddenByDefault = new Set(['Knife', 'Knife_Offhand', '1H_Crossbow', '2H_Crossbow', 'Throwable']);
+      let headBone = null;
+      let hipsBone = null;
+      let headMesh = null;
+
+      modelScene.traverse((obj) => {
+        if (obj.isBone) {
+          if (obj.name === 'head') headBone = obj;
+          if (obj.name === 'hips') hipsBone = obj;
+        }
+        if (obj.isMesh) {
+          if (obj.name.includes('Head')) headMesh = obj;
+          if (hiddenByDefault.has(obj.name)) obj.visible = false;
+          if (obj.name === 'Rogue_Cape') obj.visible = params.cape;
+          if (obj.isSkinnedMesh) skinnedMeshes.push(obj);
+        }
+      });
+      trackBone = params.cam === 'closeup' ? (headBone || hipsBone) : (hipsBone || headBone);
+
+      // Enable native CC0 hand props if requested via ?prop=crossbow or ?prop=dagger
+      let attachedBoneName = null;
+      if (params.prop === 'crossbow') {
+        const cb = modelScene.getObjectByName('1H_Crossbow');
+        if (cb) { cb.visible = true; attachedBoneName = 'handslot.r'; }
+      } else if (params.prop === 'dagger') {
+        const kn = modelScene.getObjectByName('Knife');
+        if (kn) { kn.visible = true; attachedBoneName = 'handslot.r'; }
+      }
+
+      applyStudioMaterials(modelScene, params.outfit, params.look, true);
+
+      // Attach deterministic facial expression rig directly to the head bone!
+      faceRig = createFaceExpressionRig();
+      if (headBone) {
+        faceRig.mesh.position.set(0, 0.295, 0.494);
+        faceRig.mesh.visible = params.prop !== 'helmet';
+        headBone.add(faceRig.mesh);
+      }
+
+      // Bone attachment: mount DamagedHelmet.glb directly onto the head bone when ?prop=helmet!
+      if (params.prop === 'helmet' && headBone) {
+        const helmetGltf = await loadGLTF(loader, params.helmetModel);
+        const helmetRoot = helmetGltf.scene;
+        helmetRoot.traverse((o) => {
+          if (!o.isMesh) return;
+          o.castShadow = true;
+          o.receiveShadow = true;
+          o.frustumCulled = false;
+          if (o.material && o.material.isMeshStandardMaterial) {
+            o.material.envMapIntensity = 1.48;
+          }
+        });
+        const hb = new THREE.Box3().setFromObject(helmetRoot);
+        const hSize = new THREE.Vector3();
+        const hCenter = new THREE.Vector3();
+        hb.getSize(hSize);
+        hb.getCenter(hCenter);
+        const maxDim = Math.max(hSize.x, hSize.y, hSize.z) || 1;
+        const targetHelmetDiam = 1.08;
+        const hScale = targetHelmetDiam / maxDim;
+
+        const helmetPivot = new THREE.Group();
+        helmetPivot.name = 'Helmet_Bone_Attachment';
+        helmetRoot.scale.setScalar(hScale);
+        helmetRoot.position.set(-hCenter.x * hScale, -hCenter.y * hScale, -hCenter.z * hScale);
+        helmetPivot.add(helmetRoot);
+        // Sit snugly on the head bone right above Zeca's red hoodie collar!
+        helmetPivot.position.set(0, 0.44, 0.04);
+        headBone.add(helmetPivot);
+        attachedBoneName = headBone.name;
+
+        // Hide original hooded head mesh inside the sci-fi helmet so zero cloth clips through visor
+        if (headMesh) headMesh.visible = false;
+      }
+
+      // Wrap in normalized ground pivot
+      rootPivot = new THREE.Group();
+      rootPivot.name = 'Zeca_3D_Pivot';
+      const turnGroup = new THREE.Group();
+      turnGroup.rotation.y = THREE.MathUtils.degToRad(params.rotY);
+      turnGroup.add(modelScene);
+      rootPivot.add(turnGroup);
+      scene.add(rootPivot);
+
+      // Select animation clip deterministically
+      const clips = gltf.animations || [];
+      let activeClip = null;
+      if (clips.length > 0) {
+        const req = params.anim.toLowerCase();
+        activeClip = clips.find((c) => c.name.toLowerCase() === req)
+          || clips.find((c) => c.name.toLowerCase().includes(req))
+          || clips.find((c) => c.name.toLowerCase() === 'idle')
+          || clips[0];
+      }
+      if (activeClip) {
+        mixer = new THREE.AnimationMixer(modelScene);
+        const action = mixer.clipAction(activeClip);
+        action.play();
+        mixer.setTime(0);
+      }
+
+      // Ground and normalize scale at t = 0
+      rootPivot.updateMatrixWorld(true);
+      for (const sm of skinnedMeshes) {
+        if (sm.skeleton) sm.skeleton.update();
+      }
+      const box = new THREE.Box3().setFromObject(modelScene);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const normScale = TARGET_CHAR_HEIGHT / Math.max(0.01, size.y);
+      modelScene.scale.setScalar(normScale);
+      modelScene.position.set(
+        -center.x * normScale,
+        -box.min.y * normScale,
+        -center.z * normScale
+      );
+      rootPivot.updateMatrixWorld(true);
+
+      const gl = renderer.getContext();
+      let glRenderer = 'WebGL';
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        glRenderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || glRenderer);
+      }
+      const stats = collectStats(rootPivot);
+      meta = {
+        model: params.model,
+        outfit: params.outfit,
+        look: params.look,
+        prop: params.prop,
+        propAttachedBone: attachedBoneName,
+        expr: params.expr,
+        cam: params.cam,
+        bg: params.bg,
+        anim: activeClip ? activeClip.name : null,
+        animationCount: clips.length,
+        meshes: stats.meshes,
+        triangles: stats.triangles,
+        bones: stats.bones,
+        hdriLoaded,
+        renderer: 'Three.js r' + THREE.REVISION + ' | ' + glRenderer
+      };
+
+      const tmpTrackPos = new THREE.Vector3();
+      window.setTime = function setTime(t) {
+        const timeSec = Number.isFinite(Number(t)) ? Math.max(0, Number(t)) : 0;
+        if (mixer) {
+          mixer.setTime(timeSec);
+        }
+        if (faceRig && faceRig.mesh.visible) {
+          faceRig.paint(params.expr, timeSec);
+        }
+        rootPivot.updateMatrixWorld(true);
+        for (const sm of skinnedMeshes) {
+          if (sm.skeleton) sm.skeleton.update();
+        }
+        let trackX = 0;
+        if (trackBone) {
+          trackBone.getWorldPosition(tmpTrackPos);
+          trackX = clamp(tmpTrackPos.x, -0.55, 0.55);
+        }
+        const pose = computeCameraPose(params.cam, timeSec, TARGET_CHAR_HEIGHT, params.shake, trackX);
+        camera.position.copy(pose.pos);
+        camera.lookAt(pose.target);
+        camera.updateMatrixWorld(true);
+        renderer.render(scene, camera);
+        return timeSec;
+      };
+
+      window.getMeta = function getMeta() { return meta; };
+      window.renderJpeg = function renderJpeg(t, quality) {
+        window.setTime(t);
+        return renderer.domElement.toDataURL('image/jpeg', typeof quality === 'number' ? quality : 0.92);
+      };
+      window.__dispose = function dispose() {
+        if (renderer) {
+          try { renderer.dispose(); renderer.forceContextLoss(); } catch (_) {}
+        }
+      };
+
+      window.setTime(params.t);
+      window.__ready = true;
+      return meta;
+    }
+
+    window.READY = init().catch((err) => {
+      window.__error = err && err.message ? err.message : String(err);
+      throw err;
+    });
+  </script>
+</body>
+</html>

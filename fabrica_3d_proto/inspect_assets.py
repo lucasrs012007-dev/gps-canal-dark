@@ -78,6 +78,14 @@ ASSET_CATALOG: dict[str, dict[str, str]] = {
         "license": "CC-BY-4.0",
         "notes": "Low-poly stylized animated fox character with skeleton and Survey/Walk/Run clips.",
     },
+    "KayKit_Rogue_Hooded.glb": {
+        "role": "character",
+        "source": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0 Characters/gltf/Rogue_Hooded.glb",
+        "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+        "author": "Kay Lousberg (KayKit)",
+        "license": "CC0 1.0",
+        "notes": "Stylized hooded CC0 character with 41-bone skeleton (head, handslot.r, handslot.l) and 76 embedded animations, used as Zeca 3D modular base rig.",
+    },
     "CesiumMilkTruck.glb": {
         "role": "prop",
         "source": "KhronosGroup/glTF-Sample-Assets Models/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb",

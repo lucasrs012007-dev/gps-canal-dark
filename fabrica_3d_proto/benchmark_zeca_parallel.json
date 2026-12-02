@@ -1,0 +1,310 @@
+{
+  "host": {
+    "cpu_count": 2,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+    "python": "3.12.16"
+  },
+  "baseline_single_worker_robot_png_60f_s": 81.5589,
+  "single_1w_zeca_helmet_png_20f": {
+    "format": "png",
+    "workers": 1,
+    "frames": 20,
+    "unique_frame_hashes": 20,
+    "wall_total_including_launch_s": 45.66,
+    "max_worker_load_s": 5.952,
+    "max_worker_capture_s": 38.925,
+    "wall_capture_span_s": 38.925,
+    "effective_ms_per_frame": 1946.24,
+    "effective_fps": 0.514,
+    "avg_frame_size_kb": 992.7,
+    "projected_35s_1050_frames_capture_s": 2043.55,
+    "projected_35s_1050_frames_capture_min": 34.06,
+    "projected_35s_1050_frames_total_min": 34.16,
+    "meta": {
+      "model": "assets/KayKit_Rogue_Hooded.glb",
+      "outfit": "zeca",
+      "look": "pbr",
+      "prop": "helmet",
+      "propAttachedBone": "head",
+      "expr": "happy",
+      "cam": "orbit",
+      "bg": "dark",
+      "anim": "Cheer",
+      "animationCount": 76,
+      "meshes": 6,
+      "triangles": 18600,
+      "bones": 41,
+      "hdriLoaded": true,
+      "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "workers_detail": [
+      {
+        "worker_id": 0,
+        "frames": 20,
+        "load_s": 5.952,
+        "capture_s": 38.925,
+        "total_worker_s": 45.629,
+        "avg_frame_ms": 1944.14,
+        "avg_size_kb": 992.7
+      }
+    ]
+  },
+  "single_1w_zeca_helmet_png_60f_equiv_s": 116.775,
+  "parallel_4w_png": {
+    "format": "png",
+    "workers": 4,
+    "frames": 60,
+    "unique_frame_hashes": 60,
+    "wall_total_including_launch_s": 128.948,
+    "max_worker_load_s": 23.965,
+    "max_worker_capture_s": 105.117,
+    "wall_capture_span_s": 106.682,
+    "effective_ms_per_frame": 1778.03,
+    "effective_fps": 0.562,
+    "avg_frame_size_kb": 999.2,
+    "projected_35s_1050_frames_capture_s": 1866.93,
+    "projected_35s_1050_frames_capture_min": 31.12,
+    "projected_35s_1050_frames_total_min": 31.51,
+    "meta": {
+      "model": "assets/KayKit_Rogue_Hooded.glb",
+      "outfit": "zeca",
+      "look": "pbr",
+      "prop": "helmet",
+      "propAttachedBone": "head",
+      "expr": "happy",
+      "cam": "orbit",
+      "bg": "dark",
+      "anim": "Cheer",
+      "animationCount": 76,
+      "meshes": 6,
+      "triangles": 18600,
+      "bones": 41,
+      "hdriLoaded": true,
+      "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "workers_detail": [
+      {
+        "worker_id": 0,
+        "frames": 15,
+        "load_s": 23.965,
+        "capture_s": 100.806,
+        "total_worker_s": 125.787,
+        "avg_frame_ms": 6716.33,
+        "avg_size_kb": 995.3
+      },
+      {
+        "worker_id": 1,
+        "frames": 15,
+        "load_s": 23.202,
+        "capture_s": 101.851,
+        "total_worker_s": 126.947,
+        "avg_frame_ms": 6786.94,
+        "avg_size_kb": 992.9
+      },
+      {
+        "worker_id": 2,
+        "frames": 15,
+        "load_s": 19.874,
+        "capture_s": 105.117,
+        "total_worker_s": 126.549,
+        "avg_frame_ms": 7004.35,
+        "avg_size_kb": 995.4
+      },
+      {
+        "worker_id": 3,
+        "frames": 15,
+        "load_s": 21.742,
+        "capture_s": 103.896,
+        "total_worker_s": 127.564,
+        "avg_frame_ms": 6921.4,
+        "avg_size_kb": 1013.1
+      }
+    ]
+  },
+  "parallel_4w_canvas_jpeg92": {
+    "format": "canvas_jpeg",
+    "workers": 4,
+    "frames": 60,
+    "unique_frame_hashes": 60,
+    "wall_total_including_launch_s": 107.429,
+    "max_worker_load_s": 22.402,
+    "max_worker_capture_s": 83.262,
+    "wall_capture_span_s": 89.28,
+    "effective_ms_per_frame": 1488.0,
+    "effective_fps": 0.672,
+    "avg_frame_size_kb": 183.3,
+    "projected_35s_1050_frames_capture_s": 1562.4,
+    "projected_35s_1050_frames_capture_min": 26.04,
+    "projected_35s_1050_frames_total_min": 26.41,
+    "meta": {
+      "model": "assets/KayKit_Rogue_Hooded.glb",
+      "outfit": "zeca",
+      "look": "pbr",
+      "prop": "helmet",
+      "propAttachedBone": "head",
+      "expr": "happy",
+      "cam": "orbit",
+      "bg": "dark",
+      "anim": "Cheer",
+      "animationCount": 76,
+      "meshes": 6,
+      "triangles": 18600,
+      "bones": 41,
+      "hdriLoaded": true,
+      "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "workers_detail": [
+      {
+        "worker_id": 0,
+        "frames": 15,
+        "load_s": 17.228,
+        "capture_s": 80.712,
+        "total_worker_s": 99.039,
+        "avg_frame_ms": 5379.59,
+        "avg_size_kb": 187.8
+      },
+      {
+        "worker_id": 1,
+        "frames": 15,
+        "load_s": 20.012,
+        "capture_s": 82.715,
+        "total_worker_s": 103.959,
+        "avg_frame_ms": 5511.88,
+        "avg_size_kb": 182.3
+      },
+      {
+        "worker_id": 2,
+        "frames": 15,
+        "load_s": 18.949,
+        "capture_s": 83.262,
+        "total_worker_s": 103.832,
+        "avg_frame_ms": 5549.54,
+        "avg_size_kb": 180.4
+      },
+      {
+        "worker_id": 3,
+        "frames": 15,
+        "load_s": 22.402,
+        "capture_s": 81.875,
+        "total_worker_s": 106.054,
+        "avg_frame_ms": 5458.27,
+        "avg_size_kb": 182.6
+      }
+    ]
+  },
+  "speedup_vs_earlier_1w_robot_baseline": {
+    "parallel_4w_png_x": 0.76,
+    "parallel_4w_canvas_jpeg92_x": 0.91
+  },
+  "speedup_same_scene_zeca_helmet": {
+    "parallel_4w_png_x": 1.09,
+    "parallel_4w_canvas_jpeg92_x": 1.31
+  },
+  "github_actions_4vcpu_estimate_min": {
+    "png_1050_frames_min": 18.05,
+    "canvas_jpeg92_1050_frames_min": 15.1,
+    "note": "Measured on 2 vCPUs; GitHub Actions public ubuntu-latest has 4 vCPUs (est. ~1.7x scaling across 4 browser processes)."
+  },
+  "gallery": [
+    {
+      "id": "01",
+      "filename": "zeca_3d_01_happy_cheer.png",
+      "title": "Zeca 3D: Happy + Cheer (PBR)",
+      "meta": {
+        "model": "assets/KayKit_Rogue_Hooded.glb",
+        "outfit": "zeca",
+        "look": "pbr",
+        "prop": "none",
+        "propAttachedBone": null,
+        "expr": "happy",
+        "cam": "hero",
+        "bg": "dark",
+        "anim": "Cheer",
+        "animationCount": 76,
+        "meshes": 7,
+        "triangles": 4177,
+        "bones": 41,
+        "hdriLoaded": true,
+        "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "size_kb": 765.1,
+      "render_s": 4.804,
+      "errors": 0
+    },
+    {
+      "id": "02",
+      "filename": "zeca_3d_02_shock_closeup.png",
+      "title": "Zeca 3D: Shock Closeup (PBR)",
+      "meta": {
+        "model": "assets/KayKit_Rogue_Hooded.glb",
+        "outfit": "zeca",
+        "look": "pbr",
+        "prop": "none",
+        "propAttachedBone": null,
+        "expr": "shock",
+        "cam": "closeup",
+        "bg": "teal",
+        "anim": "Hit_A",
+        "animationCount": 76,
+        "meshes": 7,
+        "triangles": 4177,
+        "bones": 41,
+        "hdriLoaded": true,
+        "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "size_kb": 892.3,
+      "render_s": 7.209,
+      "errors": 0
+    },
+    {
+      "id": "03",
+      "filename": "zeca_3d_03_angry_run.png",
+      "title": "Zeca 3D: Angry Run (Low Angle)",
+      "meta": {
+        "model": "assets/KayKit_Rogue_Hooded.glb",
+        "outfit": "zeca",
+        "look": "pbr",
+        "prop": "none",
+        "propAttachedBone": null,
+        "expr": "angry",
+        "cam": "lowangle",
+        "bg": "warm",
+        "anim": "Running_A",
+        "animationCount": 76,
+        "meshes": 7,
+        "triangles": 4177,
+        "bones": 41,
+        "hdriLoaded": true,
+        "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "size_kb": 878.0,
+      "render_s": 4.856,
+      "errors": 0
+    },
+    {
+      "id": "04",
+      "filename": "zeca_3d_04_helmet_hero.png",
+      "title": "Zeca 3D: DamagedHelmet on Head Bone",
+      "meta": {
+        "model": "assets/KayKit_Rogue_Hooded.glb",
+        "outfit": "zeca",
+        "look": "pbr",
+        "prop": "helmet",
+        "propAttachedBone": "head",
+        "expr": "neutral",
+        "cam": "hero",
+        "bg": "dark",
+        "anim": "Cheer",
+        "animationCount": 76,
+        "meshes": 6,
+        "triangles": 18600,
+        "bones": 41,
+        "hdriLoaded": true,
+        "renderer": "Three.js r170 | ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "size_kb": 955.3,
+      "render_s": 6.92,
+      "errors": 0
+    }
+  ]
+}
