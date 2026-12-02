@@ -1,0 +1,31 @@
+{
+  "titulo": "E se você caísse na Idade Média com um capacete espacial?",
+  "host_vcpus": 2,
+  "total_pipeline_s": 358.69,
+  "timeline_duration_sec": 22.8155,
+  "cut_helmet_t": 1.6781,
+  "total_words": 65,
+  "parallel_render": {
+    "workers": 4,
+    "total_frames": 548,
+    "render_resolution": "720x1280",
+    "fps": 24,
+    "wall_total_s": 318.27,
+    "wall_capture_s": 304.63,
+    "effective_fps": 1.8,
+    "ms_per_frame_effective": 555.89
+  },
+  "mp4": {
+    "mp4_path": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_3d_proto/out/ep3d_teste_capacete.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_sec": 22.833,
+    "size_bytes": 7300307,
+    "size_mb": 6.962,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "encode_s": 40.424
+  },
+  "storyboard": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_3d_proto/out/ep3d_storyboard_check.png"
+}

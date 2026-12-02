@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=720, initial-scale=1">
+  <title>Fabrica 3D Proto: EP3D Capacete Espacial</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: var(--stage-w, 720px);
+      height: var(--stage-h, 1280px);
+      overflow: hidden;
+      background: #080d16;
+      font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: var(--stage-w, 720px);
+      height: var(--stage-h, 1280px);
+      overflow: hidden;
+      background: #080d16;
+    }
+    #stage canvas.webgl-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    #hud-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    #top-progress {
+      position: absolute;
+      top: 15.2%;
+      left: 10%;
+      width: 80%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    #top-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #ffd400;
+      border-radius: 999px;
+    }
+    #hud-badge {
+      position: absolute;
+      top: 16.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 86%;
+      padding: 10px 22px;
+      border-radius: 14px;
+      background: rgba(9, 14, 26, 0.86);
+      border: 2px solid rgba(255, 212, 0, 0.92);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #caption-box {
+      position: absolute;
+      top: 67%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84%;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 30px;
+      line-height: 1.24;
+      text-shadow: 0 3px 0 #050811, 0 0 12px rgba(0, 0, 0, 0.85);
+    }
+    #poll-cards {
+      position: absolute;
+      top: 65.5%;
+      left: 7%;
+      width: 86%;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .poll-card {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(9, 14, 26, 0.92);
+      border: 3px solid #22c55e;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 23px;
+    }
+    .poll-card.opt2 {
+      border-color: #ef4444;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <div id="hud-overlay">
+      <div id="top-progress"><div id="top-progress-fill"></div></div>
+      <div id="hud-badge">CAPACETE TRAVADO!</div>
+      <div id="caption-box"></div>
+      <div id="poll-cards">
+        <div class="poll-card opt1">1: SIM, VIRO REI</div>
+        <div class="poll-card opt2">2: NEM FERRANDO</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from './vendor/GLTFLoader.js';
+    import { RGBELoader } from './vendor/RGBELoader.js';
+    import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+    const TARGET_CHAR_HEIGHT = 1.85;
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function smoothstep(x) { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); }
+    function easeOutBack(x) {
+      const t = clamp(x, 0, 1);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+    function hash(n) {
+      const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    }
+    function parseNum(raw, fallback) {
+      if (raw === null || raw === '') return fallback;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function parseParams() {
+      const q = new URLSearchParams(window.location.search);
+      return {
+        width: clamp(Math.round(parseNum(q.get('w'), 720)), 360, 1080),
+        height: clamp(Math.round(parseNum(q.get('h'), 1280)), 640, 1920),
+        aa: q.get('aa') === '1',
+        timelineUrl: q.get('timeline') || 'out/timeline_ep3d.json',
+        model: q.get('model') || 'assets/KayKit_Rogue_Hooded.glb',
+        helmetModel: q.get('helmetModel') || 'assets/DamagedHelmet.glb',
+        hdri: q.get('hdri') || 'assets/studio.hdr',
+        t: parseNum(q.get('t'), 0)
+      };
+    }
+
+    // Fallback timeline if opened standalone without out/timeline_ep3d.json
+    const DEFAULT_TIMELINE = {
+      titulo: 'E se voce caisse na Idade Media com um capacete espacial?',
+      fps: 24,
+      duration_sec: 20.5,
+      cut_helmet_t: 1.65,
+      scenes: [
+        {
+          id: 'gancho',
+          start: 0.0,
+          end: 4.5,
+          hud: 'CAPACETE TRAVADO!',
+          fala: 'Você piscou e caiu na Idade Média com um capacete espacial travado na cabeça!',
+          words: []
+        },
+        {
+          id: 'poder',
+          start: 4.5,
+          end: 9.2,
+          hud: 'A PROVA DE FLECHA',
+          fala: 'Nenhuma flecha atravessa o visor. Os guardas fogem achando que você é um deus de ferro.',
+          words: []
+        },
+        {
+          id: 'problema',
+          start: 9.2,
+          end: 13.8,
+          hud: 'SOPA NO CANUDINHO',
+          fala: 'O problema? O capacete nunca mais abre. Pra comer, só passando sopa pelo respirador.',
+          words: []
+        },
+        {
+          id: 'virada',
+          start: 13.8,
+          end: 17.5,
+          silencio_pre: 0.22,
+          hud: 'REI EM 5 MINUTOS',
+          fala: 'Em troca, você vira o rei invencível do castelo em cinco minutos.',
+          words: []
+        },
+        {
+          id: 'enquete',
+          start: 17.5,
+          end: 20.5,
+          hud: 'ESCOLHA AGORA',
+          fala: 'Toparia virar rei sem nunca mais tirar o capacete?',
+          poll_left: 'SIM, VIRO REI',
+          poll_right: 'NEM FERRANDO',
+          words: []
+        }
+      ]
+    };
+
+    function blinkAmount(t) {
+      const cycle = 2.9;
+      const idx = Math.floor((t + 1.15) / cycle);
+      const local = ((t + 1.15) % cycle + cycle) % cycle;
+      const center = 1.65 + hash(idx * 7.3 + 11) * 0.45;
+      const dist = Math.abs(local - center);
+      return dist < 0.085 ? 1.0 - dist / 0.085 : 0.0;
+    }
+
+    /** Remaps KayKit green tunic/hood to Zeca's red hoodie and clears original dark eye dots on head mesh. */
+    function buildZecaRedTexture(origTexture, eraseOriginalEyes) {
+      if (!origTexture || !origTexture.image) return origTexture;
+      const img = origTexture.image;
+      const w = img.width || 1024;
+      const h = img.height || 1024;
+      const cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      const c = cv.getContext('2d');
+      c.drawImage(img, 0, 0, w, h);
+      const dataObj = c.getImageData(0, 0, w, h);
+      const d = dataObj.data;
+      const eyeU0 = Math.floor(w * 0.25);
+      const eyeU1 = Math.floor(w * 0.38);
+      const eyeV0 = 0;
+      const eyeV1 = Math.floor(h * 0.14);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          if (eraseOriginalEyes && x >= eyeU0 && x <= eyeU1 && y >= eyeV0 && y <= eyeV1 && r < 95 && g < 95 && b < 95) {
+            d[i] = 244;
+            d[i + 1] = 178;
+            d[i + 2] = 138;
+            continue;
+          }
+          if (g > r * 1.18 && g > b * 1.02 && g > 40) {
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            d[i] = clamp(Math.round(138 + lum * 135), 95, 242);
+            d[i + 1] = clamp(Math.round(18 + lum * 42), 14, 68);
+            d[i + 2] = clamp(Math.round(20 + lum * 36), 16, 62);
+          }
+        }
+      }
+      c.putImageData(dataObj, 0, 0);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.flipY = origTexture.flipY;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = origTexture.wrapS;
+      tex.wrapT = origTexture.wrapT;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function createCurvedFacePlane(width, height, bendRadius) {
+      const geo = new THREE.PlaneGeometry(width, height, 16, 8);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const angle = x / bendRadius;
+        const nx = Math.sin(angle) * bendRadius;
+        const nz = (Math.cos(angle) - 1.0) * bendRadius - (y * y) * 0.22;
+        pos.setXYZ(i, nx, y, nz);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function createFaceExpressionRig() {
+      const cv = document.createElement('canvas');
+      cv.width = 512;
+      cv.height = 384;
+      const ctx = cv.getContext('2d');
+      const texture = new THREE.CanvasTexture(cv);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = 4;
+
+      const mat = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4
+      });
+      const mesh = new THREE.Mesh(createCurvedFacePlane(0.66, 0.46, 0.50), mat);
+      mesh.name = 'Zeca_Face_Expression_Decal';
+      mesh.renderOrder = 5;
+
+      function paint(expr, t) {
+        ctx.clearRect(0, 0, 512, 384);
+        const ink = '#0B0F19';
+        const blink = expr === 'shock' ? 0.0 : blinkAmount(t);
+        const breath = Math.sin(t * 4.4);
+        const jitter = expr === 'shock' ? Math.sin(t * 58) * 3.0 : (expr === 'angry' ? Math.sin(t * 40) * 1.4 : 0);
+
+        const eyeLX = 132 + jitter;
+        const eyeRX = 380 + jitter;
+        const eyeY = 148;
+
+        if (expr === 'happy') {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 96, 118, 0.52)';
+          ctx.beginPath(); ctx.ellipse(86, 214, 34, 20, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(426, 214, 34, 20, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        function drawEye(cx, cy, side) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          if (expr === 'happy') {
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(0, 14, 34, Math.PI * 1.12, Math.PI * 1.88);
+            ctx.stroke();
+            ctx.fillStyle = '#FFD400';
+            ctx.beginPath(); ctx.arc(side * 24, -22, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            return;
+          }
+
+          const rx = expr === 'shock' ? 46 : 36;
+          const ry = (expr === 'shock' ? 52 : 40) * clamp(1.0 - blink * 0.92, 0.08, 1.0);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          if (ry > 10) {
+            const pupilR = expr === 'shock' ? 11 : (expr === 'angry' ? 16 : 18);
+            const px = expr === 'angry' ? -side * 5 : Math.sin(t * 2.1) * 3;
+            const py = expr === 'shock' ? Math.cos(t * 34) * 2.5 : 2;
+            ctx.fillStyle = ink;
+            ctx.beginPath(); ctx.arc(px, py, pupilR, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(px - pupilR * 0.36, py - pupilR * 0.36, Math.max(4, pupilR * 0.34), 0, Math.PI * 2); ctx.fill();
+            if (expr === 'shock') {
+              ctx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+              ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.ellipse(0, 0, rx - 8, ry - 8, 0, 0, Math.PI * 2); ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        drawEye(eyeLX, eyeY, -1);
+        drawEye(eyeRX, eyeY, 1);
+
+        ctx.save();
+        ctx.strokeStyle = '#3B1E12';
+        ctx.lineWidth = expr === 'angry' ? 22 : 17;
+        ctx.lineCap = 'round';
+        if (expr === 'shock') {
+          ctx.beginPath(); ctx.moveTo(86, 82); ctx.quadraticCurveTo(132, 54, 178, 78); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(334, 78); ctx.quadraticCurveTo(380, 54, 426, 82); ctx.stroke();
+          const dropY = 144 + ((t * 52) % 24);
+          ctx.fillStyle = '#38BDF8';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(454, dropY - 22);
+          ctx.bezierCurveTo(472, dropY + 2, 472, dropY + 22, 454, dropY + 22);
+          ctx.bezierCurveTo(436, dropY + 22, 436, dropY + 2, 454, dropY - 22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (expr === 'angry') {
+          ctx.strokeStyle = '#2B110B';
+          ctx.beginPath(); ctx.moveTo(88, 86); ctx.lineTo(182, 122); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(424, 86); ctx.lineTo(330, 122); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.moveTo(92, 92 + breath * 2); ctx.quadraticCurveTo(132, 78 + breath * 2, 174, 90); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(338, 90); ctx.quadraticCurveTo(380, 78 + breath * 2, 420, 92 + breath * 2); ctx.stroke();
+        }
+        ctx.restore();
+
+        const mouthY = 310;
+        ctx.save();
+        ctx.translate(256 + jitter * 0.5, mouthY);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (expr === 'shock') {
+          const wob = 1.0 + Math.sin(t * 24) * 0.08;
+          ctx.fillStyle = '#4A0F12';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 11;
+          ctx.beginPath();
+          ctx.ellipse(0, 4, 34 * wob, 40 * wob, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#E5646A';
+          ctx.beginPath();
+          ctx.ellipse(0, 24, 20, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 13;
+          ctx.beginPath();
+          ctx.moveTo(-46, -4);
+          ctx.quadraticCurveTo(0, 20 + breath * 3, 50, -8);
+          ctx.stroke();
+        }
+        ctx.restore();
+        texture.needsUpdate = true;
+      }
+
+      paint('shock', 0);
+      return { mesh, paint };
+    }
+
+    function applyStudioMaterials(root) {
+      const textureCache = new Map();
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        obj.frustumCulled = false;
+
+        const orig = obj.material;
+        const isHead = obj.name.includes('Head');
+        let map = orig.map || null;
+        if (map) {
+          const key = map.uuid + '|' + (isHead ? 'head' : 'body');
+          if (!textureCache.has(key)) {
+            textureCache.set(key, buildZecaRedTexture(map, isHead));
+          }
+          map = textureCache.get(key);
+        }
+        obj.material = new THREE.MeshStandardMaterial({
+          name: (orig.name || 'zeca') + '_studio_pbr',
+          color: new THREE.Color(0xffffff),
+          map,
+          roughness: 0.44,
+          metalness: 0.06,
+          envMapIntensity: 0.95
+        });
+      });
+    }
+
+    function createStudioBackdropTexture(bgName) {
+      const cw = 360;
+      const ch = 640;
+      const cv = document.createElement('canvas');
+      cv.width = cw;
+      cv.height = ch;
+      const c = cv.getContext('2d');
+
+      const palettes = {
+        dark: ['#20304b', '#101829', '#060a12'],
+        studio: ['#eef4fc', '#d2dfef', '#9bb0ca'],
+        warm: ['#5b3921', '#2c190e', '#120a06'],
+        teal: ['#194e5c', '#0d2b36', '#06141c']
+      };
+      const pal = palettes[bgName] || palettes.dark;
+
+      const gBase = c.createRadialGradient(cw * 0.5, ch * 0.40, cw * 0.05, cw * 0.5, ch * 0.40, ch * 0.68);
+      gBase.addColorStop(0.0, pal[0]);
+      gBase.addColorStop(0.54, pal[1]);
+      gBase.addColorStop(1.0, pal[2]);
+      c.fillStyle = gBase;
+      c.fillRect(0, 0, cw, ch);
+
+      const gHalo = c.createRadialGradient(cw * 0.5, ch * 0.44, 0, cw * 0.5, ch * 0.44, cw * 0.62);
+      gHalo.addColorStop(0.0, 'rgba(255, 255, 255, 0.14)');
+      gHalo.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+      c.fillStyle = gHalo;
+      c.fillRect(0, 0, cw, ch);
+
+      const gVig = c.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.36, cw * 0.5, ch * 0.5, ch * 0.66);
+      gVig.addColorStop(0.0, 'rgba(0, 0, 0, 0.0)');
+      gVig.addColorStop(1.0, 'rgba(0, 0, 0, 0.36)');
+      c.fillStyle = gVig;
+      c.fillRect(0, 0, cw, ch);
+
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    /** Computes active caption chunk (3-4 words window) synced to word timestamps or linear fallback. */
+    function getActiveCaptionWindow(sceneDef, t) {
+      const words = Array.isArray(sceneDef.words) && sceneDef.words.length > 0
+        ? sceneDef.words
+        : sceneDef.fala.split(/\s+/).filter(Boolean).map((txt, idx, arr) => {
+            const dur = Math.max(0.2, sceneDef.end - sceneDef.start);
+            const step = dur / arr.length;
+            return { text: txt, start: sceneDef.start + idx * step, end: sceneDef.start + (idx + 1) * step };
+          });
+
+      if (words.length === 0) return { chunk: [], activeIdx: -1 };
+      let activeGlobal = 0;
+      for (let i = 0; i < words.length; i++) {
+        if (t >= words[i].start - 0.03) activeGlobal = i;
+      }
+      // Group into crisp 3-word karaoke phrases so text never crowds Shorts safe zone
+      const groupSize = sceneDef.id === 'enquete' ? 5 : 3;
+      const gStart = Math.floor(activeGlobal / groupSize) * groupSize;
+      const chunk = words.slice(gStart, gStart + groupSize);
+      const activeIdx = activeGlobal - gStart;
+      return { chunk, activeIdx };
+    }
+
+    /**
+     * Draws pixel-crisp HUD + synced kinetic captions + Scene 5 binary poll cards onto the
+     * 2D composite canvas strictly inside YouTube Shorts safe zone (top >= 15%, bottom <= 78%).
+     */
+    function paintHudAndCaptions(ctx, W, H, timeline, state) {
+      const s = W / 720;
+      const totalDur = Math.max(0.1, timeline.duration_sec || 20.0);
+      const prog = clamp(state.t / totalDur, 0, 1);
+      const sceneDef = state.scene;
+      const localT = state.localT;
+
+      // Subtle white flash on helmet impact cut (Scene 1)
+      if (state.flashAlpha > 0.005) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(210, 240, 255, ' + state.flashAlpha.toFixed(3) + ')';
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+
+      // 1) Top progress bar strictly at y = 15.2% (inside safe zone >= 15%)
+      const barX = W * 0.10;
+      const barW = W * 0.80;
+      const barY = H * 0.152;
+      const barH = 7 * s;
+      ctx.save();
+      drawRoundRect(ctx, barX, barY, barW, barH, barH / 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fill();
+      if (prog > 0.002) {
+        drawRoundRect(ctx, barX, barY, Math.max(barH, barW * prog), barH, barH / 2);
+        ctx.fillStyle = state.sceneIdx === 3 ? '#FACC15' : '#38BDF8';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 2) Top HUD scene title pill at y = 16.8% .. 21.4% (with subtle pop-in on cut)
+      const pop = easeOutBack(clamp(localT / 0.22, 0, 1));
+      const hudText = String(sceneDef.hud || '').toUpperCase();
+      if (hudText) {
+        ctx.save();
+        const cx = W * 0.5;
+        const cy = H * 0.192;
+        ctx.translate(cx, cy);
+        const sc = 0.86 + 0.14 * pop;
+        ctx.scale(sc, sc);
+
+        const fontSize = Math.round(30 * s);
+        ctx.font = '900 ' + fontSize + 'px "Liberation Sans", "DejaVu Sans", Arial, sans-serif';
+        const tw = ctx.measureText(hudText).width;
+        const padX = 24 * s;
+        const pillW = Math.min(W * 0.84, tw + padX * 2);
+        const pillH = 54 * s;
+
+        drawRoundRect(ctx, -pillW / 2, -pillH / 2, pillW, pillH, 14 * s);
+        ctx.fillStyle = 'rgba(8, 13, 24, 0.88)';
+        ctx.fill();
+        ctx.lineWidth = 3 * s;
+        ctx.strokeStyle = state.sceneIdx === 3 ? '#FACC15' : (state.sceneIdx === 0 && !state.helmetOn ? '#EF4444' : '#38BDF8');
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(hudText, 0, 1 * s, pillW - 18 * s);
+        ctx.restore();
+      }
+
+      // 3) Bottom synced captions & Scene 5 binary poll cards (strictly <= 78% height = 998px)
+      const { chunk, activeIdx } = getActiveCaptionWindow(sceneDef, state.t);
+
+      if (sceneDef.id === 'enquete') {
+        // Compact question pill at y = 59.8%
+        const qText = 'Toparia virar rei sem tirar o capacete?';
+        ctx.save();
+        const qFont = Math.round(25 * s);
+        ctx.font = '900 ' + qFont + 'px "Liberation Sans", "DejaVu Sans", Arial, sans-serif';
+        const qW = Math.min(W * 0.86, ctx.measureText(qText).width + 36 * s);
+        const qH = 48 * s;
+        const qY = H * 0.595;
+        drawRoundRect(ctx, W * 0.5 - qW / 2, qY - qH / 2, qW, qH, 12 * s);
+        ctx.fillStyle = 'rgba(8, 13, 24, 0.88)';
+        ctx.fill();
+        ctx.lineWidth = 2 * s;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillText(qText, W * 0.5, qY + 1 * s, qW - 20 * s);
+        ctx.restore();
+
+        // Two bold mute binary poll cards strictly inside y = 63.8% .. 76.2% (<= 78% safe zone)
+        const cardPop = easeOutBack(clamp(localT / 0.24, 0, 1));
+        const marginX = W * 0.065;
+        const gap = 16 * s;
+        const cardW = (W - marginX * 2 - gap) / 2;
+        const cardH = 148 * s;
+        const cardY = H * 0.640;
+
+        const cards = [
+          {
+            num: '1',
+            line1: 'SIM,',
+            line2: 'VIRO REI',
+            border: '#22C55E',
+            badgeBg: '#22C55E',
+            badgeInk: '#052E16',
+            x: marginX
+          },
+          {
+            num: '2',
+            line1: 'NEM',
+            line2: 'FERRANDO',
+            border: '#EF4444',
+            badgeBg: '#EF4444',
+            badgeInk: '#FFFFFF',
+            x: marginX + cardW + gap
+          }
+        ];
+
+        for (const card of cards) {
+          ctx.save();
+          const ccx = card.x + cardW / 2;
+          const ccy = cardY + cardH / 2;
+          ctx.translate(ccx, ccy);
+          const sc = 0.84 + 0.16 * cardPop;
+          ctx.scale(sc, sc);
+
+          drawRoundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 18 * s);
+          ctx.fillStyle = 'rgba(8, 13, 24, 0.93)';
+          ctx.fill();
+          ctx.lineWidth = 4 * s;
+          ctx.strokeStyle = card.border;
+          ctx.stroke();
+
+          // Number badge centered at top of card
+          const bSize = 40 * s;
+          drawRoundRect(ctx, -bSize / 2, -cardH / 2 + 14 * s, bSize, bSize, 10 * s);
+          ctx.fillStyle = card.badgeBg;
+          ctx.fill();
+          ctx.font = '900 ' + Math.round(25 * s) + 'px "Liberation Sans", "DejaVu Sans", Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = card.badgeInk;
+          ctx.fillText(card.num, 0, -cardH / 2 + 14 * s + bSize / 2 + 1 * s);
+
+          // Card text (2 clean bold lines)
+          ctx.font = '900 ' + Math.round(28 * s) + 'px "Liberation Sans", "DejaVu Sans", Arial, sans-serif';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(card.line1, 0, 12 * s, cardW - 20 * s);
+          ctx.fillStyle = card.border === '#22C55E' ? '#86EFAC' : '#FCA5A5';
+          ctx.fillText(card.line2, 0, 44 * s, cardW - 20 * s);
+          ctx.restore();
+        }
+      } else if (chunk.length > 0 && !state.inPreSilence) {
+        // Synced kinetic karaoke subtitle pill strictly at y = 69.5% .. 75.5% (<= 78%)
+        ctx.save();
+        const capFont = Math.round(32 * s);
+        ctx.font = '900 ' + capFont + 'px "Liberation Sans", "DejaVu Sans", Arial, sans-serif';
+        const spaceW = ctx.measureText(' ').width;
+        const wordWidths = chunk.map((w) => ctx.measureText(w.text.toUpperCase()).width);
+        let totalW = wordWidths.reduce((a, b) => a + b, 0) + spaceW * Math.max(0, chunk.length - 1);
+        const maxPillW = W * 0.84;
+        const fitScale = totalW > (maxPillW - 36 * s) ? (maxPillW - 36 * s) / totalW : 1.0;
+
+        const pillW = Math.min(maxPillW, totalW * fitScale + 38 * s);
+        const pillH = 66 * s;
+        const pillY = H * 0.722;
+
+        drawRoundRect(ctx, W * 0.5 - pillW / 2, pillY - pillH / 2, pillW, pillH, 16 * s);
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.86)';
+        ctx.fill();
+        ctx.lineWidth = 2.5 * s;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.stroke();
+
+        ctx.translate(W * 0.5, pillY);
+        ctx.scale(fitScale, fitScale);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        let curX = -totalW / 2;
+        for (let i = 0; i < chunk.length; i++) {
+          const wordUp = chunk[i].text.toUpperCase();
+          const isAct = i === activeIdx;
+          ctx.lineWidth = 6 * s;
+          ctx.strokeStyle = '#050811';
+          ctx.strokeText(wordUp, curX, 1 * s);
+          ctx.fillStyle = isAct ? '#FFD400' : '#FFFFFF';
+          ctx.fillText(wordUp, curX, 1 * s);
+          curX += wordWidths[i] + spaceW;
+        }
+        ctx.restore();
+      }
+    }
+
+    function updateDomMirror(timeline, state) {
+      const totalDur = Math.max(0.1, timeline.duration_sec || 20.0);
+      const fillEl = document.getElementById('top-progress-fill');
+      const hudEl = document.getElementById('hud-badge');
+      const capEl = document.getElementById('caption-box');
+      const pollEl = document.getElementById('poll-cards');
+      if (fillEl) fillEl.style.width = (clamp(state.t / totalDur, 0, 1) * 100).toFixed(1) + '%';
+      if (hudEl) hudEl.textContent = String(state.scene.hud || '').toUpperCase();
+      if (state.scene.id === 'enquete') {
+        if (capEl) capEl.style.display = 'none';
+        if (pollEl) pollEl.style.display = 'grid';
+      } else {
+        if (pollEl) pollEl.style.display = 'none';
+        if (capEl) {
+          capEl.style.display = state.inPreSilence ? 'none' : 'block';
+          const { chunk } = getActiveCaptionWindow(state.scene, state.t);
+          capEl.textContent = chunk.map((w) => w.text.toUpperCase()).join(' ');
+        }
+      }
+    }
+
+    window.__ready = false;
+    window.__error = null;
+
+    const params = parseParams();
+    document.documentElement.style.setProperty('--stage-w', params.width + 'px');
+    document.documentElement.style.setProperty('--stage-h', params.height + 'px');
+
+    const stage = document.getElementById('stage');
+    let renderer = null;
+    let compCanvas = null;
+    let compCtx = null;
+    let scene = null;
+    let camera = null;
+    let mixer = null;
+    let actionsMap = new Map();
+    let activeActionName = null;
+    let bgTextures = {};
+    let rootPivot = null;
+    let turnGroup = null;
+    let headBone = null;
+    let hipsBone = null;
+    let headMesh = null;
+    let helmetPivot = null;
+    let faceRig = null;
+    let keyLight = null;
+    let rimLight = null;
+    let kickerLight = null;
+    let shadowMat = null;
+    let skinnedMeshes = [];
+    let timelineData = DEFAULT_TIMELINE;
+    let meta = null;
+
+    function loadGLTF(loader, url) {
+      return new Promise((resolve, reject) => {
+        loader.load(url, resolve, undefined, (err) => reject(err || new Error('Failed to load ' + url)));
+      });
+    }
+
+    function loadHDRI(pmrem, url) {
+      return new Promise((resolve) => {
+        if (!url || url === 'none') { resolve(null); return; }
+        const rgbe = new RGBELoader();
+        rgbe.load(url, (tex) => {
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          const envRT = pmrem.fromEquirectangular(tex);
+          tex.dispose();
+          resolve(envRT.texture);
+        }, undefined, () => resolve(null));
+      });
+    }
+
+    async function loadTimeline(url) {
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) return DEFAULT_TIMELINE;
+        const parsed = await resp.json();
+        if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length >= 5) {
+          return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_TIMELINE;
+    }
+
+    function selectAnimAction(name) {
+      if (!mixer || actionsMap.size === 0) return;
+      const req = String(name || 'Idle').toLowerCase();
+      let chosenKey = null;
+      for (const k of actionsMap.keys()) {
+        if (k.toLowerCase() === req) { chosenKey = k; break; }
+      }
+      if (!chosenKey) {
+        for (const k of actionsMap.keys()) {
+          if (k.toLowerCase().includes(req)) { chosenKey = k; break; }
+        }
+      }
+      if (!chosenKey) chosenKey = actionsMap.keys().next().value;
+      if (activeActionName === chosenKey) return;
+      for (const [k, act] of actionsMap.entries()) {
+        if (k === chosenKey) {
+          act.enabled = true;
+          act.setEffectiveWeight(1.0);
+          act.play();
+        } else {
+          act.stop();
+        }
+      }
+      activeActionName = chosenKey;
+    }
+
+    function evaluateTimelineState(t) {
+      const scenes = timelineData.scenes;
+      let idx = scenes.length - 1;
+      for (let i = 0; i < scenes.length; i++) {
+        if (t < scenes[i].end || i === scenes.length - 1) {
+          idx = i;
+          break;
+        }
+      }
+      const sc = scenes[idx];
+      const localT = Math.max(0, t - sc.start);
+      const dur = Math.max(0.1, sc.end - sc.start);
+      const u = clamp(localT / dur, 0, 1);
+
+      const silPre = Number(sc.silencio_pre || 0);
+      const inPreSilence = silPre > 0 && localT < silPre;
+
+      const cutHelmetT = Number(timelineData.cut_helmet_t || 1.5);
+      let prop = 'helmet';
+      let anim = 'Idle';
+      let expr = 'neutral';
+      let cam = 'hero';
+      let bg = 'dark';
+      let rotY = -12;
+      let shake = 0;
+      let flashAlpha = 0;
+      let royalMix = 0;
+      let animSpeed = 1.0;
+      let animOffset = 0.0;
+
+      if (idx === 0) {
+        // Scene 1: shock closeup with prop=none, then hard cut to prop=helmet on "capacete"
+        if (t < cutHelmetT) {
+          prop = 'none';
+          anim = 'Hit_A';
+          expr = 'shock';
+          cam = 'closeup';
+          bg = 'teal';
+          rotY = -6;
+          shake = 0.35;
+          animSpeed = 0.85;
+        } else {
+          prop = 'helmet';
+          anim = 'Hit_A';
+          expr = 'neutral';
+          cam = 'hero';
+          bg = 'dark';
+          rotY = -14;
+          const postCut = t - cutHelmetT;
+          shake = postCut < 0.45 ? 0.85 * Math.exp(-postCut * 6.0) : 0;
+          flashAlpha = postCut < 0.14 ? (1.0 - postCut / 0.14) * 0.42 : 0;
+          animOffset = 0.12;
+        }
+      } else if (idx === 1) {
+        // Scene 2: Poder Absurdo (Running_A, lowangle, warm)
+        prop = 'helmet';
+        anim = 'Running_A';
+        cam = 'lowangle';
+        bg = 'warm';
+        rotY = -22 + Math.sin(localT * 1.4) * 8;
+        animSpeed = 1.12;
+      } else if (idx === 2) {
+        // Scene 3: O Problema (Idle, slow orbit + visor zoom, dark)
+        prop = 'helmet';
+        anim = 'Idle';
+        cam = 'helmet_zoom';
+        bg = 'dark';
+        rotY = -8;
+      } else if (idx === 3) {
+        // Scene 4: Virada Epica (Cheer, hero, teal + smooth golden lighting transition)
+        prop = 'helmet';
+        anim = 'Cheer';
+        cam = 'hero';
+        bg = 'teal';
+        rotY = -10 + Math.sin(localT * 1.6) * 6;
+        royalMix = smoothstep(u);
+        shake = !inPreSilence && (localT - silPre) < 0.25 ? 0.35 * Math.exp(-(localT - silPre) * 8.0) : 0;
+      } else {
+        // Scene 5: Enquete Binaria Muda (Cheer, hero_high framing above cards, dark)
+        prop = 'helmet';
+        anim = 'Cheer';
+        cam = 'hero_high';
+        bg = 'dark';
+        rotY = -12 + Math.sin(localT * 1.2) * 5;
+        royalMix = 0.28;
+      }
+
+      return {
+        t,
+        sceneIdx: idx,
+        scene: sc,
+        localT,
+        u,
+        inPreSilence,
+        prop,
+        helmetOn: prop === 'helmet',
+        anim,
+        expr,
+        cam,
+        bg,
+        rotY,
+        shake,
+        flashAlpha,
+        royalMix,
+        animSpeed,
+        animOffset
+      };
+    }
+
+    function computeCameraPose(state, trackX) {
+      const cx = Number.isFinite(trackX) ? trackX : 0;
+      const H = TARGET_CHAR_HEIGHT;
+      const centerY = H * 0.50;
+      const headY = H * 0.74;
+      const pos = new THREE.Vector3();
+      const target = new THREE.Vector3(cx, centerY, 0);
+
+      if (state.cam === 'closeup') {
+        const k = smoothstep(state.localT / 1.4);
+        pos.set(cx + Math.sin(state.localT * 0.9) * 0.08, headY + 0.04, 2.75 - k * 0.22);
+        target.set(cx, headY - 0.02, 0);
+      } else if (state.cam === 'lowangle') {
+        const k = smoothstep(state.u);
+        pos.set(cx - 0.22 + k * 0.28, H * 0.36, 4.35 - k * 0.35);
+        target.set(cx, H * 0.55, 0);
+      } else if (state.cam === 'helmet_zoom') {
+        // Slow dramatic orbit + zoom directly onto DamagedHelmet visor & respirator
+        const k = smoothstep(state.u);
+        const ang = -0.34 + k * 0.68;
+        const rad = 3.25 - k * 0.92;
+        pos.set(cx + Math.sin(ang) * rad, headY + 0.05 - k * 0.04, Math.cos(ang) * rad);
+        target.set(cx, headY - 0.02, 0.04);
+      } else if (state.cam === 'hero_high') {
+        // Frame Zeca cleanly between top HUD badge (<=21.5%) and Scene 5 question/poll cards (>=57.5%)
+        const k = smoothstep(state.u);
+        pos.set(cx + Math.sin(state.localT * 0.7) * 0.08, H * 0.56, 5.55 - k * 0.14);
+        target.set(cx, H * 0.44, 0);
+      } else {
+        // Standard hero portrait framed cleanly between top HUD badge and bottom caption pill
+        const k = smoothstep(state.u);
+        pos.set(cx + Math.sin(state.localT * 0.65) * 0.10, H * 0.60, 4.85 - k * 0.20);
+        target.set(cx, H * 0.57, 0);
+      }
+
+      if (state.shake > 0.001) {
+        const amp = state.shake * 0.085;
+        pos.x += Math.sin(state.t * 59.0) * amp;
+        pos.y += Math.cos(state.t * 53.0) * amp * 0.7;
+      }
+      return { pos, target };
+    }
+
+    async function init() {
+      timelineData = await loadTimeline(params.timelineUrl);
+
+      renderer = new THREE.WebGLRenderer({ alpha: false, antialias: params.aa, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(params.width, params.height, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.domElement.className = 'webgl-layer';
+      stage.insertBefore(renderer.domElement, stage.firstChild);
+
+      compCanvas = document.createElement('canvas');
+      compCanvas.width = params.width;
+      compCanvas.height = params.height;
+      compCtx = compCanvas.getContext('2d');
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(34, params.width / params.height, 0.08, 100);
+
+      for (const bgName of ['dark', 'teal', 'warm', 'studio']) {
+        bgTextures[bgName] = createStudioBackdropTexture(bgName);
+      }
+      scene.background = bgTextures.teal;
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      let envTex = await loadHDRI(pmrem, params.hdri);
+      const hdriLoaded = Boolean(envTex);
+      if (!envTex) {
+        envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      }
+      scene.environment = envTex;
+      scene.environmentIntensity = 1.18;
+      pmrem.dispose();
+
+      // 3-Point Studio Lighting + Rim + Kicker
+      const hemi = new THREE.HemisphereLight(0xcce0ff, 0x202636, 0.56);
+      scene.add(hemi);
+
+      keyLight = new THREE.DirectionalLight(0xfff4e4, 2.38);
+      keyLight.position.set(2.8, 4.8, 3.6);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(512, 512);
+      keyLight.shadow.camera.near = 0.5;
+      keyLight.shadow.camera.far = 16;
+      keyLight.shadow.camera.left = -2.4;
+      keyLight.shadow.camera.right = 2.4;
+      keyLight.shadow.camera.top = 3.2;
+      keyLight.shadow.camera.bottom = -1.2;
+      keyLight.shadow.bias = -0.00035;
+      keyLight.shadow.normalBias = 0.02;
+      keyLight.shadow.radius = 2.5;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xa8d4ff, 0.95);
+      fillLight.position.set(-3.4, 2.2, 2.2);
+      scene.add(fillLight);
+
+      rimLight = new THREE.DirectionalLight(0xffe4b8, 3.05);
+      rimLight.position.set(-2.2, 3.4, -3.5);
+      scene.add(rimLight);
+
+      kickerLight = new THREE.DirectionalLight(0x38bdf8, 1.55);
+      kickerLight.position.set(2.8, 2.6, -2.8);
+      scene.add(kickerLight);
+
+      shadowMat = new THREE.ShadowMaterial({ opacity: 0.46 });
+      const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 4.8), shadowMat);
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = 0;
+      shadowPlane.receiveShadow = true;
+      scene.add(shadowPlane);
+
+      // Load KayKit rigged character + DamagedHelmet once
+      const loader = new GLTFLoader();
+      const [gltf, helmetGltf] = await Promise.all([
+        loadGLTF(loader, params.model),
+        loadGLTF(loader, params.helmetModel)
+      ]);
+      const modelScene = gltf.scene;
+
+      const hiddenByDefault = new Set(['Knife', 'Knife_Offhand', '1H_Crossbow', '2H_Crossbow', 'Throwable', 'Rogue_Cape']);
+      modelScene.traverse((obj) => {
+        if (obj.isBone) {
+          if (obj.name === 'head') headBone = obj;
+          if (obj.name === 'hips') hipsBone = obj;
+        }
+        if (obj.isMesh) {
+          if (obj.name.includes('Head')) headMesh = obj;
+          if (hiddenByDefault.has(obj.name)) obj.visible = false;
+          if (obj.isSkinnedMesh) skinnedMeshes.push(obj);
+        }
+      });
+
+      applyStudioMaterials(modelScene);
+
+      // Attach face expression rig directly to head bone
+      faceRig = createFaceExpressionRig();
+      if (headBone) {
+        faceRig.mesh.position.set(0, 0.295, 0.494);
+        headBone.add(faceRig.mesh);
+      }
+
+      // Attach DamagedHelmet.glb directly to head bone
+      const helmetRoot = helmetGltf.scene;
+      helmetRoot.traverse((o) => {
+        if (!o.isMesh) return;
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.frustumCulled = false;
+        if (o.material && o.material.isMeshStandardMaterial) {
+          o.material.envMapIntensity = 1.48;
+        }
+      });
+      const hb = new THREE.Box3().setFromObject(helmetRoot);
+      const hSize = new THREE.Vector3();
+      const hCenter = new THREE.Vector3();
+      hb.getSize(hSize);
+      hb.getCenter(hCenter);
+      const maxDim = Math.max(hSize.x, hSize.y, hSize.z) || 1;
+      const hScale = 1.08 / maxDim;
+
+      helmetPivot = new THREE.Group();
+      helmetPivot.name = 'Helmet_Bone_Attachment';
+      helmetRoot.scale.setScalar(hScale);
+      helmetRoot.position.set(-hCenter.x * hScale, -hCenter.y * hScale, -hCenter.z * hScale);
+      helmetPivot.add(helmetRoot);
+      helmetPivot.position.set(0, 0.44, 0.04);
+      helmetPivot.visible = false;
+      if (headBone) headBone.add(helmetPivot);
+
+      rootPivot = new THREE.Group();
+      rootPivot.name = 'Zeca_3D_Pivot';
+      turnGroup = new THREE.Group();
+      turnGroup.add(modelScene);
+      rootPivot.add(turnGroup);
+      scene.add(rootPivot);
+
+      // Preload animation actions
+      mixer = new THREE.AnimationMixer(modelScene);
+      for (const clip of (gltf.animations || [])) {
+        actionsMap.set(clip.name, mixer.clipAction(clip));
+      }
+      selectAnimAction('Idle');
+      mixer.setTime(0);
+
+      // Normalize height & ground once at rest pose (helmet hidden for clean character bounds)
+      rootPivot.updateMatrixWorld(true);
+      for (const sm of skinnedMeshes) {
+        if (sm.skeleton) sm.skeleton.update();
+      }
+      const box = new THREE.Box3().setFromObject(modelScene);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const normScale = TARGET_CHAR_HEIGHT / Math.max(0.01, size.y);
+      modelScene.scale.setScalar(normScale);
+      modelScene.position.set(-center.x * normScale, -box.min.y * normScale, -center.z * normScale);
+      rootPivot.updateMatrixWorld(true);
+
+      const baseKeyColor = new THREE.Color(0xfff4e4);
+      const royalKeyColor = new THREE.Color(0xffdc78);
+      const baseRimColor = new THREE.Color(0xffe4b8);
+      const tealRimColor = new THREE.Color(0x67e8f9);
+      const goldRimColor = new THREE.Color(0xfacc15);
+      const tmpTrackPos = new THREE.Vector3();
+      let lastState = null;
+
+      window.setTimeline = function setTimeline(t) {
+        const timeSec = Number.isFinite(Number(t)) ? Math.max(0, Number(t)) : 0;
+        const st = evaluateTimelineState(timeSec);
+        lastState = st;
+
+        // Switch background texture & lighting mood smoothly
+        scene.background = bgTextures[st.bg] || bgTextures.dark;
+        keyLight.color.copy(baseKeyColor).lerp(royalKeyColor, st.royalMix);
+        keyLight.intensity = 2.38 + st.royalMix * 0.45;
+        if (st.bg === 'teal') {
+          rimLight.color.copy(tealRimColor).lerp(goldRimColor, st.royalMix);
+          rimLight.intensity = 3.15 + st.royalMix * 0.55;
+        } else {
+          rimLight.color.copy(baseRimColor).lerp(goldRimColor, st.royalMix);
+          rimLight.intensity = 3.05;
+        }
+        kickerLight.intensity = st.bg === 'warm' ? 0.95 : 1.55;
+        shadowMat.opacity = st.bg === 'warm' ? 0.36 : 0.46;
+
+        // Switch helmet vs face expression rig cleanly on head bone
+        if (helmetPivot) helmetPivot.visible = st.helmetOn;
+        if (headMesh) headMesh.visible = !st.helmetOn;
+        if (faceRig) {
+          faceRig.mesh.visible = !st.helmetOn;
+          if (faceRig.mesh.visible) faceRig.paint(st.expr, timeSec);
+        }
+
+        // Character rotation and deterministic clip evaluation
+        turnGroup.rotation.y = THREE.MathUtils.degToRad(st.rotY);
+        selectAnimAction(st.anim);
+        mixer.setTime(st.localT * st.animSpeed + st.animOffset);
+
+        rootPivot.updateMatrixWorld(true);
+        for (const sm of skinnedMeshes) {
+          if (sm.skeleton) sm.skeleton.update();
+        }
+
+        const trackBone = (st.cam === 'closeup' || st.cam === 'helmet_zoom') ? (headBone || hipsBone) : (hipsBone || headBone);
+        let trackX = 0;
+        if (trackBone) {
+          trackBone.getWorldPosition(tmpTrackPos);
+          trackX = clamp(tmpTrackPos.x, -0.55, 0.55);
+        }
+        const pose = computeCameraPose(st, trackX);
+        camera.position.copy(pose.pos);
+        camera.lookAt(pose.target);
+        camera.updateMatrixWorld(true);
+
+        renderer.render(scene, camera);
+        updateDomMirror(timelineData, st);
+        return { t: timeSec, sceneId: st.scene.id, prop: st.prop, anim: st.anim, cam: st.cam };
+      };
+
+      window.setTime = window.setTimeline;
+
+      window.renderJpeg = function renderJpeg(t, quality) {
+        window.setTimeline(t);
+        compCtx.drawImage(renderer.domElement, 0, 0, params.width, params.height);
+        paintHudAndCaptions(compCtx, params.width, params.height, timelineData, lastState);
+        return compCanvas.toDataURL('image/jpeg', typeof quality === 'number' ? quality : 0.90);
+      };
+
+      window.renderPng = function renderPng(t) {
+        window.setTimeline(t);
+        compCtx.drawImage(renderer.domElement, 0, 0, params.width, params.height);
+        paintHudAndCaptions(compCtx, params.width, params.height, timelineData, lastState);
+        return compCanvas.toDataURL('image/png');
+      };
+
+      window.getMeta = function getMeta() { return meta; };
+      window.__dispose = function dispose() {
+        if (renderer) {
+          try { renderer.dispose(); renderer.forceContextLoss(); } catch (_) {}
+        }
+      };
+
+      meta = {
+        width: params.width,
+        height: params.height,
+        duration_sec: timelineData.duration_sec,
+        scenes: timelineData.scenes.length,
+        hdriLoaded,
+        animationsLoaded: actionsMap.size,
+        renderer: 'Three.js r' + THREE.REVISION
+      };
+
+      window.setTimeline(params.t);
+      window.__ready = true;
+      return meta;
+    }
+
+    window.READY = init().catch((err) => {
+      window.__error = err && err.message ? err.message : String(err);
+      throw err;
+    });
+  </script>
+</body>
+</html>

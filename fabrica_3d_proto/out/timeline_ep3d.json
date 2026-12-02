@@ -1,0 +1,420 @@
+{
+  "titulo": "E se você caísse na Idade Média com um capacete espacial?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+12%",
+  "pace_atempo": 1.18,
+  "render_width": 720,
+  "render_height": 1280,
+  "output_width": 1080,
+  "output_height": 1920,
+  "fps": 24,
+  "total_words": 65,
+  "silencio_pre_payoff": 0.22,
+  "cut_helmet_t": 1.6781,
+  "duration_sec": 22.8155,
+  "total_frames": 548,
+  "scenes": [
+    {
+      "index": 1,
+      "id": "gancho",
+      "hud": "CAPACETE TRAVADO!",
+      "fala": "Você piscou e caiu na Idade Média com um capacete espacial travado na cabeça!",
+      "audio_file": "cena_1_gancho.wav",
+      "start": 0.0,
+      "audio_start": 0.0,
+      "audio_duration": 4.0386,
+      "silencio_pre": 0.0,
+      "end": 4.1586,
+      "duration": 4.1586,
+      "words": [
+        {
+          "text": "Você",
+          "start": 0.0339,
+          "end": 0.3082
+        },
+        {
+          "text": "piscou",
+          "start": 0.3177,
+          "end": 0.6297
+        },
+        {
+          "text": "e",
+          "start": 0.6392,
+          "end": 0.677
+        },
+        {
+          "text": "caiu",
+          "start": 0.6866,
+          "end": 0.8852
+        },
+        {
+          "text": "na",
+          "start": 0.8946,
+          "end": 0.9892
+        },
+        {
+          "text": "Idade",
+          "start": 0.9986,
+          "end": 1.2541
+        },
+        {
+          "text": "Média",
+          "start": 1.2635,
+          "end": 1.5378
+        },
+        {
+          "text": "com",
+          "start": 1.5473,
+          "end": 1.6419
+        },
+        {
+          "text": "um",
+          "start": 1.6513,
+          "end": 1.6986
+        },
+        {
+          "text": "capacete",
+          "start": 1.7081,
+          "end": 2.1147
+        },
+        {
+          "text": "espacial",
+          "start": 2.1242,
+          "end": 2.4931
+        },
+        {
+          "text": "travado",
+          "start": 2.5025,
+          "end": 2.8714
+        },
+        {
+          "text": "na",
+          "start": 2.8808,
+          "end": 2.966
+        },
+        {
+          "text": "cabeça",
+          "start": 2.9754,
+          "end": 3.4105
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "poder",
+      "hud": "A PROVA DE FLECHA",
+      "fala": "Nenhuma flecha atravessa o visor. Os guardas fogem achando que você é um deus de ferro.",
+      "audio_file": "cena_2_poder.wav",
+      "start": 4.1586,
+      "audio_start": 4.1586,
+      "audio_duration": 4.9587,
+      "silencio_pre": 0.0,
+      "end": 9.2374,
+      "duration": 5.0787,
+      "words": [
+        {
+          "text": "Nenhuma",
+          "start": 4.1925,
+          "end": 4.5614
+        },
+        {
+          "text": "flecha",
+          "start": 4.5709,
+          "end": 4.8641
+        },
+        {
+          "text": "atravessa",
+          "start": 4.8735,
+          "end": 5.2329
+        },
+        {
+          "text": "o",
+          "start": 5.2424,
+          "end": 5.2613
+        },
+        {
+          "text": "visor",
+          "start": 5.2708,
+          "end": 5.5829
+        },
+        {
+          "text": "Os",
+          "start": 6.231,
+          "end": 6.3729
+        },
+        {
+          "text": "guardas",
+          "start": 6.3824,
+          "end": 6.7418
+        },
+        {
+          "text": "fogem",
+          "start": 6.7512,
+          "end": 7.035
+        },
+        {
+          "text": "achando",
+          "start": 7.0444,
+          "end": 7.366
+        },
+        {
+          "text": "que",
+          "start": 7.3755,
+          "end": 7.4417
+        },
+        {
+          "text": "você",
+          "start": 7.4512,
+          "end": 7.6592
+        },
+        {
+          "text": "é",
+          "start": 7.6686,
+          "end": 7.697
+        },
+        {
+          "text": "um",
+          "start": 7.7065,
+          "end": 7.82
+        },
+        {
+          "text": "deus",
+          "start": 7.8295,
+          "end": 8.0659
+        },
+        {
+          "text": "de",
+          "start": 8.0753,
+          "end": 8.1416
+        },
+        {
+          "text": "ferro",
+          "start": 8.151,
+          "end": 8.4631
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "problema",
+      "hud": "SOPA NO CANUDINHO",
+      "fala": "O problema? O capacete nunca mais abre. Pra comer, só passando sopa pelo respirador.",
+      "audio_file": "cena_3_problema.wav",
+      "start": 9.2374,
+      "audio_start": 9.2374,
+      "audio_duration": 5.9893,
+      "silencio_pre": 0.0,
+      "end": 15.2267,
+      "duration": 5.9893,
+      "words": [
+        {
+          "text": "O",
+          "start": 9.2713,
+          "end": 9.3564
+        },
+        {
+          "text": "problema",
+          "start": 9.3658,
+          "end": 9.8009
+        },
+        {
+          "text": "O",
+          "start": 10.449,
+          "end": 10.5341
+        },
+        {
+          "text": "capacete",
+          "start": 10.5436,
+          "end": 11.0544
+        },
+        {
+          "text": "nunca",
+          "start": 11.0638,
+          "end": 11.3381
+        },
+        {
+          "text": "mais",
+          "start": 11.3475,
+          "end": 11.48
+        },
+        {
+          "text": "abre",
+          "start": 11.4894,
+          "end": 11.8299
+        },
+        {
+          "text": "Pra",
+          "start": 12.4825,
+          "end": 12.6339
+        },
+        {
+          "text": "comer",
+          "start": 12.6434,
+          "end": 12.9366
+        },
+        {
+          "text": "só",
+          "start": 13.1068,
+          "end": 13.2392
+        },
+        {
+          "text": "passando",
+          "start": 13.2487,
+          "end": 13.627
+        },
+        {
+          "text": "sopa",
+          "start": 13.6364,
+          "end": 13.9202
+        },
+        {
+          "text": "pelo",
+          "start": 13.9296,
+          "end": 14.0715
+        },
+        {
+          "text": "respirador",
+          "start": 14.081,
+          "end": 14.5917
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "virada",
+      "hud": "REI EM 5 MINUTOS",
+      "fala": "Em troca, você vira o rei invencível do castelo em cinco minutos.",
+      "audio_file": "cena_4_virada.wav",
+      "start": 15.2267,
+      "audio_start": 15.4467,
+      "audio_duration": 3.813,
+      "silencio_pre": 0.22,
+      "end": 19.4797,
+      "duration": 4.253,
+      "words": [
+        {
+          "text": "Em",
+          "start": 15.4806,
+          "end": 15.613
+        },
+        {
+          "text": "troca",
+          "start": 15.6224,
+          "end": 15.9157
+        },
+        {
+          "text": "você",
+          "start": 16.1333,
+          "end": 16.3791
+        },
+        {
+          "text": "vira",
+          "start": 16.3886,
+          "end": 16.521
+        },
+        {
+          "text": "o",
+          "start": 16.5305,
+          "end": 16.5494
+        },
+        {
+          "text": "rei",
+          "start": 16.5589,
+          "end": 16.7197
+        },
+        {
+          "text": "invencível",
+          "start": 16.7291,
+          "end": 17.2304
+        },
+        {
+          "text": "do",
+          "start": 17.2398,
+          "end": 17.325
+        },
+        {
+          "text": "castelo",
+          "start": 17.3344,
+          "end": 17.7411
+        },
+        {
+          "text": "em",
+          "start": 17.7506,
+          "end": 17.8547
+        },
+        {
+          "text": "cinco",
+          "start": 17.8641,
+          "end": 18.1668
+        },
+        {
+          "text": "minutos",
+          "start": 18.1763,
+          "end": 18.6302
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "enquete",
+      "hud": "ESCOLHA AGORA",
+      "fala": "Toparia virar rei sem nunca mais tirar o capacete?",
+      "audio_file": "cena_5_enquete.wav",
+      "start": 19.4797,
+      "audio_start": 19.4797,
+      "audio_duration": 2.6858,
+      "silencio_pre": 0.0,
+      "end": 22.8155,
+      "duration": 3.3358,
+      "words": [
+        {
+          "text": "Toparia",
+          "start": 19.5136,
+          "end": 19.8541
+        },
+        {
+          "text": "virar",
+          "start": 19.8636,
+          "end": 20.0623
+        },
+        {
+          "text": "rei",
+          "start": 20.0717,
+          "end": 20.2608
+        },
+        {
+          "text": "sem",
+          "start": 20.2703,
+          "end": 20.4311
+        },
+        {
+          "text": "nunca",
+          "start": 20.4406,
+          "end": 20.7148
+        },
+        {
+          "text": "mais",
+          "start": 20.7243,
+          "end": 20.9323
+        },
+        {
+          "text": "tirar",
+          "start": 20.9418,
+          "end": 21.1216
+        },
+        {
+          "text": "o",
+          "start": 21.131,
+          "end": 21.1594
+        },
+        {
+          "text": "capacete",
+          "start": 21.1689,
+          "end": 21.6795
+        }
+      ],
+      "poll_left": "SIM, VIRO REI",
+      "poll_right": "NEM FERRANDO"
+    }
+  ]
+}
