@@ -1,0 +1,108 @@
+{
+  "titulo": "E se você segurasse todos os puns da sua vida?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 36.0,
+  "duracao_max": 39.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.18,
+  "pausa_pos_payoff": 0.40,
+  "cauda_final": 0.24,
+  "loop_visual": false,
+  "zona_climax_seg": "caos_social",
+  "zona_suspense_seg": "fatos_insanos",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "youtube": {
+    "titulo": "E se voce segurasse todos os puns da sua vida? #Shorts",
+    "descricao": "O Zeca travou o pum no elevador e decidiu segurar todos pra sempre: o intestino virou panela de pressao, um abraco quase virou cena de crime e o sangue redirecionou o gas direto pros pulmoes.\n\nNo elevador lotado, voce solta no sigilo ou segura pro bafo? Comenta 1 (Solto no sigilo) ou 2 (Seguro pro bafo)!\n\n#Shorts #zeca #ese #curiosidades #corpohumano #biologia #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "corpo humano",
+      "curiosidades",
+      "biologia",
+      "humor",
+      "animacao",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "gancho",
+      "fala": "Você travou o pum no elevador! Mas e se segurasse todos da sua vida?",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.88 },
+        { "tipo": "record_scratch", "palavra": "travou", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "alarme_curto", "palavra": "elevador", "offset": -0.03, "ganho": 0.80 },
+        { "tipo": "vine_boom", "palavra": "vida", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "fabrica_gas",
+      "fala": "Seu corpo fabrica meio litro de gás todo dia, um balão de festa silencioso.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "pop", "palavra": "litro", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "boing", "palavra": "balão", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "ding", "palavra": "festa", "offset": -0.04, "ganho": 0.80 }
+      ]
+    },
+    {
+      "id": "pressao",
+      "fala": "Trancou a saída? O gás não some: dá meia volta e vira panela de pressão.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "whoosh_curto", "palavra": "volta", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "fogo", "palavra": "panela", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "boom", "palavra": "pressão", "offset": -0.04, "ganho": 0.92 }
+      ]
+    },
+    {
+      "id": "caos_social",
+      "fala": "Sua barriga ruge igual moto velha e um abraço apertado vira cena de crime.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "alarme_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.78 },
+        { "tipo": "boing", "palavra": "moto", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "record_scratch", "palavra": "abraço", "offset": -0.04, "ganho": 0.92 },
+        { "tipo": "vine_boom", "palavra": "crime", "offset": -0.04, "ganho": 0.92 }
+      ]
+    },
+    {
+      "id": "fatos_insanos",
+      "fala": "Sem saída por baixo, seu sangue absorve esse gás e despacha direto pros pulmões.",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "pop", "palavra": "sangue", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "whoosh", "palavra": "despacha", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "riser", "palavra": "pulmões", "offset": 0.0, "ganho": 0.72, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Você abre a boca pra dar bom dia... e solta o pum no seu bafo.",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.40,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pop", "palavra": "boca", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "vine_boom", "palavra": "bafo", "offset": -0.04, "ganho": 0.96 }
+      ]
+    },
+    {
+      "id": "fecho_enquete",
+      "fala": "No elevador lotado: você solta no sigilo ou segura pro bafo?",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.70 },
+        { "tipo": "pop", "palavra": "bafo", "offset": -0.04, "ganho": 0.85 }
+      ]
+    }
+  ]
+}

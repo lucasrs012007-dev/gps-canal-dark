@@ -1,0 +1,817 @@
+{
+  "coleta_utc": "2026-12-02T17:54:29Z",
+  "metodo_coleta": "yt-dlp --js-runtimes node (flat-playlist /shorts, playlist UU para contagem total, channel /search com duracao e views exatas) + YouTube Atom RSS feed oficial (datas exatas dos uploads recentes)",
+  "nota_metodologica_datas": "O YouTube nao expoe data de criacao de canal via yt-dlp. Portanto, este dataset reporta estritamente oldest_sample_upload_date (data do upload mais antigo observado na amostra de Shorts do canal), newest_sample_upload_date, total_shorts_sampled e total_channel_uploads.",
+  "criterio_selecao": "14 canais novos ou ativados/em explosao recente entre agosto e dezembro de 2026 (0 a 100k inscritos) nos nichos de animacao 2D, stickman, cenarios hipoteticos ('E se?' / 'What if' / 'Que pasaria si'), curiosidades rapidas e biologia bizarra (PT, EN, ES).",
+  "resumo_agregado": {
+    "total_canais": 14,
+    "distribuicao_idiomas": {
+      "pt": 4,
+      "es": 7,
+      "en": 3
+    },
+    "canais_com_catalogo_integral_amostrado": 13,
+    "janela_amostral_global": {
+      "oldest_sample_upload_date_min": "20260803",
+      "newest_sample_upload_date_max": "20261202"
+    },
+    "inscritos": {
+      "min": 294,
+      "p25": 740.25,
+      "mediana": 4035.0,
+      "p75": 8640.0,
+      "max": 59500,
+      "canal_maior_inscritos": "Secretos del Cuerpo Humano"
+    },
+    "duracao_canais_avg_sec": {
+      "min": 34.56,
+      "p25": 52.6,
+      "mediana": 71.44,
+      "media": 75.59,
+      "p75": 90.55,
+      "p90": 117.36,
+      "max": 127.82
+    },
+    "duracao_top3_videos_sec": {
+      "total_videos": 42,
+      "min": 18.0,
+      "p25": 48.0,
+      "mediana": 63.5,
+      "media": 80.33,
+      "p75": 99.5,
+      "p90": 134.8,
+      "max": 171.0,
+      "faixa_ate_65s": {
+        "count": 22,
+        "pct": 52.4,
+        "mediana_seg": 48.0,
+        "mediana_views": 69660.0
+      },
+      "faixa_66s_a_100s": {
+        "count": 9,
+        "pct": 21.4,
+        "mediana_seg": 89.0,
+        "mediana_views": 102612
+      },
+      "faixa_acima_100s": {
+        "count": 11,
+        "pct": 26.2,
+        "mediana_seg": 133.0,
+        "mediana_views": 282105
+      }
+    },
+    "duracao_todos_shorts_enriquecidos_sec": {
+      "total_shorts_medidos": 426,
+      "p10": 33.0,
+      "p25": 49.0,
+      "mediana": 70.5,
+      "media": 78.16,
+      "p75": 100.75,
+      "p90": 135.5
+    },
+    "cadencia_posts_por_semana": {
+      "min": 2.51,
+      "p25": 8.01,
+      "mediana": 11.14,
+      "media": 12.49,
+      "p75": 14.7,
+      "max": 33.25
+    },
+    "outliers": {
+      "mediana_outlier_score": 35.19,
+      "media_outlier_score": 107.34,
+      "p75_outlier_score": 140.99,
+      "maior_outlier_score": 400.62,
+      "maior_outlier_canal": "Anatovix",
+      "maior_outlier_video_url": "https://www.youtube.com/shorts/CW03vnudWNo",
+      "maior_outlier_views": 263609,
+      "maior_views_absolutas": 1975402,
+      "maior_views_canal": "Biologia Oculta",
+      "maior_views_video_url": "https://www.youtube.com/shorts/T6BQCa4riN0"
+    },
+    "padroes_titulos_top_42": {
+      "total_videos_top3": 42,
+      "com_interrogacao": 20,
+      "pct_interrogacao": 47.6,
+      "com_premissa_hipotetica_e_se_what_if": 15,
+      "pct_premissa_hipotetica": 35.7,
+      "com_palavra_em_caixa_alta": 15,
+      "pct_caixa_alta": 35.7,
+      "com_numero_concreto": 13,
+      "pct_numero_concreto": 31.0,
+      "com_hashtag_no_titulo": 25,
+      "pct_hashtag": 59.5
+    },
+    "por_idioma": {
+      "pt": {
+        "canais": 4,
+        "mediana_inscritos": 3858.0,
+        "mediana_duracao_media_seg": 49.19,
+        "mediana_posts_por_semana": 7.76,
+        "maior_views": 1975402
+      },
+      "es": {
+        "canais": 7,
+        "mediana_inscritos": 9090,
+        "mediana_duracao_media_seg": 74.0,
+        "mediana_posts_por_semana": 11.79,
+        "maior_views": 1733592
+      },
+      "en": {
+        "canais": 3,
+        "mediana_inscritos": 1230,
+        "mediana_duracao_media_seg": 91.5,
+        "mediana_posts_por_semana": 14.37,
+        "maior_views": 797816
+      }
+    }
+  },
+  "canais": [
+    {
+      "channel": "Biologia Oculta",
+      "channel_id": "UCJNRvK6qaSVdqa5rSVU06lQ",
+      "channel_url": "https://www.youtube.com/channel/UCJNRvK6qaSVdqa5rSVU06lQ",
+      "idioma": "pt",
+      "nicho_formato": "Biologia bizarra e animais extremos (curiosidades rapidas)",
+      "channel_follower_count": 7290,
+      "total_shorts_sampled": 20,
+      "total_channel_uploads": 20,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 5303.0,
+      "media_views": 169643.65,
+      "max_views": 1975402,
+      "top_video_url": "https://www.youtube.com/shorts/T6BQCa4riN0",
+      "top_video_title": "Esse pássaro parece ter PERNAS DEMAIS #shorts #biologia #natureza #curiosidades #animals",
+      "top_video_views": 1975402,
+      "top_video_outlier_score": 372.51,
+      "top_video_views_per_sub": 270.97,
+      "avg_duration_sec": 68.89,
+      "mediana_duracao_seg": 67.0,
+      "durations_enriched_count": 19,
+      "oldest_sample_upload_date": "20261020",
+      "newest_sample_upload_date": "20261107",
+      "sample_span_days": 18,
+      "estimated_posts_per_week": 7.78,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/T6BQCa4riN0",
+          "title": "Esse pássaro parece ter PERNAS DEMAIS #shorts #biologia #natureza #curiosidades #animals",
+          "views": 1975402,
+          "duracao_seg": 48.0,
+          "upload_date": "20261031"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/xxy7SVoMAkM",
+          "title": "Filhotes saem das COSTAS da própria mãe #shorts #natureza #sapos #curiosidades",
+          "views": 1147225,
+          "duracao_seg": 59.0,
+          "upload_date": "20261026"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/wSZhe4OygKo",
+          "title": "Os filhotes desse sapo SAEM PELA BOCA do pai #shorts #biologia #natureza #curiosidades #animals",
+          "views": 141223,
+          "duracao_seg": 55.0,
+          "upload_date": "20261102"
+        }
+      ]
+    },
+    {
+      "channel": "¿Qué pasaría si...?",
+      "channel_id": "UCMhaB-EtTryPUYo96m3WwvA",
+      "channel_url": "https://www.youtube.com/channel/UCMhaB-EtTryPUYo96m3WwvA",
+      "idioma": "es",
+      "nicho_formato": "Animacao 2D mascote: cenarios hipoteticos 'Y si / Que pasaria si'",
+      "channel_follower_count": 9090,
+      "total_shorts_sampled": 15,
+      "total_channel_uploads": 15,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 142742.0,
+      "media_views": 373167.8,
+      "max_views": 1733592,
+      "top_video_url": "https://www.youtube.com/shorts/XJtBZyHmuC8",
+      "top_video_title": "En casa hablamos... #humor #madre #terror",
+      "top_video_views": 1733592,
+      "top_video_outlier_score": 12.14,
+      "top_video_views_per_sub": 190.71,
+      "avg_duration_sec": 87.69,
+      "mediana_duracao_seg": 89.0,
+      "durations_enriched_count": 13,
+      "oldest_sample_upload_date": "20261123",
+      "newest_sample_upload_date": "20261202",
+      "sample_span_days": 9,
+      "estimated_posts_per_week": 11.67,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/XJtBZyHmuC8",
+          "title": "En casa hablamos... #humor #madre #terror",
+          "views": 1733592,
+          "duracao_seg": 92.0,
+          "upload_date": "20261201"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/epAKGPc0yxM",
+          "title": "¿Y si tu madre, por una vez, llegara al tres? #mama #humor #casa",
+          "views": 1064119,
+          "duracao_seg": 91.0,
+          "upload_date": "20261127"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/vMMuFFBmTMU",
+          "title": "¿Y si tu madre te llamara por tu nombre completo? #madre #humor #whatif",
+          "views": 670346,
+          "duracao_seg": 89.0,
+          "upload_date": "20261128"
+        }
+      ]
+    },
+    {
+      "channel": "Pelis Rotas - Que pasaria si...?",
+      "channel_id": "UCyks8fLEYgQQlE4ehcc5kgw",
+      "channel_url": "https://www.youtube.com/channel/UCyks8fLEYgQQlE4ehcc5kgw",
+      "idioma": "es",
+      "nicho_formato": "Cenarios hipoteticos 'Y si / Que pasaria si' de cultura pop e filmes",
+      "channel_follower_count": 43000,
+      "total_shorts_sampled": 40,
+      "total_channel_uploads": 50,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 77144.5,
+      "media_views": 280479.38,
+      "max_views": 1680760,
+      "top_video_url": "https://www.youtube.com/shorts/pw1jCeFThSQ",
+      "top_video_title": "¿Y si en Five Night's At Freddy's la batería no se acabara? #fnaf #fivenightsatfreddys #animatronics",
+      "top_video_views": 1680760,
+      "top_video_outlier_score": 21.79,
+      "top_video_views_per_sub": 39.09,
+      "avg_duration_sec": 64.5,
+      "mediana_duracao_seg": 61.5,
+      "durations_enriched_count": 36,
+      "oldest_sample_upload_date": "20261103",
+      "newest_sample_upload_date": "20261202",
+      "sample_span_days": 29,
+      "estimated_posts_per_week": 9.66,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/pw1jCeFThSQ",
+          "title": "¿Y si en Five Night's At Freddy's la batería no se acabara? #fnaf #fivenightsatfreddys #animatronics",
+          "views": 1680760,
+          "duracao_seg": 62.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/G1OtXv7wzB0",
+          "title": "¡HISTORIA COMPLETA en el PERFIL! Harry en Slytherin",
+          "views": 1358847,
+          "duracao_seg": 59.0,
+          "upload_date": "20261103"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/4hrTmezddts",
+          "title": "¿Y si Dumbledore se lo contara todo a Harry desde el primer día?",
+          "views": 1060685,
+          "duracao_seg": 60.0,
+          "upload_date": "20261103"
+        }
+      ]
+    },
+    {
+      "channel": "Datos+Curiosos",
+      "channel_id": "UCYLsTzzoE5pOCWcesflQEeg",
+      "channel_url": "https://www.youtube.com/channel/UCYLsTzzoE5pOCWcesflQEeg",
+      "idioma": "es",
+      "nicho_formato": "Curiosidades rapidas animadas (mapas, dados e historia)",
+      "channel_follower_count": 13700,
+      "total_shorts_sampled": 55,
+      "total_channel_uploads": 55,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 43109.0,
+      "media_views": 150114.18,
+      "max_views": 1547970,
+      "top_video_url": "https://www.youtube.com/shorts/4kx3wI80MRg",
+      "top_video_title": "De México a Argentina ¿En COCHE? ? #mapas #geografia #argentina #mexico #ruta #viajes #pais",
+      "top_video_views": 1547970,
+      "top_video_outlier_score": 35.91,
+      "top_video_views_per_sub": 112.99,
+      "avg_duration_sec": 127.82,
+      "mediana_duracao_seg": 134.0,
+      "durations_enriched_count": 44,
+      "oldest_sample_upload_date": "20261103",
+      "newest_sample_upload_date": "20261129",
+      "sample_span_days": 26,
+      "estimated_posts_per_week": 14.81,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/4kx3wI80MRg",
+          "title": "De México a Argentina ¿En COCHE? ? #mapas #geografia #argentina #mexico #ruta #viajes #pais",
+          "views": 1547970,
+          "duracao_seg": 135.0,
+          "upload_date": "20261112"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/FwXTNu2C1TQ",
+          "title": "What is the most common surname in every province of Argentina? #argentina #history #animation #c...",
+          "views": 1089276,
+          "duracao_seg": 133.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/0YoM2c8xqr4",
+          "title": "México vs Europa: el tamaño real te va a sorprender #mapas #geografia #map #animation #mexico",
+          "views": 1033862,
+          "duracao_seg": 148.0,
+          "upload_date": "20261112"
+        }
+      ]
+    },
+    {
+      "channel": "E Se Você Voltasse",
+      "channel_id": "UCe49fd4DoWfowad-gl-EzxQ",
+      "channel_url": "https://www.youtube.com/channel/UCe49fd4DoWfowad-gl-EzxQ",
+      "idioma": "pt",
+      "nicho_formato": "Cenarios hipoteticos 'E se voce voltasse no tempo' (narrativa visual)",
+      "channel_follower_count": 6840,
+      "total_shorts_sampled": 21,
+      "total_channel_uploads": 21,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 61065.0,
+      "media_views": 132719.33,
+      "max_views": 1401220,
+      "top_video_url": "https://www.youtube.com/shorts/kazZC2LcGOw",
+      "top_video_title": "E se você levasse Pelé, Ronaldo, Romário e Ronaldinho pro 7 a 1? | EP 4 #whatif #futebol #copa2014",
+      "top_video_views": 1401220,
+      "top_video_outlier_score": 22.95,
+      "top_video_views_per_sub": 204.86,
+      "avg_duration_sec": 54.52,
+      "mediana_duracao_seg": 52.0,
+      "durations_enriched_count": 21,
+      "oldest_sample_upload_date": "20261112",
+      "newest_sample_upload_date": "20261201",
+      "sample_span_days": 19,
+      "estimated_posts_per_week": 7.74,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/kazZC2LcGOw",
+          "title": "E se você levasse Pelé, Ronaldo, Romário e Ronaldinho pro 7 a 1? | EP 4 #whatif #futebol #copa2014",
+          "views": 1401220,
+          "duracao_seg": 47.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/Tv1T2lk7-Co",
+          "title": "What if you brought 1970 Pelé to the 7-1? | EP 3",
+          "views": 191218,
+          "duracao_seg": 48.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/Pn1l2uq8JUs",
+          "title": "E se você FINALMENTE vencesse o 7 a 1 com Pelé, Ronaldo e Ronaldinho?| EP 9 #copa2014 #whatif",
+          "views": 139138,
+          "duracao_seg": 54.0,
+          "upload_date": "20261123"
+        }
+      ]
+    },
+    {
+      "channel": "Curiously Stickman",
+      "channel_id": "UC4_i19a3i-QUbqSbO6drJYg",
+      "channel_url": "https://www.youtube.com/channel/UC4_i19a3i-QUbqSbO6drJYg",
+      "idioma": "en",
+      "nicho_formato": "Animacao 2D stickman: 'What if', historia bizarra e curiosidades",
+      "channel_follower_count": 1210,
+      "total_shorts_sampled": 39,
+      "total_channel_uploads": 40,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 3522.0,
+      "media_views": 31081.97,
+      "max_views": 797816,
+      "top_video_url": "https://www.youtube.com/shorts/rRHJ9w_4IZ4",
+      "top_video_title": "What If GOONING Became a College Major? #stickmananimation #animation #gooning",
+      "top_video_views": 797816,
+      "top_video_outlier_score": 226.52,
+      "top_video_views_per_sub": 659.35,
+      "avg_duration_sec": 91.5,
+      "mediana_duracao_seg": 88.5,
+      "durations_enriched_count": 36,
+      "oldest_sample_upload_date": "20261112",
+      "newest_sample_upload_date": "20261201",
+      "sample_span_days": 19,
+      "estimated_posts_per_week": 14.37,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/rRHJ9w_4IZ4",
+          "title": "What If GOONING Became a College Major? #stickmananimation #animation #gooning",
+          "views": 797816,
+          "duracao_seg": 83.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/T1j0s76I3EA",
+          "title": "GOONING became a SPORT",
+          "views": 58409,
+          "duracao_seg": 91.0,
+          "upload_date": "20261129"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/KRx-nu-H1Pc",
+          "title": "Gooning Streak #stickmananimation #gooning",
+          "views": 50473,
+          "duracao_seg": 83.0,
+          "upload_date": "20261119"
+        }
+      ]
+    },
+    {
+      "channel": "Secretos del Cuerpo Humano",
+      "channel_id": "UC-q6327ilQs-akSNpE_30eg",
+      "channel_url": "https://www.youtube.com/channel/UC-q6327ilQs-akSNpE_30eg",
+      "idioma": "es",
+      "nicho_formato": "Curiosidades rapidas sobre saude e corpo humano",
+      "channel_follower_count": 59500,
+      "total_shorts_sampled": 150,
+      "total_channel_uploads": 498,
+      "reached_channel_oldest_short": false,
+      "mediana_views": 7200.0,
+      "media_views": 33439.7,
+      "max_views": 536142,
+      "top_video_url": "https://www.youtube.com/shorts/659dD4zu01g",
+      "top_video_title": "What happens if you sleep with your dog every day",
+      "top_video_views": 536142,
+      "top_video_outlier_score": 74.46,
+      "top_video_views_per_sub": 9.01,
+      "avg_duration_sec": 109.58,
+      "mediana_duracao_seg": 111.0,
+      "durations_enriched_count": 50,
+      "oldest_sample_upload_date": "20260803",
+      "newest_sample_upload_date": "20261202",
+      "sample_span_days": 121,
+      "estimated_posts_per_week": 8.68,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/659dD4zu01g",
+          "title": "What happens if you sleep with your dog every day",
+          "views": 536142,
+          "duracao_seg": 120.0,
+          "upload_date": "20260903"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/Vdi2ZhiGyTI",
+          "title": "What happens when you get a CT scan",
+          "views": 304056,
+          "duracao_seg": 102.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/nUIWBs0SR10",
+          "title": "What happens if you take cold showers for 30 days",
+          "views": 282105,
+          "duracao_seg": 121.0,
+          "upload_date": "20260903"
+        }
+      ]
+    },
+    {
+      "channel": "Anatovix",
+      "channel_id": "UC-xvUM6rz1felycc4xMTsjw",
+      "channel_url": "https://www.youtube.com/channel/UC-xvUM6rz1felycc4xMTsjw",
+      "idioma": "en",
+      "nicho_formato": "Anatomia humana e biologia animada (corpo humano em 3D/2D)",
+      "channel_follower_count": 1230,
+      "total_shorts_sampled": 63,
+      "total_channel_uploads": 71,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 658.0,
+      "media_views": 5191.33,
+      "max_views": 263609,
+      "top_video_url": "https://www.youtube.com/shorts/CW03vnudWNo",
+      "top_video_title": "How Does a Baby's Heart Start Beating? | The First Human Heartbeat Explained",
+      "top_video_views": 263609,
+      "top_video_outlier_score": 400.62,
+      "top_video_views_per_sub": 214.32,
+      "avg_duration_sec": 77.0,
+      "mediana_duracao_seg": 82.0,
+      "durations_enriched_count": 38,
+      "oldest_sample_upload_date": "20261103",
+      "newest_sample_upload_date": "20261201",
+      "sample_span_days": 28,
+      "estimated_posts_per_week": 15.75,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/CW03vnudWNo",
+          "title": "How Does a Baby's Heart Start Beating? | The First Human Heartbeat Explained",
+          "views": 263609,
+          "duracao_seg": 125.0,
+          "upload_date": "20261112"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/DGkgINQAtpY",
+          "title": "Why Does a Baby Need 9 Months to Be Born? | Amazing Pregnancy Science#shorts",
+          "views": 7454,
+          "duracao_seg": 130.0,
+          "upload_date": "20261112"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/dCleIKDHDd8",
+          "title": "Human Brain Anatomy Explained | Parts, Functions, Nerves & Blood Supply",
+          "views": 3407,
+          "duracao_seg": 89.0,
+          "upload_date": "20261119"
+        }
+      ]
+    },
+    {
+      "channel": "MED. ED",
+      "channel_id": "UCDLrC_1PotuVeUMF_t1Er-Q",
+      "channel_url": "https://www.youtube.com/channel/UCDLrC_1PotuVeUMF_t1Er-Q",
+      "idioma": "en",
+      "nicho_formato": "Explicacoes rapidas de biologia, cerebro e corpo humano",
+      "channel_follower_count": 6930,
+      "total_shorts_sampled": 119,
+      "total_channel_uploads": 136,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 1100.0,
+      "media_views": 5279.55,
+      "max_views": 176208,
+      "top_video_url": "https://www.youtube.com/shorts/x_4rFsN2RaM",
+      "top_video_title": "Inside Your Spinal Cord: The Hidden Network That Controls Your Body! | 3D Medical Animation",
+      "top_video_views": 176208,
+      "top_video_outlier_score": 160.19,
+      "top_video_views_per_sub": 25.43,
+      "avg_duration_sec": 120.69,
+      "mediana_duracao_seg": 130.0,
+      "durations_enriched_count": 29,
+      "oldest_sample_upload_date": "20260803",
+      "newest_sample_upload_date": "20261201",
+      "sample_span_days": 120,
+      "estimated_posts_per_week": 6.94,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/x_4rFsN2RaM",
+          "title": "Inside Your Spinal Cord: The Hidden Network That Controls Your Body! | 3D Medical Animation",
+          "views": 176208,
+          "duracao_seg": 166.0,
+          "upload_date": "20261112"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/ui45d93eVp0",
+          "title": "Your Brain Is Changing Every Day! The Power of Neuroplasticity",
+          "views": 107311,
+          "duracao_seg": 171.0,
+          "upload_date": "20261112"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/E8QkyA6zPfQ",
+          "title": "Inside the Human Brain | Skull, Meninges & Brain Anatomy Explained in 3D",
+          "views": 99217,
+          "duracao_seg": 169.0,
+          "upload_date": "20261103"
+        }
+      ]
+    },
+    {
+      "channel": "Palistorico",
+      "channel_id": "UCgkp76iN0Qs7u20daVNzQsg",
+      "channel_url": "https://www.youtube.com/channel/UCgkp76iN0Qs7u20daVNzQsg",
+      "idioma": "es",
+      "nicho_formato": "Animacao 2D stickman (palito): curiosidades historicas e cientificas",
+      "channel_follower_count": 623,
+      "total_shorts_sampled": 19,
+      "total_channel_uploads": 22,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 4876.0,
+      "media_views": 17381.32,
+      "max_views": 102612,
+      "top_video_url": "https://www.youtube.com/shorts/c9ABD1ll0G8",
+      "top_video_title": "Los huérfanos del Titanic #historias #animacion #curiosidades",
+      "top_video_views": 102612,
+      "top_video_outlier_score": 21.04,
+      "top_video_views_per_sub": 164.71,
+      "avg_duration_sec": 74.0,
+      "mediana_duracao_seg": 72.5,
+      "durations_enriched_count": 14,
+      "oldest_sample_upload_date": "20261105",
+      "newest_sample_upload_date": "20261109",
+      "sample_span_days": 4,
+      "estimated_posts_per_week": 33.25,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/c9ABD1ll0G8",
+          "title": "Los huérfanos del Titanic #historias #animacion #curiosidades",
+          "views": 102612,
+          "duracao_seg": 82.0,
+          "upload_date": "20261109"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/i3i-TdymhHc",
+          "title": "La mujer que no se podía hundir #historia #titanic #animacion",
+          "views": 85030,
+          "duracao_seg": 71.0,
+          "upload_date": "20261106"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/IQvXq_aGZN8",
+          "title": "El oso que se alistó en el ejército #datoscuriosos #sabiasque #historiaanimada #historiareal",
+          "views": 33657,
+          "duracao_seg": 65.0,
+          "upload_date": "20261107"
+        }
+      ]
+    },
+    {
+      "channel": "¿ Y si te pasa a ti ? | Stickman en Español",
+      "channel_id": "UC2FgecJb7F8QotxbTMpKPEA",
+      "channel_url": "https://www.youtube.com/channel/UC2FgecJb7F8QotxbTMpKPEA",
+      "idioma": "es",
+      "nicho_formato": "Animacao 2D stickman: cenarios 'Y si te pasa a ti' e biologia extrema",
+      "channel_follower_count": 695,
+      "total_shorts_sampled": 32,
+      "total_channel_uploads": 52,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 3697.0,
+      "media_views": 13089.97,
+      "max_views": 101821,
+      "top_video_url": "https://www.youtube.com/shorts/GSIYr_Z1VQw",
+      "top_video_title": "¿Y si tu SANGRE fuera azul?",
+      "top_video_views": 101821,
+      "top_video_outlier_score": 27.54,
+      "top_video_views_per_sub": 146.51,
+      "avg_duration_sec": 51.96,
+      "mediana_duracao_seg": 51.0,
+      "durations_enriched_count": 28,
+      "oldest_sample_upload_date": "20261112",
+      "newest_sample_upload_date": "20261201",
+      "sample_span_days": 19,
+      "estimated_posts_per_week": 11.79,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/GSIYr_Z1VQw",
+          "title": "¿Y si tu SANGRE fuera azul?",
+          "views": 101821,
+          "duracao_seg": 47.0,
+          "upload_date": "20261120"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/KmL0Buw_WM8",
+          "title": "¿Y si se inventara el TELETRANSPORTE?",
+          "views": 36240,
+          "duracao_seg": 57.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/Nj4BEJqOkxI",
+          "title": "¿Y si tu cuerpo funcionara con energia SOLAR?",
+          "views": 29984,
+          "duracao_seg": 46.0,
+          "upload_date": "20261120"
+        }
+      ]
+    },
+    {
+      "channel": "GalaxyKnowledge",
+      "channel_id": "UCmgUCJ2yTWFdwX5ZaGl_T0g",
+      "channel_url": "https://www.youtube.com/channel/UCmgUCJ2yTWFdwX5ZaGl_T0g",
+      "idioma": "es",
+      "nicho_formato": "Curiosidades cientificas, atomos, corpo humano e espaco animado",
+      "channel_follower_count": 294,
+      "total_shorts_sampled": 55,
+      "total_channel_uploads": 71,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 1200.0,
+      "media_views": 4200.96,
+      "max_views": 100056,
+      "top_video_url": "https://www.youtube.com/shorts/sUyJmd3RAYo",
+      "top_video_title": "¿OVNI GIGANTE sobre México? Miles lo grabaron el viernes 13",
+      "top_video_views": 100056,
+      "top_video_outlier_score": 83.38,
+      "top_video_views_per_sub": 340.33,
+      "avg_duration_sec": 51.69,
+      "mediana_duracao_seg": 48.0,
+      "durations_enriched_count": 32,
+      "oldest_sample_upload_date": "20261112",
+      "newest_sample_upload_date": "20261202",
+      "sample_span_days": 20,
+      "estimated_posts_per_week": 19.25,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/sUyJmd3RAYo",
+          "title": "¿OVNI GIGANTE sobre México? Miles lo grabaron el viernes 13",
+          "views": 100056,
+          "duracao_seg": 48.0,
+          "upload_date": "20261119"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/VtKH15ALIvc",
+          "title": "Los 10 países con MÁS GENTE del mundo",
+          "views": 39264,
+          "duracao_seg": 57.0,
+          "upload_date": "20261128"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/tH981wxcbL4",
+          "title": "¿APAGÓN de 3 días HOY en USA? Esto es lo que de verdad pasa el 17 de noviembre #shorts",
+          "views": 18585,
+          "duracao_seg": 41.0,
+          "upload_date": "20261119"
+        }
+      ]
+    },
+    {
+      "channel": "E Se Você Soubesse?",
+      "channel_id": "UC80lD7kMzy6xUkmqHSVEEQA",
+      "channel_url": "https://www.youtube.com/channel/UC80lD7kMzy6xUkmqHSVEEQA",
+      "idioma": "pt",
+      "nicho_formato": "Cenarios 'E se' e curiosidades cientificas e espaciais",
+      "channel_follower_count": 313,
+      "total_shorts_sampled": 129,
+      "total_channel_uploads": 145,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 978.0,
+      "media_views": 1107.13,
+      "max_views": 33721,
+      "top_video_url": "https://www.youtube.com/shorts/HdwB2EbNHIM",
+      "top_video_title": "O que você viu...? #curiosidades",
+      "top_video_views": 33721,
+      "top_video_outlier_score": 34.48,
+      "top_video_views_per_sub": 107.73,
+      "avg_duration_sec": 34.56,
+      "mediana_duracao_seg": 32.0,
+      "durations_enriched_count": 52,
+      "oldest_sample_upload_date": "20260803",
+      "newest_sample_upload_date": "20261027",
+      "sample_span_days": 85,
+      "estimated_posts_per_week": 10.62,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/HdwB2EbNHIM",
+          "title": "O que você viu...? #curiosidades",
+          "views": 33721,
+          "duracao_seg": 48.0,
+          "upload_date": "20260903"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/zX-pv1F2KBo",
+          "title": "Nuclear Drone on Titan: The Ultimate Exploration Revealed! #curiosities",
+          "views": 4081,
+          "duracao_seg": 25.0,
+          "upload_date": "20260903"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/7u-l0OSf_Mk",
+          "title": "Teremos uma MORADIA PERMANENTE na Lua? (O Plano da NASA) #curiosidades",
+          "views": 2401,
+          "duracao_seg": 18.0,
+          "upload_date": "20260803"
+        }
+      ]
+    },
+    {
+      "channel": "E Se Você",
+      "channel_id": "UC4ghp10z9KIUcll97FKL4Ww",
+      "channel_url": "https://www.youtube.com/channel/UC4ghp10z9KIUcll97FKL4Ww",
+      "idioma": "pt",
+      "nicho_formato": "Animacao 'E se voce...' (perguntas impossiveis com ciencia)",
+      "channel_follower_count": 876,
+      "total_shorts_sampled": 14,
+      "total_channel_uploads": 21,
+      "reached_channel_oldest_short": true,
+      "mediana_views": 2758.5,
+      "media_views": 4220.29,
+      "max_views": 25543,
+      "top_video_url": "https://www.youtube.com/shorts/JWwNX_YO0pg",
+      "top_video_title": "Você vê 10 segundos no futuro... mas ele vê 11 #historias #historia #curiosidades",
+      "top_video_views": 25543,
+      "top_video_outlier_score": 9.26,
+      "top_video_views_per_sub": 29.16,
+      "avg_duration_sec": 43.86,
+      "mediana_duracao_seg": 43.5,
+      "durations_enriched_count": 14,
+      "oldest_sample_upload_date": "20261022",
+      "newest_sample_upload_date": "20261130",
+      "sample_span_days": 39,
+      "estimated_posts_per_week": 2.51,
+      "top_3_videos": [
+        {
+          "video_url": "https://www.youtube.com/shorts/JWwNX_YO0pg",
+          "title": "Você vê 10 segundos no futuro... mas ele vê 11 #historias #historia #curiosidades",
+          "views": 25543,
+          "duracao_seg": 40.0,
+          "upload_date": "20261103"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/-CDVZnqYiPc",
+          "title": "Ele vê 1 ano no futuro... como vencer? #superpoder #history #animation",
+          "views": 4464,
+          "duracao_seg": 45.0,
+          "upload_date": "20261103"
+        },
+        {
+          "video_url": "https://www.youtube.com/shorts/wInMI7ETIK4",
+          "title": "Ele parou o tempo há 10 anos... #historias #superpoder #historia #curiosidades #series #animation",
+          "views": 3903,
+          "duracao_seg": 54.0,
+          "upload_date": "20261022"
+        }
+      ]
+    }
+  ]
+}

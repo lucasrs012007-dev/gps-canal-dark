@@ -1,0 +1,110 @@
+{
+  "titulo": "E se o seu sangue virasse azul igual ao de um polvo?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 36.0,
+  "duracao_max": 39.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.18,
+  "pausa_pos_payoff": 0.40,
+  "cauda_final": 0.24,
+  "loop_visual": false,
+  "zona_climax_seg": "quebra_calor",
+  "zona_suspense_seg": "fatos_insanos",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "youtube": {
+    "titulo": "E se o seu sangue virasse azul igual ao de um polvo? #Shorts",
+    "descricao": "O Zeca ralou o joelho na calcada e descobriu sangue azul de hemocianina: trocou o ferro vermelho pelo cobre azul, andou de regata na neve sem passar frio, sofreu no verao brasileiro por falta de oxigenio e ganhou tres coracoes pra bombear tudo.\n\nTrocaria seu sangue por tres coracoes sem sentir frio? Comenta 1 (Sim, viro o polvo) ou 2 (Nem ferrando)!\n\n#Shorts #zeca #ese #curiosidades #biologia #corpohumano #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "sangue azul",
+      "polvo",
+      "curiosidades",
+      "biologia",
+      "corpo humano",
+      "humor",
+      "animacao",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "gancho",
+      "fala": "Você ralou o joelho na calçada e escorreu tinta azul! Seu sangue virou o de um polvo.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.88 },
+        { "tipo": "record_scratch", "palavra": "tinta", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "pop", "palavra": "azul", "offset": -0.03, "ganho": 0.88 },
+        { "tipo": "vine_boom", "palavra": "polvo", "offset": -0.04, "ganho": 0.92 }
+      ]
+    },
+    {
+      "id": "superpoder",
+      "fala": "Sai o ferro vermelho e entra o cobre azul: no frio extremo você não passa perrengue.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "cristal", "palavra": "cobre", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "ding", "palavra": "frio", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "pop", "palavra": "perrengue", "offset": -0.04, "ganho": 0.86 }
+      ]
+    },
+    {
+      "id": "vantagem_frio",
+      "fala": "Seus amigos tremem batendo queixo no inverno, enquanto você anda de regata na neve sorrindo.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "boing", "palavra": "tremem", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "whoosh_curto", "palavra": "regata", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "cristal", "palavra": "neve", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "quebra_calor",
+      "fala": "Só tem um detalhe no verão brasileiro: esse sangue transporta bem menos oxigênio e cansa rápido.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "alarme_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.78 },
+        { "tipo": "fogo", "palavra": "verão", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "record_scratch", "palavra": "oxigênio", "offset": -0.04, "ganho": 0.92 },
+        { "tipo": "boom", "palavra": "rápido", "offset": -0.04, "ganho": 0.90 }
+      ]
+    },
+    {
+      "id": "fatos_insanos",
+      "fala": "Subiu três lances de escada? Seu peito entra em alerta e precisa de reforço urgente.",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "boing", "palavra": "escada", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "alarme_curto", "palavra": "alerta", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "riser", "palavra": "urgente", "offset": 0.0, "ganho": 0.72, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Pra manter esse sangue azul circulando, você ganha três corações... e triplica a ansiedade do boleto.",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.40,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pop", "palavra": "corações", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "vine_boom", "palavra": "boleto", "offset": -0.04, "ganho": 0.96 }
+      ]
+    },
+    {
+      "id": "fecho_enquete",
+      "fala": "Trocaria seu sangue por três corações sem sentir frio?",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.70 },
+        { "tipo": "pop", "palavra": "frio", "offset": -0.04, "ganho": 0.85 }
+      ]
+    }
+  ]
+}

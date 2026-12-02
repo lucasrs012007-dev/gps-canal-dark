@@ -1,0 +1,111 @@
+{
+  "titulo": "E se você virasse uma lagartixa?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 36.0,
+  "duracao_max": 39.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.18,
+  "pausa_pos_payoff": 0.40,
+  "cauda_final": 0.24,
+  "loop_visual": false,
+  "zona_climax_seg": "fuga",
+  "zona_suspense_seg": "fatos_insanos",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "youtube": {
+    "titulo": "E se voce virasse uma lagartixa? #Shorts",
+    "descricao": "O Zeca virou uma lagartixa sem palpebras: usou a lingua de rodo pra limpar o proprio olho, grudou no teto com pelos microscopicos, largou o rabo sambando no chao pra fugir de problemas e descobriu que a cauda era sua poupanca de gordura.\n\nToparia jantar o proprio rabo so pra andar no teto? Comenta 1 (Sim, ando no teto) ou 2 (Nem ferrando)!\n\n#Shorts #zeca #ese #curiosidades #natureza #biologia #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "lagartixa",
+      "curiosidades",
+      "biologia",
+      "animais",
+      "humor",
+      "animacao",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "gancho",
+      "fala": "Você acabou de lamber o próprio olho! Bem-vindo ao seu novo corpo de lagartixa.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.88 },
+        { "tipo": "record_scratch", "palavra": "Bem-vindo", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "pop", "palavra": "corpo", "offset": -0.03, "ganho": 0.92 },
+        { "tipo": "vine_boom", "palavra": "lagartixa", "offset": -0.04, "ganho": 0.90 }
+      ]
+    },
+    {
+      "id": "superpoder",
+      "fala": "Sem pálpebra nenhuma pra piscar, sua língua vira rodo de vidro em tempo integral.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "boing", "palavra": "língua", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "ding", "palavra": "rodo", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "pop", "palavra": "vidro", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "teto",
+      "fala": "Nos pés, milhões de pelos microscópicos grudam no teto: você dorme de cabeça pra baixo.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "pop", "palavra": "milhões", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "whoosh_curto", "palavra": "grudam", "offset": -0.04, "ganho": 0.78 },
+        { "tipo": "cristal", "palavra": "teto", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "fuga",
+      "fala": "Apareceu gato ou boleto na cola? Você solta o próprio rabo sambando no chão e foge.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "alarme_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.78 },
+        { "tipo": "record_scratch", "palavra": "boleto", "offset": -0.04, "ganho": 0.92 },
+        { "tipo": "boom", "palavra": "solta", "offset": -0.04, "ganho": 0.94 },
+        { "tipo": "boing", "palavra": "sambando", "offset": -0.03, "ganho": 0.90 },
+        { "tipo": "whoosh", "palavra": "foge", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "fatos_insanos",
+      "fala": "Sua visão enxerga cores no breu total e aquele rabo era sua poupança de gordura.",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "cristal", "palavra": "enxerga", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "ding", "palavra": "cores", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "boing", "palavra": "poupança", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "riser", "palavra": "gordura", "offset": 0.0, "ganho": 0.72, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Bateu fome depois da fuga? Você volta lá no chão... e janta o próprio rabo.",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.40,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pouso", "palavra": "chão", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "vine_boom", "palavra": "rabo", "offset": -0.04, "ganho": 0.96 }
+      ]
+    },
+    {
+      "id": "fecho_enquete",
+      "fala": "Toparia jantar o próprio rabo só pra andar no teto?",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.70 },
+        { "tipo": "pop", "palavra": "teto", "offset": -0.04, "ganho": 0.85 }
+      ]
+    }
+  ]
+}
