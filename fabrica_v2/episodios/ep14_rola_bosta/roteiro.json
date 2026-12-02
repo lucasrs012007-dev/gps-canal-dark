@@ -1,0 +1,111 @@
+{
+  "titulo": "E se você virasse um besouro rola-bosta?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 36.0,
+  "duracao_max": 39.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.18,
+  "pausa_pos_payoff": 0.40,
+  "cauda_final": 0.24,
+  "loop_visual": false,
+  "zona_climax_seg": "assalto",
+  "zona_suspense_seg": "fatos_insanos",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "youtube": {
+    "titulo": "E se voce virasse um besouro rola-bosta? #Shorts",
+    "descricao": "O Zeca virou um besouro rola-bosta com forca de 1.141 vezes o proprio peso: ergueu 6 onibus, moldou ouro marrom, venceu um rival no golpe de sumo, usou a bola como ventilador no chao a 60 graus, navegou pela Via Lactea e jantou a propria parede.\n\nToparia essa vida pela superforca? Comenta 1 (Sim, pela forca) ou 2 (Nem ferrando)!\n\n#Shorts #zeca #ese #curiosidades #natureza #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "besouro rola bosta",
+      "curiosidades",
+      "superforca",
+      "humor",
+      "animacao",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "gancho",
+      "fala": "Você ama bosta! Calma, é que você virou um besouro rola-bosta.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.88 },
+        { "tipo": "record_scratch", "palavra": "Calma", "offset": -0.04, "ganho": 0.90 },
+        { "tipo": "pop", "palavra": "virou", "offset": -0.03, "ganho": 0.92 },
+        { "tipo": "vine_boom", "palavra": "besouro", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "superpoder",
+      "fala": "E de bosta você não tem nada: carrega mil vezes o próprio peso, tipo seis ônibus.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "boing", "palavra": "carrega", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "ding", "palavra": "mil", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "vine_boom", "palavra": "ônibus", "offset": -0.04, "ganho": 0.92 }
+      ]
+    },
+    {
+      "id": "trabalho",
+      "fala": "Seu trabalho de bosta? Moldar uma bola gigante de estrume e rolar de costas feito tesouro.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "pop", "palavra": "bola", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "whoosh_curto", "palavra": "rolar", "offset": -0.04, "ganho": 0.78 },
+        { "tipo": "cristal", "palavra": "tesouro", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "assalto",
+      "fala": "Outro besouro tenta roubar sua bosta! O clima fede, você dá um golpe de sumô e foge.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "alarme_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.78 },
+        { "tipo": "record_scratch", "palavra": "fede", "offset": -0.04, "ganho": 0.92 },
+        { "tipo": "boom", "palavra": "golpe", "offset": -0.04, "ganho": 0.95 },
+        { "tipo": "boing", "palavra": "sumô", "offset": -0.03, "ganho": 0.90 },
+        { "tipo": "whoosh", "palavra": "foge", "offset": -0.04, "ganho": 0.85 }
+      ]
+    },
+    {
+      "id": "fatos_insanos",
+      "fala": "Chão a sessenta graus? Você sobe na bola pra refrescar e usa a Via Láctea de GPS.",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "fogo", "palavra": "sessenta", "offset": -0.04, "ganho": 0.78 },
+        { "tipo": "boing", "palavra": "sobe", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "cristal", "palavra": "Via", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "riser", "palavra": "GPS", "offset": 0.0, "ganho": 0.72, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Todo esse esforço cósmico pra enterrar a bola, morar numa casa de bosta... e jantar a parede.",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.40,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pouso", "palavra": "enterrar", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "pop", "palavra": "casa", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "vine_boom", "palavra": "parede", "offset": -0.04, "ganho": 0.96 }
+      ]
+    },
+    {
+      "id": "fecho_enquete",
+      "fala": "Toparia essa vida de bosta pela superforça?",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.70 },
+        { "tipo": "pop", "palavra": "superforça", "offset": -0.04, "ganho": 0.85 }
+      ]
+    }
+  ]
+}
