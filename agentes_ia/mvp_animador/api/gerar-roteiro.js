@@ -199,6 +199,13 @@ function buildPrompt(tema, duracao, tStart, tEnd, minB, maxB, prevTail) {
     'frase longa nao cabe na janela de fala e sera cortada. Sem emojis, sem ' +
     'hashtags e sem didatica. 100% das frases devem falar DO TEMA acima, ' +
     'nunca frases genericas de exemplo.\n\n' +
+    'PORTUGUES: escreva em portugues brasileiro correto e natural, de fala ' +
+    'cotidiana, como se voce contasse a historia para um amigo. Cada frase ' +
+    'e completa e gramatical, com UMA ideia so, e faz sentido sozinha quando ' +
+    'lida em voz alta. Nunca escreva concordancia errada ("com a avioes", ' +
+    '"voce iria direto para o isso"), palavra cortada, nem ideia solta sem ' +
+    'ligacao com a frase anterior. Se uma frase ficar estranha, reescreva ' +
+    'ela de forma simples em vez de manter.\n\n' +
     'Para cada bloco escolha pose e expr coerentes com a frase.\n' +
     'Poses validas: ' +
     VALID_POSES.join(', ') +
