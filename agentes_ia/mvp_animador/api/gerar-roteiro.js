@@ -23,6 +23,12 @@
  * um valor valido. Blocos fora de 0s-(duracao-1.8s) sao cortados.
  * Se a IA devolver algo invalido, a rota responde 502 em vez de inventar.
  *
+ * Robustez (aprendido no teste real de 2026-12-04): o texto de 60s e gerado
+ * em 2 chamadas de ~15 blocos (o schema unico de ~30 blocos da erro 400
+ * deterministico no Gemini: "too many states for serving"); chamadas de
+ * texto e TTS tem retry com backoff (503/429 sao transitórios no plano
+ * gratuito) e a concorrencia do TTS e 3 para nao estourar a cota.
+ *
  * CommonJS de proposito: o package.json da RAIZ do repo tem
  * "type": "module", mas existe um package.json com {"type": "commonjs"}
  * dentro de agentes_ia/mvp_animador/, que e o mais proximo da funcao e
@@ -40,7 +46,7 @@ var GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/'
 var MAX_TEMA_LEN = 200;
 var TTS_SAMPLE_RATE_IN = 24000;
 var TTS_SAMPLE_RATE_OUT = 16000;
-var TTS_CONCURRENCY = 5;
+var TTS_CONCURRENCY = 3;
 var TTS_TIMEOUT_MS = 15000;
 var TTS_RETRIES = 1;
 
@@ -110,17 +116,15 @@ function actEnd(duracao) {
   return Math.round((duracao - 1.8) * 100) / 100;
 }
 
-function normalizeBlocks(raw, duracao) {
-  var cfg = DURACOES[duracao];
-  var end = actEnd(duracao);
+function normalizeWindow(raw, tStart, tEnd, minB, maxB) {
   if (!Array.isArray(raw)) return null;
   var blocks = [];
   for (var i = 0; i < raw.length; i++) {
     var b = raw[i] || {};
     var texto = cleanText(b.texto, 90);
     if (!texto) continue;
-    var t0 = clampNum(b.t0, 0, end, null);
-    var t1 = clampNum(b.t1, 0, end, null);
+    var t0 = clampNum(b.t0, tStart, tEnd, null);
+    var t1 = clampNum(b.t1, tStart, tEnd, null);
     if (t0 === null || t1 === null || t1 <= t0) continue;
     blocks.push({
       t0: Math.round(t0 * 100) / 100,
@@ -133,17 +137,31 @@ function normalizeBlocks(raw, duracao) {
   blocks.sort(function (a, b) {
     return a.t0 - b.t0;
   });
-  // Quantidade de blocos e cobertura total conforme a duracao.
-  // Fora disso, nao inventar: erro.
-  if (blocks.length < cfg.minBlocks || blocks.length > cfg.maxBlocks) return null;
-  if (blocks[0].t0 > 0.6) return null;
-  if (blocks[blocks.length - 1].t1 < end - 0.6) return null;
+  // Quantidade de blocos e cobertura da janela. Fora disso, nao inventar.
+  if (blocks.length < minB || blocks.length > maxB) return null;
+  if (blocks[0].t0 > tStart + 0.6) return null;
+  if (blocks[blocks.length - 1].t1 < tEnd - 0.6) return null;
   return blocks;
 }
 
-function buildPrompt(tema, duracao) {
+function normalizeBlocks(raw, duracao) {
   var cfg = DURACOES[duracao];
-  var end = actEnd(duracao);
+  return normalizeWindow(raw, 0, actEnd(duracao), cfg.minBlocks, cfg.maxBlocks);
+}
+
+function buildPrompt(tema, duracao, tStart, tEnd, minB, maxB, prevTail) {
+  var end = tEnd !== undefined ? tEnd : actEnd(duracao);
+  var start = tStart !== undefined ? tStart : 0;
+  var minBlocks = minB !== undefined ? minB : DURACOES[duracao].minBlocks;
+  var maxBlocks = maxB !== undefined ? maxB : DURACOES[duracao].maxBlocks;
+  var continuation = '';
+  if (prevTail && prevTail.length) {
+    continuation =
+      'Este e a CONTINUACAO de um roteiro que ja comecou sobre o mesmo tema. ' +
+      'Os ultimos blocos foram: ' +
+      prevTail.map(function (b) { return '"' + b.texto + '"'; }).join(' ') +
+      ' Continue a escalada a partir dai e feche com o payoff final.\n\n';
+  }
   return (
     'Voce e o roteirista do StudioStick IA, um gerador de Shorts verticais ' +
     '"E se..." de ' +
@@ -152,11 +170,14 @@ function buildPrompt(tema, duracao) {
     'Tema do usuario: "' +
     tema +
     '"\n\n' +
+    continuation +
     'Crie um roteiro de ' +
-    cfg.minBlocks +
+    minBlocks +
     ' a ' +
-    cfg.maxBlocks +
-    ' blocos falados que cubram de 0.0s a ' +
+    maxBlocks +
+    ' blocos falados que cubram de ' +
+    start +
+    's a ' +
     end +
     's, sem deixar buracos grandes, seguindo a progressao: gancho (o tema), ' +
     'escalada, viradas absurdas e payoff final. Cada bloco dura cerca de 2 ' +
@@ -179,8 +200,10 @@ function buildPrompt(tema, duracao) {
   );
 }
 
-function buildTextRequestBody(tema, duracao) {
+function buildTextRequestBody(tema, duracao, tStart, tEnd, minB, maxB, prevTail) {
   var cfg = DURACOES[duracao];
+  var minBlocks = minB !== undefined ? minB : cfg.minBlocks;
+  var maxBlocks = maxB !== undefined ? maxB : cfg.maxBlocks;
   return {
     system_instruction: {
       parts: [
@@ -189,7 +212,7 @@ function buildTextRequestBody(tema, duracao) {
         }
       ]
     },
-    contents: [{ parts: [{ text: buildPrompt(tema, duracao) }] }],
+    contents: [{ parts: [{ text: buildPrompt(tema, duracao, tStart, tEnd, minB, maxB, prevTail) }] }],
     generationConfig: {
       responseMimeType: 'application/json',
       responseSchema: {
@@ -198,8 +221,8 @@ function buildTextRequestBody(tema, duracao) {
           themeId: { type: 'STRING', enum: VALID_THEMES },
           blocks: {
             type: 'ARRAY',
-            minItems: cfg.minBlocks,
-            maxItems: cfg.maxBlocks,
+            minItems: minBlocks,
+            maxItems: maxBlocks,
             items: {
               type: 'OBJECT',
               properties: {
@@ -327,6 +350,12 @@ async function synthesizeBlock(texto, apiKey, attempt) {
   return pcm24kToWav16kBase64(pcm);
 }
 
+function sleep(ms) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, ms);
+  });
+}
+
 async function synthesizeBlockWithRetry(texto, apiKey) {
   var lastErr = null;
   for (var attempt = 0; attempt <= TTS_RETRIES; attempt++) {
@@ -335,9 +364,9 @@ async function synthesizeBlockWithRetry(texto, apiKey) {
     } catch (err) {
       lastErr = err;
       if (attempt < TTS_RETRIES) {
-        await new Promise(function (resolve) {
-          setTimeout(resolve, 500);
-        });
+        // 429 (cota) espera mais; outros erros, espera curta.
+        var wait = err && err.status === 429 ? [3000, 8000][attempt] || 8000 : [500, 2000][attempt] || 2000;
+        await sleep(wait);
       }
     }
   }
@@ -369,50 +398,81 @@ async function synthesizeAll(blocks, apiKey) {
   return results;
 }
 
-async function generateScript(tema, duracao, apiKey) {
-  var res = await fetchWithTimeout(
-    GEMINI_BASE_URL + GEMINI_TEXT_MODEL + ':generateContent',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify(buildTextRequestBody(tema, duracao))
-    },
-    20000
-  );
-  if (!res.ok) {
-    var errText = '';
+async function generateScriptChunk(tema, duracao, tStart, tEnd, minB, maxB, prevTail, apiKey) {
+  var lastErr = null;
+  for (var attempt = 0; attempt < 3; attempt++) {
     try {
-      errText = await res.text();
-    } catch (e) {
-      errText = '';
+      var res = await fetchWithTimeout(
+        GEMINI_BASE_URL + GEMINI_TEXT_MODEL + ':generateContent',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify(buildTextRequestBody(tema, duracao, tStart, tEnd, minB, maxB, prevTail))
+        },
+        20000
+      );
+      if (!res.ok) {
+        var errText = '';
+        try {
+          errText = await res.text();
+        } catch (e) {
+          errText = '';
+        }
+        var httpErr = new Error(
+          'Gemini HTTP ' + res.status + (errText ? ': ' + errText.slice(0, 200) : '')
+        );
+        httpErr.status = res.status;
+        throw httpErr;
+      }
+      var data = await res.json();
+      var text = '';
+      try {
+        text = data.candidates[0].content.parts[0].text || '';
+      } catch (e) {
+        text = '';
+      }
+      if (!text) throw new Error('Resposta vazia da IA.');
+      var parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Roteiro invalido da IA.');
+      }
+      var themeId = VALID_THEMES.indexOf(parsed.themeId) !== -1 ? parsed.themeId : 'generico';
+      var blocks = normalizeWindow(parsed.blocks, tStart, tEnd, minB, maxB);
+      if (!blocks) throw new Error('Roteiro incompleto da IA.');
+      return { themeId: themeId, blocks: blocks };
+    } catch (err) {
+      lastErr = err;
+      var retryable =
+        err.status === 503 ||
+        err.status === 429 ||
+        (err.message && err.message.indexOf('Roteiro incompleto') === 0);
+      if (!retryable || attempt === 2) throw err;
+      await sleep(attempt === 0 ? 2000 : 4000);
     }
-    var err = new Error(
-      'Gemini HTTP ' + res.status + (errText ? ': ' + errText.slice(0, 200) : '')
+  }
+  throw lastErr;
+}
+
+async function generateScript(tema, duracao, apiKey) {
+  if (duracao === 60) {
+    // Schema unico de ~30 blocos da erro 400 deterministico no Gemini
+    // ("too many states"): gera em 2 janelas de ~15 blocos e junta.
+    var first = await generateScriptChunk(tema, 60, 0, 29.1, 13, 15, null, apiKey);
+    var second = await generateScriptChunk(
+      tema, 60, 29.1, 58.2, 14, 15, first.blocks.slice(-2), apiKey
     );
-    err.status = res.status;
-    throw err;
+    var merged = first.blocks.concat(second.blocks);
+    var blocks = normalizeBlocks(merged, 60);
+    if (!blocks) throw new Error('Roteiro incompleto da IA.');
+    return { themeId: first.themeId, blocks: blocks };
   }
-  var data = await res.json();
-  var text = '';
-  try {
-    text = data.candidates[0].content.parts[0].text || '';
-  } catch (e) {
-    text = '';
-  }
-  if (!text) throw new Error('Resposta vazia da IA.');
-  var parsed;
-  try {
-    parsed = JSON.parse(text);
-  } catch (e) {
-    throw new Error('Roteiro invalido da IA.');
-  }
-  var themeId = VALID_THEMES.indexOf(parsed.themeId) !== -1 ? parsed.themeId : 'generico';
-  var blocks = normalizeBlocks(parsed.blocks, duracao);
-  if (!blocks) throw new Error('Roteiro incompleto da IA.');
-  return { themeId: themeId, blocks: blocks };
+  var cfg = DURACOES[duracao];
+  return generateScriptChunk(tema, duracao, 0, actEnd(duracao), cfg.minBlocks, cfg.maxBlocks, null, apiKey);
 }
 
 module.exports = async function handler(req, res) {
