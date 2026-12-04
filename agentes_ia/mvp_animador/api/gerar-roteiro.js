@@ -18,7 +18,7 @@
 
 'use strict';
 
-var GEMINI_MODEL = 'gemini-2.5-flash';
+var GEMINI_MODEL = 'gemini-3.5-flash-lite';
 var GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/' +
   GEMINI_MODEL +
