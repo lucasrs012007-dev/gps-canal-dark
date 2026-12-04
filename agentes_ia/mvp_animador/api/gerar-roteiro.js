@@ -47,6 +47,12 @@
 
 'use strict';
 
+// Require estatico no topo: o bundler da Vercel (nft) so inclui a
+// dependencia no deploy quando o require e top-level. O require lazy
+// dentro de getEdgeTts() nao foi empacotado no deploy f0ab82f
+// ('Cannot find module @andresaya/edge-tts' em todas as geracoes).
+var edgeTtsLib = require('@andresaya/edge-tts');
+
 var GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
 var EDGE_TTS_VOICE = 'pt-BR-AntonioNeural';
 var EDGE_TTS_RATE = '+18%';
@@ -260,8 +266,7 @@ function buildTextRequestBody(tema, duracao, tStart, tEnd, minB, maxB, prevTail)
 var edgeTtsInstance = null;
 function getEdgeTts() {
   if (!edgeTtsInstance) {
-    var lib = require('@andresaya/edge-tts');
-    edgeTtsInstance = new lib.EdgeTTS();
+    edgeTtsInstance = new edgeTtsLib.EdgeTTS();
   }
   return edgeTtsInstance;
 }
