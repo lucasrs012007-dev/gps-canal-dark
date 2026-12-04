@@ -231,7 +231,7 @@ jobs:
             --privacidade "$YOUTUBE_PRIVACY"
 
       - name: Enviar video pronto para o Telegram
-        if: ${{ inputs.enviar_telegram == true }}
+        if: ${{ inputs.enviar_telegram == true && always() }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
