@@ -1,0 +1,96 @@
+{
+  "titulo": "E se você segurasse todos os puns da sua vida?",
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz",
+  "duracao_alvo": 20.0,
+  "duracao_max": 25.0,
+  "pausa_max_interna": 0.09,
+  "pausa_entre_segmentos": 0.18,
+  "pausa_pos_payoff": 0.40,
+  "cauda_final": 0.08,
+  "loop_visual": true,
+  "zona_climax_seg": "caos_social",
+  "zona_suspense_seg": "fatos_insanos",
+  "zona_payoff_seg": "payoff",
+  "silencio_pre": 0.22,
+  "youtube": {
+    "titulo": "E se voce segurasse todos os puns da sua vida? #Shorts",
+    "descricao": "Você travou o pum no elevador e decidiu segurar todos pra sempre: a porta fecha, todo mundo olha, sua barriga vira panela de pressão e esse gás não some, ele sobe.\n\nNo elevador lotado, você solta no sigilo ou segura pro bafo? Comenta 1 (Solto no sigilo) ou 2 (Seguro pro bafo)!\n\n#Shorts #zeca #ese #curiosidades #corpohumano #biologia #humor #animacao",
+    "tags": [
+      "shorts",
+      "zeca",
+      "e se",
+      "corpo humano",
+      "curiosidades",
+      "biologia",
+      "humor",
+      "animacao",
+      "youtube shorts"
+    ],
+    "categoria_id": "24"
+  },
+  "segmentos": [
+    {
+      "id": "gancho",
+      "fala": "Você travou o pum no elevador!",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "boom", "ancora": "inicio", "offset": 0.0, "ganho": 0.88 },
+        { "tipo": "vine_boom", "palavra": "pum", "offset": -0.04, "ganho": 0.88 }
+      ]
+    },
+    {
+      "id": "pressao",
+      "fala": "A porta fecha, todo mundo olha, sua barriga vira panela de pressão.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.65 },
+        { "tipo": "pop", "palavra": "porta", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "fogo", "palavra": "panela", "offset": -0.04, "ganho": 0.80 },
+        { "tipo": "boom", "palavra": "pressão", "offset": -0.04, "ganho": 0.92 }
+      ]
+    },
+    {
+      "id": "caos_social",
+      "fala": "Você segura firme... mas esse gás não some, ele sobe.",
+      "pausa_depois": 0.18,
+      "sfx": [
+        { "tipo": "alarme_curto", "ancora": "inicio", "offset": 0.0, "ganho": 0.78 },
+        { "tipo": "boing", "palavra": "segura", "offset": -0.04, "ganho": 0.88 },
+        { "tipo": "pop", "palavra": "gás", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "whoosh", "palavra": "sobe", "offset": -0.04, "ganho": 0.82 }
+      ]
+    },
+    {
+      "id": "fatos_insanos",
+      "fala": "Seu sangue absorve tudo e despacha direto pros seus pulmões.",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "pop", "palavra": "sangue", "offset": -0.04, "ganho": 0.85 },
+        { "tipo": "whoosh", "palavra": "despacha", "offset": -0.04, "ganho": 0.82 },
+        { "tipo": "riser", "palavra": "pulmões", "offset": 0.0, "ganho": 0.72, "ate_fim": true }
+      ]
+    },
+    {
+      "id": "payoff",
+      "fala": "Você abre a boca pra dar bom dia... e solta o pum no bafo!",
+      "silencio_pre": 0.22,
+      "pausa_depois": 0.40,
+      "sfx": [
+        { "tipo": "drop", "ancora": "inicio", "offset": 0.0, "ganho": 1.0 },
+        { "tipo": "pop", "palavra": "boca", "offset": -0.04, "ganho": 0.86 },
+        { "tipo": "vine_boom", "palavra": "bafo", "offset": -0.04, "ganho": 0.96 }
+      ]
+    },
+    {
+      "id": "fecho_enquete",
+      "fala": "E esse pesadelo todo começou porque...",
+      "pausa_depois": 0.0,
+      "sfx": [
+        { "tipo": "badge", "ancora": "inicio", "offset": 0.0, "ganho": 0.70 },
+        { "tipo": "pop", "palavra": "pesadelo", "offset": -0.04, "ganho": 0.85 }
+      ]
+    }
+  ]
+}
