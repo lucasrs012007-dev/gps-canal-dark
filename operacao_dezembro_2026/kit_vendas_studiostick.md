@@ -6,7 +6,7 @@ Gerador web de animações verticais 9:16 estilo stick-figure — o mesmo estilo
 - Pro: R$ 67 — pagamento único
 - Sem mensalidade. Checkout pela Cakto.
 - Tem prévia grátis antes de pagar.
-- Link do site: [LINK-VERCEL-AQUI]
+- Link do site: https://gps-canal-dark-mvpanimador.vercel.app
 
 ---
 
@@ -118,19 +118,19 @@ O que falar/fazer: Diga: "O link tá na bio. Você gera a prévia grátis e vê 
 
 Animações stick-figure da série "E se você..." com o Zeca.
 Crie a sua no StudioStick IA — prévia grátis antes de pagar.
-[LINK-VERCEL-AQUI]
+https://gps-canal-dark-mvpanimador.vercel.app
 
 ### TikTok
 
 Crie animações stick-figure 9:16 direto do celular.
 Prévia grátis antes de pagar. Pagamento único, sem mensalidade.
-[LINK-VERCEL-AQUI]
+https://gps-canal-dark-mvpanimador.vercel.app
 
 ### Instagram
 
 StudioStick IA — animações verticais estilo stick-figure.
 Escreve a ideia, gera e posta. Prévia grátis 👇
-[LINK-VERCEL-AQUI]
+https://gps-canal-dark-mvpanimador.vercel.app
 
 ---
 
@@ -166,12 +166,12 @@ Enviar apenas para quem gerou o Pix mas não concluiu o pagamento.
 
 ### 15 minutos depois
 
-Oi, tudo bem? Vi que você gerou o Pix do StudioStick IA mas não concluiu. Sem pressa — se ficou alguma dúvida sobre o Básico (R$ 37) ou o Pro (R$ 67), me chama aqui. Lembrando que você pode ver a prévia grátis antes de pagar, e o pagamento é único, sem mensalidade. O link continua aqui: [LINK-VERCEL-AQUI]
+Oi, tudo bem? Vi que você gerou o Pix do StudioStick IA mas não concluiu. Sem pressa — se ficou alguma dúvida sobre o Básico (R$ 37) ou o Pro (R$ 67), me chama aqui. Lembrando que você pode ver a prévia grátis antes de pagar, e o pagamento é único, sem mensalidade. O link continua aqui: https://gps-canal-dark-mvpanimador.vercel.app
 
 ### 2 horas depois
 
-Oi, passando só pra lembrar: seu Pix do StudioStick IA ainda está aguardando. Se você desistiu, tudo bem, sem problema nenhum. Se ainda quiser testar, a prévia é grátis e o pagamento é único — R$ 37 no Básico ou R$ 67 no Pro, sem mensalidade. Link: [LINK-VERCEL-AQUI]
+Oi, passando só pra lembrar: seu Pix do StudioStick IA ainda está aguardando. Se você desistiu, tudo bem, sem problema nenhum. Se ainda quiser testar, a prévia é grátis e o pagamento é único — R$ 37 no Básico ou R$ 67 no Pro, sem mensalidade. Link: https://gps-canal-dark-mvpanimador.vercel.app
 
 ### 24 horas depois
 
-Oi, último recado sobre isso, prometo não insistir. Seu Pix do StudioStick IA expirou ou ainda está pendente, e eu não queria que você perdesse a ideia que pensou em animar. Se quiser, gera a prévia grátis de novo e decide com calma — pagamento único, sem mensalidade. Link: [LINK-VERCEL-AQUI]
+Oi, último recado sobre isso, prometo não insistir. Seu Pix do StudioStick IA expirou ou ainda está pendente, e eu não queria que você perdesse a ideia que pensou em animar. Se quiser, gera a prévia grátis de novo e decide com calma — pagamento único, sem mensalidade. Link: https://gps-canal-dark-mvpanimador.vercel.app
