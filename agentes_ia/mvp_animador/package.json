@@ -1,3 +1,6 @@
 {
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "@andresaya/edge-tts": "^1.9.1"
+  }
 }

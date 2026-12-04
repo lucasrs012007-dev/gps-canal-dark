@@ -26,8 +26,17 @@
  * Robustez (aprendido no teste real de 2026-12-04): o texto de 60s e gerado
  * em 2 chamadas de ~15 blocos (o schema unico de ~30 blocos da erro 400
  * deterministico no Gemini: "too many states for serving"); chamadas de
- * texto e TTS tem retry com backoff (503/429 sao transitórios no plano
- * gratuito) e a concorrencia do TTS e 3 para nao estourar a cota.
+ * texto tem retry com backoff (503/429 sao transitórios no plano gratuito).
+ *
+ * NARRACAO E EDGE TTS, NAO GEMINI TTS: o Gemini TTS gratuito permite so
+ * 10-15 requisicoes/DIA (3/min) e uma previa de 30s precisa de 13-15
+ * chamadas — uma unica geracao comia a cota do dia inteiro da chave
+ * (compartilhada por todos os usuarios do site). O Edge TTS da Microsoft
+ * (pacote @andresaya/edge-tts, sem chave, voz pt-BR-AntonioNeural, a mesma
+ * do motor do Zeca) nao tem essa cota. O pacote antigo `edge-tts` 1.0.1
+ * nao serve: nao envia o token Sec-MS-GEC e a Microsoft devolve 403.
+ * A saida e MP3 24kHz 48kbps (data:audio/mpeg), que o player decodifica
+ * com decodeAudioData como ja fazia com o WAV.
  *
  * CommonJS de proposito: o package.json da RAIZ do repo tem
  * "type": "module", mas existe um package.json com {"type": "commonjs"}
@@ -39,15 +48,14 @@
 'use strict';
 
 var GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
-var GEMINI_TTS_MODEL = 'gemini-2.5-flash-preview-tts';
-var GEMINI_TTS_VOICE = 'Kore';
+var EDGE_TTS_VOICE = 'pt-BR-AntonioNeural';
+var EDGE_TTS_RATE = '+18%';
 var GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
 var MAX_TEMA_LEN = 200;
-var TTS_SAMPLE_RATE_IN = 24000;
-var TTS_SAMPLE_RATE_OUT = 16000;
-var TTS_CONCURRENCY = 3;
-var TTS_TIMEOUT_MS = 15000;
+var TTS_CONCURRENCY = 2;
+var TTS_BATCH_BLOCKS = 5;
+var TTS_TIMEOUT_MS = 20000;
 var TTS_RETRIES = 1;
 
 var DURACOES = {
@@ -245,42 +253,140 @@ function buildTextRequestBody(tema, duracao, tStart, tEnd, minB, maxB, prevTail)
 }
 
 // ------------------------------------------------------------ narracao (audio)
-// O Gemini TTS devolve PCM 16-bit mono 24 kHz. Reamostramos para 16 kHz
-// (voz continua clara e o payload cai para 2/3) e embalamos em WAV, que
-// qualquer navegador decodifica com decodeAudioData ou <audio>.
-function pcm24kToWav16kBase64(pcmBuffer) {
-  var inSamples = Math.floor(pcmBuffer.length / 2);
-  var inView = new DataView(pcmBuffer.buffer, pcmBuffer.byteOffset, pcmBuffer.length);
-  var ratio = TTS_SAMPLE_RATE_IN / TTS_SAMPLE_RATE_OUT;
-  var outLen = Math.max(1, Math.floor(inSamples / ratio));
-  var out = Buffer.alloc(44 + outLen * 2);
-  // Cabecalho WAV (PCM16, mono, 16 kHz).
-  out.write('RIFF', 0, 'ascii');
-  out.writeUInt32LE(36 + outLen * 2, 4);
-  out.write('WAVE', 8, 'ascii');
-  out.write('fmt ', 12, 'ascii');
-  out.writeUInt32LE(16, 16);
-  out.writeUInt16LE(1, 20);
-  out.writeUInt16LE(1, 22);
-  out.writeUInt32LE(TTS_SAMPLE_RATE_OUT, 24);
-  out.writeUInt32LE(TTS_SAMPLE_RATE_OUT * 2, 28);
-  out.writeUInt16LE(2, 32);
-  out.writeUInt16LE(16, 34);
-  out.write('data', 36, 'ascii');
-  out.writeUInt32LE(outLen * 2, 40);
-  for (var i = 0; i < outLen; i++) {
-    var pos = i * ratio;
-    var idx = Math.floor(pos);
-    var frac = pos - idx;
-    var s0 = inView.getInt16(idx * 2, true);
-    var s1 = idx + 1 < inSamples ? inView.getInt16((idx + 1) * 2, true) : s0;
-    var s = Math.round(s0 + (s1 - s0) * frac);
-    out.writeInt16LE(Math.max(-32768, Math.min(32767, s)), 44 + i * 2);
+// Edge TTS (Microsoft, sem chave): MP3 24kHz 48kbps mono por bloco, voz
+// pt-BR-AntonioNeural a +18% (a mesma voz do motor do Zeca). O player
+// decodifica o MP3 com decodeAudioData; audioDuration vem da propria
+// biblioteca (bate com a duracao real do MP3).
+var edgeTtsInstance = null;
+function getEdgeTts() {
+  if (!edgeTtsInstance) {
+    var lib = require('@andresaya/edge-tts');
+    edgeTtsInstance = new lib.EdgeTTS();
   }
-  return {
-    dataUri: 'data:audio/wav;base64,' + out.toString('base64'),
-    duration: outLen / TTS_SAMPLE_RATE_OUT
-  };
+  return edgeTtsInstance;
+}
+
+// A Microsoft limita a frequencia de conexoes WebSocket (429 no handshake
+// quando abrimos ~1 conexao/segundo). Por isso os blocos sao sintetizados
+// em LOTES de ate 5: 60s precisa de 6 conexoes em vez de 27. O MP3 e CBR
+// 48kbps (6000 bytes/s, frame de 288 bytes = 48ms), entao cada lote e
+// cortado por bloco usando os wordBoundaries que a propria biblioteca
+// devolve (offset em ticks de 100ns), com arredondamento para frame.
+var MP3_BYTES_PER_SECOND = 6000;
+var MP3_FRAME_BYTES = 288;
+
+function frameAlign(bytePos) {
+  return Math.max(0, Math.round(bytePos / MP3_FRAME_BYTES) * MP3_FRAME_BYTES);
+}
+
+function splitBatchAudio(batch, textos) {
+  var audio = Buffer.from(batch.audio);
+  var totalSeconds = batch.duration || audio.length / MP3_BYTES_PER_SECOND;
+  var boundaries = batch.wordBoundaries || [];
+  // Inicio de cada bloco = offset da sua primeira palavra; bloco 0 = 0.
+  var starts = [0];
+  var bIdx = 0;
+  var ok = boundaries.length > 0;
+  for (var b = 1; b < textos.length; b++) {
+    var prevWords = textos[b - 1].split(/\s+/).filter(Boolean).length;
+    bIdx += prevWords;
+    if (bIdx >= boundaries.length) { ok = false; break; }
+    starts.push(boundaries[bIdx].offset / 10000000);
+  }
+  if (!ok) {
+    // Sem boundaries suficientes: reparte proporcional ao nº de caracteres.
+    var totalChars = textos.reduce(function (s, t) { return s + t.length; }, 0) || 1;
+    var acc = 0;
+    starts = [0];
+    for (var c = 1; c < textos.length; c++) {
+      acc += textos[c - 1].length;
+      starts.push((acc / totalChars) * totalSeconds);
+    }
+  }
+  var out = [];
+  for (var i = 0; i < textos.length; i++) {
+    var t0 = starts[i];
+    var t1 = i + 1 < textos.length ? starts[i + 1] : totalSeconds;
+    if (t1 <= t0) t1 = t0 + 0.5;
+    var byteStart = frameAlign(t0 * MP3_BYTES_PER_SECOND);
+    var byteEnd = frameAlign(t1 * MP3_BYTES_PER_SECOND);
+    if (byteEnd <= byteStart) byteEnd = Math.min(audio.length, byteStart + MP3_FRAME_BYTES);
+    if (byteStart >= audio.length) byteStart = Math.max(0, audio.length - MP3_FRAME_BYTES);
+    if (byteEnd > audio.length) byteEnd = audio.length;
+    var segment = audio.subarray(byteStart, byteEnd);
+    out.push({
+      dataUri: 'data:audio/mpeg;base64,' + segment.toString('base64'),
+      duration: Math.round(((byteEnd - byteStart) / MP3_BYTES_PER_SECOND) * 100) / 100
+    });
+  }
+  return out;
+}
+
+async function synthesizeBatch(textos) {
+  var edge = getEdgeTts();
+  var joined = textos.join(' ');
+  var res = await edge.generate(joined, EDGE_TTS_VOICE, {
+    rate: EDGE_TTS_RATE,
+    timeout: TTS_TIMEOUT_MS
+  });
+  if (!res || !res.audio || res.audio.length < 1000) {
+    throw new Error('Edge TTS devolveu audio curto demais.');
+  }
+  return splitBatchAudio(res, textos);
+}
+
+function sleep(ms) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, ms);
+  });
+}
+
+async function synthesizeBatchWithRetry(textos) {
+  var lastErr = null;
+  for (var attempt = 0; attempt <= TTS_RETRIES; attempt++) {
+    try {
+      return await synthesizeBatch(textos);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < TTS_RETRIES) {
+        // 429 de conexao: espera longa antes de tentar de novo.
+        await sleep(err && String(err.message).indexOf('429') !== -1 ? 5000 : 2000);
+      }
+    }
+  }
+  throw lastErr;
+}
+
+// Pool simples de concorrencia: no maximo TTS_CONCURRENCY lotes juntos.
+async function synthesizeAll(blocks) {
+  var batches = [];
+  for (var i = 0; i < blocks.length; i += TTS_BATCH_BLOCKS) {
+    batches.push(blocks.slice(i, i + TTS_BATCH_BLOCKS));
+  }
+  var results = new Array(blocks.length);
+  var next = 0;
+  var workers = [];
+  function worker() {
+    function step() {
+      if (next >= batches.length) return Promise.resolve();
+      var bIdx = next;
+      next += 1;
+      var batch = batches[bIdx];
+      return synthesizeBatchWithRetry(batch.map(function (b) { return b.texto; }))
+        .then(function (audios) {
+          for (var j = 0; j < batch.length; j++) {
+            results[blocks.indexOf(batch[j])] = audios[j];
+          }
+        })
+        .then(step);
+    }
+    return step();
+  }
+  for (var w = 0; w < Math.min(TTS_CONCURRENCY, batches.length); w++) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  return results;
 }
 
 function fetchWithTimeout(url, options, timeoutMs) {
@@ -294,108 +400,6 @@ function fetchWithTimeout(url, options, timeoutMs) {
   return fetch(url, opts).finally(function () {
     clearTimeout(timeoutId);
   });
-}
-
-async function synthesizeBlock(texto, apiKey, attempt) {
-  var url = GEMINI_BASE_URL + GEMINI_TTS_MODEL + ':generateContent';
-  var res = await fetchWithTimeout(
-    url,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: texto }] }],
-        generationConfig: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: GEMINI_TTS_VOICE }
-            }
-          }
-        }
-      })
-    },
-    TTS_TIMEOUT_MS
-  );
-  if (!res.ok) {
-    var errText = '';
-    try {
-      errText = await res.text();
-    } catch (e) {
-      errText = '';
-    }
-    var err = new Error('Gemini TTS HTTP ' + res.status + (errText ? ': ' + errText.slice(0, 200) : ''));
-    err.status = res.status;
-    throw err;
-  }
-  var data = await res.json();
-  var b64 = '';
-  try {
-    var parts = data.candidates[0].content.parts || [];
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i].inlineData && parts[i].inlineData.data) {
-        b64 = parts[i].inlineData.data;
-        break;
-      }
-    }
-  } catch (e) {
-    b64 = '';
-  }
-  if (!b64) throw new Error('Gemini TTS devolveu resposta sem audio.');
-  var pcm = Buffer.from(b64, 'base64');
-  if (pcm.length < 1000) throw new Error('Gemini TTS devolveu audio curto demais.');
-  return pcm24kToWav16kBase64(pcm);
-}
-
-function sleep(ms) {
-  return new Promise(function (resolve) {
-    setTimeout(resolve, ms);
-  });
-}
-
-async function synthesizeBlockWithRetry(texto, apiKey) {
-  var lastErr = null;
-  for (var attempt = 0; attempt <= TTS_RETRIES; attempt++) {
-    try {
-      return await synthesizeBlock(texto, apiKey, attempt);
-    } catch (err) {
-      lastErr = err;
-      if (attempt < TTS_RETRIES) {
-        // 429 (cota) espera mais; outros erros, espera curta.
-        var wait = err && err.status === 429 ? [3000, 8000][attempt] || 8000 : [500, 2000][attempt] || 2000;
-        await sleep(wait);
-      }
-    }
-  }
-  throw lastErr;
-}
-
-// Pool simples de concorrencia: no maximo TTS_CONCURRENCY chamadas juntas.
-async function synthesizeAll(blocks, apiKey) {
-  var results = new Array(blocks.length);
-  var next = 0;
-  var workers = [];
-  function worker() {
-    function step() {
-      if (next >= blocks.length) return Promise.resolve();
-      var idx = next;
-      next += 1;
-      return synthesizeBlockWithRetry(blocks[idx].texto, apiKey)
-        .then(function (audio) {
-          results[idx] = audio;
-        })
-        .then(step);
-    }
-    return step();
-  }
-  for (var w = 0; w < Math.min(TTS_CONCURRENCY, blocks.length); w++) {
-    workers.push(worker());
-  }
-  await Promise.all(workers);
-  return results;
 }
 
 async function generateScriptChunk(tema, duracao, tStart, tEnd, minB, maxB, prevTail, apiKey) {
@@ -525,7 +529,7 @@ module.exports = async function handler(req, res) {
     var script = await generateScript(tema, duracao, apiKey);
     var audios;
     try {
-      audios = await synthesizeAll(script.blocks, apiKey);
+      audios = await synthesizeAll(script.blocks);
     } catch (ttsErr) {
       return sendJson(res, 502, {
         ok: false,
