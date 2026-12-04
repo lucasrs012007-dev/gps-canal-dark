@@ -198,6 +198,43 @@
 
             <hr class="panel-divider">
 
+            <div class="panel-section">
+              <div class="section-header-row">
+                <h2 id="duracaoHeading" class="field-label">Duração da prévia</h2>
+                <span class="field-meta">narração em pt-BR incluída</span>
+              </div>
+
+              <div id="durationGroup" class="chips-list" role="group" aria-labelledby="duracaoHeading">
+                <button
+                  type="button"
+                  class="chip-btn"
+                  data-duracao="10"
+                  aria-pressed="true"
+                >
+                  10s
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn"
+                  data-duracao="30"
+                  aria-pressed="false"
+                >
+                  30s
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn"
+                  data-duracao="60"
+                  aria-pressed="false"
+                >
+                  60s
+                </button>
+              </div>
+              <p class="generate-hint">Prévias mais longas levam mais tempo para gerar: a de 60s pode levar até ~40s.</p>
+            </div>
+
+            <hr class="panel-divider">
+
             <div class="generate-footer">
               <button
                 type="button"
@@ -213,7 +250,15 @@
                 </svg>
                 <span id="btnGenerateLabel">Gerar Animação Agora</span>
               </button>
-              <p class="generate-hint">Prévia instantânea de 10.0s (540x960) renderizada localmente no Canvas.</p>
+              <div id="generateError" class="field-error" role="alert" hidden>
+                <svg class="field-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+                <span id="generateErrorText"></span>
+              </div>
+              <p id="generateHint" class="generate-hint">Prévia de 10s criada por IA sobre a sua ideia, com narração em pt-BR.</p>
             </div>
           </section>
 
@@ -389,28 +434,38 @@
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
                   <path d="M3 3v5h5"/>
                 </svg>
-                <span>Repetir 10s</span>
+                <span>Repetir</span>
+              </button>
+
+              <button
+                type="button"
+                id="btnSound"
+                class="btn btn-secondary"
+                aria-pressed="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                  <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+                </svg>
+                <span id="btnSoundLabel">Som: ligado</span>
               </button>
 
               <button
                 type="button"
                 id="btnDownloadMp4"
                 class="btn btn-secondary transport-download"
-                aria-haspopup="dialog"
-                aria-controls="upgradeModalDialog"
               >
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v11"/>
                   <path d="M8 10l4 4 4-4"/>
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
-                <span>Baixar MP4</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="4" y="11" width="16" height="10" rx="2"/>
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-                </svg>
+                <span id="btnDownloadLabel">Baixar vídeo</span>
               </button>
             </div>
+
+            <p id="narrationNotice" class="generate-hint" role="status" hidden></p>
           </div>
         </aside>
       </div>
@@ -1117,7 +1172,7 @@
     <footer class="studio-footer">
       <div class="studio-footer-inner">
         <span>StudioStick IA: ilha local de animação 2D vertical.</span>
-        <span>Modo prévia gratuito (10s em 540x960) 100% offline no navegador.</span>
+        <span>Modo prévia gratuito (10s, 30s ou 60s em 540x960) com narração gerada por IA.</span>
       </div>
     </footer>
   </div>
@@ -1281,8 +1336,9 @@
       var temaCounter = document.getElementById('temaCounter');
       var temaError = document.getElementById('temaError');
       var temaErrorText = document.getElementById('temaErrorText');
-      var chipButtons = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+      var chipButtons = Array.prototype.slice.call(document.querySelectorAll('.chip-btn[data-tema]'));
       var styleButtons = Array.prototype.slice.call(document.querySelectorAll('.style-card'));
+      var durationButtons = Array.prototype.slice.call(document.querySelectorAll('[data-duracao]'));
       var proFeatureButtons = Array.prototype.slice.call(document.querySelectorAll('.pro-feature-btn'));
 
       var btnGenerate = document.getElementById('btnGenerate');
@@ -1293,7 +1349,13 @@
       var iconPlay = document.getElementById('iconPlay');
       var iconPause = document.getElementById('iconPause');
       var btnReplay = document.getElementById('btnReplay');
+      var btnSound = document.getElementById('btnSound');
+      var btnSoundLabel = document.getElementById('btnSoundLabel');
+      var generateError = document.getElementById('generateError');
+      var generateErrorText = document.getElementById('generateErrorText');
       var btnDownloadMp4 = document.getElementById('btnDownloadMp4');
+      var btnDownloadLabel = document.getElementById('btnDownloadLabel');
+      var generateHint = document.getElementById('generateHint');
 
       var monitorSection = document.getElementById('monitorSection');
       var stageCanvas = document.getElementById('stageCanvas');
@@ -1303,6 +1365,7 @@
       var timelineProgress = document.getElementById('timelineProgress');
       var timelineFill = document.getElementById('timelineFill');
       var liveRegion = document.getElementById('studioLiveRegion');
+      var narrationNotice = document.getElementById('narrationNotice');
 
       var modalBackdrop = document.getElementById('upgradeModalBackdrop');
       var modalDialog = document.getElementById('upgradeModalDialog');
@@ -1312,12 +1375,16 @@
       var btnCloseModal = document.getElementById('btnCloseModal');
 
       var selectedPresetId = 'escala_viral';
+      var selectedDuration = 10;
       var isGenerating = false;
+      var isRecording = false;
       var hasStartedOnce = false;
       var currentDuration = 10.0;
       var player = null;
       var lastFocusedElement = null;
       var generateTimerId = null;
+      var soundOn = true;
+      var lastGenerated = null;
 
       var prefersReducedMotion = function () {
         return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1354,6 +1421,15 @@
       function clearInputError() {
         temaInput.setAttribute('aria-invalid', 'false');
         temaError.hidden = true;
+      }
+
+      function showGenerateError(message) {
+        generateErrorText.textContent = message;
+        generateError.hidden = false;
+      }
+
+      function clearGenerateError() {
+        generateError.hidden = true;
       }
 
       function setMonitorStatus(label, isLive) {
@@ -1476,21 +1552,28 @@
               updatePlayButton(false);
               setMonitorStatus('Concluído', false);
               updateTimeline(currentDuration, currentDuration);
-              announce('Prévia de 10 segundos concluída no monitor.');
+              announce('Prévia de ' + Math.round(currentDuration) + ' segundos concluída no monitor.');
+            },
+            onNarrationUnavailable: function (reason) {
+              if (narrationNotice) {
+                narrationNotice.textContent = reason;
+                narrationNotice.hidden = false;
+              }
             }
           });
 
           if (player && typeof player.setPreviewStatic === 'function') {
             player.setPreviewStatic({
               tema: temaInput.value.trim(),
-              presetId: selectedPresetId
+              presetId: selectedPresetId,
+              duracao: selectedDuration
             });
           }
         } else {
           drawFallbackFrame(temaInput.value.trim());
         }
 
-        updateTimeline(0, 10.0);
+        updateTimeline(0, selectedDuration);
         updatePlayButton(false);
       }
 
@@ -1503,7 +1586,7 @@
           var isPlaying = Boolean(st && st.playing);
           if (!isPlaying) {
             hasStartedOnce = false;
-            player.setPreviewStatic({ tema: tema, presetId: selectedPresetId });
+            player.setPreviewStatic({ tema: tema, presetId: selectedPresetId, duracao: selectedDuration });
             updateTimeline(0, currentDuration);
             setMonitorStatus('Pronto', false);
           }
@@ -1518,14 +1601,14 @@
         btnGenerate.setAttribute('aria-busy', loading ? 'true' : 'false');
         if (loading) {
           btnGenerate.classList.add('is-loading');
-          btnGenerateLabel.textContent = 'Montando cenas...';
+          btnGenerateLabel.textContent = 'Criando roteiro e cenas...';
         } else {
           btnGenerate.classList.remove('is-loading');
           btnGenerateLabel.textContent = 'Gerar Animação Agora';
         }
       }
 
-      function triggerGeneration() {
+      async function triggerGeneration() {
         if (isGenerating) return;
 
         var tema = temaInput.value.trim();
@@ -1537,19 +1620,43 @@
         }
 
         clearInputError();
+        clearGenerateError();
         setGeneratingState(true);
         setMonitorStatus('Preparando', false);
 
-        if (generateTimerId) {
-          window.clearTimeout(generateTimerId);
-        }
+        try {
+          var res = await fetch('/api/gerar-roteiro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tema: tema, duracao: selectedDuration })
+          });
+          var data = null;
+          try {
+            data = await res.json();
+          } catch (err) {
+            data = null;
+          }
+          if (!res.ok || !data || !data.ok || !Array.isArray(data.blocks)) {
+            var msg = (data && data.error) || 'Não consegui gerar seu roteiro. Tente de novo.';
+            if (data && data.detail) msg += ' (' + data.detail + ')';
+            throw new Error(msg);
+          }
 
-        generateTimerId = window.setTimeout(function () {
-          setGeneratingState(false);
+          lastGenerated = data;
           hasStartedOnce = true;
 
+          // Narracao real do servidor: decodifica o audio dos blocos antes
+          // de tocar. Sem audio carregado, nao toca video mudo/fake.
+          if (player && typeof player.loadAudio === 'function') {
+            var audioOk = await player.loadAudio(data);
+            if (!audioOk) {
+              throw new Error('Não consegui carregar a narração em áudio. Tente de novo.');
+            }
+          }
+          setGeneratingState(false);
+
           if (player && typeof player.start === 'function') {
-            player.start({ tema: tema, presetId: selectedPresetId });
+            player.start({ tema: tema, presetId: selectedPresetId, duracao: selectedDuration, generated: data });
           } else {
             drawFallbackFrame(tema);
             setMonitorStatus('Reproduzindo', true);
@@ -1563,7 +1670,15 @@
               block: 'center'
             });
           }
-        }, 350);
+        } catch (err) {
+          // Falha da API = NADA de video fake: erro claro na tela e botao liberado.
+          setGeneratingState(false);
+          setMonitorStatus('Pronto', false);
+          showGenerateError(
+            err && err.message ? err.message : 'Não consegui gerar seu roteiro. Tente de novo.'
+          );
+          announce('Não foi possível gerar a animação. Tente de novo.');
+        }
       }
 
       /* ======================================================================
@@ -1725,23 +1840,34 @@
         });
       });
 
+      durationButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dur = parseInt(btn.getAttribute('data-duracao'), 10);
+          if (dur !== 10 && dur !== 30 && dur !== 60) dur = 10;
+          selectedDuration = dur;
+          durationButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          // Roteiro gerado vale para a duracao anterior: invalida.
+          lastGenerated = null;
+          hasStartedOnce = false;
+          if (generateHint) {
+            generateHint.textContent =
+              'Prévia de ' + dur + 's criada por IA sobre a sua ideia, com narração em pt-BR.';
+          }
+          refreshStaticPreviewIfIdle();
+          updateTimeline(0, dur);
+          setMonitorStatus('Pronto', false);
+          announce('Duração selecionada: ' + dur + ' segundos.');
+        });
+      });
+
       btnGenerate.addEventListener('click', triggerGeneration);
 
       btnTogglePlay.addEventListener('click', function () {
         var tema = temaInput.value.trim();
         if (!hasStartedOnce) {
-          if (!tema) {
-            showInputError('Digite uma ideia "E se..." antes de reproduzir.');
-            temaInput.focus();
-            return;
-          }
-          clearInputError();
-          hasStartedOnce = true;
-          if (player && typeof player.start === 'function') {
-            player.start({ tema: tema, presetId: selectedPresetId });
-          } else {
-            drawFallbackFrame(tema);
-          }
+          triggerGeneration();
           return;
         }
 
@@ -1758,25 +1884,85 @@
           return;
         }
         clearInputError();
-        hasStartedOnce = true;
         var st = player && typeof player.getState === 'function' ? player.getState() : null;
-        if (player && typeof player.replay === 'function' && st && st.tema === tema) {
+        if (player && typeof player.replay === 'function' && st && st.tema === tema && st.duration === selectedDuration && lastGenerated) {
+          hasStartedOnce = true;
           player.replay();
-        } else if (player && typeof player.start === 'function') {
-          player.start({ tema: tema, presetId: selectedPresetId });
+          announce('Repetindo prévia de ' + selectedDuration + ' segundos.');
         } else {
-          drawFallbackFrame(tema);
+          triggerGeneration();
         }
-        announce('Repetindo prévia de 10 segundos.');
       });
 
-      btnDownloadMp4.addEventListener('click', function () {
-        openUpgradeModal({
-          badge: 'Exportação Liberada',
-          title: 'Desbloqueie: Exportação de Vídeo sem Marca D\'água',
-          subtitle:
-            'Grave e baixe sua animação limpa direto no navegador (WebM/MP4) escolhendo o Plano Básico (R$ 37) ou o Plano Pro (R$ 67).'
-        });
+      btnSound.addEventListener('click', function () {
+        soundOn = !soundOn;
+        if (player && typeof player.setSound === 'function') {
+          player.setSound(soundOn);
+        }
+        btnSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        btnSoundLabel.textContent = soundOn ? 'Som: ligado' : 'Som: desligado';
+        if (!soundOn && narrationNotice) narrationNotice.hidden = true;
+        announce(soundOn ? 'Narração ativada.' : 'Narração silenciada.');
+      });
+
+      btnDownloadMp4.addEventListener('click', async function () {
+        if (isRecording) return;
+        if (isGenerating) {
+          showGenerateError('Aguarde a geração terminar antes de baixar o vídeo.');
+          return;
+        }
+        if (!lastGenerated || !player || typeof player.record !== 'function') {
+          await triggerGeneration();
+          if (!lastGenerated) return;
+        }
+        if (!player.isAudioReady || !player.isAudioReady()) {
+          showGenerateError('A narração em áudio ainda não carregou. Gere a animação de novo.');
+          return;
+        }
+        isRecording = true;
+        btnDownloadMp4.disabled = true;
+        clearGenerateError();
+        setMonitorStatus('Gravando', true);
+        if (btnDownloadLabel) btnDownloadLabel.textContent = 'Gravando...';
+        announce('Gravando vídeo com narração. Aguarde até o fim da prévia.');
+        try {
+          var result = await player.record(function (sec, dur) {
+            updateTimeline(sec, dur);
+            if (btnDownloadLabel) {
+              btnDownloadLabel.textContent =
+                'Gravando ' + Math.round(sec) + 's / ' + Math.round(dur) + 's';
+            }
+          });
+          var ext = result.mimeType && result.mimeType.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+          var url = URL.createObjectURL(result.blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'studiostick-' + selectedDuration + 's.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 5000);
+          setMonitorStatus('Concluído', false);
+          announce('Vídeo baixado com narração.');
+        } catch (err) {
+          var code = err && err.message;
+          if (code === 'UNSUPPORTED') {
+            showGenerateError('Este navegador não suporta gravação de vídeo. Tente no Chrome ou Safari atualizado.');
+          } else if (code === 'NO_AUDIO') {
+            showGenerateError('A narração em áudio não carregou. Gere a animação de novo e tente baixar.');
+          } else if (code === 'NO_GENERATED') {
+            showGenerateError('Gere a animação antes de baixar o vídeo.');
+          } else {
+            showGenerateError('Não consegui gravar o vídeo. Tente de novo.');
+          }
+          setMonitorStatus('Pronto', false);
+        } finally {
+          isRecording = false;
+          btnDownloadMp4.disabled = false;
+          if (btnDownloadLabel) btnDownloadLabel.textContent = 'Baixar vídeo';
+        }
       });
 
       btnOpenPlans.addEventListener('click', function () {

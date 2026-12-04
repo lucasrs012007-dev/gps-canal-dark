@@ -13,7 +13,7 @@
 
   var W = 540;
   var H = 960;
-  var DURATION = 10;
+  var DEFAULT_DURATION = 10;
   var DEFAULT_TEMA = 'E se voce ganhasse 1 real dobrando todo dia?';
   var DEFAULT_PRESET = 'escala_viral';
 
@@ -488,6 +488,74 @@
     var act3 = timeChunks(act3Groups, 5.62, 8.10);
 
     return act1.concat(act2).concat(act3);
+  }
+
+  // ------------------------------------------------ roteiro 100% dinamico (via API Gemini)
+  // Palavras-chave de prova: detectTheme e deterministico, entao o tema
+  // devolvido pela API vira o objeto de tema real do motor (paleta, props,
+  // HUD, metricas). Nada de tema inventado: id fora da lista cai em generico.
+  var THEME_PROBE = {
+    dinheiro: 'dinheiro pix',
+    velocidade: 'velocidade correr',
+    forca: 'forca peso',
+    encolher: 'encolher pequeno',
+    som: 'som grito',
+    tempo: 'tempo relogio',
+    corpo: 'corpo coracao',
+    generico: 'zzq generico'
+  };
+
+  function themeForId(id) {
+    var probe = THEME_PROBE[id] || THEME_PROBE.generico;
+    return detectTheme(probe);
+  }
+
+  function buildDynamicCaptions(blocks) {
+    var out = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var words = sanitizeText(blocks[i].texto).split(' ').filter(function (w) {
+        return w.length > 0;
+      });
+      if (!words.length) continue;
+      var timed = timeChunks([words], blocks[i].t0, blocks[i].t1);
+      for (var j = 0; j < timed.length; j++) out.push(timed[j]);
+    }
+    return out;
+  }
+
+  function buildDynamicRigKeys(blocks, actEnd) {
+    var keys = [];
+    for (var i = 0; i < blocks.length; i++) {
+      keys.push({
+        t: blocks[i].t0,
+        pose: blocks[i].pose,
+        expr: blocks[i].expr,
+        dur: 0.3,
+        ease: 'back'
+      });
+    }
+    // Ato 4 (fim da previa) continua sendo o convite para o Pro, com a mesma
+    // pose/expressao de fechamento do motor original.
+    keys.push({ t: actEnd, pose: 'shock_closeup', expr: 'panic', dur: 0.3, ease: 'inout' });
+    return keys;
+  }
+
+  // Coreografia do template esticada para a duracao escolhida (10s/30s/60s).
+  function scaleRigKeys(keys, duration) {
+    var k = duration / 10;
+    return keys.map(function (key) {
+      return { t: key.t * k, pose: key.pose, expr: key.expr, dur: key.dur, ease: key.ease };
+    });
+  }
+
+  function isValidGenerated(g) {
+    return (
+      g &&
+      typeof g === 'object' &&
+      Array.isArray(g.blocks) &&
+      g.blocks.length >= 4 &&
+      g.blocks.length <= 30
+    );
   }
 
   // ------------------------------------------------ boneco articulado (rig)
@@ -1687,7 +1755,7 @@
 
     // cronometro discreto extra no preset Suspense Noir
     if (presetId === 'suspense_noir') {
-      var rem = Math.max(0, DURATION - t).toFixed(1);
+      var rem = Math.max(0, (o.duration || DEFAULT_DURATION) - t).toFixed(1);
       var rtxt = 'T-' + rem + 's';
       var rw = ctx.measureText(rtxt).width + 28;
       var rx = W - 16 - rw;
@@ -2010,7 +2078,7 @@
     ctx.restore();
   }
 
-  function drawAct4Overlay(ctx, act4K) {
+  function drawAct4Overlay(ctx, act4K, duration) {
     if (act4K <= 0.01) return;
     var fade = easeOutCubic(clamp(act4K / 0.28, 0, 1));
     var slideY = (1 - fade) * 26;
@@ -2060,7 +2128,7 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = COLORS.white;
     ctx.font = '800 20px ' + FONT_UI;
-    ctx.fillText('Previa de 10s encerrada:', W / 2, cy + 72);
+    ctx.fillText('Previa de ' + (duration || 10) + 's encerrada:', W / 2, cy + 72);
 
     ctx.fillStyle = COLORS.accent;
     ctx.font = '800 19px ' + FONT_UI;
@@ -2093,67 +2161,71 @@
   ];
 
   function renderFrame(ctx, compiled, tRaw, reducedMotion, showWatermark) {
-    var t = clamp(tRaw, 0, DURATION);
+    var D = compiled.duration || DEFAULT_DURATION;
+    var a1 = compiled.a1 !== undefined ? compiled.a1 : D * 0.26;
+    var a2 = compiled.a2 !== undefined ? compiled.a2 : D * 0.56;
+    var a3 = compiled.actEnd !== undefined ? compiled.actEnd : D - 1.8;
+    var t = clamp(tRaw, 0, D);
     var theme = compiled.theme;
     var presetId = compiled.presetId;
     var isPreview = showWatermark !== false;
 
     // desaceleracao dramatica no Ato 4 (8.2s - 10.0s) mantendo vida sutil
-    var animT = t <= 8.2 ? t : 8.2 + (t - 8.2) * 0.24;
+    var animT = t <= a3 ? t : a3 + (t - a3) * 0.24;
 
     // fases normalizadas dos 4 atos
-    var act1K = invLerp(0.0, 2.6, t);
-    var act2K = invLerp(2.6, 5.6, t);
-    var act3K = invLerp(5.6, 8.2, t);
-    var act4K = invLerp(8.2, 10.0, t);
+    var act1K = invLerp(0.0, a1, t);
+    var act2K = invLerp(a1, a2, t);
+    var act3K = invLerp(a2, a3, t);
+    var act4K = invLerp(a3, D, t);
 
     // progresso da metrica (0..1)
     var metricP = 0;
-    if (t < 2.6) {
+    if (t < a1) {
       metricP = lerp(0.0, 0.08, easeOutCubic(act1K));
-    } else if (t < 5.6) {
+    } else if (t < a2) {
       metricP = lerp(0.08, 0.72, easeInOutCubic(act2K));
-    } else if (t < 8.2) {
+    } else if (t < a3) {
       metricP = lerp(0.72, 1.0, easeOutCubic(act3K));
     } else {
       metricP = 1.0;
     }
 
     // intensidade visual geral (0..1)
-    var intensity = t < 2.6
+    var intensity = t < a1
       ? lerp(0.18, 0.35, act1K)
-      : (t < 5.6 ? lerp(0.35, 0.78, act2K) : (t < 8.2 ? lerp(0.78, 1.0, act3K) : lerp(1.0, 0.45, clamp(act4K * 2, 0, 1))));
+      : (t < a2 ? lerp(0.35, 0.78, act2K) : (t < a3 ? lerp(0.78, 1.0, act3K) : lerp(1.0, 0.45, clamp(act4K * 2, 0, 1))));
 
     // fator de climax (ativo em 5.6 - 8.2, suavizando no Ato 4)
-    var climaxK = t < 5.6
+    var climaxK = t < a2
       ? 0
-      : (t < 8.2 ? easeOutCubic(invLerp(5.6, 6.1, t)) : lerp(1, 0.35, easeOutCubic(invLerp(8.2, 8.8, t))));
+      : (t < a3 ? easeOutCubic(invLerp(a2, a2 + 0.5, t)) : lerp(1, 0.35, easeOutCubic(invLerp(a3, a3 + 0.6, t))));
 
     // camera zoom e enquadramento
     var zoom = 1.0;
-    if (t < 2.6) {
+    if (t < a1) {
       // zoom punch-in rapido no gancho (estavel e impactante em t=0.4s)
       var punch = easeOutBack(clamp(t / 0.38, 0, 1));
       zoom = lerp(1.04, 1.15, punch) + act1K * 0.03;
-    } else if (t < 5.6) {
-      zoom = lerp(1.18, 0.98, easeOutCubic(invLerp(2.6, 3.1, t))) + act2K * 0.06;
-    } else if (t < 8.2) {
+    } else if (t < a2) {
+      zoom = lerp(1.18, 0.98, easeOutCubic(invLerp(a1, a1 + 0.5, t))) + act2K * 0.06;
+    } else if (t < a3) {
       zoom = lerp(1.04, 1.16, easeOutCubic(act3K));
     } else {
-      zoom = lerp(1.16, 1.04, easeOutCubic(invLerp(8.2, 8.85, t)));
+      zoom = lerp(1.16, 1.04, easeOutCubic(invLerp(a3, a3 + 0.65, t)));
     }
 
     // cortes rapidos de zoom no preset Onda de Choque
-    if (presetId === 'caos_sonoro' && t < 8.2 && !reducedMotion) {
+    if (presetId === 'caos_sonoro' && t < a3 && !reducedMotion) {
       var beat = (t * 1.8) % 1;
       zoom += (1 - easeOutCubic(clamp(beat / 0.22, 0, 1))) * (0.04 + climaxK * 0.05);
     }
 
     // camera shake (respeita prefers-reduced-motion)
     var shakeAmp = 0;
-    if (t >= 5.6 && t < 8.2) {
+    if (t >= a2 && t < a3) {
       shakeAmp = lerp(5.5, 11.5, act3K);
-    } else if (t >= 2.6 && t < 5.6) {
+    } else if (t >= a1 && t < a2) {
       shakeAmp = lerp(0.6, 2.8, act2K);
     }
     if (presetId === 'caos_sonoro') shakeAmp *= 1.55;
@@ -2177,8 +2249,8 @@
     // sombra no chao sob o boneco
     var meterVisible = invLerp(2.3, 2.8, t);
     var charX = lerp(270, 232, easeInOutCubic(meterVisible));
-    var jumpArc = (t >= 3.6 && t < 4.75) ? Math.sin(invLerp(3.6, 4.75, t) * Math.PI) * 44 : 0;
-    var floatBob = (t >= 5.6 && t < 8.2) ? Math.sin(animT * 10) * (reducedMotion ? 3 : 11) : Math.sin(animT * 2.5) * 4;
+    var jumpArc = (!compiled.generated && t >= 3.6 && t < 4.75) ? Math.sin(invLerp(3.6, 4.75, t) * Math.PI) * 44 : 0;
+    var floatBob = (t >= a2 && t < a3) ? Math.sin(animT * 10) * (reducedMotion ? 3 : 11) : Math.sin(animT * 2.5) * 4;
     var charPelvisY = 532 - jumpArc + floatBob;
 
     ctx.save();
@@ -2190,17 +2262,17 @@
     ctx.restore();
 
     // personagem articulado
-    var tracked = trackRig(RIG_KEYS, t);
-    var windForce = t >= 5.6 ? [lerp(-22, -42, climaxK), -18] : [lerp(4, -14, act2K), -4];
+    var tracked = trackRig(compiled.rigKeys || RIG_KEYS, t);
+    var windForce = t >= a2 ? [lerp(-22, -42, climaxK), -18] : [lerp(4, -14, act2K), -4];
     if (theme.id === 'velocidade') windForce[0] -= 26 * intensity;
 
     var charScale = 0.74;
-    if (theme.id === 'encolher' && t >= 2.6) {
+    if (theme.id === 'encolher' && t >= a1) {
       charScale = theme.shrink
-        ? lerp(0.74, 0.56, easeInOutCubic(clamp((t - 2.6) / 5.4, 0, 1)))
-        : lerp(0.74, 0.86, easeInOutCubic(clamp((t - 2.6) / 5.4, 0, 1)));
+        ? lerp(0.74, 0.56, easeInOutCubic(clamp((t - a1) / (a3 - a1), 0, 1)))
+        : lerp(0.74, 0.86, easeInOutCubic(clamp((t - a1) / (a3 - a1), 0, 1)));
     }
-    var squash = 1 + Math.sin(animT * 6.5) * (t >= 5.6 && t < 8.2 ? 0.035 : 0.014);
+    var squash = 1 + Math.sin(animT * 6.5) * (t >= a2 && t < a3 ? 0.035 : 0.014);
     if (jumpArc > 4) squash = 1.07;
 
     drawCharacter(ctx, {
@@ -2210,7 +2282,7 @@
       pose: tracked.pose,
       expr: tracked.expr,
       t: animT,
-      rot: (t >= 5.6 && t < 8.2 && !reducedMotion) ? Math.sin(animT * 14) * 0.04 : 0,
+      rot: (t >= a2 && t < a3 && !reducedMotion) ? Math.sin(animT * 14) * 0.04 : 0,
       squash: squash,
       blink: tracked.blinkBoost,
       wind: windForce,
@@ -2218,7 +2290,7 @@
         color: presetId === 'suspense_noir' ? '#C7DCFF' : theme.palette.rim,
         dir: [1, -0.45]
       },
-      look: t < 2.6 ? 0.25 : (t < 5.6 ? 0.45 : -0.15),
+      look: t < a1 ? 0.25 : (t < a2 ? 0.45 : -0.15),
       seed: 5,
       reducedMotion: reducedMotion
     });
@@ -2235,9 +2307,9 @@
     var badgeFloat = theme.hud.badgeStart + badgeSpan * metricP;
     var badgeNum = clamp(Math.floor(badgeFloat + 0.0001), theme.hud.badgeStart, theme.hud.badgeEnd);
     var badgeText = theme.hud.badgePrefix + badgeNum;
-    var badgeStepK = t < 2.6 ? clamp(t / 0.3, 0, 1) : (badgeNum >= theme.hud.badgeEnd ? 1 : clamp((badgeFloat - Math.floor(badgeFloat)) / 0.35, 0, 1));
+    var badgeStepK = t < a1 ? clamp(t / 0.3, 0, 1) : (badgeNum >= theme.hud.badgeEnd ? 1 : clamp((badgeFloat - Math.floor(badgeFloat)) / 0.35, 0, 1));
 
-    var alertActive = t >= 5.6;
+    var alertActive = t >= a2;
     drawTopHud(ctx, {
       t: t,
       alpha: hudAlpha,
@@ -2245,14 +2317,15 @@
       badgeStepK: badgeStepK,
       label: theme.hud.label,
       value: theme.hud.formatValue(metricP),
-      alert: alertActive && t < 8.5,
+      alert: alertActive && t < a3 + 0.3,
+      duration: D,
       reducedMotion: reducedMotion
     });
 
     // medidor vertical a direita (Ato 2 e Ato 3, suaviza no Ato 4 da previa)
-    var rulerAlpha = (!isPreview || t < 8.2)
+    var rulerAlpha = (!isPreview || t < a3)
       ? easeOutCubic(invLerp(2.35, 2.85, t))
-      : lerp(1, 0.38, easeOutCubic(invLerp(8.2, 8.7, t)));
+      : lerp(1, 0.38, easeOutCubic(invLerp(a3, a3 + 0.5, t)));
     drawVerticalMeter(ctx, {
       t: t,
       alpha: rulerAlpha,
@@ -2263,11 +2336,11 @@
     });
 
     // faixa de alerta pulsante no Ato 3
-    if (t >= 5.6) {
-      var alertAlpha = (!isPreview || t < 8.2) ? 1 : lerp(1, 0, easeOutCubic(invLerp(8.2, 8.55, t)));
+    if (t >= a2) {
+      var alertAlpha = (!isPreview || t < a3) ? 1 : lerp(1, 0, easeOutCubic(invLerp(a3, a3 + 0.35, t)));
       drawAlertBanner(ctx, {
         t: t,
-        t0: 5.6,
+        t0: a2,
         alpha: alertAlpha,
         text: 'LIMITE ATINGIDO',
         reducedMotion: reducedMotion
@@ -2275,12 +2348,12 @@
     }
 
     // legendas cineticas no terco inferior (permanecem limpas no modo desbloqueado)
-    var captionAlpha = (!isPreview || t < 8.0) ? 1 : lerp(1, 0, invLerp(8.0, 8.2, t));
+    var captionAlpha = (!isPreview || t < a3 - 0.2) ? 1 : lerp(1, 0, invLerp(a3 - 0.2, a3, t));
     drawKineticCaptions(ctx, compiled.captions, t, captionAlpha);
 
     // gancho de venda da previa (apenas no modo previa gratis)
-    if (isPreview && t >= 8.2) {
-      drawAct4Overlay(ctx, act4K);
+    if (isPreview && t >= a3) {
+      drawAct4Overlay(ctx, act4K, D);
     }
 
     // selo PREVIA GRATIS (omitido no modo desbloqueado) + cronometro noir
@@ -2306,10 +2379,11 @@
       tema: DEFAULT_TEMA,
       presetId: DEFAULT_PRESET,
       currentTime: 0.4,
-      duration: DURATION,
+      duration: DEFAULT_DURATION,
       playing: false,
       finished: false,
-      destroyed: false
+      destroyed: false,
+      generated: null
     };
 
     var compiled = null;
@@ -2338,21 +2412,301 @@
       }
     }
 
-    function compile(temaInput, presetInput) {
+    function resolveDuration(d) {
+      var n = Number(d);
+      if (n === 30 || n === 60) return n;
+      return 10;
+    }
+
+    function compile(temaInput, presetInput, generated, duracaoInput) {
       var cleanTema = sanitizeText(temaInput);
       state.tema = cleanTema || DEFAULT_TEMA;
       state.presetId = resolvePresetId(presetInput || state.presetId);
+      if (duracaoInput !== undefined) {
+        state.duration = resolveDuration(duracaoInput);
+      }
+      if (generated !== undefined) {
+        state.generated = isValidGenerated(generated) ? generated : null;
+      }
+      var dur = state.duration;
+      var actEnd = dur - 1.8;
+      if (state.generated) {
+        var dynTheme = themeForId(state.generated.themeId);
+        compiled = {
+          theme: dynTheme,
+          presetId: state.presetId,
+          captions: buildDynamicCaptions(state.generated.blocks),
+          rigKeys: buildDynamicRigKeys(state.generated.blocks, actEnd),
+          blocks: state.generated.blocks,
+          generated: true,
+          duration: dur,
+          actEnd: actEnd,
+          a1: dur * 0.26,
+          a2: dur * 0.56
+        };
+        return;
+      }
       var theme = detectTheme(state.tema);
       compiled = {
         theme: theme,
         presetId: state.presetId,
-        captions: buildTimelineCaptions(state.tema, theme)
+        captions: buildTimelineCaptions(state.tema, theme),
+        rigKeys: scaleRigKeys(RIG_KEYS, dur),
+        blocks: null,
+        generated: false,
+        duration: dur,
+        actEnd: actEnd,
+        a1: dur * 0.26,
+        a2: dur * 0.56
       };
+    }
+
+    // ------------------------------------------- narracao pt-BR (audio do servidor)
+    // O audio vem da API (/api/gerar-roteiro, Gemini TTS): um WAV por bloco,
+    // decodificado aqui e tocado em sincronia com as legendas. Nada de
+    // speechSynthesis: funciona em qualquer celular, inclusive iPhone/Safari.
+    // O audio tambem alimenta o MediaStreamDestination usado na gravacao,
+    // entao o video baixado sai COM narracao.
+    // Nunca trava o player: se o audio falhar, a animacao continua com
+    // legendas e o site so mostra um aviso discreto (onNarrationUnavailable).
+    var soundOn = true;
+    var narrationWarned = false;
+    var audioCtx = null;
+    var audioMaster = null;
+    var audioRecDest = null;
+    var audioBuffers = null;
+    var audioSources = [];
+    var audioReady = false;
+
+    function audioContextClass() {
+      if (typeof root.AudioContext === 'function') return root.AudioContext;
+      if (typeof root.webkitAudioContext === 'function') return root.webkitAudioContext;
+      return null;
+    }
+
+    function ensureAudioGraph() {
+      var AC = audioContextClass();
+      if (!AC) return false;
+      try {
+        if (!audioCtx) {
+          audioCtx = new AC();
+          audioMaster = audioCtx.createGain();
+          audioMaster.gain.value = soundOn ? 1 : 0;
+          audioMaster.connect(audioCtx.destination);
+          audioRecDest = audioCtx.createMediaStreamDestination();
+        }
+        if (audioCtx.state === 'suspended') {
+          var p = audioCtx.resume();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notifyNarrationUnavailable(reason) {
+      if (narrationWarned) return;
+      narrationWarned = true;
+      if (typeof cb.onNarrationUnavailable === 'function') {
+        cb.onNarrationUnavailable(reason);
+      }
+    }
+
+    function stopAudioSources() {
+      for (var i = 0; i < audioSources.length; i++) {
+        try { audioSources[i].stop(); } catch (err) {}
+        try { audioSources[i].disconnect(); } catch (err) {}
+      }
+      audioSources = [];
+    }
+
+    function cancelNarration() {
+      stopAudioSources();
+    }
+
+    function dataUriToArrayBuffer(dataUri) {
+      var comma = dataUri.indexOf(',');
+      var b64 = comma >= 0 ? dataUri.slice(comma + 1) : dataUri;
+      var bin = root.atob ? root.atob(b64) : '';
+      var len = bin.length;
+      var bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    // Decodifica o audio de todos os blocos do roteiro gerado. Chamar apos
+    // receber a resposta da API e antes de dar play. Devolve true se ao
+    // menos 1 bloco decodificou; false se nao ha audio ou tudo falhou.
+    async function loadAudio(generated) {
+      audioReady = false;
+      audioBuffers = null;
+      stopAudioSources();
+      narrationWarned = false;
+      if (!generated || !Array.isArray(generated.blocks) || !generated.blocks.length) return false;
+      var hasAudio = false;
+      for (var i = 0; i < generated.blocks.length; i++) {
+        if (generated.blocks[i].audio) { hasAudio = true; break; }
+      }
+      if (!hasAudio) return false;
+      if (!ensureAudioGraph()) {
+        notifyNarrationUnavailable('Narração em áudio indisponível neste navegador — a animação continua com legendas.');
+        return false;
+      }
+      var buffers = new Array(generated.blocks.length);
+      var ok = 0;
+      for (var j = 0; j < generated.blocks.length; j++) {
+        try {
+          var ab = dataUriToArrayBuffer(generated.blocks[j].audio);
+          buffers[j] = await audioCtx.decodeAudioData(ab);
+          ok++;
+        } catch (err) {
+          buffers[j] = null;
+        }
+      }
+      if (ok === 0) {
+        notifyNarrationUnavailable('Não foi possível carregar a narração em áudio — a animação continua com legendas.');
+        return false;
+      }
+      audioBuffers = buffers;
+      audioReady = true;
+      return true;
+    }
+
+    function scheduleAudioFrom(fromTime) {
+      stopAudioSources();
+      if (!audioReady || !audioBuffers || !compiled || !compiled.blocks) return;
+      if (!ensureAudioGraph()) return;
+      var base = audioCtx.currentTime + 0.05;
+      for (var i = 0; i < compiled.blocks.length; i++) {
+        var b = compiled.blocks[i];
+        var buf = audioBuffers[i];
+        if (!buf) continue;
+        if (b.t1 <= fromTime) continue;
+        var offset = Math.max(0, fromTime - b.t0);
+        var when = base + Math.max(0, b.t0 - fromTime);
+        var dur = Math.max(0.05, b.t1 - Math.max(b.t0, fromTime));
+        try {
+          var srcEl = audioCtx.createBufferSource();
+          srcEl.buffer = buf;
+          srcEl.connect(audioMaster);
+          srcEl.connect(audioRecDest);
+          srcEl.start(when, offset, dur);
+          audioSources.push(srcEl);
+        } catch (err) {}
+      }
+    }
+
+    function narrationTick() {
+      // As fontes sao pre-agendadas em scheduleAudioFrom; o tick so cobre
+      // o caso de o audio ter sido carregado depois do play comecar.
+      if (!audioReady || !state.playing) return;
+      if (audioSources.length === 0 && state.currentTime < state.duration - 0.05) {
+        scheduleAudioFrom(state.currentTime);
+      }
+    }
+
+    function setSound(on) {
+      soundOn = Boolean(on);
+      if (audioMaster) {
+        try { audioMaster.gain.value = soundOn ? 1 : 0; } catch (err) {}
+      }
+      return soundOn;
+    }
+
+    // ------------------------------------------- gravacao e download (com audio)
+    var recording = null;
+
+    function pickRecordMimeType() {
+      if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+      var candidates = [
+        'video/mp4',
+        'video/mp4;codecs=avc1,mp4a.40.2',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      for (var i = 0; i < candidates.length; i++) {
+        try {
+          if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+        } catch (e) {}
+      }
+      return '';
+    }
+
+    // Toca a animacao do zero gravando canvas + narracao e devolve o video.
+    // Rejeita sem roteiro gerado, sem audio ou sem suporte a gravacao.
+    function record(onProgress) {
+      if (recording) return recording.promise;
+      if (!compiled || !compiled.generated) return Promise.reject(new Error('NO_GENERATED'));
+      if (!audioReady) return Promise.reject(new Error('NO_AUDIO'));
+      if (typeof MediaRecorder === 'undefined' || !canvasElement || typeof canvasElement.captureStream !== 'function') {
+        return Promise.reject(new Error('UNSUPPORTED'));
+      }
+      if (!ensureAudioGraph()) return Promise.reject(new Error('NO_AUDIO_CTX'));
+      var stream;
+      try {
+        stream = canvasElement.captureStream(30);
+      } catch (err) {
+        return Promise.reject(new Error('UNSUPPORTED'));
+      }
+      var tracks = stream.getVideoTracks().slice();
+      var audioTracks = audioRecDest.stream.getAudioTracks();
+      if (audioTracks.length) tracks.push(audioTracks[0]);
+      var mimeType = pickRecordMimeType();
+      var rec;
+      try {
+        rec = new MediaRecorder(
+          new MediaStream(tracks),
+          mimeType
+            ? { mimeType: mimeType, videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 }
+            : undefined
+        );
+      } catch (err) {
+        return Promise.reject(new Error('UNSUPPORTED'));
+      }
+      var chunks = [];
+      rec.ondataavailable = function (ev) {
+        if (ev.data && ev.data.size) chunks.push(ev.data);
+      };
+      var progressTimer = null;
+      var promise = new Promise(function (resolve, reject) {
+        rec.onstop = function () {
+          if (progressTimer) clearInterval(progressTimer);
+          recording = null;
+          resolve({ blob: new Blob(chunks, { type: rec.mimeType || 'video/webm' }), mimeType: rec.mimeType || 'video/webm' });
+        };
+        rec.onerror = function () {
+          if (progressTimer) clearInterval(progressTimer);
+          recording = null;
+          reject(new Error('RECORDER_ERROR'));
+        };
+        start({ tema: state.tema, presetId: state.presetId });
+        try {
+          rec.start(250);
+        } catch (err) {
+          recording = null;
+          reject(new Error('UNSUPPORTED'));
+          return;
+        }
+        progressTimer = setInterval(function () {
+          if (typeof onProgress === 'function') onProgress(state.currentTime, state.duration);
+          if (state.finished) {
+            clearInterval(progressTimer);
+            progressTimer = null;
+            try {
+              if (rec.state !== 'inactive') rec.stop();
+            } catch (err) {}
+          }
+        }, 200);
+      });
+      recording = { promise: promise, rec: rec };
+      return promise;
     }
 
     function notifyTime() {
       if (typeof cb.onTimeUpdate === 'function') {
-        cb.onTimeUpdate(state.currentTime, DURATION);
+        cb.onTimeUpdate(state.currentTime, state.duration);
       }
     }
 
@@ -2405,13 +2759,14 @@
       if (dt < 0) dt = 0;
       if (dt > 0.08) dt = 0.08;
 
-      state.currentTime = Math.min(DURATION, state.currentTime + dt);
+      state.currentTime = Math.min(state.duration, state.currentTime + dt);
       drawNow();
       notifyTime();
+      narrationTick();
 
-      if (state.currentTime >= DURATION) {
+      if (state.currentTime >= state.duration) {
         cancelLoop();
-        state.currentTime = DURATION;
+        state.currentTime = state.duration;
         state.playing = false;
         state.finished = true;
         notifyState();
@@ -2426,9 +2781,12 @@
       if (state.destroyed) return;
       var o = opts || {};
       cancelLoop();
+      cancelNarration();
       compile(
         o.tema !== undefined ? o.tema : state.tema,
-        o.presetId !== undefined ? o.presetId : state.presetId
+        o.presetId !== undefined ? o.presetId : state.presetId,
+        o.generated,
+        o.duracao
       );
       state.currentTime = 0;
       state.finished = false;
@@ -2438,17 +2796,19 @@
       notifyState();
       notifyTime();
       rafId = scheduleFrame(tick);
+      scheduleAudioFrom(0);
     }
 
     function togglePlay() {
       if (state.destroyed) return;
       if (state.playing) {
         cancelLoop();
+        cancelNarration();
         state.playing = false;
         notifyState();
         return;
       }
-      if (state.finished || state.currentTime >= DURATION - 0.001) {
+      if (state.finished || state.currentTime >= state.duration - 0.001) {
         state.currentTime = 0;
         state.finished = false;
       }
@@ -2459,6 +2819,7 @@
       notifyState();
       notifyTime();
       rafId = scheduleFrame(tick);
+      scheduleAudioFrom(state.currentTime);
     }
 
     function replay() {
@@ -2471,9 +2832,17 @@
       var o = opts || {};
       var wasPlaying = state.playing;
       cancelLoop();
+      cancelNarration();
+      // Tema novo no quadro estatico: descarta o roteiro gerado anterior
+      // para o poster nao mostrar falas de outro tema.
+      if (o.tema !== undefined && sanitizeText(o.tema) !== state.tema) {
+        state.generated = null;
+      }
       compile(
         o.tema !== undefined ? o.tema : state.tema,
-        o.presetId !== undefined ? o.presetId : state.presetId
+        o.presetId !== undefined ? o.presetId : state.presetId,
+        undefined,
+        o.duracao
       );
       state.playing = false;
       state.finished = false;
@@ -2489,14 +2858,20 @@
         tema: state.tema,
         presetId: state.presetId,
         currentTime: state.currentTime,
-        duration: DURATION,
+        duration: state.duration,
         playing: state.playing,
-        watermark: showWatermark
+        watermark: showWatermark,
+        audioReady: audioReady,
+        audioBlocks: audioBuffers ? audioBuffers.length : 0
       };
     }
 
     function destroy() {
       cancelLoop();
+      cancelNarration();
+      if (audioCtx) {
+        try { audioCtx.close(); } catch (err) {}
+      }
       state.playing = false;
       state.destroyed = true;
       if (mq && onMqChange) {
@@ -2517,6 +2892,15 @@
       replay: replay,
       setPreviewStatic: setPreviewStatic,
       getState: getState,
+      setSound: setSound,
+      isSoundOn: function () {
+        return soundOn;
+      },
+      loadAudio: loadAudio,
+      isAudioReady: function () {
+        return audioReady;
+      },
+      record: record,
       destroy: destroy
     };
   }
