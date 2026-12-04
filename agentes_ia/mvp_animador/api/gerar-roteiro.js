@@ -1,8 +1,16 @@
 /*
  * api/gerar-roteiro.js : rota serverless da Vercel (Node.js) do StudioStick IA.
  *
- * POST /api/gerar-roteiro  { tema: string }
- * -> { ok: true, tema, themeId, blocks: [{ t0, t1, texto, pose, expr }] }
+ * POST /api/gerar-roteiro  { tema: string, duracao?: 10 | 30 | 60 }
+ * -> { ok: true, tema, duracao, themeId,
+ *      blocks: [{ t0, t1, texto, pose, expr, audio, audioDuration }] }
+ *
+ * O roteiro (texto) e a narracao (audio) sao 100% gerados no servidor:
+ * texto pelo gemini-3.5-flash-lite e audio pelo gemini-2.5-flash-preview-tts
+ * (voz pt-BR), um audio por bloco, para tocar sincronizado com as legendas
+ * em qualquer celular — inclusive iPhone/Safari — sem depender do
+ * speechSynthesis do navegador. O audio entra tambem na gravacao/download
+ * do video no player.
  *
  * A chave do Gemini NUNCA vai para o frontend: ela vive em
  * process.env.GEMINI_API_KEY (variavel de ambiente na Vercel).
@@ -12,20 +20,35 @@
  * Validacao/whitelist no servidor: pose, expr e themeId devolvidos pela
  * IA so passam se existirem de verdade em animacao.js (POSES / EXPR /
  * temas do detectTheme). Qualquer valor fora da lista e normalizado para
- * um valor valido. Blocos fora de 0s-8.2s sao cortados/normalizados.
+ * um valor valido. Blocos fora de 0s-(duracao-1.8s) sao cortados.
  * Se a IA devolver algo invalido, a rota responde 502 em vez de inventar.
+ *
+ * CommonJS de proposito: o package.json da RAIZ do repo tem
+ * "type": "module", mas existe um package.json com {"type": "commonjs"}
+ * dentro de agentes_ia/mvp_animador/, que e o mais proximo da funcao e
+ * manda na resolucao do Node (testado: ESM puro quebra no runtime da
+ * Vercel com "exports is not defined").
  */
 
 'use strict';
 
-var GEMINI_MODEL = 'gemini-3.5-flash-lite';
-var GEMINI_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models/' +
-  GEMINI_MODEL +
-  ':generateContent';
+var GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
+var GEMINI_TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+var GEMINI_TTS_VOICE = 'Kore';
+var GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
 var MAX_TEMA_LEN = 200;
-var ACT_END = 8.2;
+var TTS_SAMPLE_RATE_IN = 24000;
+var TTS_SAMPLE_RATE_OUT = 16000;
+var TTS_CONCURRENCY = 5;
+var TTS_TIMEOUT_MS = 15000;
+var TTS_RETRIES = 1;
+
+var DURACOES = {
+  10: { minBlocks: 4, maxBlocks: 5, maxTokens: 1200 },
+  30: { minBlocks: 13, maxBlocks: 15, maxTokens: 3200 },
+  60: { minBlocks: 27, maxBlocks: 30, maxTokens: 6000 }
+};
 
 var VALID_POSES = [
   'idle',
@@ -82,15 +105,22 @@ function clampNum(v, min, max, fallback) {
   return n;
 }
 
-function normalizeBlocks(raw) {
+// ------------------------------------------------------------ roteiro (texto)
+function actEnd(duracao) {
+  return Math.round((duracao - 1.8) * 100) / 100;
+}
+
+function normalizeBlocks(raw, duracao) {
+  var cfg = DURACOES[duracao];
+  var end = actEnd(duracao);
   if (!Array.isArray(raw)) return null;
   var blocks = [];
   for (var i = 0; i < raw.length; i++) {
     var b = raw[i] || {};
     var texto = cleanText(b.texto, 90);
     if (!texto) continue;
-    var t0 = clampNum(b.t0, 0, ACT_END, null);
-    var t1 = clampNum(b.t1, 0, ACT_END, null);
+    var t0 = clampNum(b.t0, 0, end, null);
+    var t1 = clampNum(b.t1, 0, end, null);
     if (t0 === null || t1 === null || t1 <= t0) continue;
     blocks.push({
       t0: Math.round(t0 * 100) / 100,
@@ -103,25 +133,37 @@ function normalizeBlocks(raw) {
   blocks.sort(function (a, b) {
     return a.t0 - b.t0;
   });
-  // 4 a 5 blocos cobrindo 0s-8.2s. Fora disso, nao inventar: erro.
-  if (blocks.length < 4 || blocks.length > 5) return null;
+  // Quantidade de blocos e cobertura total conforme a duracao.
+  // Fora disso, nao inventar: erro.
+  if (blocks.length < cfg.minBlocks || blocks.length > cfg.maxBlocks) return null;
   if (blocks[0].t0 > 0.6) return null;
-  if (blocks[blocks.length - 1].t1 < ACT_END - 0.6) return null;
+  if (blocks[blocks.length - 1].t1 < end - 0.6) return null;
   return blocks;
 }
 
-function buildPrompt(tema) {
+function buildPrompt(tema, duracao) {
+  var cfg = DURACOES[duracao];
+  var end = actEnd(duracao);
   return (
     'Voce e o roteirista do StudioStick IA, um gerador de Shorts verticais ' +
-    '"E se..." de 10 segundos, em portugues brasileiro.\n' +
+    '"E se..." de ' +
+    duracao +
+    ' segundos, em portugues brasileiro.\n' +
     'Tema do usuario: "' +
     tema +
     '"\n\n' +
-    'Crie um roteiro de EXATAMENTE 4 a 5 blocos falados que cubram de 0.0s a 8.2s, ' +
-    'sem deixar buracos grandes, seguindo a progressao: gancho (o tema), escalada, ' +
-    'virada absurda e payoff final. Cada bloco e uma frase curta e falavel, sem ' +
-    'emojis, sem hashtags e sem didatica. 100% das frases devem falar DO TEMA ' +
-    'acima, nunca frases genericas de exemplo.\n\n' +
+    'Crie um roteiro de ' +
+    cfg.minBlocks +
+    ' a ' +
+    cfg.maxBlocks +
+    ' blocos falados que cubram de 0.0s a ' +
+    end +
+    's, sem deixar buracos grandes, seguindo a progressao: gancho (o tema), ' +
+    'escalada, viradas absurdas e payoff final. Cada bloco dura cerca de 2 ' +
+    'segundos e e UMA frase curta e falavel, com NO MAXIMO 8 palavras — ' +
+    'frase longa nao cabe na janela de fala e sera cortada. Sem emojis, sem ' +
+    'hashtags e sem didatica. 100% das frases devem falar DO TEMA acima, ' +
+    'nunca frases genericas de exemplo.\n\n' +
     'Para cada bloco escolha pose e expr coerentes com a frase.\n' +
     'Poses validas: ' +
     VALID_POSES.join(', ') +
@@ -135,6 +177,242 @@ function buildPrompt(tema) {
     'Responda SOMENTE o JSON: {"themeId": "...", "blocks": ' +
     '[{"t0": 0, "t1": 2.1, "texto": "...", "pose": "...", "expr": "..."}]}'
   );
+}
+
+function buildTextRequestBody(tema, duracao) {
+  var cfg = DURACOES[duracao];
+  return {
+    system_instruction: {
+      parts: [
+        {
+          text: 'Voce responde SOMENTE em JSON valido, sem markdown e sem texto fora do JSON.'
+        }
+      ]
+    },
+    contents: [{ parts: [{ text: buildPrompt(tema, duracao) }] }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'OBJECT',
+        properties: {
+          themeId: { type: 'STRING', enum: VALID_THEMES },
+          blocks: {
+            type: 'ARRAY',
+            minItems: cfg.minBlocks,
+            maxItems: cfg.maxBlocks,
+            items: {
+              type: 'OBJECT',
+              properties: {
+                t0: { type: 'NUMBER' },
+                t1: { type: 'NUMBER' },
+                texto: { type: 'STRING' },
+                pose: { type: 'STRING', enum: VALID_POSES },
+                expr: { type: 'STRING', enum: VALID_EXPRS }
+              },
+              required: ['t0', 't1', 'texto', 'pose', 'expr']
+            }
+          }
+        },
+        required: ['themeId', 'blocks']
+      },
+      temperature: 0.8,
+      maxOutputTokens: cfg.maxTokens
+    }
+  };
+}
+
+// ------------------------------------------------------------ narracao (audio)
+// O Gemini TTS devolve PCM 16-bit mono 24 kHz. Reamostramos para 16 kHz
+// (voz continua clara e o payload cai para 2/3) e embalamos em WAV, que
+// qualquer navegador decodifica com decodeAudioData ou <audio>.
+function pcm24kToWav16kBase64(pcmBuffer) {
+  var inSamples = Math.floor(pcmBuffer.length / 2);
+  var inView = new DataView(pcmBuffer.buffer, pcmBuffer.byteOffset, pcmBuffer.length);
+  var ratio = TTS_SAMPLE_RATE_IN / TTS_SAMPLE_RATE_OUT;
+  var outLen = Math.max(1, Math.floor(inSamples / ratio));
+  var out = Buffer.alloc(44 + outLen * 2);
+  // Cabecalho WAV (PCM16, mono, 16 kHz).
+  out.write('RIFF', 0, 'ascii');
+  out.writeUInt32LE(36 + outLen * 2, 4);
+  out.write('WAVE', 8, 'ascii');
+  out.write('fmt ', 12, 'ascii');
+  out.writeUInt32LE(16, 16);
+  out.writeUInt16LE(1, 20);
+  out.writeUInt16LE(1, 22);
+  out.writeUInt32LE(TTS_SAMPLE_RATE_OUT, 24);
+  out.writeUInt32LE(TTS_SAMPLE_RATE_OUT * 2, 28);
+  out.writeUInt16LE(2, 32);
+  out.writeUInt16LE(16, 34);
+  out.write('data', 36, 'ascii');
+  out.writeUInt32LE(outLen * 2, 40);
+  for (var i = 0; i < outLen; i++) {
+    var pos = i * ratio;
+    var idx = Math.floor(pos);
+    var frac = pos - idx;
+    var s0 = inView.getInt16(idx * 2, true);
+    var s1 = idx + 1 < inSamples ? inView.getInt16((idx + 1) * 2, true) : s0;
+    var s = Math.round(s0 + (s1 - s0) * frac);
+    out.writeInt16LE(Math.max(-32768, Math.min(32767, s)), 44 + i * 2);
+  }
+  return {
+    dataUri: 'data:audio/wav;base64,' + out.toString('base64'),
+    duration: outLen / TTS_SAMPLE_RATE_OUT
+  };
+}
+
+function fetchWithTimeout(url, options, timeoutMs) {
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function () {
+    controller.abort();
+  }, timeoutMs);
+  var opts = {};
+  for (var k in options) opts[k] = options[k];
+  opts.signal = controller.signal;
+  return fetch(url, opts).finally(function () {
+    clearTimeout(timeoutId);
+  });
+}
+
+async function synthesizeBlock(texto, apiKey, attempt) {
+  var url = GEMINI_BASE_URL + GEMINI_TTS_MODEL + ':generateContent';
+  var res = await fetchWithTimeout(
+    url,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: texto }] }],
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: GEMINI_TTS_VOICE }
+            }
+          }
+        }
+      })
+    },
+    TTS_TIMEOUT_MS
+  );
+  if (!res.ok) {
+    var errText = '';
+    try {
+      errText = await res.text();
+    } catch (e) {
+      errText = '';
+    }
+    var err = new Error('Gemini TTS HTTP ' + res.status + (errText ? ': ' + errText.slice(0, 200) : ''));
+    err.status = res.status;
+    throw err;
+  }
+  var data = await res.json();
+  var b64 = '';
+  try {
+    var parts = data.candidates[0].content.parts || [];
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].inlineData && parts[i].inlineData.data) {
+        b64 = parts[i].inlineData.data;
+        break;
+      }
+    }
+  } catch (e) {
+    b64 = '';
+  }
+  if (!b64) throw new Error('Gemini TTS devolveu resposta sem audio.');
+  var pcm = Buffer.from(b64, 'base64');
+  if (pcm.length < 1000) throw new Error('Gemini TTS devolveu audio curto demais.');
+  return pcm24kToWav16kBase64(pcm);
+}
+
+async function synthesizeBlockWithRetry(texto, apiKey) {
+  var lastErr = null;
+  for (var attempt = 0; attempt <= TTS_RETRIES; attempt++) {
+    try {
+      return await synthesizeBlock(texto, apiKey, attempt);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < TTS_RETRIES) {
+        await new Promise(function (resolve) {
+          setTimeout(resolve, 500);
+        });
+      }
+    }
+  }
+  throw lastErr;
+}
+
+// Pool simples de concorrencia: no maximo TTS_CONCURRENCY chamadas juntas.
+async function synthesizeAll(blocks, apiKey) {
+  var results = new Array(blocks.length);
+  var next = 0;
+  var workers = [];
+  function worker() {
+    function step() {
+      if (next >= blocks.length) return Promise.resolve();
+      var idx = next;
+      next += 1;
+      return synthesizeBlockWithRetry(blocks[idx].texto, apiKey)
+        .then(function (audio) {
+          results[idx] = audio;
+        })
+        .then(step);
+    }
+    return step();
+  }
+  for (var w = 0; w < Math.min(TTS_CONCURRENCY, blocks.length); w++) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  return results;
+}
+
+async function generateScript(tema, duracao, apiKey) {
+  var res = await fetchWithTimeout(
+    GEMINI_BASE_URL + GEMINI_TEXT_MODEL + ':generateContent',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify(buildTextRequestBody(tema, duracao))
+    },
+    20000
+  );
+  if (!res.ok) {
+    var errText = '';
+    try {
+      errText = await res.text();
+    } catch (e) {
+      errText = '';
+    }
+    var err = new Error(
+      'Gemini HTTP ' + res.status + (errText ? ': ' + errText.slice(0, 200) : '')
+    );
+    err.status = res.status;
+    throw err;
+  }
+  var data = await res.json();
+  var text = '';
+  try {
+    text = data.candidates[0].content.parts[0].text || '';
+  } catch (e) {
+    text = '';
+  }
+  if (!text) throw new Error('Resposta vazia da IA.');
+  var parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (e) {
+    throw new Error('Roteiro invalido da IA.');
+  }
+  var themeId = VALID_THEMES.indexOf(parsed.themeId) !== -1 ? parsed.themeId : 'generico';
+  var blocks = normalizeBlocks(parsed.blocks, duracao);
+  if (!blocks) throw new Error('Roteiro incompleto da IA.');
+  return { themeId: themeId, blocks: blocks };
 }
 
 module.exports = async function handler(req, res) {
@@ -170,6 +448,9 @@ module.exports = async function handler(req, res) {
   }
   var tema = cleanText(rawTema, MAX_TEMA_LEN);
 
+  var duracao = Number(body.duracao);
+  if (DURACOES[duracao] === undefined) duracao = 10;
+
   var apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return sendJson(res, 503, {
@@ -180,110 +461,36 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  var controller = null;
-  var timeoutId = null;
   try {
-    controller = new AbortController();
-    timeoutId = setTimeout(function () {
-      controller.abort();
-    }, 20000);
-
-    var geminiRes = await fetch(GEMINI_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [
-            {
-              text: 'Voce responde SOMENTE em JSON valido, sem markdown e sem texto fora do JSON.'
-            }
-          ]
-        },
-        contents: [{ parts: [{ text: buildPrompt(tema) }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: 'OBJECT',
-            properties: {
-              themeId: { type: 'STRING', enum: VALID_THEMES },
-              blocks: {
-                type: 'ARRAY',
-                minItems: 4,
-                maxItems: 5,
-                items: {
-                  type: 'OBJECT',
-                  properties: {
-                    t0: { type: 'NUMBER' },
-                    t1: { type: 'NUMBER' },
-                    texto: { type: 'STRING' },
-                    pose: { type: 'STRING', enum: VALID_POSES },
-                    expr: { type: 'STRING', enum: VALID_EXPRS }
-                  },
-                  required: ['t0', 't1', 'texto', 'pose', 'expr']
-                }
-              }
-            },
-            required: ['themeId', 'blocks']
-          },
-          temperature: 0.8,
-          maxOutputTokens: 1200
-        }
-      }),
-      signal: controller.signal
+    var script = await generateScript(tema, duracao, apiKey);
+    var audios;
+    try {
+      audios = await synthesizeAll(script.blocks, apiKey);
+    } catch (ttsErr) {
+      return sendJson(res, 502, {
+        ok: false,
+        error: 'A narracao em audio falhou. Tente de novo em alguns segundos.',
+        detail: String((ttsErr && ttsErr.message) || ttsErr).slice(0, 200)
+      });
+    }
+    var blocks = script.blocks.map(function (b, i) {
+      return {
+        t0: b.t0,
+        t1: b.t1,
+        texto: b.texto,
+        pose: b.pose,
+        expr: b.expr,
+        audio: audios[i].dataUri,
+        audioDuration: Math.round(audios[i].duration * 100) / 100
+      };
     });
-
-    if (!geminiRes.ok) {
-      var errText = '';
-      try {
-        errText = await geminiRes.text();
-      } catch (e) {
-        errText = '';
-      }
-      return sendJson(res, 502, {
-        ok: false,
-        error: 'A IA nao respondeu. Tente de novo em alguns segundos.',
-        detail: 'Gemini HTTP ' + geminiRes.status + (errText ? ': ' + errText.slice(0, 200) : '')
-      });
-    }
-
-    var data = await geminiRes.json();
-    var text = '';
-    try {
-      text = data.candidates[0].content.parts[0].text || '';
-    } catch (e) {
-      text = '';
-    }
-    if (!text) {
-      return sendJson(res, 502, {
-        ok: false,
-        error: 'A IA devolveu uma resposta vazia. Tente de novo.'
-      });
-    }
-
-    var parsed;
-    try {
-      parsed = JSON.parse(text);
-    } catch (e) {
-      return sendJson(res, 502, {
-        ok: false,
-        error: 'A IA devolveu um roteiro invalido. Tente de novo.'
-      });
-    }
-
-    var themeId =
-      VALID_THEMES.indexOf(parsed.themeId) !== -1 ? parsed.themeId : 'generico';
-    var blocks = normalizeBlocks(parsed.blocks);
-    if (!blocks) {
-      return sendJson(res, 502, {
-        ok: false,
-        error: 'A IA devolveu um roteiro incompleto. Tente de novo.'
-      });
-    }
-
-    return sendJson(res, 200, { ok: true, tema: tema, themeId: themeId, blocks: blocks });
+    return sendJson(res, 200, {
+      ok: true,
+      tema: tema,
+      duracao: duracao,
+      themeId: script.themeId,
+      blocks: blocks
+    });
   } catch (err) {
     if (err && err.name === 'AbortError') {
       return sendJson(res, 504, {
@@ -291,12 +498,22 @@ module.exports = async function handler(req, res) {
         error: 'A IA demorou demais para responder. Tente de novo.'
       });
     }
+    var msg = String((err && err.message) || err);
+    if (msg.indexOf('Gemini HTTP') === 0) {
+      return sendJson(res, 502, {
+        ok: false,
+        error: 'A IA nao respondeu. Tente de novo em alguns segundos.',
+        detail: msg.slice(0, 200)
+      });
+    }
     return sendJson(res, 502, {
       ok: false,
-      error: 'Falha ao falar com a IA. Verifique sua conexao e tente de novo.',
-      detail: String((err && err.message) || err).slice(0, 200)
+      error: 'A IA devolveu um roteiro incompleto. Tente de novo.',
+      detail: msg.slice(0, 200)
     });
-  } finally {
-    if (timeoutId) clearTimeout(timeoutId);
   }
 };
+
+// A geracao de 60s (texto + ~30 audios) pode passar de 15s: estende o
+// limite da funcao para 60s (maximo do plano Hobby da Vercel).
+module.exports.config = { maxDuration: 60 };
