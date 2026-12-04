@@ -213,7 +213,15 @@
                 </svg>
                 <span id="btnGenerateLabel">Gerar Animação Agora</span>
               </button>
-              <p class="generate-hint">Prévia instantânea de 10.0s (540x960) renderizada localmente no Canvas.</p>
+              <div id="generateError" class="field-error" role="alert" hidden>
+                <svg class="field-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+                <span id="generateErrorText"></span>
+              </div>
+              <p class="generate-hint">Prévia de 10.0s criada por IA sobre a sua ideia, com narração em pt-BR.</p>
             </div>
           </section>
 
@@ -394,6 +402,20 @@
 
               <button
                 type="button"
+                id="btnSound"
+                class="btn btn-secondary"
+                aria-pressed="true"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                  <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+                </svg>
+                <span id="btnSoundLabel">Som: ligado</span>
+              </button>
+
+              <button
+                type="button"
                 id="btnDownloadMp4"
                 class="btn btn-secondary transport-download"
                 aria-haspopup="dialog"
@@ -411,6 +433,8 @@
                 </svg>
               </button>
             </div>
+
+            <p id="narrationNotice" class="generate-hint" role="status" hidden></p>
           </div>
         </aside>
       </div>
@@ -1293,6 +1317,10 @@
       var iconPlay = document.getElementById('iconPlay');
       var iconPause = document.getElementById('iconPause');
       var btnReplay = document.getElementById('btnReplay');
+      var btnSound = document.getElementById('btnSound');
+      var btnSoundLabel = document.getElementById('btnSoundLabel');
+      var generateError = document.getElementById('generateError');
+      var generateErrorText = document.getElementById('generateErrorText');
       var btnDownloadMp4 = document.getElementById('btnDownloadMp4');
 
       var monitorSection = document.getElementById('monitorSection');
@@ -1303,6 +1331,7 @@
       var timelineProgress = document.getElementById('timelineProgress');
       var timelineFill = document.getElementById('timelineFill');
       var liveRegion = document.getElementById('studioLiveRegion');
+      var narrationNotice = document.getElementById('narrationNotice');
 
       var modalBackdrop = document.getElementById('upgradeModalBackdrop');
       var modalDialog = document.getElementById('upgradeModalDialog');
@@ -1318,6 +1347,8 @@
       var player = null;
       var lastFocusedElement = null;
       var generateTimerId = null;
+      var soundOn = true;
+      var lastGenerated = null;
 
       var prefersReducedMotion = function () {
         return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1354,6 +1385,15 @@
       function clearInputError() {
         temaInput.setAttribute('aria-invalid', 'false');
         temaError.hidden = true;
+      }
+
+      function showGenerateError(message) {
+        generateErrorText.textContent = message;
+        generateError.hidden = false;
+      }
+
+      function clearGenerateError() {
+        generateError.hidden = true;
       }
 
       function setMonitorStatus(label, isLive) {
@@ -1477,6 +1517,12 @@
               setMonitorStatus('Concluído', false);
               updateTimeline(currentDuration, currentDuration);
               announce('Prévia de 10 segundos concluída no monitor.');
+            },
+            onNarrationUnavailable: function (reason) {
+              if (narrationNotice) {
+                narrationNotice.textContent = reason;
+                narrationNotice.hidden = false;
+              }
             }
           });
 
@@ -1518,14 +1564,14 @@
         btnGenerate.setAttribute('aria-busy', loading ? 'true' : 'false');
         if (loading) {
           btnGenerate.classList.add('is-loading');
-          btnGenerateLabel.textContent = 'Montando cenas...';
+          btnGenerateLabel.textContent = 'Criando roteiro e cenas...';
         } else {
           btnGenerate.classList.remove('is-loading');
           btnGenerateLabel.textContent = 'Gerar Animação Agora';
         }
       }
 
-      function triggerGeneration() {
+      async function triggerGeneration() {
         if (isGenerating) return;
 
         var tema = temaInput.value.trim();
@@ -1537,19 +1583,34 @@
         }
 
         clearInputError();
+        clearGenerateError();
         setGeneratingState(true);
         setMonitorStatus('Preparando', false);
 
-        if (generateTimerId) {
-          window.clearTimeout(generateTimerId);
-        }
+        try {
+          var res = await fetch('/api/gerar-roteiro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tema: tema })
+          });
+          var data = null;
+          try {
+            data = await res.json();
+          } catch (err) {
+            data = null;
+          }
+          if (!res.ok || !data || !data.ok || !Array.isArray(data.blocks)) {
+            var msg = (data && data.error) || 'Não consegui gerar seu roteiro. Tente de novo.';
+            if (data && data.detail) msg += ' (' + data.detail + ')';
+            throw new Error(msg);
+          }
 
-        generateTimerId = window.setTimeout(function () {
-          setGeneratingState(false);
+          lastGenerated = data;
           hasStartedOnce = true;
+          setGeneratingState(false);
 
           if (player && typeof player.start === 'function') {
-            player.start({ tema: tema, presetId: selectedPresetId });
+            player.start({ tema: tema, presetId: selectedPresetId, generated: data });
           } else {
             drawFallbackFrame(tema);
             setMonitorStatus('Reproduzindo', true);
@@ -1563,7 +1624,15 @@
               block: 'center'
             });
           }
-        }, 350);
+        } catch (err) {
+          // Falha da API = NADA de video fake: erro claro na tela e botao liberado.
+          setGeneratingState(false);
+          setMonitorStatus('Pronto', false);
+          showGenerateError(
+            err && err.message ? err.message : 'Não consegui gerar seu roteiro. Tente de novo.'
+          );
+          announce('Não foi possível gerar a animação. Tente de novo.');
+        }
       }
 
       /* ======================================================================
@@ -1730,18 +1799,7 @@
       btnTogglePlay.addEventListener('click', function () {
         var tema = temaInput.value.trim();
         if (!hasStartedOnce) {
-          if (!tema) {
-            showInputError('Digite uma ideia "E se..." antes de reproduzir.');
-            temaInput.focus();
-            return;
-          }
-          clearInputError();
-          hasStartedOnce = true;
-          if (player && typeof player.start === 'function') {
-            player.start({ tema: tema, presetId: selectedPresetId });
-          } else {
-            drawFallbackFrame(tema);
-          }
+          triggerGeneration();
           return;
         }
 
@@ -1758,16 +1816,25 @@
           return;
         }
         clearInputError();
-        hasStartedOnce = true;
         var st = player && typeof player.getState === 'function' ? player.getState() : null;
-        if (player && typeof player.replay === 'function' && st && st.tema === tema) {
+        if (player && typeof player.replay === 'function' && st && st.tema === tema && lastGenerated) {
+          hasStartedOnce = true;
           player.replay();
-        } else if (player && typeof player.start === 'function') {
-          player.start({ tema: tema, presetId: selectedPresetId });
+          announce('Repetindo prévia de 10 segundos.');
         } else {
-          drawFallbackFrame(tema);
+          triggerGeneration();
         }
-        announce('Repetindo prévia de 10 segundos.');
+      });
+
+      btnSound.addEventListener('click', function () {
+        soundOn = !soundOn;
+        if (player && typeof player.setSound === 'function') {
+          player.setSound(soundOn);
+        }
+        btnSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        btnSoundLabel.textContent = soundOn ? 'Som: ligado' : 'Som: desligado';
+        if (!soundOn && narrationNotice) narrationNotice.hidden = true;
+        announce(soundOn ? 'Narração ativada.' : 'Narração silenciada.');
       });
 
       btnDownloadMp4.addEventListener('click', function () {

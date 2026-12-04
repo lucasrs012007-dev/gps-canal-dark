@@ -490,6 +490,66 @@
     return act1.concat(act2).concat(act3);
   }
 
+  // ------------------------------------------------ roteiro 100% dinamico (via API Gemini)
+  // Palavras-chave de prova: detectTheme e deterministico, entao o tema
+  // devolvido pela API vira o objeto de tema real do motor (paleta, props,
+  // HUD, metricas). Nada de tema inventado: id fora da lista cai em generico.
+  var THEME_PROBE = {
+    dinheiro: 'dinheiro pix',
+    velocidade: 'velocidade correr',
+    forca: 'forca peso',
+    encolher: 'encolher pequeno',
+    som: 'som grito',
+    tempo: 'tempo relogio',
+    corpo: 'corpo coracao',
+    generico: 'zzq generico'
+  };
+
+  function themeForId(id) {
+    var probe = THEME_PROBE[id] || THEME_PROBE.generico;
+    return detectTheme(probe);
+  }
+
+  function buildDynamicCaptions(blocks) {
+    var out = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var words = sanitizeText(blocks[i].texto).split(' ').filter(function (w) {
+        return w.length > 0;
+      });
+      if (!words.length) continue;
+      var timed = timeChunks([words], blocks[i].t0, blocks[i].t1);
+      for (var j = 0; j < timed.length; j++) out.push(timed[j]);
+    }
+    return out;
+  }
+
+  function buildDynamicRigKeys(blocks) {
+    var keys = [];
+    for (var i = 0; i < blocks.length; i++) {
+      keys.push({
+        t: blocks[i].t0,
+        pose: blocks[i].pose,
+        expr: blocks[i].expr,
+        dur: 0.3,
+        ease: 'back'
+      });
+    }
+    // Ato 4 (8.2s-10s) continua sendo o convite para o Pro, com a mesma
+    // pose/expressao de fechamento do motor original.
+    keys.push({ t: 8.2, pose: 'shock_closeup', expr: 'panic', dur: 0.3, ease: 'inout' });
+    return keys;
+  }
+
+  function isValidGenerated(g) {
+    return (
+      g &&
+      typeof g === 'object' &&
+      Array.isArray(g.blocks) &&
+      g.blocks.length >= 4 &&
+      g.blocks.length <= 5
+    );
+  }
+
   // ------------------------------------------------ boneco articulado (rig)
   var CHAR_PAL = {
     skin: '#F4B98C',
@@ -2190,7 +2250,7 @@
     ctx.restore();
 
     // personagem articulado
-    var tracked = trackRig(RIG_KEYS, t);
+    var tracked = trackRig(compiled.rigKeys || RIG_KEYS, t);
     var windForce = t >= 5.6 ? [lerp(-22, -42, climaxK), -18] : [lerp(4, -14, act2K), -4];
     if (theme.id === 'velocidade') windForce[0] -= 26 * intensity;
 
@@ -2309,7 +2369,8 @@
       duration: DURATION,
       playing: false,
       finished: false,
-      destroyed: false
+      destroyed: false,
+      generated: null
     };
 
     var compiled = null;
@@ -2338,16 +2399,160 @@
       }
     }
 
-    function compile(temaInput, presetInput) {
+    function compile(temaInput, presetInput, generated) {
       var cleanTema = sanitizeText(temaInput);
       state.tema = cleanTema || DEFAULT_TEMA;
       state.presetId = resolvePresetId(presetInput || state.presetId);
+      if (generated !== undefined) {
+        state.generated = isValidGenerated(generated) ? generated : null;
+      }
+      if (state.generated) {
+        var dynTheme = themeForId(state.generated.themeId);
+        compiled = {
+          theme: dynTheme,
+          presetId: state.presetId,
+          captions: buildDynamicCaptions(state.generated.blocks),
+          rigKeys: buildDynamicRigKeys(state.generated.blocks),
+          blocks: state.generated.blocks,
+          generated: true
+        };
+        return;
+      }
       var theme = detectTheme(state.tema);
       compiled = {
         theme: theme,
         presetId: state.presetId,
-        captions: buildTimelineCaptions(state.tema, theme)
+        captions: buildTimelineCaptions(state.tema, theme),
+        rigKeys: RIG_KEYS,
+        blocks: null,
+        generated: false
       };
+    }
+
+    // ------------------------------------------- narracao pt-BR (speechSynthesis)
+    // Nunca trava o player: sem suporte, sem voz pt-BR ou com audio
+    // bloqueado, a animacao continua normal com legendas e o site so
+    // mostra um aviso discreto (callback onNarrationUnavailable).
+    var soundOn = true;
+    var narrationWarned = false;
+    var lastSpokenIdx = -1;
+    var ptVoiceCache = null;
+    var ptVoiceChecked = false;
+
+    function speechOK() {
+      return (
+        typeof root.speechSynthesis !== 'undefined' &&
+        typeof root.SpeechSynthesisUtterance !== 'undefined'
+      );
+    }
+
+    function findPtVoice() {
+      if (!speechOK()) return null;
+      if (ptVoiceChecked) return ptVoiceCache;
+      var voices = root.speechSynthesis.getVoices() || [];
+      var pt = null;
+      var i;
+      for (i = 0; i < voices.length; i++) {
+        if ((voices[i].lang || '').toLowerCase().indexOf('pt-br') === 0) {
+          pt = voices[i];
+          break;
+        }
+      }
+      if (!pt) {
+        for (i = 0; i < voices.length; i++) {
+          if ((voices[i].lang || '').toLowerCase().indexOf('pt') === 0) {
+            pt = voices[i];
+            break;
+          }
+        }
+      }
+      if (voices.length > 0) {
+        ptVoiceChecked = true;
+        ptVoiceCache = pt;
+      }
+      return pt;
+    }
+
+    function notifyNarrationUnavailable(reason) {
+      if (narrationWarned) return;
+      narrationWarned = true;
+      if (typeof cb.onNarrationUnavailable === 'function') {
+        cb.onNarrationUnavailable(reason);
+      }
+    }
+
+    function warmUpVoice() {
+      if (!speechOK()) return;
+      findPtVoice();
+      if (typeof root.speechSynthesis.addEventListener === 'function') {
+        root.speechSynthesis.addEventListener('voiceschanged', function () {
+          ptVoiceChecked = false;
+          findPtVoice();
+        });
+      }
+    }
+
+    function cancelNarration() {
+      lastSpokenIdx = -1;
+      if (speechOK()) {
+        try {
+          root.speechSynthesis.cancel();
+        } catch (err) {}
+      }
+    }
+
+    function speakBlock(texto) {
+      if (!soundOn || !compiled || !compiled.blocks) return;
+      if (!speechOK()) {
+        notifyNarrationUnavailable(
+          'Narração indisponível neste navegador — a animação continua com legendas.'
+        );
+        return;
+      }
+      var voice = findPtVoice();
+      if (!voice) {
+        notifyNarrationUnavailable(
+          'Sem voz em português instalada neste aparelho — a animação continua com legendas.'
+        );
+        return;
+      }
+      try {
+        root.speechSynthesis.cancel();
+        var u = new root.SpeechSynthesisUtterance(texto);
+        u.lang = 'pt-BR';
+        u.voice = voice;
+        u.rate = 1.05;
+        u.pitch = 1;
+        u.onerror = function () {
+          notifyNarrationUnavailable(
+            'A narração foi bloqueada neste aparelho — a animação continua com legendas.'
+          );
+        };
+        root.speechSynthesis.speak(u);
+      } catch (err) {
+        notifyNarrationUnavailable(
+          'A narração foi bloqueada neste aparelho — a animação continua com legendas.'
+        );
+      }
+    }
+
+    function narrationTick() {
+      if (!soundOn || !compiled || !compiled.blocks || !state.playing) return;
+      var t = state.currentTime;
+      for (var i = 0; i < compiled.blocks.length; i++) {
+        var b = compiled.blocks[i];
+        if (t >= b.t0 && t < b.t1 && lastSpokenIdx !== i) {
+          lastSpokenIdx = i;
+          speakBlock(b.texto);
+          return;
+        }
+      }
+    }
+
+    function setSound(on) {
+      soundOn = Boolean(on);
+      if (!soundOn) cancelNarration();
+      return soundOn;
     }
 
     function notifyTime() {
@@ -2408,6 +2613,7 @@
       state.currentTime = Math.min(DURATION, state.currentTime + dt);
       drawNow();
       notifyTime();
+      narrationTick();
 
       if (state.currentTime >= DURATION) {
         cancelLoop();
@@ -2426,10 +2632,19 @@
       if (state.destroyed) return;
       var o = opts || {};
       cancelLoop();
-      compile(
-        o.tema !== undefined ? o.tema : state.tema,
-        o.presetId !== undefined ? o.presetId : state.presetId
-      );
+      cancelNarration();
+      if (o.generated !== undefined) {
+        compile(
+          o.tema !== undefined ? o.tema : state.tema,
+          o.presetId !== undefined ? o.presetId : state.presetId,
+          o.generated
+        );
+      } else {
+        compile(
+          o.tema !== undefined ? o.tema : state.tema,
+          o.presetId !== undefined ? o.presetId : state.presetId
+        );
+      }
       state.currentTime = 0;
       state.finished = false;
       state.playing = true;
@@ -2444,6 +2659,7 @@
       if (state.destroyed) return;
       if (state.playing) {
         cancelLoop();
+        cancelNarration();
         state.playing = false;
         notifyState();
         return;
@@ -2471,6 +2687,12 @@
       var o = opts || {};
       var wasPlaying = state.playing;
       cancelLoop();
+      cancelNarration();
+      // Tema novo no quadro estatico: descarta o roteiro gerado anterior
+      // para o poster nao mostrar falas de outro tema.
+      if (o.tema !== undefined && sanitizeText(o.tema) !== state.tema) {
+        state.generated = null;
+      }
       compile(
         o.tema !== undefined ? o.tema : state.tema,
         o.presetId !== undefined ? o.presetId : state.presetId
@@ -2497,6 +2719,7 @@
 
     function destroy() {
       cancelLoop();
+      cancelNarration();
       state.playing = false;
       state.destroyed = true;
       if (mq && onMqChange) {
@@ -2509,6 +2732,7 @@
     }
 
     // compilacao inicial pronta para uso imediato
+    warmUpVoice();
     compile(DEFAULT_TEMA, DEFAULT_PRESET);
 
     return {
@@ -2517,6 +2741,10 @@
       replay: replay,
       setPreviewStatic: setPreviewStatic,
       getState: getState,
+      setSound: setSound,
+      isSoundOn: function () {
+        return soundOn;
+      },
       destroy: destroy
     };
   }
