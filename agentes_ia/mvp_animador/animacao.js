@@ -2122,7 +2122,7 @@
     ctx.font = '800 12px ' + FONT_UI;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('MODO PRO 65S', px + 32, py + pillH / 2 + 0.5);
+    ctx.fillText('MODO PRO 60S', px + 32, py + pillH / 2 + 0.5);
 
     // texto principal do gancho de venda da previa
     ctx.textAlign = 'center';
@@ -2132,7 +2132,7 @@
 
     ctx.fillStyle = COLORS.accent;
     ctx.font = '800 19px ' + FONT_UI;
-    ctx.fillText('desbloqueie 65s Full HD no Pro', W / 2, cy + 100);
+    ctx.fillText('desbloqueie 60s Full HD no Pro', W / 2, cy + 100);
 
     // barra de encerramento discreta
     var barW = cw - 56;

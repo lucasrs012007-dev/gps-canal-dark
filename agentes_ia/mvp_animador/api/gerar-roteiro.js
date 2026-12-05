@@ -171,17 +171,17 @@ function buildPrompt(tema, duracao, tStart, tEnd, minB, maxB, prevTail) {
   var continuation = '';
   if (prevTail && prevTail.length) {
     continuation =
-      'Este e a CONTINUACAO de um roteiro que ja comecou sobre o mesmo tema. ' +
-      'Os ultimos blocos foram: ' +
+      'Esta é a CONTINUAÇÃO de um roteiro que já começou sobre o mesmo tema. ' +
+      'Os últimos blocos foram: ' +
       prevTail.map(function (b) { return '"' + b.texto + '"'; }).join(' ') +
-      ' Continue a escalada a partir dai e feche com o payoff final.\n\n';
+      ' Continue a escalada a partir daí e feche com o payoff final.\n\n';
   }
   return (
-    'Voce e o roteirista do StudioStick IA, um gerador de Shorts verticais ' +
+    'Você é o roteirista do StudioStick IA, um gerador de Shorts verticais ' +
     '"E se..." de ' +
     duracao +
-    ' segundos, em portugues brasileiro.\n' +
-    'Tema do usuario: "' +
+    ' segundos, em português brasileiro.\n' +
+    'Tema do usuário: "' +
     tema +
     '"\n\n' +
     continuation +
@@ -193,24 +193,26 @@ function buildPrompt(tema, duracao, tStart, tEnd, minB, maxB, prevTail) {
     start +
     's a ' +
     end +
-    's, sem deixar buracos grandes, seguindo a progressao: gancho (o tema), ' +
+    's, sem deixar buracos grandes, seguindo a progressão: gancho (o tema), ' +
     'escalada, viradas absurdas e payoff final. Cada bloco dura cerca de 2 ' +
-    'segundos e e UMA frase curta e falavel, com NO MAXIMO 8 palavras — ' +
-    'frase longa nao cabe na janela de fala e sera cortada. Sem emojis, sem ' +
-    'hashtags e sem didatica. 100% das frases devem falar DO TEMA acima, ' +
-    'nunca frases genericas de exemplo.\n\n' +
-    'PORTUGUES: escreva em portugues brasileiro correto e natural, de fala ' +
-    'cotidiana, como se voce contasse a historia para um amigo. Cada frase ' +
-    'e completa e gramatical, com UMA ideia so, e faz sentido sozinha quando ' +
-    'lida em voz alta. Nunca escreva concordancia errada ("com a avioes", ' +
-    '"voce iria direto para o isso"), palavra cortada, nem ideia solta sem ' +
-    'ligacao com a frase anterior. Se uma frase ficar estranha, reescreva ' +
-    'ela de forma simples em vez de manter.\n\n' +
+    'segundos e é UMA frase curta e falável, com NO MÁXIMO 8 palavras — ' +
+    'frase longa não cabe na janela de fala e será cortada. Sem emojis, sem ' +
+    'hashtags e sem didática. 100% das frases devem falar DO TEMA acima, ' +
+    'nunca frases genéricas de exemplo.\n\n' +
+    'PORTUGUÊS: escreva em português brasileiro correto e natural, de fala ' +
+    'cotidiana, como se você contasse a história para um amigo. Cada frase ' +
+    'é completa e gramatical, com UMA ideia só, e faz sentido sozinha quando ' +
+    'lida em voz alta. Nunca escreva concordância errada ("com a aviões", ' +
+    '"você iria direto para o isso"), palavra cortada, nem ideia solta sem ' +
+    'ligação com a frase anterior. Se uma frase ficar estranha, reescreva ' +
+    'ela de forma simples em vez de manter. Use a acentuação correta do ' +
+    'português em TODAS as frases (avião, céu, você, não, é, só). Nunca ' +
+    'escreva palavras sem acento.\n\n' +
     'Para cada bloco escolha pose e expr coerentes com a frase.\n' +
-    'Poses validas: ' +
+    'Poses válidas: ' +
     VALID_POSES.join(', ') +
     '.\n' +
-    'Expressoes validas: ' +
+    'Expressões válidas: ' +
     VALID_EXPRS.join(', ') +
     '.\n' +
     'themeId: escolha UM tema visual entre: ' +
@@ -229,7 +231,7 @@ function buildTextRequestBody(tema, duracao, tStart, tEnd, minB, maxB, prevTail)
     system_instruction: {
       parts: [
         {
-          text: 'Voce responde SOMENTE em JSON valido, sem markdown e sem texto fora do JSON.'
+          text: 'Você responde SOMENTE em JSON válido, sem markdown e sem texto fora do JSON.'
         }
       ]
     },
