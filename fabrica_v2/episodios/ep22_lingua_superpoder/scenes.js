@@ -1,7 +1,7 @@
 /*
- * ep22_lingua_superpoder/scenes.js : "E se sua lingua destravasse o modo turbo?"
+ * ep22_lingua_superpoder/scenes.js : "E se você tampasse o nariz pra comer?"
  *
- * Fabrica Zeca v3.1 ultra-curto (20s-25s, 6 segmentos, 65 palavras,
+ * Fabrica Zeca v3.1 ultra-curto (20s-25s, 6 segmentos, 74 palavras,
  * Frame 0.0s no Caos, HUD TV-First, props 100% ancorados, silencio_pre real,
  * enquete visual muda 1 vs 2 com entrada instantanea no fecho_enquete,
  * loop invisivel: fecho emenda no gancho).
@@ -220,11 +220,11 @@
     const act2 = t >= tSwitch;
 
     // Titulo da pergunta acima dos cards (zona segura, y=372, abaixo do HUD que termina em 310)
-    if (HUD.registerBox) HUD.registerBox('banner', 540 - 360, 344, 720, 56, 'ENROLA OU NAO?');
-    label(ctx, 'ENROLA OU NAO?', 540, 372, 44, '#FFD400', 'center', HUD.FONT_DISPLAY);
+    if (HUD.registerBox) HUD.registerBox('banner', 540 - 360, 344, 720, 56, 'JA TESTOU?');
+    label(ctx, 'JA TESTOU?', 540, 372, 44, '#FFD400', 'center', HUD.FONT_DISPLAY);
 
-    // CARD 1 (ESQUERDA): 1: ENROLO A LINGUA -> x=62..438, y=420..800
-    if (HUD.registerBox) HUD.registerBox('poll', 62, 420, 376, 380, '1: ENROLO A LINGUA');
+    // CARD 1 (ESQUERDA): 1: JA TESTEI -> x=62..438, y=420..800
+    if (HUD.registerBox) HUD.registerBox('poll', 62, 420, 376, 380, '1: JA TESTEI');
     ctx.save();
     ctx.translate(250, 610);
     if (act1) glow(ctx, 0, 0, 230, 'rgba(34,211,238,A)', 0.45);
@@ -234,12 +234,12 @@
     ctx.strokeStyle = act1 ? '#FFD400' : '#22D3EE'; ctx.stroke();
     ctx.beginPath(); ctx.arc(-132, -134, 36, 0, Math.PI * 2); outlined(ctx, '#FFD400', 5);
     label(ctx, '1', -132, -131, 48, INK);
-    label(ctx, 'ENROLO', 0, 40, 44, '#FFD400');
-    label(ctx, 'A LINGUA', 0, 94, 44, '#FFFFFF');
+    label(ctx, 'JA', 0, 40, 44, '#FFD400');
+    label(ctx, 'TESTEI', 0, 94, 44, '#FFFFFF');
     ctx.restore();
 
-    // CARD 2 (DIREITA): 2: NEM COM REZA BRABA -> x=516..892, y=420..800
-    if (HUD.registerBox) HUD.registerBox('poll', 516, 420, 376, 380, '2: NEM COM REZA BRABA');
+    // CARD 2 (DIREITA): 2: NUNCA TESTEI -> x=516..892, y=420..800
+    if (HUD.registerBox) HUD.registerBox('poll', 516, 420, 376, 380, '2: NUNCA TESTEI');
     ctx.save();
     ctx.translate(704, 610);
     if (act2) glow(ctx, 0, 0, 230, 'rgba(239,68,68,A)', 0.45);
@@ -249,8 +249,8 @@
     ctx.strokeStyle = act2 ? '#FFD400' : '#EF4444'; ctx.stroke();
     ctx.beginPath(); ctx.arc(-132, -134, 36, 0, Math.PI * 2); outlined(ctx, '#EF4444', 5);
     label(ctx, '2', -132, -131, 48, '#FFFFFF');
-    label(ctx, 'NEM COM', 0, 40, 44, '#FCA5A5');
-    label(ctx, 'REZA BRABA', 0, 94, 44, '#FFFFFF');
+    label(ctx, 'NUNCA', 0, 40, 44, '#FCA5A5');
+    label(ctx, 'TESTEI', 0, 94, 44, '#FFFFFF');
     ctx.restore();
 
     // Selo central "OU"
@@ -269,40 +269,41 @@
   const SC = {};
 
 
-  // ------------------------------------------------------------- 1. GANCHO (t=0.0s LINGUA DESTRAVOU O MODO TURBO + 90% DO SABOR!)
+  // ------------------------------------------------------------- 1. GANCHO (t=0.0s NARIZ TAMPADO + MACA VIRA CEBOLA!)
   SC.gancho = {
     transition: 'cut',
     keys(S) {
       return [
         { t: -0.20, pose: 'freezing_hug', expr: 'bug_eyes', dur: 0.001, ease: 'inout' },
-        { t: S.c('gancho', 'língua'), pose: 'shock_closeup', expr: 'panic', dur: 0.12, ease: 'back' },
+        { t: S.c('gancho', 'nariz'), pose: 'shock_closeup', expr: 'panic', dur: 0.12, ease: 'back' },
         { t: S.c('gancho', 'boca'), pose: 'crouch_charge', expr: 'bug_eyes', dur: 0.14, ease: 'back' }
       ];
     },
     ev(S) {
       return [
         S.start('gancho'),
-        S.c('gancho', 'língua'),
-        S.c('gancho', 'boca'),
-        S.c('gancho', 'turbo')
+        S.c('gancho', 'nariz'),
+        S.c('gancho', 'maçã'),
+        S.c('gancho', 'cebola'),
+        S.c('gancho', 'boca')
       ];
     },
     hud(S) {
       return {
         barTV: {
-          badge: 'MODO TURBO', badgeT: S.start('gancho'),
-          label: 'SABOR', value: '90%', progress: 0.4, alert: false
+          badge: 'NARIZ TAMPADO', badgeT: S.start('gancho'),
+          label: 'SABOR', value: 'CEBOLA', progress: 0.4, alert: false
         }
       };
     },
     draw(ctx, t, S, st) {
       const s0 = S.start('gancho'), s1 = S.end('gancho');
-      const tLin = S.c('gancho', 'língua'), tBoc = S.c('gancho', 'boca');
+      const tNar = S.c('gancho', 'nariz'), tBoc = S.c('gancho', 'boca');
       if (root.FX.impactFrame(ctx, t, tBoc, 2)) return;
       drawTaste(ctx, t, { shake: 0 });
       const cam = root.FX.punchCam(t, {
         x: 540, y: 940,
-        z: kf(t, [[s0, 1.02], [tLin, 1.0], [tBoc, 1.12, eBack], [s1, 1.06]]),
+        z: kf(t, [[s0, 1.02], [tNar, 1.0], [tBoc, 1.12, eBack], [s1, 1.06]]),
         shake: hits(t, [{ t: s0, a: 14, d: 0.22 }, { t: tBoc, a: 30, d: 0.34 }])
       }, [
         { t: tBoc, dur: 0.24, x: 540, y: 900, z: 1.24, shake: 18 }
@@ -310,7 +311,7 @@
       ctx.save();
       applyCam(ctx, cam, t);
       speedLines(ctx, 540, 960, 28, 190, 1180, '#FEF08A', 0.30, t * 1.2);
-      // Zeca no centro, lingua destravando em modo turbo
+      // Zeca no centro, nariz tampado e a maca virando cebola
       const zx = 540, scZ = 1.14;
       const sq = B.squashPop(t, tBoc, 0.32, 0.28);
       contactShadow(ctx, zx, 1268, 130, 0.38);
@@ -319,7 +320,7 @@
         lipSync: { seg: 'gancho' },
         rim: { color: '#FFD400', dir: [1, -0.4] }
       });
-      // Lingua gigante surge em modo turbo
+      // Lingua gigante surge na palavra "boca"
       const tonK = eBack(clamp((t - (tBoc - 0.1)) / 0.22, 0, 1));
       if (tonK > 0.05) {
         drawTongue(ctx, 540, 760, Math.max(0.05, tonK) * 1.0, t);
@@ -329,53 +330,53 @@
       const pulse = 1 + 0.025 * Math.sin(t * 10);
       ctx.save();
       ctx.translate(540, 408); ctx.scale(pulse, pulse); ctx.translate(-540, -408);
-      drawTopSafeBanner(ctx, 540, 408, 760, 126, '#FFD400', 'MODO TURBO!', '#FFD400', 72, -0.015);
+      drawTopSafeBanner(ctx, 540, 408, 760, 126, '#FFD400', 'NARIZ TAMPADO!', '#FFD400', 72, -0.015);
       ctx.restore();
     }
   };
 
-  // ------------------------------------------------------------- 2. PRESSAO (ENROLA A LINGUA + GOSTO EXPLODE!)
+  // ------------------------------------------------------------- 2. PRESSAO (MORDE DE NOVO + TROCARAM A FRUTA!)
   SC.pressao = {
     transition: 'whip_up',
     keys(S) {
       return [
         { t: S.start('pressao'), pose: 'crouch_charge', expr: 'determined', dur: 0.12, ease: 'back' },
-        { t: S.c('pressao', 'enrola'), pose: 'shock_closeup', expr: 'panic', dur: 0.14, ease: 'back' },
-        { t: S.c('pressao', 'língua'), pose: 'flex', expr: 'amazed', dur: 0.12, ease: 'back' },
-        { t: S.c('pressao', 'explodir'), pose: 'flex', expr: 'bug_eyes', dur: 0.14, ease: 'back' }
+        { t: S.c('pressao', 'morde'), pose: 'shock_closeup', expr: 'panic', dur: 0.14, ease: 'back' },
+        { t: S.c('pressao', 'fruta'), pose: 'flex', expr: 'amazed', dur: 0.12, ease: 'back' },
+        { t: S.c('pressao', 'trocaram'), pose: 'flex', expr: 'bug_eyes', dur: 0.14, ease: 'back' }
       ];
     },
     ev(S) {
       return [
         S.start('pressao'),
-        S.c('pressao', 'enrola'),
-        S.c('pressao', 'língua'),
-        S.c('pressao', 'explodir')
+        S.c('pressao', 'morde'),
+        S.c('pressao', 'fruta'),
+        S.c('pressao', 'trocaram')
       ];
     },
     hud(S) {
       return {
         barTV: {
-          badge: 'GOSTO!', badgeT: S.start('pressao'),
-          label: 'LINGUA', value: 'TURBO', progress: 0.95, alert: true
+          badge: 'TROCOU!', badgeT: S.start('pressao'),
+          label: 'FRUTA', value: 'TROCADA', progress: 0.95, alert: true
         }
       };
     },
     draw(ctx, t, S, st) {
       const s0 = S.start('pressao'), s1 = S.end('pressao');
-      const tEnr = S.c('pressao', 'enrola'), tExp = S.c('pressao', 'explodir');
+      const tMor = S.c('pressao', 'morde'), tTro = S.c('pressao', 'trocaram');
       drawTaste(ctx, t, { shake: 6 });
       ctx.save();
-      root.FX.punchIn(ctx, t, tExp, 0.24, 590, 960, 1.24);
+      root.FX.punchIn(ctx, t, tTro, 0.24, 590, 960, 1.24);
       applyCam(ctx, {
         x: 540, y: 940,
-        z: kf(t, [[s0, 1.0], [tExp, 1.05, eBack], [s1, 1.03]]),
-        shake: hits(t, [{ t: tEnr, a: 22, d: 0.28 }, { t: tExp, a: 26, d: 0.34 }])
+        z: kf(t, [[s0, 1.0], [tTro, 1.05, eBack], [s1, 1.03]]),
+        shake: hits(t, [{ t: tMor, a: 22, d: 0.28 }, { t: tTro, a: 26, d: 0.34 }])
       }, t);
       speedLines(ctx, 600, 880, 28, 220, 1180, '#FFD400', 0.26, t * 1.1);
-      // Zeca enrolando a lingua, lingua gigante vibrando
+      // Zeca mordendo de novo, lingua gigante vibrando
       const zx = 540, scZ = 1.04;
-      const sq = B.squashPop(t, tExp, 0.28, 0.22);
+      const sq = B.squashPop(t, tTro, 0.28, 0.22);
       contactShadow(ctx, zx, 1270, 148, 0.40);
       drawZeca(ctx, st, {
         x: zx, y: pelvisFromFeet(1264, scZ), scale: scZ, squash: sq, t,
@@ -385,57 +386,57 @@
       const wob = Math.sin(t * 5) * 8;
       drawTongue(ctx, 540 + wob, 760, 1.15, t);
       ctx.restore();
-      drawTopSafeBanner(ctx, 540, 408, 860, 126, '#EF4444', 'GOSTO EXPLODINDO!', '#FFFFFF', 58, 0);
+      drawTopSafeBanner(ctx, 540, 408, 860, 126, '#EF4444', 'TROCARAM A FRUTA!', '#FFFFFF', 58, 0);
     }
   };
 
-  // ------------------------------------------------------------- 3. CAOS_SOCIAL (TAPA O NARIZ + A MACA VIRA CEBOLA!)
+  // ------------------------------------------------------------- 3. CAOS_SOCIAL (TENTA SENTIR O DOCE + GOSTO DE NADA!)
   SC.caos_social = {
     transition: 'whip_left',
     keys(S) {
       return [
         { t: S.start('caos_social'), pose: 'crouch_charge', expr: 'panic', dur: 0.12, ease: 'back' },
-        { t: S.c('caos_social', 'tapa'), pose: 'freezing_hug', expr: 'bug_eyes', dur: 0.14, ease: 'back' },
-        { t: S.c('caos_social', 'maçã'), pose: 'dodge_lean', expr: 'panic', dur: 0.12, ease: 'back' },
-        { t: S.c('caos_social', 'cebola'), pose: 'look_down', expr: 'curious', dur: 0.14, ease: 'back' }
+        { t: S.c('caos_social', 'doce'), pose: 'freezing_hug', expr: 'bug_eyes', dur: 0.14, ease: 'back' },
+        { t: S.c('caos_social', 'gosto'), pose: 'dodge_lean', expr: 'panic', dur: 0.12, ease: 'back' },
+        { t: S.c('caos_social', 'nada'), pose: 'look_down', expr: 'curious', dur: 0.14, ease: 'back' }
       ];
     },
     ev(S) {
       return [
         S.start('caos_social'),
-        S.c('caos_social', 'tapa'),
-        S.c('caos_social', 'maçã'),
-        S.c('caos_social', 'cebola')
+        S.c('caos_social', 'doce'),
+        S.c('caos_social', 'gosto'),
+        S.c('caos_social', 'nada')
       ];
     },
     hud(S) {
       return {
         barTV: {
           badge: 'MACA OU CEBOLA?', badgeT: S.start('caos_social'),
-          label: 'SABOR', value: 'CEBOLA', progress: 1.0, alert: true
+          label: 'SABOR', value: 'NADA', progress: 1.0, alert: true
         }
       };
     },
     draw(ctx, t, S, st) {
       const s0 = S.start('caos_social'), s1 = S.end('caos_social');
-      const tTap = S.c('caos_social', 'tapa'), tCeb = S.c('caos_social', 'cebola');
+      const tDoc = S.c('caos_social', 'doce'), tGos = S.c('caos_social', 'gosto'), tNad = S.c('caos_social', 'nada');
       drawTaste(ctx, t, { shake: 4 });
       ctx.save();
       applyCam(ctx, {
         x: 540, y: 940,
-        z: kf(t, [[s0, 1.0], [tCeb, 1.05, eBack], [s1, 1.03]]),
-        shake: hits(t, [{ t: tTap, a: 20, d: 0.28 }, { t: tCeb, a: 22, d: 0.3 }])
+        z: kf(t, [[s0, 1.0], [tGos, 1.05, eBack], [s1, 1.03]]),
+        shake: hits(t, [{ t: tDoc, a: 20, d: 0.28 }, { t: tNad, a: 22, d: 0.3 }])
       }, t);
       const zx = 540, scZ = 1.06;
-      const sq = B.squashPop(t, tTap, 0.28, 0.22);
+      const sq = B.squashPop(t, tDoc, 0.28, 0.22);
       contactShadow(ctx, zx, 1270, 140, 0.40);
       drawZeca(ctx, st, {
         x: zx, y: pelvisFromFeet(1264, scZ), scale: scZ, squash: sq, t,
         lipSync: { seg: 'caos_social' },
         rim: { color: '#FFD400', dir: [0, -1] }
       });
-      // Maca some e vira cebola quando o nariz tapa
-      const morK = clamp((t - (tCeb - 0.2)) / 0.24, 0, 1);
+      // Maca some e vira cebola quando ele sente o gosto
+      const morK = clamp((t - (tGos - 0.2)) / 0.24, 0, 1);
       ctx.save();
       ctx.globalAlpha = clamp(1 - morK, 0, 1);
       drawFruit(ctx, 300, 900, 90, 'apple');
@@ -452,7 +453,7 @@
     }
   };
 
-  // ------------------------------------------------------------- 4. FATOS_INSANOS (DEZ MIL PAPILAS + O CHEIRO MANDA NO SABOR!)
+  // ------------------------------------------------------------- 4. FATOS_INSANOS (DEZ MIL PAPILAS + 90% DO SABOR VEM DO CHEIRO!)
   SC.fatos_insanos = {
     transition: 'cut',
     keys(S) {
@@ -460,7 +461,8 @@
         { t: S.start('fatos_insanos'), pose: 'look_down', expr: 'curious', dur: 0.12, ease: 'back' },
         { t: S.c('fatos_insanos', 'língua'), pose: 'idle', expr: 'amazed', dur: 0.14, ease: 'back' },
         { t: S.c('fatos_insanos', 'papilas'), pose: 'point_hook', expr: 'amazed', dur: 0.12, ease: 'back' },
-        { t: S.c('fatos_insanos', 'sabor'), pose: 'jump_up', expr: 'amazed', dur: 0.14, ease: 'back' }
+        { t: S.c('fatos_insanos', 'sabor'), pose: 'jump_up', expr: 'amazed', dur: 0.14, ease: 'back' },
+        { t: S.c('fatos_insanos', 'cheiro'), pose: 'point_hook', expr: 'amazed', dur: 0.14, ease: 'back' }
       ];
     },
     ev(S) {
@@ -468,7 +470,8 @@
         S.start('fatos_insanos'),
         S.c('fatos_insanos', 'língua'),
         S.c('fatos_insanos', 'papilas'),
-        S.c('fatos_insanos', 'sabor')
+        S.c('fatos_insanos', 'sabor'),
+        S.c('fatos_insanos', 'cheiro')
       ];
     },
     hud(S) {
@@ -481,7 +484,7 @@
     },
     draw(ctx, t, S, st) {
       const s0 = S.start('fatos_insanos'), s1 = S.end('fatos_insanos');
-      const tLin = S.c('fatos_insanos', 'língua'), tPap = S.c('fatos_insanos', 'papilas'), tSab = S.c('fatos_insanos', 'sabor');
+      const tLin = S.c('fatos_insanos', 'língua'), tPap = S.c('fatos_insanos', 'papilas'), tSab = S.c('fatos_insanos', 'sabor'), tChe = S.c('fatos_insanos', 'cheiro');
       fillScreen(ctx, vGrad(ctx, [[0, '#0F172A'], [0.5, '#0C4A6E'], [1, '#082F49']]));
       ctx.save();
       applyCam(ctx, {
@@ -490,8 +493,8 @@
         shake: hits(t, [{ t: tPap, a: 16, d: 0.26 }])
       }, t);
       speedLines(ctx, 540, 960, 24, 200, 1100, '#FCA5A5', 0.22, t * 0.9);
-      // Diagrama: lingua com dez mil papilas e o cheiro mandando no sabor
-      const flow = clamp((t - tLin) / Math.max(0.5, tSab - tLin), 0, 1);
+      // Diagrama: lingua com dez mil papilas e 90% do sabor vindo do cheiro
+      const flow = clamp((t - tLin) / Math.max(0.5, tChe - tLin), 0, 1);
       // Lingua com papilas (pontos deterministicos)
       drawTongue(ctx, 330, 980, 0.85, t);
       for (let i = 0; i < 6; i++) {
@@ -512,7 +515,7 @@
       ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); outlined(ctx, '#A855F7', 7);
       label(ctx, 'CHEIRO', 0, 0, 40, '#FFFFFF');
       ctx.restore();
-      label(ctx, 'MANDA NO SABOR', 800, 1160, 36, '#FFFFFF');
+      label(ctx, '90% DO SABOR', 800, 1160, 36, '#FFFFFF');
       // Zeca pequeno apontando o diagrama no canto inferior
       const zx = 540, scZ = 0.62;
       contactShadow(ctx, zx, 1270, 90, 0.35);
@@ -526,55 +529,56 @@
     }
   };
 
-  // ------------------------------------------------------------- 5. PAYOFF (SILENCIO 0.22s + PROVA DE OLHOS FECHADOS E ACERTA TUDO!)
+  // ------------------------------------------------------------- 5. PAYOFF (SILENCIO 0.22s + SOLTA O NARIZ E O SABOR EXPLODE!)
   SC.payoff = {
     transition: 'cut',
     keys(S) {
       return [
         { t: S.start('payoff'), pose: 'shock_closeup', expr: 'jaw_drop', dur: 0.12, ease: 'back' },
-        { t: S.c('payoff', 'olhos'), pose: 'flex', expr: 'smug', dur: 0.14, ease: 'back' },
-        { t: S.c('payoff', 'acerta'), pose: 'jump_up', expr: 'scream', dur: 0.14, ease: 'back' }
+        { t: S.c('payoff', 'solta'), pose: 'flex', expr: 'smug', dur: 0.14, ease: 'back' },
+        { t: S.c('payoff', 'explode'), pose: 'jump_up', expr: 'scream', dur: 0.14, ease: 'back' },
+        { t: S.c('payoff', 'hora'), pose: 'jump_up', expr: 'scream', dur: 0.14, ease: 'back' }
       ];
     },
     ev(S) {
       return [
         S.start('payoff'),
-        S.c('payoff', 'olhos'),
-        S.c('payoff', 'acerta'),
-        S.c('payoff', 'errar')
+        S.c('payoff', 'solta'),
+        S.c('payoff', 'explode'),
+        S.c('payoff', 'hora')
       ];
     },
     hud(S) {
       return {
         barTV: {
-          badge: 'ACERTA TUDO', badgeT: S.start('payoff'),
-          label: 'PROVA', value: '100%', progress: 1.0, alert: true
+          badge: 'SABOR EXPLODE', badgeT: S.start('payoff'),
+          label: 'SABOR', value: '100%', progress: 1.0, alert: true
         }
       };
     },
     draw(ctx, t, S, st) {
       const s0 = S.start('payoff'), s1 = S.end('payoff');
-      const tOlh = S.c('payoff', 'olhos'), tAce = S.c('payoff', 'acerta');
+      const tSol = S.c('payoff', 'solta'), tExp = S.c('payoff', 'explode');
       drawTaste(ctx, t, { shake: 8 });
       const cam = root.FX.punchCam(t, {
         x: 540, y: 940,
-        z: kf(t, [[s0, 1.0], [tOlh, 1.04], [tAce, 1.16, eBack], [s1, 1.08]]),
-        shake: hits(t, [{ t: tAce, a: 28, d: 0.36 }])
+        z: kf(t, [[s0, 1.0], [tSol, 1.04], [tExp, 1.16, eBack], [s1, 1.08]]),
+        shake: hits(t, [{ t: tExp, a: 28, d: 0.36 }])
       }, [
-        { t: tAce, dur: 0.26, x: 540, y: 900, z: 1.26, shake: 20 }
+        { t: tExp, dur: 0.26, x: 540, y: 900, z: 1.26, shake: 20 }
       ]);
       ctx.save();
       applyCam(ctx, cam, t);
       const zx = 540, scZ = 1.12;
-      const sq = B.squashPop(t, tAce, 0.3, 0.26);
+      const sq = B.squashPop(t, tExp, 0.3, 0.26);
       contactShadow(ctx, zx, 1268, 132, 0.38);
       drawZeca(ctx, st, {
         x: zx, y: pelvisFromFeet(1262, scZ), scale: scZ, squash: sq, t,
         lipSync: { seg: 'payoff' },
         rim: { color: '#84CC16', dir: [0, -1] }
       });
-      // Dois checks verdes gigantes quando ele acerta tudo
-      const chkK = clamp((t - tAce) / 0.22, 0, 1);
+      // Dois checks verdes gigantes quando o sabor explode
+      const chkK = clamp((t - tExp) / 0.22, 0, 1);
       if (chkK > 0) {
         ctx.save();
         ctx.globalAlpha = clamp(chkK, 0, 1);
@@ -587,7 +591,7 @@
       const pulse = 1 + 0.03 * Math.sin(t * 10);
       ctx.save();
       ctx.translate(540, 408); ctx.scale(pulse, pulse); ctx.translate(-540, -408);
-      drawTopSafeBanner(ctx, 540, 408, 820, 126, '#84CC16', 'ACERTA TUDO!', '#FFFFFF', 70, 0);
+      drawTopSafeBanner(ctx, 540, 408, 820, 126, '#84CC16', 'SABOR EXPLODE!', '#FFFFFF', 70, 0);
       ctx.restore();
     }
   };
@@ -601,15 +605,15 @@
     keys(S) {
       return [
         { t: S.start('fecho_enquete'), pose: 'flex', expr: 'smug', dur: 0.14, ease: 'back' },
-        { t: S.c('fecho_enquete', 'língua'), pose: 'flex', expr: 'curious', dur: 0.14, ease: 'back' },
-        { t: S.c('fecho_enquete', 'quieta'), pose: 'flex', expr: 'smug', dur: 0.14, ease: 'back' }
+        { t: S.c('fecho_enquete', 'tampou'), pose: 'flex', expr: 'curious', dur: 0.14, ease: 'back' },
+        { t: S.c('fecho_enquete', 'comer'), pose: 'flex', expr: 'smug', dur: 0.14, ease: 'back' }
       ];
     },
     ev(S) {
       return [
         S.start('fecho_enquete'),
-        S.c('fecho_enquete', 'língua'),
-        S.c('fecho_enquete', 'quieta')
+        S.c('fecho_enquete', 'tampou'),
+        S.c('fecho_enquete', 'comer')
       ];
     },
     hud(S) {
@@ -622,7 +626,7 @@
     },
     draw(ctx, t, S, st) {
       const s0 = S.start('fecho_enquete'), s1 = S.end('fecho_enquete');
-      const tLin = S.c('fecho_enquete', 'língua'), tQui = S.c('fecho_enquete', 'quieta');
+      const tTam = S.c('fecho_enquete', 'tampou'), tCom = S.c('fecho_enquete', 'comer');
       const tPoll = getPollStart(S);
       fillScreen(ctx, vGrad(ctx, [[0, '#0F172A'], [0.48, '#3B0764'], [1, '#09090B']]));
       speedLines(ctx, 477, 960, 26, 200, 1140, '#FFD400', 0.22, t * 0.9);
@@ -632,15 +636,15 @@
       ctx.beginPath(); ctx.moveTo(0, 1266); ctx.lineTo(W, 1266); ctx.stroke();
       // Cards mudos da enquete 1 vs 2 na zona segura (entrada instantanea em tPoll = inicio do segmento)
       if (t >= tPoll) {
-        drawSilentPollCards(ctx, t, tPoll, tQui);
+        drawSilentPollCards(ctx, t, tPoll, tCom);
       }
       // Zeca no centro-direita olhando para a camera
-      const sq = B.squashPop(t, tLin, 0.24, 0.14) * B.squashPop(t, tQui, 0.26, 0.20);
+      const sq = B.squashPop(t, tTam, 0.24, 0.14) * B.squashPop(t, tCom, 0.26, 0.20);
       ctx.save();
       applyCam(ctx, {
         x: 540, y: 960,
-        z: kf(t, [[s0, 1.0], [tQui, 1.04, eBack], [s1, 1.02]]),
-        shake: hits(t, [{ t: tQui, a: 12, d: 0.24 }])
+        z: kf(t, [[s0, 1.0], [tCom, 1.04, eBack], [s1, 1.02]]),
+        shake: hits(t, [{ t: tCom, a: 12, d: 0.24 }])
       }, t);
       const zx = 540;
       glow(ctx, zx, 1085, 225, 'rgba(255,212,0,A)', 0.28);
