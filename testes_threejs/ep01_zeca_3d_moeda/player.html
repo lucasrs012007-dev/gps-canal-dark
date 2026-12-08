@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EP01 Zeca 3D - E se uma Moeda Cair do Topo de um Arranha-Ceu?</title>
+<style>
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./vendor/Poppins-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./vendor/Poppins-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: #060501;
+    font-family: 'Poppins', sans-serif;
+  }
+  #stage { position: relative; overflow: hidden; }
+  #webgl, #overlay {
+    position: absolute; left: 0; top: 0; display: block;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="webgl"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { buildWorld } from './scene3d.js';
+import { StickCharacter } from './characters.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+const FPS = 30;
+
+const stage = document.getElementById('stage');
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+
+const webglCanvas = document.getElementById('webgl');
+webglCanvas.width = W;
+webglCanvas.height = H;
+webglCanvas.style.width = W + 'px';
+webglCanvas.style.height = H + 'px';
+
+const overlay = document.getElementById('overlay');
+overlay.width = W;
+overlay.height = H;
+overlay.style.width = W + 'px';
+overlay.style.height = H + 'px';
+const octx = overlay.getContext('2d');
+
+const tsData = await (await fetch('./timestamps.json')).json();
+const M = tsData.marcos_quadros;
+const CAPTIONS = tsData.legendas;
+const WORDS = tsData.palavras;
+const TOTAL_FRAMES = tsData.total_quadros;
+
+await document.fonts.load('700 72px Poppins');
+await document.fonts.load('800 72px Poppins');
+await document.fonts.ready;
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.04;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const roomEnv = new RoomEnvironment();
+scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+scene.environmentIntensity = 0.45;
+roomEnv.dispose();
+pmrem.dispose();
+
+const world = buildWorld(scene);
+
+// Zeca na calcada embaixo do arranha-ceu (-4.35, 0.08, 0.65)
+const zeca = new StickCharacter('zeca');
+zeca.mesh.position.set(-4.35, 0.08, 0.65);
+scene.add(zeca.mesh);
+
+// Turista distraido no mirante do topo do arranha-ceu (y = 88.40)
+const tourist = new StickCharacter('tourist');
+tourist.mesh.position.set(-5.25, 88.40, -1.65);
+scene.add(tourist.mesh);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.2, 260);
+
+// ================= POS-PROCESSAMENTO GLSL (DoF 12-tap Vogel, Chicote, Zoom Radial, Fusao) =================
+const rtMain = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+rtMain.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);
+
+const rtPrev = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+const postUniforms = {
+  tColor: { value: rtMain.texture },
+  tDepth: { value: rtMain.depthTexture },
+  tPrev: { value: rtPrev.texture },
+  uRes: { value: new THREE.Vector2(W, H) },
+  uNear: { value: camera.near },
+  uFar: { value: camera.far },
+  uFocusDist: { value: 6.5 },
+  uFocusBand: { value: 1.8 },
+  uFocusFalloff: { value: 4.5 },
+  uDofStrength: { value: 0.0 },
+  uBlurDir: { value: new THREE.Vector2(0, 0) },
+  uBlurAmt: { value: 0.0 },
+  uRadialBlur: { value: 0.0 },
+  uDissolve: { value: 0.0 },
+  uVignette: { value: 0.07 },
+};
+
+const postMat = new THREE.ShaderMaterial({
+  uniforms: postUniforms,
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    #include <packing>
+    uniform sampler2D tColor;
+    uniform sampler2D tDepth;
+    uniform sampler2D tPrev;
+    uniform vec2 uRes;
+    uniform float uNear;
+    uniform float uFar;
+    uniform float uFocusDist;
+    uniform float uFocusBand;
+    uniform float uFocusFalloff;
+    uniform float uDofStrength;
+    uniform vec2 uBlurDir;
+    uniform float uBlurAmt;
+    uniform float uRadialBlur;
+    uniform float uDissolve;
+    uniform float uVignette;
+    varying vec2 vUv;
+
+    float getViewZ(vec2 uv) {
+      float fragCoordZ = texture2D(tDepth, uv).x;
+      return -perspectiveDepthToViewZ(fragCoordZ, uNear, uFar);
+    }
+
+    vec3 sampleScene(vec2 uv) {
+      vec3 c = texture2D(tColor, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+      if (uDissolve > 0.001) {
+        vec3 p = texture2D(tPrev, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+        c = mix(p, c, uDissolve);
+      }
+      return c;
+    }
+
+    void main() {
+      vec3 col = sampleScene(vUv);
+
+      if (uDofStrength > 0.01) {
+        float depth = getViewZ(vUv);
+        float coc = clamp((abs(depth - uFocusDist) - uFocusBand) / max(0.5, uFocusFalloff), 0.0, 1.0) * uDofStrength;
+        if (coc > 0.04) {
+          vec2 texel = (1.0 / uRes) * (coc * 17.5 * (uRes.x / 1080.0));
+          vec3 acc = col;
+          float totalW = 1.0;
+          const float GA = 2.39996323;
+          for (int i = 1; i <= 12; i++) {
+            float fi = float(i);
+            float r = sqrt(fi / 12.0);
+            float a = fi * GA;
+            vec2 off = vec2(cos(a), sin(a)) * r * texel;
+            float dTap = getViewZ(clamp(vUv + off, vec2(0.002), vec2(0.998)));
+            float w = (dTap + 0.35 >= depth) ? 1.0 : 0.32;
+            acc += sampleScene(vUv + off) * w;
+            totalW += w;
+          }
+          col = acc / totalW;
+        }
+      }
+
+      if (uBlurAmt > 0.001) {
+        vec3 acc = vec3(0.0);
+        const int TAPS = 11;
+        for (int i = 0; i < TAPS; i++) {
+          float k = (float(i) / float(TAPS - 1)) - 0.5;
+          acc += sampleScene(vUv + uBlurDir * (k * uBlurAmt));
+        }
+        col = acc / float(TAPS);
+      }
+
+      if (uRadialBlur > 0.001) {
+        vec2 dir = vUv - vec2(0.5, 0.42);
+        vec3 acc = vec3(0.0);
+        const int RTAPS = 9;
+        for (int i = 0; i < RTAPS; i++) {
+          float k = float(i) / float(RTAPS - 1);
+          acc += sampleScene(vUv - dir * (k * uRadialBlur));
+        }
+        col = acc / float(RTAPS);
+      }
+
+      float luma = dot(col, vec3(0.299, 0.587, 0.114));
+      col = mix(vec3(luma), col, 1.04);
+      vec2 vc = (vUv - 0.5) * vec2(1.0, 1.12);
+      float vig = 1.0 - smoothstep(0.52, 0.96, length(vc)) * uVignette;
+      col *= vig;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ================= UTILITARIOS DETERMINISTICOS =================
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - k, 3);
+const eIn = k => k * k * k;
+const eIO = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const lerpV3 = (a, b, k) => new THREE.Vector3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+
+function getTalkAmount(t) {
+  for (let i = 0; i < WORDS.length; i++) {
+    const w = WORDS[i];
+    if (t >= w.t0 && t <= w.t1) {
+      const u = (t - w.t0) / Math.max(0.05, w.t1 - w.t0);
+      return 0.45 + 0.55 * Math.abs(Math.sin(u * Math.PI * 2.2));
+    }
+  }
+  return 0.0;
+}
+
+function getActiveCaption(frameIdx) {
+  for (let i = 0; i < CAPTIONS.length; i++) {
+    const c = CAPTIONS[i];
+    if (frameIdx >= c.f0 && frameIdx < c.f1) return c.text;
+  }
+  return '';
+}
+
+// Coordenada exata do quadro 0 para garantir LOOP INVISIVEL perfeito no final (S25 -> S01)!
+// Angulo diagonal pela calcada esquerda mostrando Zeca + fachada Art-Deco + avenida + arvores + carro + ceu!
+const F0_CAM_POS = [-6.25, 1.44, 7.65];
+const F0_CAM_LOOK = [-3.35, 0.78, -0.45];
+const F0_CAM_FOV = 46;
+
+/**
+ * 25 planos com alta variedade de camera (ZERO closes repetidos seguidos!)
+ * e zona morta da legenda (66%..78%) 100% limpa em cada enquadramento.
+ */
+function computeShotCamera(f) {
+  const c = {
+    pos: new THREE.Vector3(...F0_CAM_POS),
+    look: new THREE.Vector3(...F0_CAM_LOOK),
+    fov: F0_CAM_FOV,
+    dof: 0.0,
+    focusDist: 7.5,
+    focusBand: 2.8,
+    focusFalloff: 6.5,
+    blurDir: [0, 0],
+    blurAmt: 0.0,
+    radialBlur: 0.0,
+    speedlines: 0.0,
+    dissolve: 0.0,
+    prevCam: null,
+  };
+
+  // S01: GANCHO DUPLO (0..f_direto-1) - Zeca olhando pra cima + moeda brilhando visivel no quadro 0 + avenida e arranha-ceu!
+  if (f < M.f_direto) {
+    const k = eIO(f / Math.max(1, M.f_direto - 1));
+    c.pos.copy(lerpV3(F0_CAM_POS, [-6.05, 1.48, 7.25], k));
+    c.look.copy(lerpV3(F0_CAM_LOOK, [-3.45, 0.84, -0.35], k));
+    c.fov = lerp(F0_CAM_FOV, 45, k);
+    c.dof = 0.16;
+    c.focusDist = 7.4;
+    c.focusBand = 3.5;
+    c.focusFalloff = 8.0;
+    return c;
+  }
+
+  // S02: CONTRA-PLONGEE DRAMATICO OLHANDO PRO ARRANHA-CEU (f_direto..f_topo1-9) - moeda + nuvens + torre subindo!
+  if (f < M.f_topo1 - 8) {
+    const lf = f - M.f_direto;
+    const tot = (M.f_topo1 - 8) - M.f_direto;
+    const pA = [-1.4, 1.35, 4.6];
+    const pB = [-1.8, 1.25, 3.8];
+    const k = lf < 6 ? eOut((lf + 1) / 6) : 1.0;
+    const k2 = lf >= 6 ? eIO((lf - 6) / Math.max(1, tot - 6)) : 0.0;
+    c.pos.copy(lerpV3(pA, pB, k));
+    c.look.copy(lerpV3([-7.4, 30.0, -3.5], [-6.6, 54.0, -3.0], k2));
+    c.fov = 50;
+    c.radialBlur = lf < 6 ? (1 - k) * 0.025 : 0.0;
+    return c;
+  }
+
+  // S03: CHICOTE VERTICAL SUBINDO 8q (f_topo1-8..f_topo1-1)
+  if (f < M.f_topo1) {
+    const k = (f - (M.f_topo1 - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-1.8, 24.0, 3.8], [-0.6, 90.65, 5.1], eIO(k)));
+    c.look.copy(lerpV3([-6.6, 56.0, -3.0], [-5.1, 89.45, -1.5], eIO(k)));
+    c.fov = 46;
+    c.blurDir = [0.10, 0.98];
+    c.blurAmt = 0.056 + 0.062 * bell;
+    return c;
+  }
+
+  // S04: PLANO ABERTO NO TOPO DO MIRANTE (f_topo1..f_escapa-1) - Placa "MIRANTE 380m" com folga no topo + turista!
+  if (f < M.f_escapa) {
+    const k = eIO((f - M.f_topo1) / Math.max(1, M.f_escapa - M.f_topo1));
+    c.pos.copy(lerpV3([-0.55, 90.65, 5.15], [-1.05, 90.55, 4.65], k));
+    c.look.set(-5.15, 89.45, -1.55);
+    c.fov = 46;
+    c.dof = 0.14;
+    c.focusDist = 7.6;
+    c.focusBand = 3.2;
+    c.focusFalloff = 7.5;
+    return c;
+  }
+
+  // S05: DETALHE DA MOEDA ESCAPANDO NO PARAPEITO COM BOKEH DA CIDADE LA EMBAIXO (f_escapa..f_trava1-9)
+  if (f < M.f_trava1 - 8) {
+    const lf = f - M.f_escapa;
+    const tot = (M.f_trava1 - 8) - M.f_escapa;
+    const k = lf < 6 ? eOut((lf + 1) / 6) : 1.0;
+    const k2 = eIO(lf / Math.max(1, tot));
+    const coinY = world.fallingCoin.position.y;
+    c.pos.copy(lerpV3([-2.6, 90.5, 1.6], [-2.9, lerp(90.2, 88.2, k2), 1.4], k));
+    c.look.set(-3.95, Math.max(82.0, coinY - 0.35), -0.35);
+    c.fov = 38;
+    c.dof = 0.90;
+    c.focusDist = c.pos.distanceTo(world.fallingCoin.position);
+    c.focusBand = 1.25;
+    c.focusFalloff = 3.2;
+    c.radialBlur = lf < 6 ? (1 - k) * 0.022 : 0.0;
+    return c;
+  }
+
+  // S06: CHICOTE VERTICAL DESCENDO 8q (f_trava1-8..f_trava1-1)
+  if (f < M.f_trava1) {
+    const k = (f - (M.f_trava1 - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-2.9, 76.0, 2.5], [-5.95, 1.48, 6.85], eIO(k)));
+    c.look.copy(lerpV3([-4.2, 42.0, 0.2], [-3.65, 0.80, -0.25], eIO(k)));
+    c.fov = 44;
+    c.blurDir = [0.08, -0.98];
+    c.blurAmt = 0.056 + 0.064 * bell;
+    return c;
+  }
+
+  // S07: ZECA TRAVA NA CALCADA (f_trava1..f_mente-1) - plano medio 3/4 com avenida e arvores ao fundo!
+  if (f < M.f_mente) {
+    const k = eIO((f - M.f_trava1) / Math.max(1, M.f_mente - M.f_trava1));
+    c.pos.copy(lerpV3([-5.95, 1.48, 6.85], [-5.65, 1.44, 6.45], k));
+    c.look.set(-3.75, 0.80, -0.20);
+    c.fov = 44;
+    c.dof = 0.22;
+    c.focusDist = 6.5;
+    c.focusBand = 2.6;
+    c.focusFalloff = 6.2;
+    return c;
+  }
+
+  // S08: MERGULHO AEREO - MOEDA VIRANDO "BALA" RASGANDO O AR AO LADO DO PREDIO (f_mente..f_carro-1)
+  if (f < M.f_carro) {
+    const k = clamp((f - M.f_mente) / Math.max(1, M.f_carro - M.f_mente), 0, 1);
+    const cy = world.fallingCoin.position.y;
+    c.pos.set(lerp(-1.4, -0.8, k), cy + 1.35, lerp(2.2, 2.6, k));
+    c.look.set(-3.85, cy - 0.55, 0.65);
+    c.fov = 42;
+    c.dof = 0.72;
+    c.focusDist = c.pos.distanceTo(world.fallingCoin.position);
+    c.focusBand = 1.4;
+    c.focusFalloff = 3.5;
+    c.radialBlur = 0.020;
+    return c;
+  }
+
+  // S09: IMAGINACAO #1 - CARRO AZUL 1963 INTEIRO AMASSANDO O CAPO COM FUMACA LEVE (f_carro..f_rachada-1, estilo ref_11!)
+  if (f < M.f_rachada) {
+    const k = eOut(clamp((f - M.f_carro) / Math.max(1, M.f_rachada - M.f_carro), 0, 1));
+    const shake = f < M.f_carro + 10 ? Math.sin(f * 3.1) * 0.10 * (1 - (f - M.f_carro) / 10) : 0;
+    c.pos.copy(lerpV3([-3.25, 1.92 + shake, 3.05], [-2.95, 1.84, 2.75], k));
+    c.look.set(1.55, 0.68, -2.95);
+    c.fov = 45;
+    c.dof = 0.14;
+    c.focusDist = 7.4;
+    c.focusBand = 3.6;
+    c.focusFalloff = 7.5;
+    return c;
+  }
+
+  // S10: IMAGINACAO #2 - PLANO PICADO ALTO DA CALCADA RACHANDO (f_rachada..f_bone-1)
+  if (f < M.f_bone) {
+    const k = eOut(clamp((f - M.f_rachada) / Math.max(1, M.f_bone - M.f_rachada), 0, 1));
+    const shake = f < M.f_rachada + 8 ? Math.sin(f * 3.7) * 0.10 * (1 - (f - M.f_rachada) / 8) : 0;
+    c.pos.copy(lerpV3([-2.25, 3.65 + shake, 3.15], [-2.45, 3.25, 2.75], k));
+    c.look.set(-4.35, 0.08, 0.45);
+    c.fov = 44;
+    c.dof = 0.22;
+    c.focusDist = 4.6;
+    c.focusBand = 2.0;
+    c.focusFalloff = 5.0;
+    return c;
+  }
+
+  // S11: IMAGINACAO #3 - BONE VOANDO DA CABECA DO ZECA (f_bone..f_brilho-9) - avenida e ceu ao fundo, pes acima da legenda!
+  if (f < M.f_brilho - 8) {
+    const k = eOut(clamp((f - M.f_bone) / Math.max(1, (M.f_brilho - 8) - M.f_bone), 0, 1));
+    c.pos.copy(lerpV3([-6.55, 1.56, 7.25], [-6.25, 1.66, 6.95], k));
+    c.look.set(-3.65, 0.88, -0.35);
+    c.fov = 46;
+    c.dof = 0.18;
+    c.focusDist = 6.9;
+    c.focusBand = 2.8;
+    c.focusFalloff = 6.5;
+    return c;
+  }
+
+  // S12: CHICOTE LATERAL PARA AS NUVENS 8q (f_brilho-8..f_brilho-1)
+  if (f < M.f_brilho) {
+    const k = (f - (M.f_brilho - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-6.25, 1.66, 6.95], [-1.2, 34.0, 5.2], eIO(k)));
+    c.look.copy(lerpV3([-3.65, 0.88, -0.35], [-3.85, 48.0, 0.65], eIO(k)));
+    c.fov = 45;
+    c.blurDir = [0.65, 0.76];
+    c.blurAmt = 0.052 + 0.058 * bell;
+    return c;
+  }
+
+  // S13: BRILHO DOURADO CORTANDO AS NUVENS 3D EM CONTRA-PLONGEE AEREO (f_brilho..f_perto-1)
+  if (f < M.f_perto) {
+    const cy = world.fallingCoin.position.y;
+    c.pos.set(-1.35, cy - 3.6, 3.85);
+    c.look.set(-3.85, cy + 0.6, 0.65);
+    c.fov = 44;
+    c.dof = 0.45;
+    c.focusDist = c.pos.distanceTo(world.fallingCoin.position);
+    c.focusBand = 2.0;
+    c.focusFalloff = 5.0;
+    return c;
+  }
+
+  // S14: PLANO ABERTO CINEMATOGRAFICO DA AVENIDA EM 3 CAMADAS (f_perto..f_joelhos-1, estilo ref_08/ref_09!)
+  if (f < M.f_joelhos) {
+    const k = eIO(clamp((f - M.f_perto) / Math.max(1, M.f_joelhos - M.f_perto), 0, 1));
+    c.pos.copy(lerpV3([0.65, 2.38, 11.4], [0.15, 2.22, 10.4], k));
+    c.look.set(-3.15, 1.38, -2.2);
+    c.fov = 48;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S15: PLANO MEDIO BAIXO - JOELHOS DO ZECA TREMENDO + AVENIDA E ARVORES AO FUNDO (f_joelhos..f_falta-1)
+  if (f < M.f_falta) {
+    const k = eIO(clamp((f - M.f_joelhos) / Math.max(1, M.f_falta - M.f_joelhos), 0, 1));
+    c.pos.copy(lerpV3([-6.05, 0.94, 6.45], [-5.85, 0.98, 6.05], k));
+    c.look.set(-3.75, 0.72, -0.15);
+    c.fov = 44;
+    c.dof = 0.24;
+    c.focusDist = 6.1;
+    c.focusBand = 2.4;
+    c.focusFalloff = 5.8;
+    return c;
+  }
+
+  // S16: POV DE QUEDA OLHANDO DE CIMA PRA BAIXO (MOEDA A 1 METRO DA CABECA DO ZECA!) (f_falta..f_fecha-1)
+  if (f < M.f_fecha) {
+    const lf = f - M.f_falta;
+    const tot = M.f_fecha - M.f_falta;
+    const k = lf < 6 ? eOut((lf + 1) / 6) : 1.0;
+    const k2 = eIO(lf / Math.max(1, tot));
+    c.pos.copy(lerpV3([-2.2, 6.4, 4.2], [-2.5, 4.9, 3.6], k2));
+    c.look.set(-4.35, lerp(2.6, 1.75, k2), 0.65);
+    c.fov = 42;
+    c.dof = 0.35;
+    c.focusDist = 4.2;
+    c.focusBand = 2.2;
+    c.focusFalloff = 5.5;
+    c.radialBlur = lf < 6 ? (1 - k) * 0.025 : 0.0;
+    return c;
+  }
+
+  // S17: CLIMAX! ZOOM SECO EM 6 QUADROS + RISCOS BRANCOS DE VELOCIDADE 15q + CLOSE EXTREMO NO ZECA (f_fecha..f_soque-6)
+  // Angulo a partir da esquerda -> avenida, arvores e ceu desfocados atras do Zeca (zero parede lisa!)
+  if (f < M.f_soque - 5) {
+    const lf = f - M.f_fecha;
+    const zPos = zeca.mesh.position;
+    const pStart = [zPos.x - 1.25, 1.62, zPos.z + 4.25];
+    const pClose = [zPos.x - 0.72, 1.54, zPos.z + 2.75];
+    const lookHead = [zPos.x + 0.06, 1.32, zPos.z];
+    const zk = lf < 6 ? eOut((lf + 1) / 6) : 1.0;
+    c.pos.copy(lerpV3(pStart, pClose, zk));
+    c.look.set(...lookHead);
+    c.fov = lerp(43, 33, zk);
+    c.radialBlur = lf < 6 ? (1 - zk) * 0.055 : 0.0;
+    c.speedlines = lf < 15 ? (1.0 - lf / 15.0) : 0.0;
+    c.dof = 0.72;
+    c.focusDist = 2.85;
+    c.focusBand = 0.90;
+    c.focusFalloff = 2.6;
+    return c;
+  }
+
+  // Helper do Heroi 3D (Moeda esculpida + fluxo de ar nas laterais com DoF cremoso e folga total nas bordas!)
+  function heroCoinCam(frameVal) {
+    const rigPos = world.heroCoinRig.position;
+    if (frameVal < M.f_leve) {
+      // S19: Giro orbital frontal 3/4 com margem confortavel -> moeda em 24..52%, zona 66..78% 100% bokeh limpo!
+      const k = clamp((frameVal - M.f_soque) / Math.max(1, M.f_leve - M.f_soque), 0, 1);
+      const ang = lerp(-0.48, 0.42, eIO(k));
+      const rad = lerp(4.35, 3.95, eIO(k));
+      const cx = rigPos.x + Math.sin(ang) * rad;
+      const cz = rigPos.z + Math.cos(ang) * rad;
+      const cy = rigPos.y + lerp(0.75, 0.40, eIO(k));
+      return {
+        pos: new THREE.Vector3(cx, cy, cz),
+        look: new THREE.Vector3(rigPos.x, rigPos.y - 0.48, rigPos.z),
+        fov: 38,
+        dof: 1.0,
+        focusDist: Math.hypot(cx - rigPos.x, cy - rigPos.y, cz - rigPos.z),
+        focusBand: 1.30,
+        focusFalloff: 2.8,
+      };
+    } else {
+      // S20: Angulo rasante mostrando a moeda plana oscilando no vento a 45 km/h!
+      const k = clamp((frameVal - M.f_leve) / Math.max(1, (M.f_fura - 8) - M.f_leve), 0, 1);
+      const ang = lerp(0.88, 1.75, eIO(k));
+      const rad = lerp(4.05, 4.30, eIO(k));
+      const cx = rigPos.x + Math.sin(ang) * rad;
+      const cz = rigPos.z + Math.cos(ang) * rad;
+      const cy = rigPos.y + lerp(-0.12, 0.35, eIO(k));
+      return {
+        pos: new THREE.Vector3(cx, cy, cz),
+        look: new THREE.Vector3(rigPos.x, rigPos.y - 0.50, rigPos.z),
+        fov: 39,
+        dof: 1.0,
+        focusDist: Math.hypot(cx - rigPos.x, cy - rigPos.y, cz - rigPos.z),
+        focusBand: 1.35,
+        focusFalloff: 2.9,
+      };
+    }
+  }
+
+  // S18: FUSAO CURTA DE 5 QUADROS PARA A VIRADA CIENTIFICA (f_soque-5..f_soque-1)
+  if (f < M.f_soque) {
+    const k = (f - (M.f_soque - 5) + 1) / 6;
+    const dst = heroCoinCam(M.f_soque);
+    const zPos = zeca.mesh.position;
+    c.pos.copy(dst.pos);
+    c.look.copy(dst.look);
+    c.fov = dst.fov;
+    c.dof = dst.dof;
+    c.focusDist = dst.focusDist;
+    c.focusBand = dst.focusBand;
+    c.focusFalloff = dst.focusFalloff;
+    c.dissolve = k;
+    c.prevCam = {
+      pos: new THREE.Vector3(zPos.x - 0.72, 1.54, zPos.z + 2.75),
+      look: new THREE.Vector3(zPos.x + 0.06, 1.32, zPos.z),
+      fov: 33,
+    };
+    return c;
+  }
+
+  // S19 & S20: OBJETO HEROI 3D COM DOF CREMOSO (Moeda girando no ar + resistencia a 45 km/h)
+  if (f < M.f_fura - 8) {
+    const hc = heroCoinCam(f);
+    c.pos.copy(hc.pos);
+    c.look.copy(hc.look);
+    c.fov = hc.fov;
+    c.dof = hc.dof;
+    c.focusDist = hc.focusDist;
+    c.focusBand = hc.focusBand;
+    c.focusFalloff = hc.focusFalloff;
+    return c;
+  }
+
+  // S21: CHICOTE VERTICAL DESCENDO PRO PETELECO 8q (f_fura-8..f_fura-1)
+  if (f < M.f_fura) {
+    const k = (f - (M.f_fura - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([2.0, 26.0, 3.0], [-6.15, 1.54, 6.95], eIO(k)));
+    c.look.copy(lerpV3([-2.0, 12.0, 0.5], [-3.75, 0.86, -0.15], eIO(k)));
+    c.fov = 45;
+    c.blurDir = [-0.14, -0.98];
+    c.blurAmt = 0.056 + 0.062 * bell;
+    return c;
+  }
+
+  // S22: PETELECO LEVE NA CABECA DO ZECA (f_fura..f_ri-1) - avenida, arvores e ceu ensolarado atras!
+  if (f < M.f_ri) {
+    const fSplit = M.f_peteleco + 22;
+    if (f < fSplit) {
+      const k = eOut(clamp((f - M.f_fura) / Math.max(1, fSplit - M.f_fura), 0, 1));
+      c.pos.copy(lerpV3([-6.15, 1.54, 6.95], [-5.95, 1.58, 6.45], k));
+      c.look.set(-3.75, 0.88, -0.15);
+      c.fov = 45;
+      c.dof = 0.22;
+      c.focusDist = 6.5;
+      c.focusBand = 2.6;
+      c.focusFalloff = 6.0;
+    } else {
+      const k = eIO(clamp((f - fSplit) / Math.max(1, M.f_ri - fSplit), 0, 1));
+      c.pos.copy(lerpV3([-1.45, 1.52, 6.35], [-1.75, 1.50, 6.15], k));
+      c.look.set(-4.15, 0.82, 0.65);
+      c.fov = 44;
+      c.dof = 0.20;
+      c.focusDist = 6.2;
+      c.focusBand = 2.8;
+      c.focusFalloff = 6.5;
+    }
+    return c;
+  }
+
+  // S23: ZECA RI ALIVIADO E DA UM PASSO PRO LADO (f_ri..f_olha-6)
+  if (f < M.f_olha - 5) {
+    const k = eIO(clamp((f - M.f_ri) / Math.max(1, (M.f_olha - 5) - M.f_ri), 0, 1));
+    c.pos.copy(lerpV3([-6.45, 1.46, 7.25], [-6.15, 1.44, 7.45], k));
+    c.look.set(-3.55, 0.82, -0.35);
+    c.fov = 45;
+    c.dof = 0.16;
+    c.focusDist = 7.4;
+    c.focusBand = 3.2;
+    c.focusFalloff = 7.5;
+    return c;
+  }
+
+  // Helper do retorno de loop (S25 -> fecha EXATO em F0_CAM_POS / F0_CAM_LOOK / F0_CAM_FOV!)
+  function loopReturnCam(frameVal) {
+    const k = clamp((frameVal - M.f_olha) / Math.max(1, TOTAL_FRAMES - 1 - M.f_olha), 0, 1);
+    const e = eIO(k);
+    return {
+      pos: lerpV3([-6.65, 1.52, 8.25], F0_CAM_POS, e),
+      look: lerpV3([-3.45, 0.96, -0.45], F0_CAM_LOOK, e),
+      fov: lerp(47, F0_CAM_FOV, e),
+      dof: lerp(0.10, 0.16, e),
+      focusDist: 7.4,
+      focusBand: 3.5,
+      focusFalloff: 8.0,
+    };
+  }
+
+  // S24: FUSAO CURTA DE 5 QUADROS PARA O LOOP (f_olha-5..f_olha-1)
+  if (f < M.f_olha) {
+    const k = (f - (M.f_olha - 5) + 1) / 6;
+    const dst = loopReturnCam(M.f_olha);
+    c.pos.copy(dst.pos);
+    c.look.copy(dst.look);
+    c.fov = dst.fov;
+    c.dof = dst.dof;
+    c.focusDist = dst.focusDist;
+    c.focusBand = dst.focusBand;
+    c.focusFalloff = dst.focusFalloff;
+    c.dissolve = k;
+    c.prevCam = {
+      pos: new THREE.Vector3(-6.15, 1.44, 7.45),
+      look: new THREE.Vector3(-3.55, 0.82, -0.35),
+      fov: 45,
+    };
+    return c;
+  }
+
+  // S25: LOOP INVISIVEL VOLTANDO EXATAMENTE AO QUADRO 0!
+  const lc = loopReturnCam(f);
+  c.pos.copy(lc.pos);
+  c.look.copy(lc.look);
+  c.fov = lc.fov;
+  c.dof = lc.dof;
+  c.focusDist = lc.focusDist;
+  c.focusBand = lc.focusBand;
+  c.focusFalloff = lc.focusFalloff;
+  return c;
+}
+
+/** Atuacao viva (troca a cada 0.3s-0.6s!), fisica da moeda, imaginacoes e fluxo de ar 3D! */
+function updateWorldAndActors(f) {
+  const t = f / FPS;
+  const talk = getTalkAmount(t);
+
+  // Piscadas deterministicas de 4 quadros (desativadas no close extremo / olhos fechados)
+  const zBlink = (f % 83 >= 16 && f % 83 <= 19) && !(f >= M.f_fecha && f < M.f_soque);
+  const tBlink = (f % 91 >= 34 && f % 91 <= 37);
+
+  // Ancoragem dinamica da sombra do Sol (rua vs mirante 88m!)
+  const isRooftop = f >= M.f_topo1 - 4 && f < M.f_trava1 - 4;
+  if (isRooftop) {
+    world.sun.position.set(10, 108, 12);
+    world.sun.target.position.set(-5, 88.4, -1.5);
+  } else {
+    world.sun.position.set(16, 20, 14);
+    world.sun.target.position.set(-2, 0, -2);
+  }
+  world.sun.target.updateMatrixWorld();
+
+  // Movimento suave das nuvens 3D ao longo dos 43s
+  world.clouds.forEach((cl, i) => {
+    cl.position.x += Math.sin(t * 0.12 + i) * 0.0001;
+    cl.rotation.y = Math.sin(t * 0.08 + i * 1.4) * 0.06;
+  });
+
+  // 1. ZECA: atuacao viva, poses assimetricas e expressoes trocando a cada ~0.4-0.6s!
+  let zX = -4.35, zY = 0.08, zZ = 0.65;
+  let zPose = 'look_up_panic', zExpr = 'bug_eyes', zSweat = true, zWind = 6, zTilt = 0, zLookUp = 1.0, zCapLift = -1;
+
+  if (f < 26) {
+    zPose = 'look_up_panic'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 1.0; zTilt = -0.05;
+  } else if (f < M.f_topo1) {
+    zPose = 'look_up_panic'; zExpr = 'jaw_drop'; zSweat = true; zLookUp = 1.0; zTilt = 0.04;
+  } else if (f < M.f_trava1 + 36) {
+    zPose = 'freeze_shock'; zExpr = 'focus'; zSweat = false; zLookUp = 0.85; zTilt = -0.04;
+  } else if (f < M.f_mente) {
+    zPose = 'freeze_shock'; zExpr = 'panic'; zSweat = true; zLookUp = 0.9; zTilt = 0.04;
+  } else if (f < M.f_bone) {
+    zPose = 'freeze_shock'; zExpr = 'jaw_drop'; zSweat = true; zLookUp = 0.8;
+  } else if (f < M.f_brilho) {
+    // S11: Imaginacao do bone voando da cabeca do Zeca!
+    const bk = clamp((f - M.f_bone) / Math.max(1, (M.f_brilho - 8) - M.f_bone), 0, 1);
+    zPose = 'cap_blow'; zExpr = 'bug_eyes'; zSweat = true; zWind = 34; zLookUp = 0.4;
+    zCapLift = eOut(bk);
+  } else if (f < M.f_joelhos) {
+    zPose = 'look_up_panic'; zExpr = 'panic'; zSweat = true; zLookUp = 1.0; zWind = 14;
+  } else if (f < M.f_joelhos + 42) {
+    zPose = 'knees_shake'; zExpr = 'panic'; zSweat = true; zLookUp = 0.95; zWind = 18;
+  } else if (f < M.f_falta) {
+    zPose = 'knees_shake'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 1.0; zWind = 24;
+  } else if (f < M.f_fecha) {
+    zPose = 'knees_shake'; zExpr = 'jaw_drop'; zSweat = true; zLookUp = 1.0; zWind = 30;
+  } else if (f < M.f_fecha + 22) {
+    // S17 Parte 1 (zoom seco 6q + speedlines!): bug_eyes -> olhos espremidos esperando o impacto!
+    zPose = 'brace_close'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 0.7; zWind = 36; zTilt = -0.06;
+  } else if (f < M.f_soque) {
+    // S17 Parte 2: fecha os olhos esperando o pior!
+    zPose = 'brace_close'; zExpr = 'squint_brace'; zSweat = true; zLookUp = 0.0; zWind = 38; zTilt = 0.05;
+  } else if (f < M.f_peteleco) {
+    // S22 antes do toque: ainda de olhos espremidos esperando o impacto
+    zPose = 'brace_close'; zExpr = 'squint_brace'; zSweat = true; zLookUp = 0.0; zWind = 10;
+  } else if (f < M.f_peteleco + 20) {
+    // Momento exato do peteleco: leve pulinho comico + olhos arregalados surpresos!
+    const pk = (f - M.f_peteleco) / 20;
+    zY = 0.08 + Math.sin(pk * Math.PI) * 0.14;
+    zPose = 'peteleco_blink'; zExpr = 'amazed'; zSweat = false; zLookUp = 0.4;
+  } else if (f < M.f_ri) {
+    // Zeca confere o topo da cabeca sem nenhum arranhao!
+    zPose = 'peteleco_blink'; zExpr = 'smug'; zSweat = false; zLookUp = 0.0;
+  } else if (f < M.f_olha) {
+    // S23: Ri aliviado e da um passo lateral!
+    const rk = clamp((f - M.f_ri) / Math.max(1, M.f_olha - M.f_ri), 0, 1);
+    zX = lerp(-4.35, -4.15, eIO(rk));
+    zPose = 'laugh_relief'; zExpr = 'laugh'; zSweat = false; zLookUp = 0.0;
+  } else {
+    // S25: Olha pra cima de novo, ve outro brilho e fecha EXATAMENTE na pose/posicao do quadro 0!
+    const lk = clamp((f - M.f_olha) / Math.max(1, TOTAL_FRAMES - 1 - M.f_olha), 0, 1);
+    zX = lerp(-4.15, -4.35, eIO(lk));
+    if (lk < 0.35) {
+      zPose = 'laugh_relief'; zExpr = 'laugh'; zSweat = false; zLookUp = 0.35;
+    } else if (lk < 0.65) {
+      zPose = 'look_up_panic'; zExpr = 'amazed'; zSweat = false; zLookUp = 1.0;
+    } else {
+      zPose = 'look_up_panic'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 1.0; zTilt = -0.05;
+    }
+  }
+
+  zeca.mesh.position.set(zX, zY, zZ);
+  zeca.draw({
+    t, pose: zPose, expr: zExpr, talk, blink: zBlink, sweat: zSweat,
+    prop: null, faceDir: 1, headTilt: zTilt, windX: zWind, lookUp: zLookUp, capLift: zCapLift,
+  });
+
+  // 2. TURISTA NO MIRANTE (S04..S05)
+  const tExpr = f < M.f_escapa ? 'smug' : 'jaw_drop';
+  tourist.draw({
+    t, pose: 'tourist_drop', expr: tExpr, talk: 0, blink: tBlink,
+    sweat: f >= M.f_escapa, prop: 'phone', faceDir: 1, headTilt: f >= M.f_escapa ? 0.14 : -0.04,
+  });
+
+  // 3. OBJETO HEROI 3D (S18..S20: Moeda esculpida girando no vento com fitas de fluxo de ar!)
+  const inHero = f >= M.f_soque - 5 && f < M.f_fura;
+  world.heroCoinRig.visible = inHero;
+  if (inHero) {
+    const hc = world.heroCoinRig.userData.heroCoin;
+    // Oscilacao/giro aerodinamico real de uma moeda caindo (gira no eixo + balanca plana como folha!)
+    const slowT = (f - M.f_soque) / FPS;
+    hc.rotation.x = Math.sin(slowT * 2.4) * 0.42 + 0.18;
+    hc.rotation.z = Math.cos(slowT * 1.9) * 0.36;
+    hc.rotation.y = slowT * 2.2;
+    hc.position.y = Math.sin(slowT * 3.0) * 0.08;
+
+    // Particulas de ar deslizando de baixo pra cima pelas 8 fitas 3D!
+    world.heroCoinRig.userData.airBeads.forEach((b) => {
+      const u = (b.phase + slowT * 0.65) % 1.0;
+      const pt = b.curve.getPointAt(u);
+      b.mesh.position.copy(pt);
+    });
+  }
+
+  // 4. MOEDA DINAMICA EM CENA (queda, mergulho "bala", nuvens, POV e peteleco!)
+  const coin = world.fallingCoin;
+  const trail = coin.userData.bulletTrail;
+  trail.visible = false;
+  coin.visible = !inHero;
+
+  if (f < M.f_direto) {
+    // S01 Gancho: moeda dourada nitida despencando BEM VISIVEL acima do Zeca ja no quadro 0 (sem cone torto!)
+    const k = f / Math.max(1, M.f_direto);
+    coin.position.set(-3.95, lerp(3.45, 2.75, k), 0.55);
+    coin.scale.setScalar(1.55);
+    coin.rotation.set(0.8 + t * 14, t * 9, 0.4 + t * 7);
+  } else if (f < M.f_topo1) {
+    // S02 Contra-plongee: moeda redonda dourada visivel descendo ao lado da fachada e das nuvens (sem cone torto!)
+    const k = clamp((f - M.f_direto) / Math.max(1, M.f_topo1 - M.f_direto), 0, 1);
+    coin.position.set(-4.35, lerp(48.0, 24.0, k), -0.45);
+    coin.scale.setScalar(2.6);
+    coin.rotation.set(0.75 + t * 16, t * 10, 0.35 + t * 7);
+  } else if (f < M.f_escapa) {
+    // S04 Mirante: moeda ainda na mao do turista perto do guarda-corpo
+    coin.position.set(-4.35, 89.75, -0.85);
+    coin.scale.setScalar(0.85);
+    coin.rotation.set(0.4, t * 3.0, 0.2);
+  } else if (f < M.f_trava1) {
+    // S05 Detalhe no parapeito: moeda escapa, gira sobre o corrimao e cai no abismo!
+    const k = clamp((f - M.f_escapa) / Math.max(1, (M.f_trava1 - 8) - M.f_escapa), 0, 1);
+    coin.position.set(lerp(-4.35, -3.90, eOut(k)), 89.75 - (k * k) * 14.5, lerp(-0.85, -0.15, eOut(k)));
+    coin.scale.setScalar(0.95);
+    coin.rotation.set(t * 16, t * 10, t * 6);
+  } else if (f < M.f_mente) {
+    // S07 Zeca na calcada: moeda ainda alta fora de foco
+    coin.position.set(-4.35, 42.0, 0.65);
+    coin.scale.setScalar(1.1);
+  } else if (f < M.f_carro) {
+    // S08 Imaginacao "bala": mergulho de alta velocidade com rastro luminoso vertical!
+    const k = clamp((f - M.f_mente) / Math.max(1, M.f_carro - M.f_mente), 0, 1);
+    coin.position.set(-3.85, lerp(76.0, 20.0, k), 0.65);
+    coin.scale.setScalar(1.35);
+    coin.rotation.set(0, t * 26, 0);
+    trail.visible = true;
+    trail.scale.set(0.85, 1.0, 0.85);
+  } else if (f < M.f_rachada) {
+    // S09 Imaginacao #1: moeda quicando pra cima logo acima da cratera no capo do carro azul!
+    const ck = clamp((f - M.f_carro) / 22, 0, 1);
+    coin.position.set(1.85, 1.25 + Math.sin(ck * Math.PI) * 0.95, -1.95);
+    coin.scale.setScalar(1.25);
+    coin.rotation.set(t * 16, t * 12, 0.4);
+  } else if (f < M.f_brilho) {
+    coin.visible = false;
+  } else if (f < M.f_perto) {
+    // S13 Brilho dourado cortando as nuvens 3D!
+    const k = clamp((f - M.f_brilho) / Math.max(1, M.f_perto - M.f_brilho), 0, 1);
+    coin.position.set(-3.85, lerp(62.0, 38.0, k), 0.65);
+    coin.scale.setScalar(1.55);
+    coin.rotation.set(t * 14, t * 11, t * 8);
+  } else if (f < M.f_falta) {
+    // S14..S15 Avenida / joelhos: moeda descendo pelo ceu
+    const k = clamp((f - M.f_perto) / Math.max(1, M.f_falta - M.f_perto), 0, 1);
+    coin.position.set(-4.35, lerp(28.0, 5.2, k), 0.65);
+    coin.scale.setScalar(1.3);
+    coin.rotation.set(t * 14, t * 10, t * 7);
+  } else if (f < M.f_soque) {
+    // S16..S17 Falta so um metro! Moeda chega bem acima do cabelo espetado do Zeca!
+    const k = clamp((f - M.f_falta) / Math.max(1, M.f_fecha - M.f_falta), 0, 1);
+    coin.position.set(-4.35, lerp(4.8, 3.05, eOut(k)), 0.65);
+    coin.scale.setScalar(1.15);
+    coin.rotation.set(t * 12, t * 9, t * 5);
+  } else if (f < M.f_peteleco) {
+    // S22 Chegada suave antes do peteleco
+    const k = clamp((f - M.f_fura) / Math.max(1, M.f_peteleco - M.f_fura), 0, 1);
+    coin.position.set(-4.35, lerp(4.1, 2.52, k), 0.65);
+    coin.scale.setScalar(1.10);
+    coin.rotation.set(Math.sin(t * 10) * 0.5, t * 8, Math.cos(t * 9) * 0.4);
+  } else if (f < M.f_ri) {
+    // Quique leve inofensivo ("peteleco"!) do topo da cabeca do Zeca ate o chao da calcada!
+    const bk = clamp((f - M.f_peteleco) / 28, 0, 1);
+    const bounceY = bk < 0.72
+      ? lerp(2.52, 0.14, bk / 0.72) + Math.sin((bk / 0.72) * Math.PI) * 0.65
+      : 0.14 + Math.sin(((bk - 0.72) / 0.28) * Math.PI) * 0.16;
+    coin.position.set(lerp(-4.35, -3.55, eOut(bk)), bounceY, lerp(0.65, 1.35, eOut(bk)));
+    coin.scale.setScalar(1.05);
+    coin.rotation.set(bk < 1 ? t * 14 : 0, t * 6, 0);
+  } else if (f < M.f_olha) {
+    // Moeda parada deitada na calcada
+    coin.position.set(-3.55, 0.11, 1.35);
+    coin.scale.setScalar(1.05);
+    coin.rotation.set(0, 0.4, 0);
+  } else {
+    // S25 Loop invisivel: nova moeda desce exatamente para (-3.95, 3.45, 0.55) no quadro 0!
+    const lk = clamp((f - M.f_olha) / Math.max(1, TOTAL_FRAMES - 1 - M.f_olha), 0, 1);
+    coin.position.set(-3.95, lerp(9.5, 3.45, eIn(lk)), 0.55);
+    coin.scale.setScalar(1.55);
+    coin.rotation.set(0.8 + t * 14, t * 9, 0.4 + t * 7);
+  }
+
+  // 5. EFEITO DE "PETELECO" LEVE E SUTIL NO TOPO DA CABECA DO ZECA (S22)
+  const inPeteleco = f >= M.f_peteleco && f < M.f_peteleco + 14;
+  world.petelecoFx.visible = inPeteleco;
+  if (inPeteleco) {
+    const pk = (f - M.f_peteleco) / 14;
+    world.petelecoFx.position.set(-4.35, 2.52, 0.75);
+    world.petelecoFx.scale.setScalar(0.36 + eOut(pk) * 0.46);
+    world.petelecoFx.rotation.z = pk * 0.65;
+  }
+
+  // 6. IMAGINACAO #1: CARRO AZUL 1963 COM CAPO AMASSADO + FUMACA SUAVE (APENAS EM S09!)
+  const inCarGag = f >= M.f_carro && f < M.f_rachada;
+  world.car.userData.dentGrp.visible = inCarGag;
+  if (inCarGag) {
+    const ck = clamp((f - M.f_carro) / 14, 0, 1);
+    world.car.position.y = 0.02 + Math.sin(ck * Math.PI) * 0.22;
+    world.car.rotation.z = Math.sin(ck * Math.PI * 2) * 0.05;
+  } else {
+    world.car.position.y = 0.02;
+    world.car.rotation.z = 0;
+  }
+  world.car.userData.smokePuffs.forEach((puff, i) => {
+    puff.visible = inCarGag;
+    if (inCarGag) {
+      const cyc = ((f - M.f_carro) / 24 + i * 0.17) % 1.0;
+      const a = i * 1.1;
+      puff.position.set(Math.cos(a) * (0.14 + cyc * 0.36), 1.12 + cyc * 0.72, 1.25 + Math.sin(a) * (0.14 + cyc * 0.36));
+      puff.scale.setScalar(0.45 + cyc * 0.58);
+    }
+  });
+
+  // 7. IMAGINACAO #2: RACHADURA RADIAL + PEDRINHAS DE CONCRETO SALTANDO (APENAS EM S10!)
+  const inCrackGag = f >= M.f_rachada && f < M.f_bone;
+  world.crackGroup.visible = inCrackGag;
+  if (inCrackGag) {
+    const ck = clamp((f - M.f_rachada) / 20, 0, 1);
+    world.crackGroup.scale.setScalar(0.35 + eOut(Math.min(1, ck * 1.8)) * 0.65);
+    world.crackGroup.userData.chunks.forEach((ch, i) => {
+      const a = (i / 8) * Math.PI * 2 + 0.3;
+      const dist = 0.15 + eOut(ck) * (0.75 + (i % 3) * 0.22);
+      const h = Math.max(0.09, Math.sin(ck * Math.PI) * (0.65 + (i % 2) * 0.35));
+      ch.position.set(Math.cos(a) * dist, h, Math.sin(a) * dist);
+      ch.rotation.set(t * 10 + i, t * 8, i);
+    });
+  }
+}
+
+/** Riscos brancos de velocidade (15q) + legenda Poppins Bold branca com contorno preto fixa em 71.6%! */
+function drawOverlay(f, speedlinesAlpha) {
+  octx.clearRect(0, 0, W, H);
+
+  if (speedlinesAlpha > 0.01) {
+    octx.save();
+    octx.translate(W * 0.5, H * 0.38);
+    octx.strokeStyle = `rgba(255, 255, 255, ${0.86 * speedlinesAlpha})`;
+    octx.lineCap = 'round';
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + Math.sin(i * 17.3) * 0.04;
+      const r0 = W * (0.36 + 0.07 * Math.abs(Math.sin(i * 7.1 + f * 0.6)));
+      const r1 = W * (0.88 + 0.28 * Math.abs(Math.cos(i * 5.3)));
+      octx.lineWidth = (W / 1080) * (3.5 + (i % 3) * 2.5);
+      octx.beginPath();
+      octx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
+      octx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      octx.stroke();
+    }
+    octx.restore();
+  }
+
+  const txt = getActiveCaption(f);
+  if (txt) {
+    const fontSize = Math.round(W * (74 / 1080));
+    const strokeW = W * 0.0145;
+    const baseY = H * 0.716; // Exatos 71.6% da altura conforme Secao 8 de 01-guia-palito-3d.md!
+
+    octx.save();
+    octx.font = `800 ${fontSize}px Poppins, sans-serif`;
+    octx.textAlign = 'center';
+    octx.textBaseline = 'alphabetic';
+    octx.lineJoin = 'round';
+    octx.miterLimit = 2;
+
+    octx.shadowColor = 'rgba(0, 0, 0, 0.52)';
+    octx.shadowBlur = W * 0.010;
+    octx.shadowOffsetX = 0;
+    octx.shadowOffsetY = W * 0.005;
+
+    octx.strokeStyle = '#060501';
+    octx.lineWidth = strokeW;
+    octx.strokeText(txt, W * 0.5, baseY);
+
+    octx.shadowColor = 'transparent';
+    octx.fillStyle = '#FFFFFF';
+    octx.fillText(txt, W * 0.5, baseY);
+    octx.restore();
+  }
+}
+
+window.renderFrame = function renderFrame(frameIdx) {
+  const f = clamp(Math.floor(frameIdx), 0, TOTAL_FRAMES - 1);
+  updateWorldAndActors(f);
+
+  const shot = computeShotCamera(f);
+
+  if (shot.dissolve > 0.001 && shot.prevCam) {
+    camera.fov = shot.prevCam.fov;
+    camera.position.copy(shot.prevCam.pos);
+    camera.lookAt(shot.prevCam.look);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    zeca.faceCamera(camera);
+    tourist.faceCamera(camera);
+    renderer.setRenderTarget(rtPrev);
+    renderer.render(scene, camera);
+  }
+
+  camera.fov = shot.fov;
+  camera.position.copy(shot.pos);
+  camera.lookAt(shot.look);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  zeca.faceCamera(camera);
+  tourist.faceCamera(camera);
+  world.petelecoFx.lookAt(camera.position);
+
+  renderer.setRenderTarget(rtMain);
+  renderer.render(scene, camera);
+
+  postUniforms.uFocusDist.value = shot.focusDist;
+  postUniforms.uFocusBand.value = shot.focusBand;
+  postUniforms.uFocusFalloff.value = shot.focusFalloff;
+  postUniforms.uDofStrength.value = shot.dof;
+  postUniforms.uBlurDir.value.set(shot.blurDir[0], shot.blurDir[1]);
+  postUniforms.uBlurAmt.value = shot.blurAmt;
+  postUniforms.uRadialBlur.value = shot.radialBlur;
+  postUniforms.uDissolve.value = shot.dissolve;
+
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+
+  drawOverlay(f, shot.speedlines);
+
+  return { frame: f, caption: getActiveCaption(f) };
+};
+
+const compCanvas = document.createElement('canvas');
+compCanvas.width = W;
+compCanvas.height = H;
+const compCtx = compCanvas.getContext('2d');
+
+window.captureFrame = function captureFrame(frameIdx, quality = 0.94) {
+  window.renderFrame(frameIdx);
+  compCtx.drawImage(webglCanvas, 0, 0);
+  compCtx.drawImage(overlay, 0, 0);
+  return compCanvas.toDataURL('image/jpeg', quality).split(',')[1];
+};
+
+window.renderFrame(0);
+window.__META__ = { width: W, height: H, fps: FPS, totalFrames: TOTAL_FRAMES, fontsLoaded: document.fonts.check('800 72px Poppins') };
+window.__READY__ = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+name: Render Zeca 3D (1080p)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodio_dir:
+        description: "Pasta isolada do episodio 3D (ex.: testes_threejs/ep01_zeca_3d_moeda)"
+        required: true
+        default: "testes_threejs/ep01_zeca_3d_moeda"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-zeca-3d-${{ inputs.episodio_dir }}
+  cancel-in-progress: false
+
+jobs:
+  render-1080p:
+    name: Render 1080x1920 + Auditoria Secao 13
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validar pasta do episodio
+        id: validar
+        env:
+          EPISODIO_DIR: ${{ inputs.episodio_dir }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          ep_dir = (os.environ.get("EPISODIO_DIR") or "").strip().rstrip("/")
+          if not re.fullmatch(r"testes_threejs/[A-Za-z0-9._-]+", ep_dir):
+              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome>): {ep_dir!r}")
+          p = Path(ep_dir)
+          for req in ["render.py", "auditar_secao13.py", "player.html", "timestamps.json", "audio/mix_final.wav"]:
+              if not (p / req).is_file():
+                  raise SystemExit(f"ERRO: arquivo obrigatorio ausente em {ep_dir}: {req}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"ep_dir={ep_dir}\n")
+              fh.write(f"ep_name={p.name}\n")
+          print(f"Episodio validado: {p.name} ({ep_dir})")
+          PY
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar FFmpeg e dependencias Python (Playwright, Pillow, NumPy, SciPy)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright pillow numpy scipy
+          python3 -m playwright install --with-deps chromium
+          ffmpeg -version | head -n 1
+
+      - name: Renderizar MP4 final 1080x1920 @ 30fps
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          python3 "$EPISODIO_DIR/render.py" --mode final --workers 2
+
+      - name: Rodar auditoria objetiva (Secao 13)
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          python3 "$EPISODIO_DIR/auditar_secao13.py"
+
+      - name: Publicar MP4 e folha 1080p como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeca-3d-${{ steps.validar.outputs.ep_name }}-run-${{ github.run_number }}
+          retention-days: 14
+          path: |
+            ${{ steps.validar.outputs.ep_dir }}/out/*_1080x1920.mp4
+            ${{ steps.validar.outputs.ep_dir }}/out/folha_contato_*.png
+
+      - name: Commit e push do MP4 final e folha 1080p na main
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+          EPISODIO_NAME: ${{ steps.validar.outputs.ep_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$EPISODIO_DIR"/out/*_1080x1920.mp4
+          git add "$EPISODIO_DIR"/out/folha_contato_*.png
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao nova para commitar."
+          else
+            git commit -m "feat(${EPISODIO_NAME}): render final 1080x1920 MP4 via GitHub Actions"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

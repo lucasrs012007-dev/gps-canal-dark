@@ -1,0 +1,39 @@
+{
+  "titulo": "E se voce jogasse uma moeda do topo de um arranha-ceu?",
+  "protagonista": "Zeca",
+  "episodio": "ep01_zeca_3d_moeda",
+  "duracao_exata_s": 43.0,
+  "fps": 30,
+  "total_quadros": 1290,
+  "idioma": "pt-BR",
+  "voz": "pt-BR-AntonioNeural",
+  "rate_tts": "+6%",
+  "loop_invisivel": true,
+  "objeto_heroi_3d": "Moeda 3D esculpida com borda serrilhada, relevo metalico PBR + bumpMap e fitas 3D de fluxo de ar mostrando resistencia do ar e velocidade terminal de ~45 km/h",
+  "mapa_fonetico_tts": {
+    "45": "quarenta e cinco",
+    "km/h.": "quilômetros por hora."
+  },
+  "fontes_conferidas": [
+    "Prof. Louis Bloomfield (University of Virginia): testes em tunel de vento e balao de helio (~40 a 50 km/h, velocidade terminal em ~15m)",
+    "HowStuffWorks: https://science.howstuffworks.com/science-vs-myth/everyday-myths/threw-penny-off-the-empire-state-building.htm",
+    "ScienceABC: https://www.scienceabc.com/pure-sciences/can-a-penny-dropped-from-the-top-of-a-building-actually-kill-someone",
+    "MythBusters (Discovery Channel, episodio Penny Drop): teste em gelatina balistica e concreto"
+  ],
+  "texto": "Uma moeda despenca do arranha-céu direto na cabeça do Zeca! Lá no alto do prédio, ela escapa da mão de um turista distraído. O Zeca trava na calçada lembrando da lenda famosa. Na mente dele, aquela moeda pequena vira uma bala. Ele imagina o carro amassado, a calçada rachada e o boné voando! O brilho dourado corta as nuvens descendo cada vez mais rápido. Os joelhos do Zeca tremem e o suor escorre na testa. Falta só um metro! Ele fecha os olhos esperando o pior! Só que o ar segura a queda feito um freio invisível! Leve e achatada, a moeda gira no vento e trava perto de 45 km/h. Ela não fura nada: dá só um peteleco leve na cabeça! O Zeca ri aliviado, olha pra cima e, lá do topo...",
+  "contagem_palavras": 133,
+  "youtube": {
+    "titulo": "E se uma MOEDA cair do topo de um ARRANHA-CEU na cabeca do Zeca?! #Shorts",
+    "descricao": "Todo mundo ja ouviu que uma moeda caindo de um arranha-ceu pode atravessar alguem na calcada... mas o que a fisica real faz com o Zeca quando ela cai la do topo?\n\n#Shorts #zeca #animacao3d #curiosidades #fisica #ciencia #humor",
+    "tags": [
+      "shorts",
+      "zeca",
+      "moeda arranha ceu",
+      "velocidade terminal",
+      "fisica",
+      "curiosidades",
+      "animacao 3d",
+      "humor"
+    ]
+  }
+}
