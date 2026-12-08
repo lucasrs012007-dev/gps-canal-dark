@@ -1,0 +1,54 @@
+{
+  "titulo": "E se voce morasse no predio do Zeca?",
+  "serie": "Mundo do Zeca",
+  "protagonista": "Zeca",
+  "elenco_fixo": [
+    "Zeca (moletom vermelho, cabelo espetado, tenis branco com faixa vermelha)",
+    "Dona Marta (terceiro andar, coque grisalho, oculos redondos, avental lilas, frigideira perdida pro superima)",
+    "Seu Antonio (porteiro de uniforme azul-marinho, quepe, bigode grisalho e caneca de cafe, ja viu de tudo)",
+    "Turista do mirante (camisa azul-turquesa, camera no pescoco, chapeu bucket bege, moeda escapando do topo)"
+  ],
+  "episodio": "mundo_zeca_ep01_predio",
+  "duracao_exata_s": 40.8333,
+  "fps": 30,
+  "total_quadros": 1225,
+  "idioma": "pt-BR",
+  "provider_tts": "elevenlabs",
+  "elevenlabs_voice_name": "Nikolas - Animation - Narrative",
+  "elevenlabs_voice_id": "qFUlzR6oDn8rdvk5O5jr",
+  "elevenlabs_model_id": "eleven_flash_v2_5",
+  "language_code": "pt",
+  "voice_settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.8,
+    "use_speaker_boost": true,
+    "speed": 1.07,
+    "style": 0.35
+  },
+  "voz_fallback_edge": "pt-BR-AntonioNeural",
+  "rate_tts": "+8%",
+  "loop_invisivel": true,
+  "objeto_heroi_3d": "Predio residencial do Zeca + frigideira de ferro fundido puxada pelo superima 3D, moeda dourada esculpida e oculos escuros 3D girando no ar em DoF (zero tubos ou caixas translucidas)",
+  "blocos_roteiro": [
+    "Bloco 1 (0-3s): Gancho POV na porta do predio",
+    "Bloco 2 (3-18s): Apresentacao do mundo (Dona Marta no 3o andar, Seu Antonio na portaria, turista no mirante)",
+    "Bloco 3 (18-30s): Zeca tenta farmar aura no meio da rua e da errado",
+    "Bloco 4 (30-45s): Zeca olha pra camera, convida o publico a comentar o proximo episodio e loop invisivel de volta pra porta do predio"
+  ],
+  "texto": "E se você morasse no prédio do Zeca? Aqui, todo dia tem uma coisa maluca acontecendo! No terceiro andar, a Dona Marta até hoje procura a frigideira que o superímã puxou. Na portaria, o Seu Antônio já viu de tudo e nem larga o café no meio do caos. E lá no topo do mirante, o turista distraído deixa mais uma moeda escapar pra rua! Só que hoje o Zeca inventou de ir pro meio da rua tentar farmar aura. Botou óculos escuro, fez pose de cinema e jurava que ia parar o bairro. Pisou numa casca de banana, voou pro alto e perdeu até os óculos no asfalto! Enquanto o Seu Antônio só dá um gole no café, o Zeca levanta rindo e olha pra você. E aí, o que o Zeca faz no próximo episódio? Comenta aí que o próximo vídeo atende o seu pedido! Afinal, aqui nunca tem um dia normal... agora me diz:",
+  "contagem_palavras": 157,
+  "youtube": {
+    "titulo": "E se voce morasse no PREDIO DO ZECA?! (Mundo do Zeca Ep 1) #Shorts",
+    "descricao": "Bem-vindo ao predio do Zeca! Dona Marta no terceiro andar, Seu Antonio na portaria, o turista la no topo e o Zeca tentando farmar aura no meio da rua... Comenta ai o que o Zeca faz no proximo episodio!\n\n#Shorts #zeca #mundodozeca #animacao3d #humor #comedia #farmaraura",
+    "tags": [
+      "shorts",
+      "zeca",
+      "mundo do zeca",
+      "predio do zeca",
+      "animacao 3d",
+      "humor",
+      "farmar aura",
+      "comedia"
+    ]
+  }
+}
