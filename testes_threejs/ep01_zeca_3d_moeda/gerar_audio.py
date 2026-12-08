@@ -1,24 +1,38 @@
 #!/usr/bin/env python3
 """
 Gera a narracao do EP01 Zeca 3D (Moeda do Arranha-Ceu, 43.000s exatos @ 30 fps = 1.290 quadros)
-via Edge TTS (pt-BR-AntonioNeural em ritmo natural +6% + EQ suave anti-metalico),
-mapa fonetico separado da legenda ("45 km/h." falado como "quarenta e cinco quilometros por hora"),
-extracao de timestamps por palavra (WordBoundary), cama musical continua (> -38 dB)
-e SFX sincronizados em cada acao e troca de plano.
+com suporte a ElevenLabs TTS (REST /v1/text-to-speech/{voice_id}/with-timestamps) e fallback
+automatico para Edge TTS (pt-BR-AntonioNeural), mantendo 100% os SFX procedurais e a cama
+musical continua (> -38 dB) ja validados no projeto.
+
+Uso:
+  # Gerar amostras curtas (2 primeiras frases do gancho) para escolher a voz do Zeca:
+  python3 gerar_audio.py --amostras
+
+  # Gerar o mix_final.wav completo + timestamps.json com a voz escolhida no ElevenLabs:
+  python3 gerar_audio.py --provider elevenlabs --voice-id TX3LPaxmHKxFdv7VOQHJ --model eleven_multilingual_v2
+
+  # Gerar usando Edge TTS (fallback automatico se ELEVENLABS_API_KEY nao estiver configurada):
+  python3 gerar_audio.py --provider edge
 """
+import argparse
 import asyncio
+import base64
 import json
 import math
+import os
 import pathlib
 import subprocess
+import urllib.error
+import urllib.request
 import wave
 
-import edge_tts
 import numpy as np
 
 BASE = pathlib.Path(__file__).resolve().parent
 ROTEIRO_PATH = BASE / "roteiro.json"
 AUDIO_DIR = BASE / "audio"
+AMOSTRAS_DIR = AUDIO_DIR / "amostras_voz"
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
 SR = 48000
@@ -26,6 +40,23 @@ DUR = 43.0
 FPS = 30
 TOTAL_FRAMES = 1290
 N_SAMPLES = int(SR * DUR)
+
+DEFAULT_EL_VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"  # Liam
+DEFAULT_EL_MODEL = "eleven_multilingual_v2"
+
+# Candidatos masculinos premade do ElevenLabs com boa performance em pt-BR no modelo multilingue
+CANDIDATOS_VOZ = [
+    ("01_brian_multilingual_v2.mp3",  "Brian",  "nPczCjzI2devNBz1zQrb", "eleven_multilingual_v2"),
+    ("02_daniel_multilingual_v2.mp3", "Daniel", "onwK4e9ZLuTAKqWW03F9", "eleven_multilingual_v2"),
+    ("03_liam_multilingual_v2.mp3",   "Liam",   "TX3LPaxmHKxFdv7VOQHJ", "eleven_multilingual_v2"),
+    ("04_adam_multilingual_v2.mp3",   "Adam",   "pNInz6obpgDQGcFmaJgB", "eleven_multilingual_v2"),
+    ("05_bill_multilingual_v2.mp3",   "Bill",   "pqHfZKP75CvOlQylNhV4", "eleven_multilingual_v2"),
+    ("06_liam_flash_v2_5.mp3",        "Liam",   "TX3LPaxmHKxFdv7VOQHJ", "eleven_flash_v2_5"),
+    ("07_brian_flash_v2_5.mp3",       "Brian",  "nPczCjzI2devNBz1zQrb", "eleven_flash_v2_5"),
+]
+
+# Fallback extra caso alguma voz antiga (ex.: Adam) esteja indisponivel no plano
+FALLBACK_CANDIDATO = ("04_george_multilingual_v2.mp3", "George", "JBFqnCBsd6RMkjVDRZzb", "eleven_multilingual_v2")
 
 # (texto_para_tts, especificacao_tokens_legenda)
 # Cada item e string (1 token TTS) ou tupla (texto_legenda, qtd_tokens_tts).
@@ -85,11 +116,172 @@ FRASES = [
 ]
 
 
+def load_env_key(var_name: str = "ELEVENLABS_API_KEY") -> str | None:
+    """Le chave da variavel de ambiente ou do arquivo .env local (raiz do repo / pasta atual / episodio)."""
+    val = (os.environ.get(var_name) or "").strip()
+    if val:
+        return val
+    candidates = [
+        BASE / ".env",
+        BASE.parent.parent / ".env",
+        pathlib.Path.cwd() / ".env",
+    ]
+    for env_path in candidates:
+        if not env_path.is_file():
+            continue
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() == var_name:
+                cleaned = v.strip().strip('"').strip("'")
+                if cleaned:
+                    return cleaned
+    return None
+
+
 def run_ffmpeg(args: list[str]) -> None:
     subprocess.run(["ffmpeg", "-y", "-v", "error", *args], check=True)
 
 
-async def synth_sentence(texto: str, voz: str, rate: str, out_mp3: pathlib.Path) -> list[dict]:
+def alignment_to_word_bounds(alignment: dict | None) -> list[dict]:
+    """
+    Converte o alinhamento por caractere retornado pelo endpoint
+    /v1/text-to-speech/{voice_id}/with-timestamps da ElevenLabs
+    em blocos por palavra no formato [{"word": str, "t0": float, "t1": float}].
+    """
+    if not alignment:
+        return []
+    chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+    n = min(len(chars), len(starts), len(ends))
+
+    punct = ".,!?:;\"'()[]{}"
+    bounds = []
+    cur_chars = []
+    cur_t0 = None
+    cur_t1 = None
+
+    def flush():
+        nonlocal cur_chars, cur_t0, cur_t1
+        if not cur_chars:
+            return
+        raw_word = "".join(cur_chars)
+        clean_word = raw_word.strip(punct)
+        if clean_word:
+            # Refina t0/t1 removendo pontuacao externa quando possivel
+            bounds.append({
+                "word": clean_word,
+                "t0": float(cur_t0),
+                "t1": max(float(cur_t0) + 0.04, float(cur_t1)),
+            })
+        cur_chars = []
+        cur_t0 = None
+        cur_t1 = None
+
+    for i in range(n):
+        ch = chars[i]
+        s = float(starts[i])
+        e = float(ends[i])
+        if ch.isspace():
+            flush()
+        else:
+            if cur_t0 is None:
+                cur_t0 = s
+            cur_chars.append(ch)
+            cur_t1 = e
+    flush()
+    return bounds
+
+
+def try_list_elevenlabs_voices(api_key: str) -> list[dict] | None:
+    """Tenta listar vozes em GET /v1/voices; retorna None silenciosamente em 401/403 (chave restrita a TTS)."""
+    req = urllib.request.Request(
+        "https://api.elevenlabs.io/v1/voices",
+        headers={"xi-api-key": api_key, "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data.get("voices") or []
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            print(f"GET /v1/voices retornou HTTP {e.code} (escopo restrito a TTS); usando lista padrao de vozes masculinas.")
+            return None
+        raise
+
+
+def synth_sentence_elevenlabs(
+    texto: str,
+    api_key: str,
+    voice_id: str,
+    model_id: str,
+    out_mp3: pathlib.Path,
+    stability: float = 0.45,
+    similarity: float = 0.78,
+    style: float = 0.20,
+    speed: float = 1.04,
+    previous_text: str | None = None,
+    next_text: str | None = None,
+) -> tuple[list[dict], dict]:
+    """
+    Chama POST /v1/text-to-speech/{voice_id}/with-timestamps, salva o MP3 decodificado
+    e retorna (word_bounds, meta) com contagens de caracteres e alinhamento por palavra.
+    """
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128"
+    voice_settings = {
+        "stability": stability,
+        "similarity_boost": similarity,
+        "use_speaker_boost": True,
+    }
+    if not model_id.startswith("eleven_v4"):
+        voice_settings["style"] = style
+        voice_settings["speed"] = speed
+
+    payload = {
+        "text": texto,
+        "model_id": model_id,
+        "voice_settings": voice_settings,
+    }
+    # Conforme documentacao ElevenLabs: language_code ajuda em flash_v2_5/v3/v4, mas NAO e aceito em eleven_multilingual_v2
+    if model_id != "eleven_multilingual_v2":
+        payload["language_code"] = "pt"
+    if previous_text:
+        payload["previous_text"] = previous_text
+    if next_text:
+        payload["next_text"] = next_text
+
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        method="POST",
+        headers={
+            "xi-api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        char_count = resp.headers.get("x-character-count", "?")
+        req_id = resp.headers.get("request-id", "")
+        data = json.loads(resp.read().decode("utf-8"))
+
+    audio_b64 = data.get("audio_base64")
+    if not audio_b64:
+        raise RuntimeError("Resposta ElevenLabs sem audio_base64.")
+    out_mp3.write_bytes(base64.b64decode(audio_b64))
+
+    alignment = data.get("alignment") or data.get("normalized_alignment")
+    bounds = alignment_to_word_bounds(alignment)
+    return bounds, {"characters_billed": char_count, "request_id": req_id}
+
+
+async def synth_sentence_edge(texto: str, voz: str, rate: str, out_mp3: pathlib.Path) -> list[dict]:
+    import edge_tts
+
     comm = edge_tts.Communicate(texto, voice=voz, rate=rate, boundary="WordBoundary")
     bounds = []
     with open(out_mp3, "wb") as f:
@@ -205,7 +397,6 @@ def synth_music_and_ambience(t_virada: float, t_peteleco: float) -> np.ndarray:
         [196.00, 246.94, 293.66, 98.00],   # G
     ]
 
-    # 24 compassos em DUR exato para loop harmonico perfeito
     n_bars = 24
     bar_dur = DUR / n_bars
     for bi in range(n_bars):
@@ -344,10 +535,105 @@ def add_sfx_slowmo_brake(buf: np.ndarray, t_start: float, dur: float, gain: floa
     buf[s0: s0 + nlen] += sig * gain
 
 
+def generate_voice_samples(api_key: str, args: argparse.Namespace) -> None:
+    """
+    Gera amostras curtas usando SOMENTE as 2 primeiras frases do gancho em audio/amostras_voz/
+    sem sobrescrever mix_final.wav nem timestamps.json.
+    """
+    AMOSTRAS_DIR.mkdir(parents=True, exist_ok=True)
+    try_list_elevenlabs_voices(api_key)
+
+    texto_gancho = f"{FRASES[0][0]} {FRASES[1][0]}"
+    expected_words = len(FRASES[0][1]) + len(FRASES[1][1])
+    print(f"Texto das amostras ({len(texto_gancho)} caracteres, {expected_words} palavras):")
+    print(f"  \"{texto_gancho}\"")
+
+    results = []
+    for fname, nome, vid, model_id in CANDIDATOS_VOZ:
+        out_mp3 = AMOSTRAS_DIR / fname
+        try:
+            bounds, meta = synth_sentence_elevenlabs(
+                texto=texto_gancho,
+                api_key=api_key,
+                voice_id=vid,
+                model_id=model_id,
+                out_mp3=out_mp3,
+                stability=args.stability,
+                similarity=args.similarity,
+                style=args.style,
+                speed=args.speed,
+            )
+            dur = bounds[-1]["t1"] if bounds else 0.0
+            print(
+                f"  [OK] {fname:32s} | {nome:8s} ({vid}) | {model_id:22s} "
+                f"| {len(bounds):2d} palavras alinhadas | {dur:.2f}s | {out_mp3.stat().st_size // 1024} KiB | chars={meta['characters_billed']}"
+            )
+            results.append((fname, nome, vid, model_id, len(bounds), dur))
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")[:220]
+            print(f"  [AVISO] {nome} ({vid}, {model_id}) falhou HTTP {e.code}: {err_body}")
+            if nome == "Adam":
+                fb_fname, fb_nome, fb_vid, fb_model = FALLBACK_CANDIDATO
+                fb_mp3 = AMOSTRAS_DIR / fb_fname
+                bounds, meta = synth_sentence_elevenlabs(
+                    texto=texto_gancho,
+                    api_key=api_key,
+                    voice_id=fb_vid,
+                    model_id=fb_model,
+                    out_mp3=fb_mp3,
+                    stability=args.stability,
+                    similarity=args.similarity,
+                    style=args.style,
+                    speed=args.speed,
+                )
+                dur = bounds[-1]["t1"] if bounds else 0.0
+                print(
+                    f"  [OK-FALLBACK] {fb_fname:23s} | {fb_nome:8s} ({fb_vid}) | {fb_model:22s} "
+                    f"| {len(bounds):2d} palavras alinhadas | {dur:.2f}s | {fb_mp3.stat().st_size // 1024} KiB | chars={meta['characters_billed']}"
+                )
+                results.append((fb_fname, fb_nome, fb_vid, fb_model, len(bounds), dur))
+
+    print(f"\nTotal de amostras geradas em {AMOSTRAS_DIR}: {len(results)}")
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Gera narracao (ElevenLabs TTS ou Edge TTS) + mix_final.wav do EP01 Zeca 3D.")
+    ap.add_argument("--provider", choices=["auto", "elevenlabs", "edge"], default=os.environ.get("TTS_PROVIDER", "auto"))
+    ap.add_argument("--voice-id", default=os.environ.get("ELEVENLABS_VOICE_ID", ""))
+    ap.add_argument("--model", default=os.environ.get("ELEVENLABS_MODEL_ID", ""))
+    ap.add_argument("--stability", type=float, default=0.45)
+    ap.add_argument("--similarity", type=float, default=0.78)
+    ap.add_argument("--style", type=float, default=0.20)
+    ap.add_argument("--speed", type=float, default=1.04)
+    ap.add_argument("--rate", default="", help="Taxa de fala do Edge TTS (ex.: +6%)")
+    ap.add_argument("--amostras", action="store_true", help="Gera apenas amostras curtas das 2 primeiras frases em audio/amostras_voz/")
+    args = ap.parse_args()
+
+    api_key = load_env_key("ELEVENLABS_API_KEY")
+
+    if args.amostras:
+        if not api_key:
+            raise SystemExit("ERRO: ELEVENLABS_API_KEY ausente (.env ou variavel de ambiente) para gerar amostras.")
+        generate_voice_samples(api_key, args)
+        return
+
     roteiro = json.loads(ROTEIRO_PATH.read_text(encoding="utf-8"))
-    voz = roteiro["voz"]
-    rate = roteiro.get("rate_tts", "+6%")
+    provider = args.provider
+    if provider == "auto":
+        provider = "elevenlabs" if api_key else "edge"
+    if provider == "elevenlabs" and not api_key:
+        print("AVISO: ELEVENLABS_API_KEY nao encontrada; aplicando fallback automatico para Edge TTS.")
+        provider = "edge"
+
+    el_voice_id = args.voice_id or roteiro.get("elevenlabs_voice_id") or DEFAULT_EL_VOICE_ID
+    el_model_id = args.model or roteiro.get("elevenlabs_model_id") or DEFAULT_EL_MODEL
+    edge_voz = roteiro["voz"]
+    edge_rate = args.rate or roteiro.get("rate_tts", "+6%")
+
+    print(
+        f"Provedor TTS ativo: {provider}"
+        + (f" (voice_id={el_voice_id}, model={el_model_id})" if provider == "elevenlabs" else f" (voz={edge_voz}, rate={edge_rate})")
+    )
 
     chunks_audio = []
     all_words = []
@@ -357,7 +643,26 @@ def main() -> None:
     for si, (frase_tts, token_specs) in enumerate(FRASES):
         mp3_p = AUDIO_DIR / f"seg_{si}.mp3"
         wav_p = AUDIO_DIR / f"seg_{si}.wav"
-        bounds = asyncio.run(synth_sentence(frase_tts, voz, rate, mp3_p))
+
+        if provider == "elevenlabs":
+            prev_txt = FRASES[si - 1][0] if si > 0 else None
+            next_txt = FRASES[si + 1][0] if si + 1 < len(FRASES) else None
+            bounds, _ = synth_sentence_elevenlabs(
+                texto=frase_tts,
+                api_key=api_key,
+                voice_id=el_voice_id,
+                model_id=el_model_id,
+                out_mp3=mp3_p,
+                stability=args.stability,
+                similarity=args.similarity,
+                style=args.style,
+                speed=args.speed,
+                previous_text=prev_txt,
+                next_text=next_txt,
+            )
+        else:
+            bounds = asyncio.run(synth_sentence_edge(frase_tts, edge_voz, edge_rate, mp3_p))
+
         run_ffmpeg(["-i", str(mp3_p), "-ac", "1", "-ar", str(SR), str(wav_p)])
         sig = load_wav_mono(wav_p)
         t_start, t_end = trim_bounds(sig)
@@ -410,7 +715,7 @@ def main() -> None:
         cursor += seg_dur + (inter_pause if si < len(FRASES) - 1 else 0.0)
 
     total_speech_end = cursor
-    print(f"Duracao natural total das {len(FRASES)} frases (rate={rate}): {total_speech_end:.3f}s")
+    print(f"Duracao natural total das {len(FRASES)} frases ({provider}): {total_speech_end:.3f}s")
 
     target_end = DUR - 0.16
     scale = 1.0
@@ -456,7 +761,6 @@ def main() -> None:
             raise KeyError(f"{word}[{occ}]")
         return hits[occ]
 
-    # Marcos de quadro sincronizados diretamente nas palavras-chave do roteiro!
     f_direto = int(round(fw_exact("direto")["t0"] * FPS))
     f_topo1 = int(round(fw_exact("lá", 0)["t0"] * FPS))
     f_escapa = int(round(fw_exact("escapa")["t0"] * FPS))
@@ -478,7 +782,6 @@ def main() -> None:
     f_ri = int(round(fw_exact("ri")["t0"] * FPS))
     f_olha = int(round(fw_exact("olha")["t0"] * FPS))
 
-    # 25 planos com alta variedade de camera (alterna os 4 tipos de transicao!)
     shots = [
         {"id": "S01_gancho_zeca_calcada",    "f0": 0,              "f1": f_direto,       "transicao": "abertura"},
         {"id": "S02_contra_plongee_predio",  "f0": f_direto,       "f1": f_topo1 - 8,    "transicao": "corte_seco_freio"},
@@ -587,6 +890,9 @@ def main() -> None:
             "f_olha": f_olha,
         },
         "audio_metricas": {
+            "provider": provider,
+            "voice_id": el_voice_id if provider == "elevenlabs" else edge_voz,
+            "model_id": el_model_id if provider == "elevenlabs" else "edge-tts",
             "rms_db": round(final_rms_db, 2),
             "pico_db": round(final_peak_db, 2),
             "piso_min_250ms_db": round(min_win_db, 2),
