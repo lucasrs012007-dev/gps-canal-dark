@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Demo 01 - Palito 2D em Cenario 3D (Nutty Narrows Bridge, 1963)</title>
+<style>
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./vendor/Poppins-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./vendor/Poppins-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: #060501;
+    font-family: 'Poppins', sans-serif;
+  }
+  #stage { position: relative; overflow: hidden; }
+  #webgl, #overlay {
+    position: absolute; left: 0; top: 0; display: block;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="webgl"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { buildWorld } from './scene3d.js';
+import { StickCharacter } from './characters.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+const FPS = 30;
+
+const stage = document.getElementById('stage');
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+
+const webglCanvas = document.getElementById('webgl');
+webglCanvas.width = W;
+webglCanvas.height = H;
+webglCanvas.style.width = W + 'px';
+webglCanvas.style.height = H + 'px';
+
+const overlay = document.getElementById('overlay');
+overlay.width = W;
+overlay.height = H;
+overlay.style.width = W + 'px';
+overlay.style.height = H + 'px';
+const octx = overlay.getContext('2d');
+
+// Carrega timestamps reais das palavras e planos
+const tsData = await (await fetch('./timestamps.json')).json();
+const M = tsData.marcos_quadros;
+const CAPTIONS = tsData.legendas;
+const WORDS = tsData.palavras;
+
+// Aguarda fonte Poppins Bold carregada antes de sinalizar pronto
+await document.fonts.load('700 72px Poppins');
+await document.fonts.load('800 54px Poppins');
+await document.fonts.ready;
+
+// Renderer WebGL (toneMapping cinematografico + sombras reais PCF)
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+
+// Ambiente IBL leve para brilho real do aluminio da ponte 3D
+const pmrem = new THREE.PMREMGenerator(renderer);
+const roomEnv = new RoomEnvironment();
+scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+scene.environmentIntensity = 0.32;
+roomEnv.dispose();
+pmrem.dispose();
+
+const world = buildWorld(scene);
+
+// Personagens 2D em PlaneGeometry com sombra real no chao 3D (Secao 2 e Secao 3)
+const builder = new StickCharacter('builder');
+builder.mesh.position.set(-4.65, 0.08, 1.65);
+scene.add(builder.mesh);
+
+const citizen = new StickCharacter('citizen');
+citizen.mesh.position.set(-6.25, 0.08, 2.25);
+scene.add(citizen.mesh);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.2, 160);
+
+// ================= POS-PROCESSAMENTO EM SHADER GLSL (Secao 2 e Secao 5) =================
+// Desfoque por profundidade (DoF via DepthTexture), borrao de movimento (direcional e radial),
+// fusao curta de 5 quadros (mix entre rtPrev e rtMain), cor e vinheta leve.
+const rtMain = new THREE.WebGLRenderTarget(W, H, {
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+});
+rtMain.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);
+
+const rtPrev = new THREE.WebGLRenderTarget(W, H, {
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+});
+
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+const postUniforms = {
+  tColor: { value: rtMain.texture },
+  tDepth: { value: rtMain.depthTexture },
+  tPrev: { value: rtPrev.texture },
+  uRes: { value: new THREE.Vector2(W, H) },
+  uNear: { value: camera.near },
+  uFar: { value: camera.far },
+  uFocusDist: { value: 4.5 },
+  uFocusBand: { value: 1.5 },
+  uFocusFalloff: { value: 4.5 },
+  uDofStrength: { value: 0.0 },
+  uBlurDir: { value: new THREE.Vector2(0, 0) },
+  uBlurAmt: { value: 0.0 },
+  uRadialBlur: { value: 0.0 },
+  uDissolve: { value: 0.0 },
+  uVignette: { value: 0.14 },
+};
+
+const postMat = new THREE.ShaderMaterial({
+  uniforms: postUniforms,
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    #include <packing>
+    uniform sampler2D tColor;
+    uniform sampler2D tDepth;
+    uniform sampler2D tPrev;
+    uniform vec2 uRes;
+    uniform float uNear;
+    uniform float uFar;
+    uniform float uFocusDist;
+    uniform float uFocusBand;
+    uniform float uFocusFalloff;
+    uniform float uDofStrength;
+    uniform vec2 uBlurDir;
+    uniform float uBlurAmt;
+    uniform float uRadialBlur;
+    uniform float uDissolve;
+    uniform float uVignette;
+    varying vec2 vUv;
+
+    float getViewZ(vec2 uv) {
+      float fragCoordZ = texture2D(tDepth, uv).x;
+      return -perspectiveDepthToViewZ(fragCoordZ, uNear, uFar);
+    }
+
+    vec3 sampleScene(vec2 uv) {
+      vec3 c = texture2D(tColor, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+      if (uDissolve > 0.001) {
+        vec3 p = texture2D(tPrev, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+        c = mix(p, c, uDissolve);
+      }
+      return c;
+    }
+
+    void main() {
+      vec3 col = sampleScene(vUv);
+
+      // 1. Desfoque por profundidade (DoF real via depth buffer)
+      if (uDofStrength > 0.01) {
+        float depth = getViewZ(vUv);
+        float coc = clamp((abs(depth - uFocusDist) - uFocusBand) / max(0.5, uFocusFalloff), 0.0, 1.0) * uDofStrength;
+        if (coc > 0.05) {
+          vec2 texel = (1.0 / uRes) * (coc * 14.5 * (uRes.x / 1080.0));
+          vec3 acc = col;
+          float totalW = 1.0;
+          // 6 amostras em disco de Vogel (bokeh limpo e rapido em 1080x1920)
+          const float GA = 2.39996323;
+          for (int i = 1; i <= 6; i++) {
+            float fi = float(i);
+            float r = sqrt(fi / 6.0);
+            float a = fi * GA;
+            vec2 off = vec2(cos(a), sin(a)) * r * texel;
+            float dTap = getViewZ(clamp(vUv + off, vec2(0.002), vec2(0.998)));
+            float w = (dTap + 0.35 >= depth) ? 1.0 : 0.35;
+            acc += sampleScene(vUv + off) * w;
+            totalW += w;
+          }
+          col = acc / totalW;
+        }
+      }
+
+      // 2. Borrao direcional de chicote (whip pan)
+      if (uBlurAmt > 0.001) {
+        vec3 acc = vec3(0.0);
+        const int TAPS = 11;
+        for (int i = 0; i < TAPS; i++) {
+          float k = (float(i) / float(TAPS - 1)) - 0.5;
+          acc += sampleScene(vUv + uBlurDir * (k * uBlurAmt));
+        }
+        col = acc / float(TAPS);
+      }
+
+      // 3. Borrao radial de zoom seco / disparo pra frente
+      if (uRadialBlur > 0.001) {
+        vec2 dir = vUv - vec2(0.5, 0.45);
+        vec3 acc = vec3(0.0);
+        const int RTAPS = 9;
+        for (int i = 0; i < RTAPS; i++) {
+          float k = float(i) / float(RTAPS - 1);
+          acc += sampleScene(vUv - dir * (k * uRadialBlur));
+        }
+        col = acc / float(RTAPS);
+      }
+
+      // 4. Cor leve (vibracao externa) + vinheta suave nas bordas
+      float luma = dot(col, vec3(0.299, 0.587, 0.114));
+      col = mix(vec3(luma), col, 1.06);
+      vec2 vc = (vUv - 0.5) * vec2(1.0, 1.15);
+      float vig = 1.0 - smoothstep(0.45, 0.92, length(vc)) * uVignette;
+      col *= vig;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+
+const postQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat);
+postScene.add(postQuad);
+
+// ================= FUNCOES DE INTERPOLACAO DETERMINISTICA =================
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - k, 3);
+const eIn = k => k * k * k;
+const eIO = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+function lerpV3(a, b, k) {
+  return new THREE.Vector3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+}
+
+function getTalkAmount(t) {
+  for (let i = 0; i < WORDS.length; i++) {
+    const w = WORDS[i];
+    if (t >= w.t0 && t <= w.t1) {
+      const u = (t - w.t0) / Math.max(0.05, w.t1 - w.t0);
+      return 0.45 + 0.55 * Math.abs(Math.sin(u * Math.PI * 2.2));
+    }
+  }
+  return 0.0;
+}
+
+function getActiveCaption(frameIdx) {
+  for (let i = 0; i < CAPTIONS.length; i++) {
+    const c = CAPTIONS[i];
+    if (frameIdx >= c.f0 && frameIdx < c.f1) return c.text;
+  }
+  return '';
+}
+
+/** Calcula configuracao de camera e pos-processamento para qualquer quadro 0..299. */
+function computeShotCamera(f) {
+  const fPonte = M.f_ponte;       // 22
+  const fSabe = M.f_sabe;         // 68
+  const fLong = M.f_long;         // 97
+  const f1963 = M.f_1963;         // 128
+  const fEsq = M.f_esquilos;      // 171
+  const fAtrop = M.f_atrop;       // 194
+  const fMini = M.f_miniponte;    // 231
+
+  const c = {
+    pos: new THREE.Vector3(-3.55, 1.80, 5.25),
+    look: new THREE.Vector3(-3.65, 2.00, 0.20),
+    fov: 42,
+    dof: 0.0,
+    focusDist: 4.2,
+    focusBand: 1.5,
+    focusFalloff: 4.5,
+    blurDir: [0, 0],
+    blurAmt: 0.0,
+    radialBlur: 0.0,
+    speedlines: 0.0,
+    dissolve: 0.0,
+    prevCam: null,
+  };
+
+  // S1: Gancho medio (0..fPonte-1) - Construtor (bone vermelho + marreta 2D) a esquerda, miniponte 3D a direita.
+  // Parada; nos 3 ultimos quadros dispara para a frente!
+  if (f < fPonte) {
+    const rushStart = fPonte - 3;
+    const basePos = [-5.45, 1.66, 5.45];
+    const baseLook = [-3.80, 2.02, -0.20];
+    if (f < rushStart) {
+      c.pos.set(...basePos);
+      c.look.set(...baseLook);
+      c.fov = 42;
+      c.dof = 0.22;
+      c.focusDist = 3.88;
+      c.focusBand = 2.6;
+      c.focusFalloff = 6.5;
+    } else {
+      const k = eIn((f - rushStart + 1) / 3);
+      c.pos.copy(lerpV3(basePos, [-1.20, 3.25, 4.10], k));
+      c.look.copy(lerpV3(baseLook, [-0.10, 3.05, -2.0], k));
+      c.fov = lerp(42, 34, k);
+      c.radialBlur = 0.058 * k;
+      c.dof = 0.35;
+      c.focusDist = 5.4;
+    }
+    return c;
+  }
+
+  // S2: Detalhe do Objeto Heroi 3D (fPonte..fSabe-9) - chega com freio em 6q e empurra devagar.
+  // Olha em y=2.92 para enquadrar ponte + placa NUTTY NARROWS acima da faixa de legenda (71.6%)!
+  if (f < fSabe - 8) {
+    const lf = f - fPonte;
+    const total = (fSabe - 8) - fPonte;
+    const startPos = [0.75, 4.20, 4.85];
+    const brakePos = [0.25, 3.92, 3.75];
+    const endPos = [-0.22, 3.78, 3.15];
+    if (lf < 6) {
+      const k = eOut((lf + 1) / 6);
+      c.pos.copy(lerpV3(startPos, brakePos, k));
+      c.radialBlur = (1 - k) * 0.028;
+    } else {
+      const k = (lf - 6) / Math.max(1, total - 6);
+      c.pos.copy(lerpV3(brakePos, endPos, k));
+    }
+    c.look.set(0.0, 2.92, -2.0);
+    c.fov = 33;
+    c.dof = 1.0;
+    c.focusDist = c.pos.distanceTo(new THREE.Vector3(0.0, 3.45, -2.0));
+    c.focusBand = 1.55;
+    c.focusFalloff = 3.2;
+    return c;
+  }
+
+  // S3: Chicote vertical/diagonal borrado (8 quadros: fSabe-8..fSabe-1) - borrao forte desde o quadro 0!
+  if (f < fSabe) {
+    const k = (f - (fSabe - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-0.22, 3.78, 3.15], [-2.15, 1.75, 9.55], eIO(k)));
+    c.look.copy(lerpV3([0.0, 2.92, -2.0], [-5.25, 1.65, 1.95], eIO(k)));
+    c.fov = lerp(33, 44, k);
+    c.blurDir = [0.35, 0.94];
+    c.blurAmt = 0.048 + 0.052 * bell;
+    return c;
+  }
+
+  // S4: Plano aberto de reacao ("Sabe por que?") - camera parada, ambos os bonecos na calcada, DoF = 0
+  if (f < fLong) {
+    c.pos.set(-2.15, 1.75, 9.55);
+    c.look.set(-5.25, 1.65, 1.95);
+    c.fov = 44;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S5: Plano medio Longview (corte seco, camera parada, construtor solo + placa LONGVIEW 1963 limpa)
+  if (f < f1963) {
+    c.pos.set(-2.25, 1.56, 4.95);
+    c.look.set(-5.15, 1.55, 1.15);
+    c.fov = 42;
+    c.dof = 0.20;
+    c.focusDist = 4.05;
+    c.focusBand = 2.8;
+    c.focusFalloff = 6.5;
+    return c;
+  }
+
+  // S6: Plano medio dois bonecos 1963 (corte seco, angulo aberto/medio mostrando Cidadao + placa + Construtor)
+  if (f < fEsq) {
+    c.pos.set(-3.35, 1.56, 7.20);
+    c.look.set(-5.55, 1.48, 1.85);
+    c.fov = 41;
+    c.dof = 0.18;
+    c.focusDist = 5.45;
+    c.focusBand = 3.2;
+    c.focusFalloff = 7.0;
+    return c;
+  }
+
+  // S7: Close no rosto do Cidadao com ZOOM SECO em 6 quadros + riscos brancos por 15 quadros!
+  // 100% livre de placa e de boneco atras da cabeca; cabeca ocupa ~63% da largura (regra 61%..64%)
+  if (f < fAtrop + 6) {
+    const lf = f - fEsq;
+    const startPos = [-7.35, 1.66, 6.05];
+    const closePos = [-6.95, 1.64, 4.70];
+    const lookHead = [-6.25, 1.60, 2.25];
+    const zk = lf < 6 ? eOut((lf + 1) / 6) : 1.0;
+    c.pos.copy(lerpV3(startPos, closePos, zk));
+    c.look.set(...lookHead);
+    c.fov = lerp(43, 31.5, zk);
+    c.radialBlur = lf < 6 ? (1 - zk) * 0.048 : 0.0;
+    c.speedlines = lf < 15 ? (1.0 - lf / 15.0) : 0.0;
+    c.dof = 0.58;
+    c.focusDist = 2.55;
+    c.focusBand = 0.9;
+    c.focusFalloff = 3.0;
+    return c;
+  }
+
+  // S8: Chicote lateral borrado (8 quadros: fAtrop+6 .. fAtrop+13) - borrao horizontal forte desde f=0
+  if (f < fAtrop + 14) {
+    const k = (f - (fAtrop + 6) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-6.95, 1.64, 4.70], [0.15, 2.05, 7.65], eIO(k)));
+    c.look.copy(lerpV3([-6.25, 1.60, 2.25], [-0.55, 0.90, 0.55], eIO(k)));
+    c.fov = lerp(31.5, 44, k);
+    c.blurDir = [1.0, 0.06];
+    c.blurAmt = 0.050 + 0.055 * bell;
+    return c;
+  }
+
+  // S9: Plano aberto recuando na avenida (esquilo bem visivel no asfalto + carro vintage 1963 passando)
+  if (f < fMini - 5) {
+    const k = eOut(clamp((f - (fAtrop + 14)) / Math.max(1, (fMini - 5) - (fAtrop + 14)), 0, 1));
+    c.pos.copy(lerpV3([0.15, 2.05, 7.65], [0.35, 2.48, 9.55], k));
+    c.look.set(-0.55, 0.90, 0.55);
+    c.fov = 44;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S11 helper: giro longo e continuo em volta da Nutty Narrows Bridge 3D (ponte + placa acima da legenda 71.6%)
+  function heroOrbit(frameVal) {
+    const k = clamp((frameVal - fMini) / Math.max(1, 300 - fMini), 0, 1);
+    const ang = lerp(-0.34, 0.38, eIO(k));
+    const rad = lerp(6.15, 5.35, k);
+    const cx = Math.sin(ang) * rad;
+    const cz = -2.0 + Math.cos(ang) * rad;
+    const cy = lerp(4.18, 3.82, k);
+    const target = new THREE.Vector3(lerp(-0.18, 0.22, k), 2.86, -2.0);
+    return {
+      pos: new THREE.Vector3(cx, cy, cz),
+      look: target,
+      fov: 36,
+      dof: 0.65,
+      focusDist: Math.hypot(cx - target.x, cy - 3.45, cz - target.z),
+      focusBand: 2.1,
+      focusFalloff: 4.5,
+    };
+  }
+
+  // S10: Fusao curta de 5 quadros (fMini-5 .. fMini-1) entre fim de S9 e inicio de S11
+  if (f < fMini) {
+    const k = (f - (fMini - 5) + 1) / 6;
+    const dst = heroOrbit(fMini);
+    c.pos.copy(dst.pos);
+    c.look.copy(dst.look);
+    c.fov = dst.fov;
+    c.dof = dst.dof;
+    c.focusDist = dst.focusDist;
+    c.focusBand = dst.focusBand;
+    c.focusFalloff = dst.focusFalloff;
+    c.dissolve = k;
+    c.prevCam = {
+      pos: new THREE.Vector3(0.35, 2.48, 9.55),
+      look: new THREE.Vector3(-0.55, 0.90, 0.55),
+      fov: 44,
+    };
+    return c;
+  }
+
+  // S11: Giro cinematografico continuo em volta do objeto heroi 3D (fMini .. 299)
+  const orb = heroOrbit(f);
+  c.pos.copy(orb.pos);
+  c.look.copy(orb.look);
+  c.fov = orb.fov;
+  c.dof = orb.dof;
+  c.focusDist = orb.focusDist;
+  c.focusBand = orb.focusBand;
+  c.focusFalloff = orb.focusFalloff;
+  return c;
+}
+
+/** Atualiza atuacao dos bonecos (troca pose/expressao a cada 0.3-0.6s, piscada 4q) e mundo 3D. */
+function updateWorldAndActors(f) {
+  const t = f / FPS;
+  const talk = getTalkAmount(t);
+
+  // Piscadas deterministicas de 4 quadros (Secao 3: 4 a 5 quadros)
+  const bBlink = (f >= 12 && f <= 15) || (f >= 109 && f <= 112) || (f >= 156 && f <= 159) || (f >= 254 && f <= 257);
+  const cBlink = (f >= 82 && f <= 85) || (f >= 146 && f <= 149) || (f >= 266 && f <= 269);
+
+  // Atuacao do Construtor (Boneco 1 - bone vermelho + macacao azul)
+  let bPose = 'idle', bExpr = 'neutral', bSweat = false, bProp = null, bTilt = 0;
+  if (f < 10) {
+    bPose = 'action_hang'; bExpr = 'neutral'; bProp = 'hammer'; bTilt = -0.05;
+  } else if (f < M.f_ponte) {
+    bPose = 'action_hang'; bExpr = 'happy'; bProp = 'hammer'; bTilt = 0.06;
+  } else if (f < M.f_sabe) {
+    bPose = 'point_up'; bExpr = 'happy'; bProp = null;
+  } else if (f < M.f_long) {
+    bPose = 'explain'; bExpr = 'neutral'; bProp = 'hammer';
+  } else if (f < M.f_long + 15) {
+    bPose = 'point_up'; bExpr = 'neutral'; bProp = null; bTilt = -0.06;
+  } else if (f < M.f_1963) {
+    bPose = 'explain'; bExpr = 'neutral'; bProp = null; bTilt = 0.05;
+  } else if (f < M.f_1963 + 22) {
+    bPose = 'explain'; bExpr = 'worried'; bProp = null; bTilt = -0.05;
+  } else if (f < M.f_esquilos) {
+    bPose = 'shock'; bExpr = 'worried'; bSweat = true; bProp = null;
+  } else if (f < M.f_miniponte) {
+    bPose = 'shock'; bExpr = 'shock'; bSweat = true; bProp = null;
+  } else {
+    bPose = 'cheer'; bExpr = 'happy'; bProp = 'hammer';
+  }
+
+  // Atuacao do Cidadao (Boneco 2 - casaco escuro #2e214a)
+  let cPose = 'idle', cExpr = 'doubt', cSweat = false, cTilt = 0;
+  if (f < M.f_sabe) {
+    cPose = 'idle'; cExpr = 'doubt';
+  } else if (f < M.f_sabe + 14) {
+    cPose = 'shock'; cExpr = 'shock'; cSweat = true; cTilt = -0.07;
+  } else if (f < M.f_long) {
+    cPose = 'explain'; cExpr = 'doubt'; cSweat = true; cTilt = 0.06;
+  } else if (f < M.f_1963 + 18) {
+    cPose = 'idle'; cExpr = 'doubt';
+  } else if (f < M.f_esquilos) {
+    cPose = 'explain'; cExpr = 'worried'; cSweat = false;
+  } else if (f < M.f_esquilos + 14) {
+    cPose = 'shock'; cExpr = 'shock'; cSweat = true; cTilt = -0.05;
+  } else if (f < M.f_miniponte) {
+    cPose = 'shock'; cExpr = 'shock'; cSweat = true; cTilt = 0.05;
+  } else {
+    cPose = 'cheer'; cExpr = 'happy';
+  }
+
+  const actorsVisible = !(f >= M.f_ponte && f < M.f_sabe - 8) && !(f >= M.f_atrop + 14 && f < M.f_miniponte - 5) && (f < M.f_miniponte + 2);
+  if (actorsVisible || f === 0 || f === M.f_miniponte) {
+    builder.draw({ t, pose: bPose, expr: bExpr, talk, blink: bBlink, sweat: bSweat, prop: bProp, faceDir: 1, headTilt: bTilt });
+    citizen.draw({ t, pose: cPose, expr: cExpr, talk: (f >= M.f_sabe && f < M.f_long) ? talk : 0, blink: cBlink, sweat: cSweat, prop: null, faceDir: 1, headTilt: cTilt });
+  }
+
+  // Esquilo 3D trotando pela Nutty Narrows Bridge (S1, S2 e S11) - totalmente livre sobre o deck!
+  const sq = world.squirrelBridge;
+  let sqX = -0.45;
+  if (f < M.f_sabe) {
+    sqX = lerp(-0.95, 0.55, f / M.f_sabe);
+  } else if (f >= M.f_miniponte - 5) {
+    const uk = clamp((f - (M.f_miniponte - 5)) / (300 - (M.f_miniponte - 5)), 0, 1);
+    sqX = lerp(-1.35, 1.45, uk);
+  }
+  const deckSag = 0.24 * Math.pow(sqX / 5.6, 2);
+  const hop = Math.abs(Math.sin(t * 15)) * 0.085;
+  sq.position.set(sqX, 3.31 + deckSag + hop, -2.0);
+  sq.rotation.z = Math.sin(t * 15) * 0.08;
+  if (sq.userData.tail) sq.userData.tail.rotation.z = Math.sin(t * 12) * 0.18;
+
+  // Esquilo na rua bem enquadrado + Carro 1963 passando rente em S9
+  const inRoadShot = f >= M.f_atrop + 6 && f < M.f_miniponte;
+  world.squirrelRoad.visible = inRoadShot;
+  if (inRoadShot) {
+    const rk = clamp((f - (M.f_atrop + 14)) / 18, 0, 1);
+    world.squirrelRoad.position.set(lerp(-1.35, -2.05, rk), 0.04 + Math.abs(Math.sin(t * 18)) * 0.16, 1.35);
+    world.squirrelRoad.rotation.y = rk > 0.35 ? Math.PI : 0;
+  }
+
+  // Carro vintage 1963 atravessando a avenida continuamente (picos visuais em S4, S6 e S9)
+  if (inRoadShot) {
+    const ck = clamp((f - (M.f_atrop + 10)) / 24, 0, 1);
+    world.car.position.set(0.62, 0.02, lerp(-5.0, 4.2, ck));
+  } else {
+    const loopZ = -22 + ((t * 5.8) % 36);
+    world.car.position.set(1.75, 0.02, loopZ);
+  }
+}
+
+/** Desenha riscos brancos de velocidade (15q no zoom seco) e legenda exata da Secao 8. */
+function drawOverlay(f, speedlinesAlpha) {
+  octx.clearRect(0, 0, W, H);
+
+  // 1. Riscos brancos de velocidade no zoom seco (Secao 5: 15 quadros)
+  if (speedlinesAlpha > 0.01) {
+    octx.save();
+    octx.translate(W * 0.5, H * 0.44);
+    octx.strokeStyle = `rgba(255, 255, 255, ${0.80 * speedlinesAlpha})`;
+    octx.lineCap = 'round';
+    const count = 34;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + Math.sin(i * 17.3) * 0.04;
+      const r0 = W * (0.37 + 0.07 * Math.abs(Math.sin(i * 7.1 + f * 0.6)));
+      const r1 = W * (0.86 + 0.30 * Math.abs(Math.cos(i * 5.3)));
+      octx.lineWidth = (W / 1080) * (3.5 + (i % 3) * 2.5);
+      octx.beginPath();
+      octx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
+      octx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      octx.stroke();
+    }
+    octx.restore();
+  }
+
+  // 2. Legenda exatamente conforme Secao 8:
+  // Poppins Bold 700, 76px em 1080px (altura de 'b'/'l' = 4.9% da largura),
+  // branca com contorno preto (#060501) de 0.65% da largura para cada lado + sombra macia,
+  // linha de base fixa a 71.6% da altura, 1 a 3 palavras, texto normal com pontuacao (sem caixa alta).
+  const txt = getActiveCaption(f);
+  if (txt) {
+    const fontSize = Math.round(W * (76 / 1080));
+    const strokeW = W * 0.013; // ~0.65% para cada lado
+    const baseY = H * 0.716;
+
+    octx.save();
+    octx.font = `700 ${fontSize}px Poppins, sans-serif`;
+    octx.textAlign = 'center';
+    octx.textBaseline = 'alphabetic';
+    octx.lineJoin = 'round';
+    octx.miterLimit = 2;
+
+    // Sombra macia embaixo
+    octx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    octx.shadowBlur = W * 0.012;
+    octx.shadowOffsetX = 0;
+    octx.shadowOffsetY = W * 0.0055;
+
+    // Contorno preto grosso
+    octx.strokeStyle = '#060501';
+    octx.lineWidth = strokeW;
+    octx.strokeText(txt, W * 0.5, baseY);
+
+    // Preenchimento branco nitido sem sombra duplicada
+    octx.shadowColor = 'transparent';
+    octx.fillStyle = '#FFFFFF';
+    octx.fillText(txt, W * 0.5, baseY);
+    octx.restore();
+  }
+}
+
+/** Renderiza qualquer quadro 0..299 de forma 100% deterministica. */
+window.renderFrame = function renderFrame(frameIdx) {
+  const f = clamp(Math.floor(frameIdx), 0, 299);
+  updateWorldAndActors(f);
+
+  const shot = computeShotCamera(f);
+
+  // Se estiver na fusao curta de 5 quadros (S10), renderiza primeiro a camera anterior em rtPrev
+  if (shot.dissolve > 0.001 && shot.prevCam) {
+    camera.fov = shot.prevCam.fov;
+    camera.position.copy(shot.prevCam.pos);
+    camera.lookAt(shot.prevCam.look);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    builder.faceCamera(camera);
+    citizen.faceCamera(camera);
+    renderer.setRenderTarget(rtPrev);
+    renderer.render(scene, camera);
+  }
+
+  // Render principal em rtMain (com depthTexture)
+  camera.fov = shot.fov;
+  camera.position.copy(shot.pos);
+  camera.lookAt(shot.look);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  builder.faceCamera(camera);
+  citizen.faceCamera(camera);
+
+  renderer.setRenderTarget(rtMain);
+  renderer.render(scene, camera);
+
+  // Pass de pos-processamento para a tela
+  postUniforms.uFocusDist.value = shot.focusDist;
+  postUniforms.uFocusBand.value = shot.focusBand;
+  postUniforms.uFocusFalloff.value = shot.focusFalloff;
+  postUniforms.uDofStrength.value = shot.dof;
+  postUniforms.uBlurDir.value.set(shot.blurDir[0], shot.blurDir[1]);
+  postUniforms.uBlurAmt.value = shot.blurAmt;
+  postUniforms.uRadialBlur.value = shot.radialBlur;
+  postUniforms.uDissolve.value = shot.dissolve;
+
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+
+  // Overlay 2D (speedlines + legenda Secao 8)
+  drawOverlay(f, shot.speedlines);
+
+  return { frame: f, caption: getActiveCaption(f) };
+};
+
+const compCanvas = document.createElement('canvas');
+compCanvas.width = W;
+compCanvas.height = H;
+const compCtx = compCanvas.getContext('2d');
+
+window.captureFrame = function captureFrame(frameIdx, quality = 0.94) {
+  window.renderFrame(frameIdx);
+  compCtx.drawImage(webglCanvas, 0, 0);
+  compCtx.drawImage(overlay, 0, 0);
+  return compCanvas.toDataURL('image/jpeg', quality).split(',')[1];
+};
+
+// Renderiza quadro 0 inicialmente e sinaliza pronto para o script headless
+window.renderFrame(0);
+window.__META__ = { width: W, height: H, fps: FPS, totalFrames: 300, fontsLoaded: document.fonts.check('700 72px Poppins') };
+window.__READY__ = true;
+</script>
+</body>
+</html>

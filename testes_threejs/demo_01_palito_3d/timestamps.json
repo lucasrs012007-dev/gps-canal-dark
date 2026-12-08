@@ -1,0 +1,356 @@
+{
+  "duracao": 10.0,
+  "fps": 30,
+  "total_quadros": 300,
+  "texto": "Ele pendurou uma ponte minúscula sobre a avenida. Sabe por quê? Em Longview, em 1963, esquilos morriam atropelados na rua. A miniponte de alumínio salvou os bichos.",
+  "palavras": [
+    {
+      "text": "Ele",
+      "t0": 0.08,
+      "t1": 0.2413
+    },
+    {
+      "text": "pendurou",
+      "t0": 0.2516,
+      "t1": 0.5795
+    },
+    {
+      "text": "uma",
+      "t0": 0.5897,
+      "t1": 0.7229
+    },
+    {
+      "text": "ponte",
+      "t0": 0.7331,
+      "t1": 0.9995
+    },
+    {
+      "text": "minúscula",
+      "t0": 1.0097,
+      "t1": 1.4298
+    },
+    {
+      "text": "sobre",
+      "t0": 1.4401,
+      "t1": 1.645
+    },
+    {
+      "text": "a",
+      "t0": 1.6552,
+      "t1": 1.7052
+    },
+    {
+      "text": "avenida.",
+      "t0": 1.686,
+      "t1": 2.0856
+    },
+    {
+      "text": "Sabe",
+      "t0": 2.2677,
+      "t1": 2.5391
+    },
+    {
+      "text": "por",
+      "t0": 2.5493,
+      "t1": 2.6928
+    },
+    {
+      "text": "quê?",
+      "t0": 2.703,
+      "t1": 2.908
+    },
+    {
+      "text": "Em",
+      "t0": 3.1226,
+      "t1": 3.2251
+    },
+    {
+      "text": "Longview,",
+      "t0": 3.2353,
+      "t1": 3.7988
+    },
+    {
+      "text": "em 1963,",
+      "t0": 4.014,
+      "t1": 5.4587
+    },
+    {
+      "text": "esquilos",
+      "t0": 5.6943,
+      "t1": 6.0837
+    },
+    {
+      "text": "morriam",
+      "t0": 6.0939,
+      "t1": 6.4525
+    },
+    {
+      "text": "atropelados",
+      "t0": 6.4628,
+      "t1": 7.0468
+    },
+    {
+      "text": "na",
+      "t0": 7.057,
+      "t1": 7.1595
+    },
+    {
+      "text": "rua.",
+      "t0": 7.1698,
+      "t1": 7.4566
+    },
+    {
+      "text": "A",
+      "t0": 7.6506,
+      "t1": 7.7006
+    },
+    {
+      "text": "miniponte",
+      "t0": 7.7047,
+      "t1": 8.2067
+    },
+    {
+      "text": "de",
+      "t0": 8.217,
+      "t1": 8.2682
+    },
+    {
+      "text": "alumínio",
+      "t0": 8.2784,
+      "t1": 8.637
+    },
+    {
+      "text": "salvou",
+      "t0": 8.6473,
+      "t1": 8.9752
+    },
+    {
+      "text": "os",
+      "t0": 8.9854,
+      "t1": 9.0981
+    },
+    {
+      "text": "bichos.",
+      "t0": 9.1083,
+      "t1": 9.5796
+    }
+  ],
+  "legendas": [
+    {
+      "text": "Ele pendurou",
+      "t0": 0.08,
+      "t1": 0.5897,
+      "f0": 2,
+      "f1": 18
+    },
+    {
+      "text": "uma ponte",
+      "t0": 0.5897,
+      "t1": 1.0097,
+      "f0": 18,
+      "f1": 30
+    },
+    {
+      "text": "minúscula",
+      "t0": 1.0097,
+      "t1": 1.4401,
+      "f0": 30,
+      "f1": 43
+    },
+    {
+      "text": "sobre a",
+      "t0": 1.4401,
+      "t1": 1.686,
+      "f0": 43,
+      "f1": 51
+    },
+    {
+      "text": "avenida.",
+      "t0": 1.686,
+      "t1": 2.2677,
+      "f0": 51,
+      "f1": 68
+    },
+    {
+      "text": "Sabe",
+      "t0": 2.2677,
+      "t1": 2.5493,
+      "f0": 68,
+      "f1": 76
+    },
+    {
+      "text": "por quê?",
+      "t0": 2.5493,
+      "t1": 3.1226,
+      "f0": 76,
+      "f1": 94
+    },
+    {
+      "text": "Em",
+      "t0": 3.1226,
+      "t1": 3.2353,
+      "f0": 94,
+      "f1": 97
+    },
+    {
+      "text": "Longview,",
+      "t0": 3.2353,
+      "t1": 4.014,
+      "f0": 97,
+      "f1": 120
+    },
+    {
+      "text": "em",
+      "t0": 4.014,
+      "t1": 4.254,
+      "f0": 120,
+      "f1": 128
+    },
+    {
+      "text": "1963,",
+      "t0": 4.254,
+      "t1": 5.6943,
+      "f0": 128,
+      "f1": 171
+    },
+    {
+      "text": "esquilos",
+      "t0": 5.6943,
+      "t1": 6.0939,
+      "f0": 171,
+      "f1": 183
+    },
+    {
+      "text": "morriam",
+      "t0": 6.0939,
+      "t1": 6.4628,
+      "f0": 183,
+      "f1": 194
+    },
+    {
+      "text": "atropelados",
+      "t0": 6.4628,
+      "t1": 7.057,
+      "f0": 194,
+      "f1": 212
+    },
+    {
+      "text": "na rua.",
+      "t0": 7.057,
+      "t1": 7.6506,
+      "f0": 212,
+      "f1": 230
+    },
+    {
+      "text": "A miniponte",
+      "t0": 7.6506,
+      "t1": 8.217,
+      "f0": 230,
+      "f1": 247
+    },
+    {
+      "text": "de alumínio",
+      "t0": 8.217,
+      "t1": 8.6473,
+      "f0": 247,
+      "f1": 259
+    },
+    {
+      "text": "salvou",
+      "t0": 8.6473,
+      "t1": 8.9854,
+      "f0": 259,
+      "f1": 270
+    },
+    {
+      "text": "os bichos.",
+      "t0": 8.9854,
+      "t1": 10.0,
+      "f0": 270,
+      "f1": 300
+    }
+  ],
+  "planos": [
+    {
+      "id": "S1_gancho_medio",
+      "f0": 0,
+      "f1": 22,
+      "transicao": "abertura"
+    },
+    {
+      "id": "S2_detalhe_heroi_3d",
+      "f0": 22,
+      "f1": 60,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S3_chicote_vertical",
+      "f0": 60,
+      "f1": 68,
+      "transicao": "chicote_8q"
+    },
+    {
+      "id": "S4_reacao_aberto",
+      "f0": 68,
+      "f1": 97,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S5_medio_longview",
+      "f0": 97,
+      "f1": 128,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S6_medio_1963",
+      "f0": 128,
+      "f1": 171,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S7_close_zoom_seco",
+      "f0": 171,
+      "f1": 200,
+      "transicao": "zoom_seco_6q"
+    },
+    {
+      "id": "S8_chicote_lateral",
+      "f0": 200,
+      "f1": 208,
+      "transicao": "chicote_lateral_8q"
+    },
+    {
+      "id": "S9_aberto_avenida",
+      "f0": 208,
+      "f1": 226,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S10_fusao_solucao",
+      "f0": 226,
+      "f1": 231,
+      "transicao": "fusao_5q"
+    },
+    {
+      "id": "S11_giro_heroi_3d",
+      "f0": 231,
+      "f1": 300,
+      "transicao": "apos_fusao"
+    }
+  ],
+  "marcos_quadros": {
+    "f_ponte": 22,
+    "f_sabe": 68,
+    "f_long": 97,
+    "f_1963": 128,
+    "f_esquilos": 171,
+    "f_atrop": 194,
+    "f_miniponte": 231
+  },
+  "audio_metricas": {
+    "rms_db": -17.51,
+    "pico_db": -3.94,
+    "piso_min_250ms_db": -27.86,
+    "duracao_fala_s": 9.58
+  }
+}

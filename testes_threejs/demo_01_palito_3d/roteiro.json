@@ -1,0 +1,34 @@
+{
+  "titulo": "A miniponte de aluminio para esquilos (Nutty Narrows Bridge, 1963)",
+  "duracao_exata_s": 10.0,
+  "fps": 30,
+  "total_quadros": 300,
+  "idioma": "pt-BR",
+  "voz": "pt-BR-AntonioNeural",
+  "rate_tts": "+18%",
+  "texto": "Ele pendurou uma ponte minúscula sobre a avenida. Sabe por quê? Em Longview, em 1963, esquilos morriam atropelados na rua. A miniponte de alumínio salvou os bichos.",
+  "contagem_palavras": 27,
+  "fontes_conferidas": [
+    {
+      "titulo": "Nutty Narrows Bridge, Dedicated to the Safe Passage of Squirrels, has been added to the NRHP",
+      "orgao": "Washington State Department of Archaeology and Historic Preservation (DAHP)",
+      "url": "https://dahp.wa.gov/news-and-events/blog/nutty-narrows-bridge-dedicated-to-the-safe-passage-of-squirrels-has-been-added",
+      "fatos": "Construida em 1963 por Amos J. Peters em Longview, Washington, com tubos de aluminio e mangueira de incendio, para permitir passagem segura de esquilos sobre a Olympia Way; listada no National Register of Historic Places em 2014."
+    },
+    {
+      "titulo": "Squirrel Bridge Information (Nutty Points of Attraction)",
+      "orgao": "City of Longview, Washington",
+      "url": "https://www.mylongview.com/DocumentCenter/View/3171/Squirrel-Bridge-Information-PDF"
+    },
+    {
+      "titulo": "Nutty Narrows Bridge",
+      "orgao": "Wikipedia (citando NRHP Form 10-900)",
+      "url": "https://en.wikipedia.org/wiki/Nutty_Narrows_Bridge"
+    },
+    {
+      "titulo": "Nutty Narrows Bridge in Longview",
+      "orgao": "Atlas Obscura",
+      "url": "https://www.atlasobscura.com/places/nutty-narrows-bridge"
+    }
+  ]
+}
