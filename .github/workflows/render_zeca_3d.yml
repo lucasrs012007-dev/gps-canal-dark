@@ -77,10 +77,12 @@ jobs:
           python3 "$EPISODIO_DIR/auditar_secao13.py"
 
       - name: Publicar MP4 e folha 1080p como Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zeca-3d-${{ steps.validar.outputs.ep_name }}-run-${{ github.run_number }}
           retention-days: 14
+          if-no-files-found: warn
           path: |
             ${{ steps.validar.outputs.ep_dir }}/out/*_1080x1920.mp4
             ${{ steps.validar.outputs.ep_dir }}/out/folha_contato_*.png
@@ -93,11 +95,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "$EPISODIO_DIR"/out/*_1080x1920.mp4
-          git add "$EPISODIO_DIR"/out/folha_contato_*.png
+          git add -f "$EPISODIO_DIR"/out/folha_contato_*.png
           if git diff --cached --quiet; then
             echo "Nenhuma alteracao nova para commitar."
           else
             git commit -m "feat(${EPISODIO_NAME}): render final 1080x1920 MP4 via GitHub Actions"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push origin HEAD:main
           fi

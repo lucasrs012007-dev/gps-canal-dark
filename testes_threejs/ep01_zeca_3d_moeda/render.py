@@ -333,16 +333,40 @@ def build_compare_sheet(frame_dir: pathlib.Path, ts: dict, out_path: pathlib.Pat
     print(f"Folha comparativa salva: {out_path} ({sheet.size[0]}x{sheet.size[1]}, {len(pairs)} pares)")
 
 
-def encode_mp4(frame_dir: pathlib.Path, out_mp4: pathlib.Path, dur: float, crf: int = 18) -> None:
+def encode_mp4(
+    frame_dir: pathlib.Path,
+    out_mp4: pathlib.Path,
+    total_frames: int,
+    fps: int = 30,
+    crf: int = 18,
+) -> None:
+    expected_names = {f"f_{f:04d}.jpg" for f in range(total_frames)}
+    actual_files = sorted(frame_dir.glob("f_*.jpg"))
+    actual_names = {p.name for p in actual_files}
+    missing = sorted(expected_names - actual_names)
+    extra = sorted(actual_names - expected_names)
+    assert not missing and not extra and len(actual_files) == total_frames, (
+        f"Contagem de quadros invalida em {frame_dir}: esperado={total_frames} (0..{total_frames - 1}), "
+        f"encontrado={len(actual_files)}, faltando={missing[:5]}, sobrando={extra[:5]}"
+    )
+    small = [p.name for p in actual_files if p.stat().st_size <= 2000]
+    assert not small, f"Quadros corrompidos ou vazios em {frame_dir}: {small[:5]}"
+
+    audio_sr = 48000
+    exact_samples = int(round(total_frames * audio_sr / fps))
     cmd = [
         "ffmpeg", "-y", "-v", "error",
-        "-framerate", "30",
+        "-framerate", str(fps),
+        "-start_number", "0",
         "-i", str(frame_dir / "f_%04d.jpg"),
         "-i", str(AUDIO_WAV),
+        "-map", "0:v:0",
+        "-map", "1:a:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
-        "-pix_fmt", "yuv420p", "-r", "30",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-        "-shortest", "-t", f"{dur:.3f}",
+        "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-frames:v", str(total_frames),
+        "-af", f"aresample={audio_sr},apad,atrim=start_sample=0:end_sample={exact_samples}",
+        "-c:a", "aac", "-b:a", "192k", "-ar", str(audio_sr),
         "-movflags", "+faststart",
         str(out_mp4),
     ]
@@ -355,11 +379,15 @@ def encode_mp4(frame_dir: pathlib.Path, out_mp4: pathlib.Path, dur: float, crf: 
     ], text=True))
     v = next(s for s in probe["streams"] if s["codec_type"] == "video")
     a = next(s for s in probe["streams"] if s["codec_type"] == "audio")
+    got_frames = int(v.get("nb_frames", 0))
+    assert got_frames == total_frames, (
+        f"FFmpeg gerou {got_frames} quadros em {out_mp4.name}, esperado exatamente {total_frames}"
+    )
     d = float(probe["format"]["duration"])
     size_mb = int(probe["format"]["size"]) / (1024 * 1024)
     print(
         f"MP4 OK: {out_mp4.name} | {v['width']}x{v['height']} @ {v['r_frame_rate']} "
-        f"| frames={v.get('nb_frames')} | dur={d:.3f}s | {size_mb:.2f} MiB | audio={a['codec_name']}"
+        f"| frames={got_frames} | dur={d:.3f}s | {size_mb:.2f} MiB | audio={a['codec_name']}"
     )
 
 
@@ -375,7 +403,7 @@ def main() -> None:
 
     ts = json.loads(TS_JSON.read_text(encoding="utf-8"))
     total_frames = int(ts["total_quadros"])
-    dur = float(ts["duracao"])
+    fps = int(ts.get("fps", 30))
 
     if args.mode == "preflight":
         run_preflight_all_frames(total_frames, workers=max(1, args.workers))
@@ -411,6 +439,10 @@ def main() -> None:
         httpd, port = start_local_server(BASE)
         t0 = time.time()
         buckets = [pending[i::args.workers] for i in range(args.workers) if pending[i::args.workers]]
+        flat_buckets = [f for b in buckets for f in b]
+        assert len(flat_buckets) == len(pending) and set(flat_buckets) == set(pending), (
+            f"Particao de workers inconsistente: len={len(flat_buckets)} vs esperado={len(pending)}"
+        )
 
         print(f"Renderizando {len(pending)} quadros pendentes em {w}x{h} com {len(buckets)} workers (porta {port})...")
         all_errors = []
@@ -440,9 +472,12 @@ def main() -> None:
     if args.mode == "compare":
         build_compare_sheet(frame_dir, ts, OUT_DIR / "folha_comparativa_ep01_refs.png")
     else:
-        items_1fps = [(f, "") for f in range(0, total_frames, 30)]
+        assert len(target_frames) == total_frames and set(target_frames) == set(range(total_frames)), (
+            f"target_frames invalido: esperado 0..{total_frames - 1}"
+        )
+        items_1fps = [(f, "") for f in range(0, total_frames, fps)]
         make_contact_sheet(frame_dir, items_1fps, OUT_DIR / "folha_contato_1fps_1080.png", cols=9, tile_w=240, tile_h=427)
-        encode_mp4(frame_dir, OUT_DIR / "ep01_zeca_3d_moeda_1080x1920.mp4", dur=dur, crf=18)
+        encode_mp4(frame_dir, OUT_DIR / "ep01_zeca_3d_moeda_1080x1920.mp4", total_frames=total_frames, fps=fps, crf=18)
 
     if not args.keep_frames:
         shutil.rmtree(frame_dir, ignore_errors=True)
