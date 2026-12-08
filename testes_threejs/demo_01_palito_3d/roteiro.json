@@ -5,8 +5,9 @@
   "total_quadros": 300,
   "idioma": "pt-BR",
   "voz": "pt-BR-AntonioNeural",
-  "rate_tts": "+18%",
+  "rate_tts": "+14%",
   "texto": "Ele pendurou uma ponte minúscula sobre a avenida. Sabe por quê? Em Longview, em 1963, esquilos morriam atropelados na rua. A miniponte de alumínio salvou os bichos.",
+  "texto_tts": "Ele pendurou uma ponte minúscula sobre a avenida. Sabe por quê? Em Lôngviu, em 1963, esquilos morriam atropelados na rua. A miniponte de alumínio salvou os bichos.",
   "contagem_palavras": 27,
   "fontes_conferidas": [
     {

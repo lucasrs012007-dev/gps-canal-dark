@@ -26,4 +26,23 @@ Foram geradas duas folhas de contato no primeiro render 540x960: 2 quadros por s
 - [x] **Legenda troca no tempo da palavra falada:** 19 blocos sincronizados via `WordBoundary` do Edge TTS alinhado ao audio final.
 - [x] **Primeira frase e uma acao:** `"Ele pendurou uma ponte minúscula sobre a avenida."`
 - [x] **Fatos conferidos com fonte guardada:** 4 fontes salvas em `roteiro.json` e `FONTE_FATO.md` (DAHP/NRHP, City of Longview, Wikipedia, Atlas Obscura).
-- [x] **Musica ou ambiente por baixo da voz do comeco ao fim:** `RMS = -17.51 dB`, `Pico = -3.94 dB`, `Piso minimo (250ms) = -27.86 dB` (sempre acima de `-38 dB`).
+- [x] **Musica ou ambiente por baixo da voz do comeco ao fim:** `RMS = -17.50 dB`, `Pico = -4.03 dB`, `Piso minimo (250ms) = -27.79 dB` (sempre acima de `-38 dB`).
+
+## Rodada 3: Auditoria visual lado a lado contra referencias reais (refs/ Ricks Clips) -> V2 (540x960)
+Foram extraidos 12 quadros-chave reais dos primeiros 15 segundos de `videoplayback.mp4` e `videoplayback (1).mp4` (canal Ricks Clips) via skill `watch` + `ffmpeg` para `refs/` (os `.mp4` brutos ficaram fora do rastreamento via `refs/.gitignore`). A comparacao direta em `out/folha_comparativa_refs_vs_v2.png` corrigiu todos os desvios estruturais da v1:
+
+1. **Geometria e texturas PBR 3D (`scene3d.js`, `textures.js`):**
+   - **Esquilo 3D:** substituido conjunto de esferas lisas por malha continua esculpida (`LatheGeometry` de torso e cabeca, cauda fofa em S de raio variavel ao longo de `CatmullRomCurve3`, orelhas concavas, olhos com brilho branco, bolota com cupula) revestida com textura de pelagem + `bumpMap` (`createFurTextures`).
+   - **Carro 1963:** substituido par de caixas por seda classico em `ExtrudeGeometry` com arcos de roda cavados, para-brisa inclinado, teto bicolor creme, pilares B, vidros reflexivos, friso e para-choques cromados, grade frontal com aletas, farois redondos duplos e pneus faixa-branca.
+   - **Predios e arvores:** fachadas de Main Street 1963 com tijolo/reboco/madeira + `bumpMap`, janelas 3D recuadas com peitoril e moldura, vitrines terreas, toldos listrados inclinados e placas de loja (`HARDWARE`, `BAKERY`, `CAFE`, `BOOKS`); arvores carvalho com tronco sulcado + `bumpMap`, galhos reais, copa em 3 tons de verde ensolarado e tufos de grama 3D instanciados nas bordas.
+2. **Bug de `t=9.5s` (`f285`) eliminado:** removida a placa traseira duplicada (`plaqueBack`) substituindo por placa unica esmaltada com array de 6 materiais (face frontal inspirada em `ref_10`, verso metalico liso), e coreografia do carro 1963 recalibrada para entrar inteiro na faixa direita sem recortar quina branca no canto inferior direito.
+3. **Composicao, legenda e ceu natural (`player.html`, `textures.js`):**
+   - Camera de S1 (`t=0.0s`) baixada (`look.y = 0.98`) colocando o Construtor no terco medio e deixando `"Ele pendurou"` limpa **abaixo dos pes** (`72.2%`), igual a `ref_01` e `ref_07`.
+   - Ceu recalibrado para degradê diurno natural (horizonte claro `#e2ebf3 -> #b5d2ec` ate `#447bbd` no topo) com nuvens cumulus sombreadas, asfalto cinza diurno (`#686e78`) e bokeh DoF de 12 amostras Vogel.
+4. **Atuacao assimetrica e acabamento 2D (`characters.js`):**
+   - Sombreamento sutil 2D dentro do contorno preto, bone trucker bicolor + cabelo aparecendo (estilo `ref_07`), chapeu-coco com fita vinho no Cidadao (estilo `ref_06`), joelhos curvados assimetricos e poses dedicadas sem simetria robotica (`action_hang` com marreta projetada para fora, `skeptic_chin`, `explain`, `worried_step`, `shock`).
+5. **Audio e pronuncia de `"Longview"` (`gerar_audio.py`, `roteiro.json`):**
+   - Sintese fonetica `"Lôngviu"` exclusiva no TTS mantendo `"Longview,"` intacto nas legendas/`timestamps.json`.
+   - Velocidade suavizada para `+14%` (`atempo = 1.027`, praticamente natural) com EQ suave anti-metalico (`RMS = -17.50 dB`, `Pico = -4.03 dB`, `PisoMin250ms = -27.79 dB`).
+- **Status atual:** folha comparativa `out/folha_comparativa_refs_vs_v2.png` (540x960, 10 pares lado a lado) validada visualmente e pronta para aprovacao humana antes do render final em 1080x1920.
+

@@ -35,7 +35,7 @@ FRASES = [
     ("Sabe por quê?", [
         "Sabe", "por", "quê?"
     ]),
-    ("Em Longview, em 1963, esquilos morriam atropelados na rua.", [
+    ("Em Lôngviu, em 1963, esquilos morriam atropelados na rua.", [
         "Em", "Longview,", "em 1963,", "esquilos", "morriam", "atropelados", "na", "rua."
     ]),
     ("A miniponte de alumínio salvou os bichos.", [
@@ -130,6 +130,7 @@ def build_caption_blocks(words: list[dict]) -> list[dict]:
 
     assert idx == len(words), f"Sobrou token: {idx} vs {len(words)}"
 
+    blocks[0]["t0"] = 0.0
     for i in range(len(blocks) - 1):
         blocks[i]["t1"] = blocks[i + 1]["t0"]
     blocks[-1]["t1"] = DUR
@@ -246,12 +247,12 @@ def add_sfx_clink(buf: np.ndarray, t_start: float, gain: float) -> None:
 def main() -> None:
     roteiro = json.loads(ROTEIRO_PATH.read_text(encoding="utf-8"))
     voz = roteiro["voz"]
-    rate = "+22%"
+    rate = roteiro.get("rate_tts", "+14%")
 
     chunks_audio = []
     all_words = []
-    cursor = 0.08
-    inter_pause = 0.14
+    cursor = 0.06
+    inter_pause = 0.11
 
     for si, (frase, expected_tokens) in enumerate(FRASES):
         mp3_p = AUDIO_DIR / f"seg_{si}.mp3"
@@ -280,7 +281,7 @@ def main() -> None:
 
     scale = 1.0
     if total_speech_end > 9.75:
-        scale = 9.65 / total_speech_end
+        scale = 9.70 / total_speech_end
         print(f"Comprimindo suavemente fator={scale:.4f} (atempo={1/scale:.4f})...")
 
     voice_raw_full = np.zeros(int(max(DUR, total_speech_end + 0.2) * SR), dtype=np.float64)
@@ -291,18 +292,19 @@ def main() -> None:
     save_wav_mono(voice_concat_wav, voice_raw_full[: int(total_speech_end * SR) + int(0.05 * SR)])
 
     voice_final_wav = AUDIO_DIR / "voz_final.wav"
+    # EQ suave anti-metalico: reduz estridencia 3.5-6 kHz, aquece corpo em 210 Hz, filtro passa-alta 85 Hz
+    warm_eq = "highpass=f=85,equalizer=f=210:t=q:w=1.2:g=1.8,equalizer=f=3800:t=q:w=1.6:g=-2.6,treble=g=-2.2:f=6200"
+    af_chain = f"atempo={1.0/scale:.5f},{warm_eq}" if scale < 1.0 else warm_eq
+    run_ffmpeg([
+        "-i", str(voice_concat_wav),
+        "-af", af_chain,
+        "-ac", "1", "-ar", str(SR),
+        str(voice_final_wav),
+    ])
     if scale < 1.0:
-        run_ffmpeg([
-            "-i", str(voice_concat_wav),
-            "-af", f"atempo={1.0/scale:.5f}",
-            "-ac", "1", "-ar", str(SR),
-            str(voice_final_wav),
-        ])
         for w in all_words:
             w["t0"] = round(w["t0"] * scale, 4)
             w["t1"] = round(w["t1"] * scale, 4)
-    else:
-        voice_final_wav = voice_concat_wav
 
     v_arr = load_wav_mono(voice_final_wav)
     voice_track = np.zeros(N_SAMPLES, dtype=np.float64)

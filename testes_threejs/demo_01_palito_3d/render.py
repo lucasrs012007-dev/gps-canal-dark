@@ -187,9 +187,72 @@ def get_cut_items():
     ]
 
 
+def build_compare_sheet(frame_dir: pathlib.Path, out_path: pathlib.Path, tile_w: int = 360, tile_h: int = 640) -> None:
+    refs_dir = BASE / "refs"
+    pairs = [
+        ("ref_07_v2_medio_externo.png",   0,   "t=0.0s (f000) | S1 Gancho medio + ceu + legenda"),
+        ("ref_10_v2_detalhe_placa_dof.png", 30, "t=1.0s (f030) | S2 Heroi 3D + placa + DoF"),
+        ("ref_04_v1_chicote_velocidade.png", 64, "t=2.13s (f064) | S3 Chicote borrado"),
+        ("ref_08_v2_aberto_estrada.png",  75,  "t=2.5s (f075) | S4 Plano aberto externo"),
+        ("ref_12_v2_gestos_letreiro.png", 135, "t=4.5s (f135) | S6 2 bonecos assimetricos + placa"),
+        ("ref_01_v1_medio_acao.png",      165, "t=5.5s (f165) | S6 Atuacao preocupada + push-in"),
+        ("ref_06_v1_close_rosto.png",     177, "t=5.9s (f177) | S7 Close rosto + speedlines"),
+        ("ref_11_v2_carro_acao.png",      210, "t=7.0s (f210) | S9 Carro 3D + esquilo na rua"),
+        ("ref_03_v1_profundidade_ponte.png", 255, "t=8.5s (f255) | S11 Giro final ponte + esquilo"),
+        ("ref_05_v1_placa_personagem.png", 285, "t=9.5s (f285) | S11 Fim limpo (placa unica, zero bug)"),
+    ]
+
+    pair_cols = 2
+    pair_rows = (len(pairs) + pair_cols - 1) // pair_cols
+    inner_gap = 6
+    outer_pad = 16
+    hdr_h = 34
+    pair_w = tile_w * 2 + inner_gap
+    pair_h = tile_h + hdr_h
+
+    sheet_w = pair_cols * pair_w + (pair_cols + 1) * outer_pad
+    sheet_h = pair_rows * pair_h + (pair_rows + 1) * outer_pad + 46
+    sheet = Image.new("RGB", (sheet_w, sheet_h), (15, 18, 26))
+    draw = ImageDraw.Draw(sheet)
+
+    draw.rectangle([0, 0, sheet_w, 42], fill=(24, 30, 44))
+    draw.text(
+        (outer_pad, 14),
+        "AUDITORIA COMPARATIVA (540x960): ESQUERDA = REFERENCIA REAL (refs/ Ricks Clips)   |   DIREITA = DEMO 01 V2",
+        fill=(255, 232, 120),
+    )
+
+    for idx, (ref_name, fnum, desc) in enumerate(pairs):
+        r, c = divmod(idx, pair_cols)
+        px = outer_pad + c * (pair_w + outer_pad)
+        py = 46 + outer_pad + r * (pair_h + outer_pad)
+
+        # Cabecalho do par
+        draw.rectangle([px, py, px + pair_w, py + hdr_h - 4], fill=(28, 35, 52))
+        draw.text((px + 10, py + 9), f"#{idx+1:02d}  {desc}", fill=(240, 244, 252))
+
+        ref_im = Image.open(refs_dir / ref_name).convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
+        v2_im = Image.open(frame_dir / f"f_{fnum:04d}.jpg").convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
+
+        y_img = py + hdr_h
+        sheet.paste(ref_im, (px, y_img))
+        sheet.paste(v2_im, (px + tile_w + inner_gap, y_img))
+
+        # Etiquetas claras em cada quadro
+        draw.rectangle([px + 6, y_img + 6, px + 185, y_img + 28], fill=(12, 14, 20))
+        draw.text((px + 12, y_img + 11), f"REF: {ref_name[:22]}", fill=(140, 220, 255))
+
+        vx = px + tile_w + inner_gap
+        draw.rectangle([vx + 6, y_img + 6, vx + 160, y_img + 28], fill=(12, 14, 20))
+        draw.text((vx + 12, y_img + 11), f"V2: f{fnum:03d} ({fnum/30:.2f}s)", fill=(150, 255, 160))
+
+    sheet.save(out_path, optimize=True)
+    print(f"Folha comparativa salva: {out_path} ({sheet.size[0]}x{sheet.size[1]}, {len(pairs)} pares)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["sheet", "draft", "final"], required=True)
+    ap.add_argument("--mode", choices=["compare", "sheet", "draft", "final"], required=True)
     ap.add_argument("--workers", type=int, default=min(2, os.cpu_count() or 2))
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--max-frames", type=int, default=0)
@@ -197,13 +260,15 @@ def main() -> None:
     args = ap.parse_args()
 
     ts = json.loads(TS_JSON.read_text(encoding="utf-8"))
-    w, h = (540, 960) if args.mode in ("sheet", "draft") else (1080, 1920)
+    w, h = (540, 960) if args.mode in ("compare", "sheet", "draft") else (1080, 1920)
     frame_dir = OUT_DIR / f"frames_{w}x{h}"
     if frame_dir.exists() and not args.resume:
         shutil.rmtree(frame_dir)
     frame_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.mode == "sheet":
+    if args.mode == "compare":
+        target_frames = [0, 30, 64, 75, 135, 165, 177, 210, 255, 285]
+    elif args.mode == "sheet":
         target_frames = sorted(set(list(range(0, 300, 15)) + [f for f, _ in get_cut_items()]))
     else:
         target_frames = list(range(300))
@@ -243,7 +308,9 @@ def main() -> None:
         print(f"Lote concluido! Ainda faltam {len(still_missing)} quadros para completar {len(target_frames)}.")
         return
 
-    if args.mode == "sheet":
+    if args.mode == "compare":
+        build_compare_sheet(frame_dir, OUT_DIR / "folha_comparativa_refs_vs_v2.png")
+    elif args.mode == "sheet":
         build_contact_sheets(frame_dir, ts, "_540_v2")
     elif args.mode == "draft":
         build_contact_sheets(frame_dir, ts, "_540")
