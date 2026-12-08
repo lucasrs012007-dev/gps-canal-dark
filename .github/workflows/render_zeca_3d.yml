@@ -55,10 +55,40 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar FFmpeg e dependencias Python (Playwright, Pillow, NumPy, SciPy)
+      - name: Cache do pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-zeca-3d-v1
+          restore-keys: |
+            ${{ runner.os }}-pip-zeca-3d-
+
+      - name: Cache do Chromium Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-ms-playwright-chromium-v1
+          restore-keys: |
+            ${{ runner.os }}-ms-playwright-chromium-
+
+      - name: Instalar FFmpeg (se ausente) e dependencias Python + Playwright
+        timeout-minutes: 8
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          set -euo pipefail
+          sudo tee /etc/apt/apt.conf.d/99zeca-timeouts >/dev/null <<'APTCONF'
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          Acquire::Retries "3";
+          Dpkg::Options { "--force-confold"; };
+          APTCONF
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 -o Dpkg::Options::="--force-confold" install -y -qq ffmpeg
+          else
+            echo "ffmpeg ja instalado no runner; pulando apt-get."
+          fi
           python3 -m pip install --upgrade pip
           python3 -m pip install playwright pillow numpy scipy
           python3 -m playwright install --with-deps chromium

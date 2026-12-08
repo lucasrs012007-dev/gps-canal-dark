@@ -1,0 +1,236 @@
+name: Render Zeca 3D Turbo (6 Shards 1080p)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodio_dir:
+        description: "Pasta isolada do episodio 3D (default: testes_threejs/mundo_zeca_ep02_ima)"
+        required: true
+        default: "testes_threejs/mundo_zeca_ep02_ima"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-zeca-3d-turbo-${{ inputs.episodio_dir }}
+  cancel-in-progress: false
+
+jobs:
+  render_shards:
+    name: Render Shard ${{ matrix.shard }}/5 (1080p)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Validar pasta do episodio
+        id: validar
+        env:
+          EPISODIO_DIR: ${{ inputs.episodio_dir }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          ep_dir = (os.environ.get("EPISODIO_DIR") or "").strip().rstrip("/")
+          if not re.fullmatch(r"testes_threejs/[A-Za-z0-9._-]+", ep_dir):
+              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome>): {ep_dir!r}")
+          p = Path(ep_dir)
+          for req in ["render.py", "auditar_secao13.py", "player.html", "timestamps.json", "audio/mix_final.wav"]:
+              if not (p / req).is_file():
+                  raise SystemExit(f"ERRO: arquivo obrigatorio ausente em {ep_dir}: {req}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"ep_dir={ep_dir}\n")
+              fh.write(f"ep_name={p.name}\n")
+          print(f"Episodio validado para shard: {p.name} ({ep_dir})")
+          PY
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache do pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-zeca-3d-v1
+          restore-keys: |
+            ${{ runner.os }}-pip-zeca-3d-
+
+      - name: Cache do Chromium Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-ms-playwright-chromium-v1
+          restore-keys: |
+            ${{ runner.os }}-ms-playwright-chromium-
+
+      - name: Instalar FFmpeg (se ausente) e dependencias Python + Playwright
+        timeout-minutes: 8
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          sudo tee /etc/apt/apt.conf.d/99zeca-timeouts >/dev/null <<'APTCONF'
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          Acquire::Retries "3";
+          Dpkg::Options { "--force-confold"; };
+          APTCONF
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 -o Dpkg::Options::="--force-confold" install -y -qq ffmpeg
+          else
+            echo "ffmpeg ja instalado no runner; pulando apt-get."
+          fi
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright pillow numpy scipy
+          python3 -m playwright install --with-deps chromium
+          ffmpeg -version | head -n 1
+
+      - name: Renderizar shard ${{ matrix.shard }} de 6 (1080x1920 @ 30fps)
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          python3 "$EPISODIO_DIR/render.py" --mode shard --shard-index ${{ matrix.shard }} --shard-total 6 --workers 3
+
+      - name: Publicar chunk 0${{ matrix.shard }} como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-0${{ matrix.shard }}
+          retention-days: 1
+          if-no-files-found: error
+          path: ${{ steps.validar.outputs.ep_dir }}/out/chunks/chunk_0${{ matrix.shard }}.mp4
+
+  merge_and_publish:
+    name: Merge 6 Shards + Auditoria + Publicacao
+    needs: render_shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validar pasta do episodio
+        id: validar
+        env:
+          EPISODIO_DIR: ${{ inputs.episodio_dir }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          ep_dir = (os.environ.get("EPISODIO_DIR") or "").strip().rstrip("/")
+          if not re.fullmatch(r"testes_threejs/[A-Za-z0-9._-]+", ep_dir):
+              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome>): {ep_dir!r}")
+          p = Path(ep_dir)
+          for req in ["render.py", "auditar_secao13.py", "player.html", "timestamps.json", "audio/mix_final.wav"]:
+              if not (p / req).is_file():
+                  raise SystemExit(f"ERRO: arquivo obrigatorio ausente em {ep_dir}: {req}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"ep_dir={ep_dir}\n")
+              fh.write(f"ep_name={p.name}\n")
+          print(f"Episodio validado para merge: {p.name} ({ep_dir})")
+          PY
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache do pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-zeca-3d-v1
+          restore-keys: |
+            ${{ runner.os }}-pip-zeca-3d-
+
+      - name: Instalar FFmpeg (se ausente) e dependencias Python para merge e auditoria
+        timeout-minutes: 8
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          sudo tee /etc/apt/apt.conf.d/99zeca-timeouts >/dev/null <<'APTCONF'
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          Acquire::Retries "3";
+          Dpkg::Options { "--force-confold"; };
+          APTCONF
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 -o Dpkg::Options::="--force-confold" install -y -qq ffmpeg
+          else
+            echo "ffmpeg ja instalado no runner; pulando apt-get."
+          fi
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright pillow numpy scipy
+          ffmpeg -version | head -n 1
+
+      - name: Baixar os 6 chunks em out/chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: ${{ steps.validar.outputs.ep_dir }}/out/chunks
+
+      - name: Listar chunks baixados
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          ls -lh "$EPISODIO_DIR/out/chunks"
+
+      - name: Concatenar 6 chunks + muxar audio e gerar folha 1080p
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          python3 "$EPISODIO_DIR/render.py" --mode merge --shard-total 6
+
+      - name: Rodar auditoria objetiva (Secao 13)
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          python3 "$EPISODIO_DIR/auditar_secao13.py"
+
+      - name: Publicar MP4 final e folha 1080p como Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeca-3d-turbo-${{ steps.validar.outputs.ep_name }}-run-${{ github.run_number }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ steps.validar.outputs.ep_dir }}/out/*_1080x1920.mp4
+            ${{ steps.validar.outputs.ep_dir }}/out/folha_contato_1fps_1080.png
+
+      - name: Commit e push do MP4 final e folha 1080p na main
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+          EPISODIO_NAME: ${{ steps.validar.outputs.ep_name }}
+        run: |
+          rm -rf "$EPISODIO_DIR/out/chunks"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$EPISODIO_DIR"/out/*_1080x1920.mp4
+          git add -f "$EPISODIO_DIR"/out/folha_contato_1fps_1080.png
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao nova para commitar."
+          else
+            git commit -m "feat(${EPISODIO_NAME}): render final 1080x1920 MP4 via GitHub Actions Turbo (6 shards)"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
