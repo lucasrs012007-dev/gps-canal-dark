@@ -120,6 +120,21 @@ def make_contact_sheet(
     print(f"Folha de contato salva: {out_path} ({sheet.size[0]}x{sheet.size[1]}, {len(items)} quadros)")
 
 
+def get_cut_items(ts: dict):
+    m = ts["marcos_quadros"]
+    fp, fs, fl, f63, fe, fa, fm = (
+        m["f_ponte"], m["f_sabe"], m["f_long"], m["f_1963"],
+        m["f_esquilos"], m["f_atrop"], m["f_miniponte"],
+    )
+    return [
+        (0, "S1_f0"), (fp - 4, "S1_pre"), (fp - 2, "S1_rush"), (fp - 1, "S1_end"), (fp, "S2_in"), (fp + 5, "S2_brake"),
+        (fs - 9, "S2_end"), (fs - 8, "S3_whip0"), (fs - 5, "S3_whipM"), (fs - 1, "S3_whipE"), (fs, "S4_in"), (fs + 14, "S4_blink"),
+        (fl - 1, "S4_end"), (fl, "S5_cut"), (fl + 13, "S5_blink"), (f63 - 1, "S5_end"), (f63, "S6_cut"), (f63 + 22, "S6_mid"),
+        (fe - 1, "S6_end"), (fe, "S7_zoom0"), (fe + 2, "S7_zoomM"), (fe + 6, "S7_close"), (fe + 14, "S7_lines"), (fa + 5, "S7_end"),
+        (fa + 6, "S8_whip0"), (fa + 10, "S8_whipM"), (fa + 14, "S9_in"), (fm - 6, "S9_end"), (fm - 3, "S10_diss"), (fm, "S11_in"),
+    ]
+
+
 def build_contact_sheets(frame_dir: pathlib.Path, ts: dict, suffix: str) -> None:
     # 1. 2 quadros por segundo (20 quadros: 0, 15, 30, ..., 285)
     items_2fps = [(f, "") for f in range(0, 300, 15)]
@@ -129,18 +144,7 @@ def build_contact_sheets(frame_dir: pathlib.Path, ts: dict, suffix: str) -> None
     )
 
     # 2. Quadros em volta de CADA corte/transicao (antes, durante e depois)
-    m = ts["marcos_quadros"]
-    fp, fs, fl, f63, fe, fa, fm = (
-        m["f_ponte"], m["f_sabe"], m["f_long"], m["f_1963"],
-        m["f_esquilos"], m["f_atrop"], m["f_miniponte"],
-    )
-    cut_items = [
-        (0, "S1_f0"), (18, "S1_pre"), (20, "S1_rush"), (21, "S1_end"), (22, "S2_in"), (27, "S2_brake"),
-        (59, "S2_end"), (60, "S3_whip0"), (63, "S3_whipM"), (67, "S3_whipE"), (68, "S4_in"), (82, "S4_blink"),
-        (96, "S4_end"), (97, "S5_cut"), (110, "S5_blink"), (127, "S5_end"), (128, "S6_cut"), (150, "S6_mid"),
-        (170, "S6_end"), (171, "S7_zoom0"), (173, "S7_zoomM"), (176, "S7_close"), (184, "S7_lines"), (199, "S7_end"),
-        (200, "S8_whip0"), (204, "S8_whipM"), (208, "S9_in"), (225, "S9_end"), (228, "S10_diss"), (231, "S11_in"),
-    ]
+    cut_items = get_cut_items(ts)
     make_contact_sheet(
         frame_dir, cut_items, OUT_DIR / f"folha_contato_cortes{suffix}.png",
         cols=6, tile_w=320, tile_h=568,
@@ -175,16 +179,6 @@ def encode_mp4(frame_dir: pathlib.Path, out_mp4: pathlib.Path, crf: int = 18) ->
         f"MP4 OK: {out_mp4.name} | {v['width']}x{v['height']} @ {v['r_frame_rate']} "
         f"| frames={v.get('nb_frames')} | dur={dur:.3f}s | {size_mb:.2f} MiB | audio={a['codec_name']}"
     )
-
-
-def get_cut_items():
-    return [
-        (0, "S1_f0"), (18, "S1_pre"), (20, "S1_rush"), (21, "S1_end"), (22, "S2_in"), (27, "S2_brake"),
-        (59, "S2_end"), (60, "S3_whip0"), (63, "S3_whipM"), (67, "S3_whipE"), (68, "S4_in"), (82, "S4_blink"),
-        (96, "S4_end"), (97, "S5_cut"), (110, "S5_blink"), (127, "S5_end"), (128, "S6_cut"), (150, "S6_mid"),
-        (170, "S6_end"), (171, "S7_zoom0"), (173, "S7_zoomM"), (176, "S7_close"), (184, "S7_lines"), (199, "S7_end"),
-        (200, "S8_whip0"), (204, "S8_whipM"), (208, "S9_in"), (225, "S9_end"), (228, "S10_diss"), (231, "S11_in"),
-    ]
 
 
 def build_compare_sheet(frame_dir: pathlib.Path, out_path: pathlib.Path, tile_w: int = 360, tile_h: int = 640) -> None:
@@ -269,7 +263,7 @@ def main() -> None:
     if args.mode == "compare":
         target_frames = [0, 30, 64, 75, 135, 165, 177, 210, 255, 285]
     elif args.mode == "sheet":
-        target_frames = sorted(set(list(range(0, 300, 15)) + [f for f, _ in get_cut_items()]))
+        target_frames = sorted(set(list(range(0, 300, 15)) + [f for f, _ in get_cut_items(ts)]))
     else:
         target_frames = list(range(300))
 
