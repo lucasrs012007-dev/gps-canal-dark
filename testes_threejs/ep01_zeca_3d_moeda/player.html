@@ -624,7 +624,7 @@ function computeShotCamera(f) {
 
   // S22: PETELECO LEVE NA CABECA DO ZECA (f_fura..f_ri-1) - avenida, arvores e ceu ensolarado atras!
   if (f < M.f_ri) {
-    const fSplit = M.f_peteleco + 22;
+    const fSplit = Math.min(M.f_ri - 8, M.f_peteleco + Math.max(12, Math.floor((M.f_ri - M.f_peteleco) * 0.45)));
     if (f < fSplit) {
       const k = eOut(clamp((f - M.f_fura) / Math.max(1, fSplit - M.f_fura), 0, 1));
       c.pos.copy(lerpV3([-6.15, 1.54, 6.95], [-5.95, 1.58, 6.45], k));
@@ -727,21 +727,27 @@ function updateWorldAndActors(f) {
   }
   world.sun.target.updateMatrixWorld();
 
-  // Movimento suave das nuvens 3D ao longo dos 43s
+  // Movimento suave das nuvens 3D ao longo do episodio
   world.clouds.forEach((cl, i) => {
     cl.position.x += Math.sin(t * 0.12 + i) * 0.0001;
     cl.rotation.y = Math.sin(t * 0.08 + i * 1.4) * 0.06;
   });
 
-  // 1. ZECA: atuacao viva, poses assimetricas e expressoes trocando a cada ~0.4-0.6s!
+  // 1. ZECA: atuacao viva, poses assimetricas e expressoes proporcionais aos marcos da voz!
   let zX = -4.35, zY = 0.08, zZ = 0.65;
   let zPose = 'look_up_panic', zExpr = 'bug_eyes', zSweat = true, zWind = 6, zTilt = 0, zLookUp = 1.0, zCapLift = -1;
 
-  if (f < 26) {
+  const fMidS01 = Math.max(12, Math.floor(M.f_direto * 0.5));
+  const fMidS07 = Math.floor((M.f_trava1 + M.f_mente) * 0.5);
+  const fMidS15 = Math.floor((M.f_joelhos + M.f_falta) * 0.5);
+  const fMidS17 = Math.floor(M.f_fecha + (M.f_soque - M.f_fecha) * 0.42);
+  const fMidPeteleco = Math.min(M.f_ri - 6, M.f_peteleco + 18);
+
+  if (f < fMidS01) {
     zPose = 'look_up_panic'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 1.0; zTilt = -0.05;
   } else if (f < M.f_topo1) {
     zPose = 'look_up_panic'; zExpr = 'jaw_drop'; zSweat = true; zLookUp = 1.0; zTilt = 0.04;
-  } else if (f < M.f_trava1 + 36) {
+  } else if (f < fMidS07) {
     zPose = 'freeze_shock'; zExpr = 'focus'; zSweat = false; zLookUp = 0.85; zTilt = -0.04;
   } else if (f < M.f_mente) {
     zPose = 'freeze_shock'; zExpr = 'panic'; zSweat = true; zLookUp = 0.9; zTilt = 0.04;
@@ -754,13 +760,13 @@ function updateWorldAndActors(f) {
     zCapLift = eOut(bk);
   } else if (f < M.f_joelhos) {
     zPose = 'look_up_panic'; zExpr = 'panic'; zSweat = true; zLookUp = 1.0; zWind = 14;
-  } else if (f < M.f_joelhos + 42) {
+  } else if (f < fMidS15) {
     zPose = 'knees_shake'; zExpr = 'panic'; zSweat = true; zLookUp = 0.95; zWind = 18;
   } else if (f < M.f_falta) {
     zPose = 'knees_shake'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 1.0; zWind = 24;
   } else if (f < M.f_fecha) {
     zPose = 'knees_shake'; zExpr = 'jaw_drop'; zSweat = true; zLookUp = 1.0; zWind = 30;
-  } else if (f < M.f_fecha + 22) {
+  } else if (f < fMidS17) {
     // S17 Parte 1 (zoom seco 6q + speedlines!): bug_eyes -> olhos espremidos esperando o impacto!
     zPose = 'brace_close'; zExpr = 'bug_eyes'; zSweat = true; zLookUp = 0.7; zWind = 36; zTilt = -0.06;
   } else if (f < M.f_soque) {
@@ -769,9 +775,9 @@ function updateWorldAndActors(f) {
   } else if (f < M.f_peteleco) {
     // S22 antes do toque: ainda de olhos espremidos esperando o impacto
     zPose = 'brace_close'; zExpr = 'squint_brace'; zSweat = true; zLookUp = 0.0; zWind = 10;
-  } else if (f < M.f_peteleco + 20) {
+  } else if (f < fMidPeteleco) {
     // Momento exato do peteleco: leve pulinho comico + olhos arregalados surpresos!
-    const pk = (f - M.f_peteleco) / 20;
+    const pk = (f - M.f_peteleco) / Math.max(1, fMidPeteleco - M.f_peteleco);
     zY = 0.08 + Math.sin(pk * Math.PI) * 0.14;
     zPose = 'peteleco_blink'; zExpr = 'amazed'; zSweat = false; zLookUp = 0.4;
   } else if (f < M.f_ri) {

@@ -19,6 +19,7 @@ def check_audio():
     wav_p = BASE / "audio" / "mix_final.wav"
     ts = json.loads((BASE / "timestamps.json").read_text(encoding="utf-8"))
     target_dur = float(ts["duracao"])
+    speech_end = float((ts.get("audio_metricas") or {}).get("duracao_fala_s", 0.0))
     with wave.open(str(wav_p), "rb") as wf:
         sr = wf.getframerate()
         n = wf.getnframes()
@@ -31,8 +32,13 @@ def check_audio():
         20 * math.log10(math.sqrt(float(np.mean(sig[i: i + win] ** 2)) + 1e-12))
         for i in range(0, n - win, win // 2)
     )
-    ok = (42.0 <= dur <= 48.0) and abs(dur - target_dur) < 0.01 and min_db > -38.0 and peak_db <= -2.0
-    print(f"[{'PASS' if ok else 'FAIL'}] Audio: dur={dur:.3f}s (42..48s) | RMS={rms_db:.2f}dB | Pico={peak_db:.2f}dB | PisoMin250ms={min_db:.2f}dB (> -38dB)")
+    tail_gap = dur - speech_end if speech_end > 0 else 0.0
+    sync_ok = (0.0 <= tail_gap <= 0.65)
+    ok = (35.0 <= dur <= 48.0) and abs(dur - target_dur) < 0.02 and sync_ok and min_db > -38.0 and peak_db <= -2.0
+    print(
+        f"[{'PASS' if ok else 'FAIL'}] Audio: dur={dur:.3f}s (35..48s, fala={speech_end:.3f}s, folga={tail_gap:.2f}s) "
+        f"| RMS={rms_db:.2f}dB | Pico={peak_db:.2f}dB | PisoMin250ms={min_db:.2f}dB (> -38dB)"
+    )
     return ok
 
 

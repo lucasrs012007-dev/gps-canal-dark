@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Renderizador headless deterministico (Playwright + Chromium WebGL SwiftShader + FFmpeg)
-para testes_threejs/ep01_zeca_3d_moeda/ (43.000s exatos, 1.290 quadros @ 30 fps).
+para testes_threejs/ep01_zeca_3d_moeda/ (duracao dinamica sincronizada via timestamps.json @ 30 fps).
 
 Uso:
   python3 render.py --mode compare               # 540x960 -> out/folha_comparativa_ep01_refs.png (12 pares lado a lado com refs/)
@@ -123,19 +123,25 @@ def make_contact_sheet(
 
 def get_compare_pairs(ts: dict) -> list[tuple[str, int, str]]:
     m = ts["marcos_quadros"]
+    shots_by_id = {s["id"]: s for s in ts["planos"]}
+
+    def at(shot_id: str, ratio: float = 0.45) -> int:
+        s = shots_by_id[shot_id]
+        return min(s["f1"] - 1, max(s["f0"], int(round(s["f0"] + (s["f1"] - s["f0"]) * ratio))))
+
     return [
-        ("ref_07_v2_medio_externo.png",      0,                   "S01 Gancho f0: Zeca olha pro topo + moeda caindo"),
-        ("ref_03_v1_profundidade_ponte.png", m["f_direto"] + 22,  "S02 Contra-plongee: arranha-ceu subindo nas nuvens"),
-        ("ref_05_v1_placa_personagem.png",   m["f_topo1"] + 18,   "S04 Mirante 380m: turista no topo + placa ALTA"),
-        ("ref_10_v2_detalhe_placa_dof.png",  m["f_escapa"] + 20,  "S05 Detalhe moeda escapando no parapeito com DoF"),
-        ("ref_11_v2_carro_acao.png",         m["f_carro"] + 14,   "S09 Imaginacao: carro azul amassado com fumaca"),
-        ("ref_01_v1_medio_acao.png",         m["f_bone"] + 12,    "S11 Imaginacao: bone trucker voando da cabeca"),
-        ("ref_08_v2_aberto_estrada.png",     m["f_perto"] + 26,   "S14 Plano aberto avenida 3 camadas + arranha-ceu"),
-        ("ref_02_v1_plano_aberto_canyon.png",m["f_joelhos"] + 34, "S15 Plano baixo: joelhos tremendo + suor na testa"),
-        ("ref_06_v1_close_rosto.png",        m["f_fecha"] + 8,    "S17 Climax: zoom seco 6q + speedlines + close Zeca"),
-        ("ref_10_v2_detalhe_placa_dof.png",  m["f_soque"] + 38,   "S19 Heroi 3D DoF: moeda esculpida + fluxo de ar"),
-        ("ref_04_v1_chicote_velocidade.png", m["f_fura"] - 4,     "S21 Chicote vertical borrado (8q)"),
-        ("ref_12_v2_gestos_letreiro.png",    m["f_peteleco"] + 8, "S22 Peteleco inofensivo + Zeca surpreso/aliviado"),
+        ("ref_07_v2_medio_externo.png",      0,                                       "S01 Gancho f0: Zeca olha pro topo + moeda caindo"),
+        ("ref_03_v1_profundidade_ponte.png", at("S02_contra_plongee_predio", 0.45),   "S02 Contra-plongee: arranha-ceu subindo nas nuvens"),
+        ("ref_05_v1_placa_personagem.png",   at("S04_topo_mirante_turista", 0.45),    "S04 Mirante 380m: turista no topo + placa ALTA"),
+        ("ref_10_v2_detalhe_placa_dof.png",  at("S05_detalhe_moeda_parapeito", 0.30), "S05 Detalhe moeda escapando no parapeito com DoF"),
+        ("ref_11_v2_carro_acao.png",         at("S09_imaginacao_carro", 0.42),        "S09 Imaginacao: carro azul amassado com fumaca"),
+        ("ref_01_v1_medio_acao.png",         at("S11_imaginacao_bone_voa", 0.50),     "S11 Imaginacao: bone trucker voando da cabeca"),
+        ("ref_08_v2_aberto_estrada.png",     at("S14_aberto_avenida_3cam", 0.45),     "S14 Plano aberto avenida 3 camadas + arranha-ceu"),
+        ("ref_02_v1_plano_aberto_canyon.png",at("S15_joelhos_tremendo", 0.40),        "S15 Plano baixo: joelhos tremendo + suor na testa"),
+        ("ref_06_v1_close_rosto.png",        min(m["f_soque"] - 6, m["f_fecha"] + 8), "S17 Climax: zoom seco 6q + speedlines + close Zeca"),
+        ("ref_10_v2_detalhe_placa_dof.png",  at("S19_heroi_moeda_dof_orbit", 0.42),   "S19 Heroi 3D DoF: moeda esculpida + fluxo de ar"),
+        ("ref_04_v1_chicote_velocidade.png", at("S21_chicote_peteleco_8q", 0.50),     "S21 Chicote vertical borrado (8q)"),
+        ("ref_12_v2_gestos_letreiro.png",    min(m["f_ri"] - 2, m["f_peteleco"] + 6), "S22 Peteleco inofensivo + Zeca surpreso/aliviado"),
     ]
 
 

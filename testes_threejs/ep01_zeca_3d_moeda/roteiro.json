@@ -2,9 +2,9 @@
   "titulo": "E se voce jogasse uma moeda do topo de um arranha-ceu?",
   "protagonista": "Zeca",
   "episodio": "ep01_zeca_3d_moeda",
-  "duracao_exata_s": 43.0,
+  "duracao_exata_s": 44.7333,
   "fps": 30,
-  "total_quadros": 1290,
+  "total_quadros": 1342,
   "idioma": "pt-BR",
   "voz": "pt-BR-AntonioNeural",
   "rate_tts": "+6%",
@@ -35,5 +35,16 @@
       "animacao 3d",
       "humor"
     ]
+  },
+  "provider_tts": "elevenlabs",
+  "elevenlabs_voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "elevenlabs_model_id": "eleven_flash_v2_5",
+  "language_code": "pt",
+  "voice_settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.8,
+    "use_speaker_boost": true,
+    "speed": 1.07,
+    "style": 0.35
   }
 }
