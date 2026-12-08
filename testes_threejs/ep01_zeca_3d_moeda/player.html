@@ -252,6 +252,30 @@ const eIn = k => k * k * k;
 const eIO = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const lerpV3 = (a, b, k) => new THREE.Vector3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
 
+function wrapUnitClamped(v) {
+  if (!Number.isFinite(v)) return 0.0;
+  const wrapped = ((v % 1.0) + 1.0) % 1.0;
+  return Number.isFinite(wrapped) ? clamp(wrapped, 0.0, 1.0) : 0.0;
+}
+
+function sampleCurvePointSafe(curve, rawU) {
+  if (!curve || typeof curve.getPointAt !== 'function') return null;
+  const pts = curve.points;
+  if (!Array.isArray(pts) || pts.length < 2) return null;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.z)) {
+      return null;
+    }
+  }
+  const u = wrapUnitClamped(rawU);
+  const pt = curve.getPointAt(u);
+  if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y) || !Number.isFinite(pt.z)) {
+    return null;
+  }
+  return pt;
+}
+
 function getTalkAmount(t) {
   for (let i = 0; i < WORDS.length; i++) {
     const w = WORDS[i];
@@ -820,17 +844,23 @@ function updateWorldAndActors(f) {
   if (inHero) {
     const hc = world.heroCoinRig.userData.heroCoin;
     // Oscilacao/giro aerodinamico real de uma moeda caindo (gira no eixo + balanca plana como folha!)
-    const slowT = (f - M.f_soque) / FPS;
+    const slowT = Number.isFinite(M.f_soque) ? (f - M.f_soque) / FPS : 0.0;
     hc.rotation.x = Math.sin(slowT * 2.4) * 0.42 + 0.18;
     hc.rotation.z = Math.cos(slowT * 1.9) * 0.36;
     hc.rotation.y = slowT * 2.2;
     hc.position.y = Math.sin(slowT * 3.0) * 0.08;
 
-    // Particulas de ar deslizando de baixo pra cima pelas 8 fitas 3D!
-    world.heroCoinRig.userData.airBeads.forEach((b) => {
-      const u = (b.phase + slowT * 0.65) % 1.0;
-      const pt = b.curve.getPointAt(u);
-      b.mesh.position.copy(pt);
+    // Particulas de ar deslizando de baixo pra cima pelas fitas 3D (com clamp estrito em [0, 1] e protecao contra NaN)
+    const airBeads = world.heroCoinRig.userData && Array.isArray(world.heroCoinRig.userData.airBeads)
+      ? world.heroCoinRig.userData.airBeads
+      : [];
+    airBeads.forEach((b) => {
+      if (!b || !b.mesh) return;
+      const phase = Number.isFinite(b.phase) ? b.phase : 0.0;
+      const pt = sampleCurvePointSafe(b.curve, phase + slowT * 0.65);
+      if (pt) {
+        b.mesh.position.copy(pt);
+      }
     });
   }
 
@@ -953,7 +983,7 @@ function updateWorldAndActors(f) {
   world.car.userData.smokePuffs.forEach((puff, i) => {
     puff.visible = inCarGag;
     if (inCarGag) {
-      const cyc = ((f - M.f_carro) / 24 + i * 0.17) % 1.0;
+      const cyc = wrapUnitClamped((f - M.f_carro) / 24 + i * 0.17);
       const a = i * 1.1;
       puff.position.set(Math.cos(a) * (0.14 + cyc * 0.36), 1.12 + cyc * 0.72, 1.25 + Math.sin(a) * (0.14 + cyc * 0.36));
       puff.scale.setScalar(0.45 + cyc * 0.58);

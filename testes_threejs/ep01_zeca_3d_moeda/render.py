@@ -4,8 +4,9 @@ Renderizador headless deterministico (Playwright + Chromium WebGL SwiftShader + 
 para testes_threejs/ep01_zeca_3d_moeda/ (duracao dinamica sincronizada via timestamps.json @ 30 fps).
 
 Uso:
+  python3 render.py --mode preflight             # varredura JS/WebGL nos N quadros (0..N-1) sem captura de imagem
   python3 render.py --mode compare               # 540x960 -> out/folha_comparativa_ep01_refs.png (12 pares lado a lado com refs/)
-  python3 render.py --mode final --workers 2     # 1080x1920 -> out/ep01_zeca_3d_moeda_1080x1920.mp4 + folha_contato_1fps_1080.png
+  python3 render.py --mode final --workers 2     # preflight automatico + 1080x1920 -> out/ep01_zeca_3d_moeda_1080x1920.mp4 + folha_contato_1fps_1080.png
 """
 import argparse
 import base64
@@ -30,6 +31,9 @@ OUT_DIR = BASE / "out"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 AUDIO_WAV = BASE / "audio" / "mix_final.wav"
 TS_JSON = BASE / "timestamps.json"
+
+PREFLIGHT_W = 180
+PREFLIGHT_H = 320
 
 CHROME_ARGS = [
     "--no-sandbox",
@@ -58,6 +62,142 @@ def start_local_server(directory: pathlib.Path):
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     return httpd, port
+
+
+def worker_preflight_range(
+    port: int,
+    w: int,
+    h: int,
+    frames: list[int],
+    expected_total: int,
+    stop_event: threading.Event,
+    batch_size: int = 20,
+) -> tuple[int, list[str]]:
+    errors: list[str] = []
+    checked = 0
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=CHROME_ARGS)
+        try:
+            context = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
+            page = context.new_page()
+            page.on("pageerror", lambda err: errors.append(f"PAGEERROR: {err}"))
+            page.on("console", lambda msg: errors.append(f"CONSOLE[{msg.type}]: {msg.text}") if msg.type == "error" else None)
+
+            url = f"http://127.0.0.1:{port}/player.html?w={w}&h={h}"
+            page.goto(url, wait_until="load")
+            try:
+                page.wait_for_function("() => window.__READY__ === true", timeout=60000)
+            except Exception:
+                if errors:
+                    print("PREFLIGHT ERRORS BEFORE TIMEOUT:", "\n".join(errors), flush=True)
+                stop_event.set()
+                raise
+
+            meta = page.evaluate("() => window.__META__")
+            got_total = int(meta.get("totalFrames", -1))
+            if got_total != expected_total:
+                errors.append(f"PREFLIGHT META MISMATCH: totalFrames={got_total}, esperado={expected_total}")
+                stop_event.set()
+                return checked, errors
+            if not meta.get("fontsLoaded"):
+                errors.append("WARN: Poppins ExtraBold font check returned false")
+            if errors:
+                stop_event.set()
+                return checked, errors
+
+            js_batch_runner = """
+            (batch) => {
+              for (let i = 0; i < batch.length; i++) {
+                const f = batch[i];
+                try {
+                  window.renderFrame(f);
+                } catch (err) {
+                  return {
+                    ok: false,
+                    frame: f,
+                    message: err && err.stack ? String(err.stack) : String(err),
+                  };
+                }
+              }
+              return { ok: true, count: batch.length };
+            }
+            """
+
+            for start in range(0, len(frames), batch_size):
+                if stop_event.is_set():
+                    break
+                batch = frames[start:start + batch_size]
+                res = page.evaluate(js_batch_runner, batch)
+                if not res.get("ok"):
+                    errors.append(f"PREFLIGHT FRAME {res.get('frame')} ERROR: {res.get('message')}")
+                    stop_event.set()
+                    break
+                if errors:
+                    errors.append(f"PREFLIGHT BATCH [{batch[0]}..{batch[-1]}] DETECTOU ERRO NO BROWSER")
+                    stop_event.set()
+                    break
+                checked += int(res.get("count", 0))
+                if checked % 200 == 0 or checked == len(frames):
+                    print(f"  preflight [{frames[0]}..{frames[-1]}]: {checked}/{len(frames)} quadros OK", flush=True)
+        finally:
+            browser.close()
+    return checked, errors
+
+
+def run_preflight_all_frames(
+    total_frames: int,
+    workers: int = 1,
+    w: int = PREFLIGHT_W,
+    h: int = PREFLIGHT_H,
+) -> None:
+    if total_frames <= 0:
+        raise SystemExit(f"PREFLIGHT ERRO: total_quadros invalido ({total_frames})")
+
+    n_workers = max(1, min(workers, total_frames))
+    all_frames = list(range(total_frames))
+    chunk = (total_frames + n_workers - 1) // n_workers
+    buckets = [all_frames[i:i + chunk] for i in range(0, total_frames, chunk)]
+    stop_event = threading.Event()
+
+    httpd, port = start_local_server(BASE)
+    t0 = time.time()
+    print(
+        f"Preflight: validando todos os {total_frames} quadros (0..{total_frames - 1}) "
+        f"em {w}x{h} sem captura de imagem com {len(buckets)} worker(s) (porta {port})...",
+        flush=True,
+    )
+    all_errors: list[str] = []
+    total_checked = 0
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(buckets)) as ex:
+            futs = [
+                ex.submit(worker_preflight_range, port, w, h, b, total_frames, stop_event)
+                for b in buckets
+            ]
+            for fut in concurrent.futures.as_completed(futs):
+                checked, errs = fut.result()
+                total_checked += checked
+                all_errors.extend(errs)
+    finally:
+        httpd.shutdown()
+
+    elapsed = time.time() - t0
+    if all_errors or total_checked != total_frames:
+        print(
+            f"PREFLIGHT FALHOU apos {elapsed:.1f}s ({total_checked}/{total_frames} quadros validados):",
+            flush=True,
+        )
+        for e in all_errors[:20]:
+            print(" ", e, flush=True)
+        if not all_errors and total_checked != total_frames:
+            print(f"  Contagem divergente: {total_checked} != {total_frames}", flush=True)
+        raise SystemExit(1)
+
+    print(
+        f"PREFLIGHT OK: {total_checked}/{total_frames} quadros (0..{total_frames - 1}) "
+        f"validados em {elapsed:.1f}s ({total_checked / max(elapsed, 0.1):.1f} fps, 0 erros)",
+        flush=True,
+    )
 
 
 def worker_render_range(port: int, w: int, h: int, frames: list[int], out_frames: pathlib.Path) -> list[str]:
@@ -225,33 +365,47 @@ def encode_mp4(frame_dir: pathlib.Path, out_mp4: pathlib.Path, dur: float, crf: 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["compare", "final"], required=True)
+    ap.add_argument("--mode", choices=["preflight", "compare", "final"], required=True)
     ap.add_argument("--workers", type=int, default=min(2, os.cpu_count() or 2))
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--max-frames", type=int, default=0)
     ap.add_argument("--keep-frames", action="store_true")
+    ap.add_argument("--skip-preflight", action="store_true")
     args = ap.parse_args()
 
     ts = json.loads(TS_JSON.read_text(encoding="utf-8"))
     total_frames = int(ts["total_quadros"])
     dur = float(ts["duracao"])
+
+    if args.mode == "preflight":
+        run_preflight_all_frames(total_frames, workers=max(1, args.workers))
+        return
+
     w, h = (540, 960) if args.mode == "compare" else (1080, 1920)
     frame_dir = OUT_DIR / f"frames_{w}x{h}"
-    if frame_dir.exists() and not args.resume:
-        shutil.rmtree(frame_dir)
-    frame_dir.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "compare":
         target_frames = [f for _, f, _ in get_compare_pairs(ts)]
     else:
         target_frames = list(range(total_frames))
 
-    pending = [
-        f for f in target_frames
-        if not ((frame_dir / f"f_{f:04d}.jpg").is_file() and (frame_dir / f"f_{f:04d}.jpg").stat().st_size > 2000)
-    ]
+    if args.resume and frame_dir.exists():
+        pending = [
+            f for f in target_frames
+            if not ((frame_dir / f"f_{f:04d}.jpg").is_file() and (frame_dir / f"f_{f:04d}.jpg").stat().st_size > 2000)
+        ]
+    else:
+        pending = list(target_frames)
+
     if args.max_frames > 0:
         pending = pending[: args.max_frames]
+
+    if args.mode == "final" and pending and not args.skip_preflight:
+        run_preflight_all_frames(total_frames, workers=max(1, args.workers))
+
+    if frame_dir.exists() and not args.resume:
+        shutil.rmtree(frame_dir)
+    frame_dir.mkdir(parents=True, exist_ok=True)
 
     if pending:
         httpd, port = start_local_server(BASE)
@@ -260,11 +414,13 @@ def main() -> None:
 
         print(f"Renderizando {len(pending)} quadros pendentes em {w}x{h} com {len(buckets)} workers (porta {port})...")
         all_errors = []
-        with concurrent.futures.ThreadPoolExecutor(max_workers=len(buckets)) as ex:
-            futs = [ex.submit(worker_render_range, port, w, h, b, frame_dir) for b in buckets]
-            for fut in concurrent.futures.as_completed(futs):
-                all_errors.extend(fut.result())
-        httpd.shutdown()
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=len(buckets)) as ex:
+                futs = [ex.submit(worker_render_range, port, w, h, b, frame_dir) for b in buckets]
+                for fut in concurrent.futures.as_completed(futs):
+                    all_errors.extend(fut.result())
+        finally:
+            httpd.shutdown()
         elapsed = time.time() - t0
         print(f"{len(pending)} quadros capturados em {elapsed:.1f}s ({len(pending)/max(elapsed,0.1):.2f} fps efetivos)")
         if all_errors:
