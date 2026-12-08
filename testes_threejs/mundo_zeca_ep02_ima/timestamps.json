@@ -1,0 +1,793 @@
+{
+  "duracao": 18.3667,
+  "fps": 30,
+  "total_quadros": 551,
+  "texto": "E se você ganhasse o poder de um superímã de dez Tesla? A frigideira da vizinha voa pela janela, os talheres saem atrás e até o carro da rua começa a deslizar na sua direção. O porteiro nem pisca. E você ainda para no ar a moeda que caiu lá do mirante: aura no máximo. Só tem um problema: ele não sabe desligar. Comenta o que ele faz com esse poder!",
+  "palavras": [
+    {
+      "text": "E",
+      "t0": 0.04,
+      "t1": 0.09
+    },
+    {
+      "text": "se",
+      "t0": 0.191,
+      "t1": 0.284
+    },
+    {
+      "text": "você",
+      "t0": 0.342,
+      "t1": 0.597
+    },
+    {
+      "text": "ganhasse",
+      "t0": 0.679,
+      "t1": 1.085
+    },
+    {
+      "text": "o",
+      "t0": 1.108,
+      "t1": 1.158
+    },
+    {
+      "text": "poder",
+      "t0": 1.201,
+      "t1": 1.468
+    },
+    {
+      "text": "de",
+      "t0": 1.526,
+      "t1": 1.584
+    },
+    {
+      "text": "um",
+      "t0": 1.63,
+      "t1": 1.689
+    },
+    {
+      "text": "superímã",
+      "t0": 1.735,
+      "t1": 2.234
+    },
+    {
+      "text": "de",
+      "t0": 2.281,
+      "t1": 2.35
+    },
+    {
+      "text": "dez",
+      "t0": 2.42,
+      "t1": 2.71
+    },
+    {
+      "text": "Tesla?",
+      "t0": 2.78,
+      "t1": 3.151
+    },
+    {
+      "text": "A",
+      "t0": 3.2894,
+      "t1": 3.3704
+    },
+    {
+      "text": "frigideira",
+      "t0": 3.4404,
+      "t1": 3.9044
+    },
+    {
+      "text": "da",
+      "t0": 3.9514,
+      "t1": 4.0094
+    },
+    {
+      "text": "vizinha",
+      "t0": 4.0444,
+      "t1": 4.3464
+    },
+    {
+      "text": "voa",
+      "t0": 4.4044,
+      "t1": 4.6134
+    },
+    {
+      "text": "pela",
+      "t0": 4.6474,
+      "t1": 4.8104
+    },
+    {
+      "text": "janela,",
+      "t0": 4.8684,
+      "t1": 5.2394
+    },
+    {
+      "text": "os",
+      "t0": 5.2984,
+      "t1": 5.3794
+    },
+    {
+      "text": "talheres",
+      "t0": 5.4374,
+      "t1": 5.8084
+    },
+    {
+      "text": "saem",
+      "t0": 5.8434,
+      "t1": 6.0644
+    },
+    {
+      "text": "atrás",
+      "t0": 6.1104,
+      "t1": 6.4934
+    },
+    {
+      "text": "e",
+      "t0": 6.5634,
+      "t1": 6.6214
+    },
+    {
+      "text": "até",
+      "t0": 6.6564,
+      "t1": 6.8764
+    },
+    {
+      "text": "o",
+      "t0": 6.9354,
+      "t1": 6.9854
+    },
+    {
+      "text": "carro",
+      "t0": 7.0274,
+      "t1": 7.2364
+    },
+    {
+      "text": "da",
+      "t0": 7.2944,
+      "t1": 7.3644
+    },
+    {
+      "text": "rua",
+      "t0": 7.3994,
+      "t1": 7.5614
+    },
+    {
+      "text": "começa",
+      "t0": 7.5964,
+      "t1": 7.9794
+    },
+    {
+      "text": "a",
+      "t0": 8.0024,
+      "t1": 8.0524
+    },
+    {
+      "text": "deslizar",
+      "t0": 8.0724,
+      "t1": 8.4554
+    },
+    {
+      "text": "na",
+      "t0": 8.4904,
+      "t1": 8.5594
+    },
+    {
+      "text": "sua",
+      "t0": 8.5944,
+      "t1": 8.7344
+    },
+    {
+      "text": "direção.",
+      "t0": 8.7684,
+      "t1": 9.2214
+    },
+    {
+      "text": "O",
+      "t0": 9.3716,
+      "t1": 9.4216
+    },
+    {
+      "text": "porteiro",
+      "t0": 9.4876,
+      "t1": 9.9176
+    },
+    {
+      "text": "nem",
+      "t0": 9.9516,
+      "t1": 10.0686
+    },
+    {
+      "text": "pisca.",
+      "t0": 10.1266,
+      "t1": 10.5096
+    },
+    {
+      "text": "E",
+      "t0": 10.6086,
+      "t1": 10.6786
+    },
+    {
+      "text": "você",
+      "t0": 10.7366,
+      "t1": 10.9916
+    },
+    {
+      "text": "ainda",
+      "t0": 11.0146,
+      "t1": 11.2356
+    },
+    {
+      "text": "para",
+      "t0": 11.3056,
+      "t1": 11.5726
+    },
+    {
+      "text": "no",
+      "t0": 11.6186,
+      "t1": 11.6996
+    },
+    {
+      "text": "ar",
+      "t0": 11.7466,
+      "t1": 11.8396
+    },
+    {
+      "text": "a",
+      "t0": 11.8856,
+      "t1": 11.9356
+    },
+    {
+      "text": "moeda",
+      "t0": 11.9556,
+      "t1": 12.2226
+    },
+    {
+      "text": "que",
+      "t0": 12.2686,
+      "t1": 12.3496
+    },
+    {
+      "text": "caiu",
+      "t0": 12.3966,
+      "t1": 12.6636
+    },
+    {
+      "text": "lá",
+      "t0": 12.6986,
+      "t1": 12.7916
+    },
+    {
+      "text": "do",
+      "t0": 12.8376,
+      "t1": 12.8956
+    },
+    {
+      "text": "mirante:",
+      "t0": 12.9426,
+      "t1": 13.3136
+    },
+    {
+      "text": "aura",
+      "t0": 13.3836,
+      "t1": 13.6616
+    },
+    {
+      "text": "no",
+      "t0": 13.7086,
+      "t1": 13.7666
+    },
+    {
+      "text": "máximo.",
+      "t0": 13.8126,
+      "t1": 14.1726
+    },
+    {
+      "text": "Só",
+      "t0": 14.276,
+      "t1": 14.427
+    },
+    {
+      "text": "tem",
+      "t0": 14.485,
+      "t1": 14.589
+    },
+    {
+      "text": "um",
+      "t0": 14.613,
+      "t1": 14.671
+    },
+    {
+      "text": "problema:",
+      "t0": 14.717,
+      "t1": 15.158
+    },
+    {
+      "text": "ele",
+      "t0": 15.216,
+      "t1": 15.356
+    },
+    {
+      "text": "não",
+      "t0": 15.391,
+      "t1": 15.507
+    },
+    {
+      "text": "sabe",
+      "t0": 15.565,
+      "t1": 15.82
+    },
+    {
+      "text": "desligar.",
+      "t0": 15.855,
+      "t1": 16.25
+    },
+    {
+      "text": "Comenta",
+      "t0": 16.3644,
+      "t1": 16.7539
+    },
+    {
+      "text": "o",
+      "t0": 16.7779,
+      "t1": 16.8279
+    },
+    {
+      "text": "que",
+      "t0": 16.8589,
+      "t1": 16.9279
+    },
+    {
+      "text": "ele",
+      "t0": 16.9869,
+      "t1": 17.1369
+    },
+    {
+      "text": "faz",
+      "t0": 17.1959,
+      "t1": 17.3699
+    },
+    {
+      "text": "com",
+      "t0": 17.4279,
+      "t1": 17.5209
+    },
+    {
+      "text": "esse",
+      "t0": 17.5669,
+      "t1": 17.6719
+    },
+    {
+      "text": "poder!",
+      "t0": 17.6949,
+      "t1": 18.0309
+    }
+  ],
+  "legendas": [
+    {
+      "text": "E se",
+      "t0": 0.0,
+      "t1": 0.342,
+      "f0": 0,
+      "f1": 10
+    },
+    {
+      "text": "você ganhasse",
+      "t0": 0.342,
+      "t1": 1.108,
+      "f0": 10,
+      "f1": 33
+    },
+    {
+      "text": "o poder",
+      "t0": 1.108,
+      "t1": 1.526,
+      "f0": 33,
+      "f1": 46
+    },
+    {
+      "text": "de um",
+      "t0": 1.526,
+      "t1": 1.735,
+      "f0": 46,
+      "f1": 52
+    },
+    {
+      "text": "superímã",
+      "t0": 1.735,
+      "t1": 2.281,
+      "f0": 52,
+      "f1": 68
+    },
+    {
+      "text": "de dez Tesla?",
+      "t0": 2.281,
+      "t1": 3.2894,
+      "f0": 68,
+      "f1": 99
+    },
+    {
+      "text": "A frigideira",
+      "t0": 3.2894,
+      "t1": 3.9514,
+      "f0": 99,
+      "f1": 119
+    },
+    {
+      "text": "da vizinha",
+      "t0": 3.9514,
+      "t1": 4.4044,
+      "f0": 119,
+      "f1": 132
+    },
+    {
+      "text": "voa pela",
+      "t0": 4.4044,
+      "t1": 4.8684,
+      "f0": 132,
+      "f1": 146
+    },
+    {
+      "text": "janela,",
+      "t0": 4.8684,
+      "t1": 5.2984,
+      "f0": 146,
+      "f1": 159
+    },
+    {
+      "text": "os talheres",
+      "t0": 5.2984,
+      "t1": 5.8434,
+      "f0": 159,
+      "f1": 175
+    },
+    {
+      "text": "saem atrás",
+      "t0": 5.8434,
+      "t1": 6.5634,
+      "f0": 175,
+      "f1": 197
+    },
+    {
+      "text": "e até",
+      "t0": 6.5634,
+      "t1": 6.9354,
+      "f0": 197,
+      "f1": 208
+    },
+    {
+      "text": "o carro",
+      "t0": 6.9354,
+      "t1": 7.2944,
+      "f0": 208,
+      "f1": 219
+    },
+    {
+      "text": "da rua",
+      "t0": 7.2944,
+      "t1": 7.5964,
+      "f0": 219,
+      "f1": 228
+    },
+    {
+      "text": "começa a",
+      "t0": 7.5964,
+      "t1": 8.0724,
+      "f0": 228,
+      "f1": 242
+    },
+    {
+      "text": "deslizar",
+      "t0": 8.0724,
+      "t1": 8.4904,
+      "f0": 242,
+      "f1": 255
+    },
+    {
+      "text": "na sua",
+      "t0": 8.4904,
+      "t1": 8.7684,
+      "f0": 255,
+      "f1": 263
+    },
+    {
+      "text": "direção.",
+      "t0": 8.7684,
+      "t1": 9.3716,
+      "f0": 263,
+      "f1": 281
+    },
+    {
+      "text": "O porteiro",
+      "t0": 9.3716,
+      "t1": 9.9516,
+      "f0": 281,
+      "f1": 299
+    },
+    {
+      "text": "nem pisca.",
+      "t0": 9.9516,
+      "t1": 10.6086,
+      "f0": 299,
+      "f1": 318
+    },
+    {
+      "text": "E você",
+      "t0": 10.6086,
+      "t1": 11.0146,
+      "f0": 318,
+      "f1": 330
+    },
+    {
+      "text": "ainda para",
+      "t0": 11.0146,
+      "t1": 11.6186,
+      "f0": 330,
+      "f1": 349
+    },
+    {
+      "text": "no ar",
+      "t0": 11.6186,
+      "t1": 11.8856,
+      "f0": 349,
+      "f1": 357
+    },
+    {
+      "text": "a moeda",
+      "t0": 11.8856,
+      "t1": 12.2686,
+      "f0": 357,
+      "f1": 368
+    },
+    {
+      "text": "que caiu",
+      "t0": 12.2686,
+      "t1": 12.6986,
+      "f0": 368,
+      "f1": 381
+    },
+    {
+      "text": "lá do",
+      "t0": 12.6986,
+      "t1": 12.9426,
+      "f0": 381,
+      "f1": 388
+    },
+    {
+      "text": "mirante:",
+      "t0": 12.9426,
+      "t1": 13.3836,
+      "f0": 388,
+      "f1": 402
+    },
+    {
+      "text": "aura no",
+      "t0": 13.3836,
+      "t1": 13.8126,
+      "f0": 402,
+      "f1": 414
+    },
+    {
+      "text": "máximo.",
+      "t0": 13.8126,
+      "t1": 14.276,
+      "f0": 414,
+      "f1": 428
+    },
+    {
+      "text": "Só tem",
+      "t0": 14.276,
+      "t1": 14.613,
+      "f0": 428,
+      "f1": 438
+    },
+    {
+      "text": "um problema:",
+      "t0": 14.613,
+      "t1": 15.216,
+      "f0": 438,
+      "f1": 456
+    },
+    {
+      "text": "ele não",
+      "t0": 15.216,
+      "t1": 15.565,
+      "f0": 456,
+      "f1": 467
+    },
+    {
+      "text": "sabe desligar.",
+      "t0": 15.565,
+      "t1": 16.3644,
+      "f0": 467,
+      "f1": 491
+    },
+    {
+      "text": "Comenta",
+      "t0": 16.3644,
+      "t1": 16.7779,
+      "f0": 491,
+      "f1": 503
+    },
+    {
+      "text": "o que",
+      "t0": 16.7779,
+      "t1": 16.9869,
+      "f0": 503,
+      "f1": 510
+    },
+    {
+      "text": "ele faz",
+      "t0": 16.9869,
+      "t1": 17.4279,
+      "f0": 510,
+      "f1": 523
+    },
+    {
+      "text": "com esse",
+      "t0": 17.4279,
+      "t1": 17.6949,
+      "f0": 523,
+      "f1": 531
+    },
+    {
+      "text": "poder!",
+      "t0": 17.6949,
+      "t1": 18.3667,
+      "f0": 531,
+      "f1": 551
+    }
+  ],
+  "planos": [
+    {
+      "id": "S01_gancho_f0_frigideira",
+      "f0": 0,
+      "f1": 52,
+      "transicao": "abertura"
+    },
+    {
+      "id": "S02_detalhe_frigideira_arcos",
+      "f0": 52,
+      "f1": 93,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S03_chicote_subindo_marta_6q",
+      "f0": 93,
+      "f1": 99,
+      "transicao": "chicote_vertical_6q"
+    },
+    {
+      "id": "S04_dona_marta_janela",
+      "f0": 99,
+      "f1": 163,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S05_talheres_voando_dof",
+      "f0": 163,
+      "f1": 211,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S06_portao_entortando_carro",
+      "f0": 211,
+      "f1": 242,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S07_aberto_zeca_rindo_caos",
+      "f0": 242,
+      "f1": 275,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S08_chicote_portaria_6q",
+      "f0": 275,
+      "f1": 281,
+      "transicao": "chicote_lateral_6q"
+    },
+    {
+      "id": "S09_seu_antonio_lixeira",
+      "f0": 281,
+      "f1": 318,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S10_mirante_turista_moeda",
+      "f0": 318,
+      "f1": 359,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S11_close_aura_speedlines",
+      "f0": 359,
+      "f1": 402,
+      "transicao": "zoom_seco_6q"
+    },
+    {
+      "id": "S12_detalhe_moeda_flutuando",
+      "f0": 402,
+      "f1": 423,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S13_fusao_virada_5q",
+      "f0": 423,
+      "f1": 428,
+      "transicao": "fusao_5q"
+    },
+    {
+      "id": "S14_aberto_tudo_vem_junto",
+      "f0": 428,
+      "f1": 456,
+      "transicao": "apos_fusao"
+    },
+    {
+      "id": "S15_quarta_parede_panico",
+      "f0": 456,
+      "f1": 491,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S16_cta_zeca_correndo",
+      "f0": 491,
+      "f1": 518,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S17_fusao_loop_5q",
+      "f0": 518,
+      "f1": 523,
+      "transicao": "fusao_5q"
+    },
+    {
+      "id": "S18_loop_invisivel_f0",
+      "f0": 523,
+      "f1": 551,
+      "transicao": "apos_fusao"
+    }
+  ],
+  "marcos_quadros": {
+    "f_superima": 52,
+    "f_frigideira": 99,
+    "f_talheres": 163,
+    "f_carro": 211,
+    "f_deslizar": 242,
+    "f_porteiro": 281,
+    "f_paranoar": 318,
+    "f_moeda": 359,
+    "f_aura": 402,
+    "f_problema": 428,
+    "f_desligar": 456,
+    "f_comenta": 491,
+    "f_poder": 523
+  },
+  "audio_metricas": {
+    "provider": "elevenlabs",
+    "voice_name": "Nikolas - Animation - Narrative",
+    "voice_id": "qFUlzR6oDn8rdvk5O5jr",
+    "model_id": "eleven_flash_v2_5",
+    "language_code": "pt",
+    "style_aceito": true,
+    "rms_db": -17.78,
+    "pico_db": -3.45,
+    "piso_min_250ms_db": -28.07,
+    "room_tone_db": -40.0,
+    "tail_80ms_db": -39.87,
+    "fade_borda_fala_ms": [
+      55,
+      70
+    ],
+    "fade_out_final_ms": 200,
+    "pausas_entre_frases_ms": [
+      138.4,
+      150.2,
+      99.0,
+      103.4,
+      114.4
+    ],
+    "max_pausa_ms": 150.2,
+    "silencio_digital_zero_pct": 0.0008,
+    "duracao_fala_s": 18.031,
+    "amostras_exatas": 881600,
+    "atempo_aplicado": 1.0
+  }
+}

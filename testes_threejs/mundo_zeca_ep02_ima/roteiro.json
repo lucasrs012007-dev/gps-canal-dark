@@ -1,0 +1,54 @@
+{
+  "titulo": "Poderes do Superima (10 Tesla)",
+  "serie": "Mundo do Zeca",
+  "episodio": "mundo_zeca_ep02_ima",
+  "protagonista": "Zeca",
+  "elenco_fixo": [
+    "Zeca (moletom vermelho, cabelo espetado, tenis branco com faixa vermelha, oculos escuros na cena de aura)",
+    "Dona Marta (terceiro andar, coque grisalho, oculos redondos, avental lilas, gritando na janela pela frigideira e talheres)",
+    "Seu Antonio (porteiro de uniforme azul-marinho, quepe, bigode grisalho e caneca de cafe, impassivel enquanto a lixeira voa atras)",
+    "Turista do mirante (camisa azul-turquesa, camera no pescoco, chapeu bucket bege, moeda de 1 real caindo do topo)"
+  ],
+  "duracao_exata_s": 18.3667,
+  "fps": 30,
+  "total_quadros": 551,
+  "idioma": "pt-BR",
+  "provider_tts": "elevenlabs",
+  "elevenlabs_voice_name": "Nikolas - Animation - Narrative",
+  "elevenlabs_voice_id": "qFUlzR6oDn8rdvk5O5jr",
+  "elevenlabs_model_id": "eleven_flash_v2_5",
+  "language_code": "pt",
+  "voice_settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.8,
+    "use_speaker_boost": true,
+    "speed": 1.08,
+    "style": 0.35
+  },
+  "voz_fallback_edge": "pt-BR-AntonioNeural",
+  "rate_tts": "+8%",
+  "loop_invisivel": true,
+  "objeto_heroi_3d": "Frigideira com ovo frito, talheres metalicos, portao de ferro entortando, carro azul 1963 deslizando, lixeira metalica voadora e moeda dourada 1 REAL parada no ar com arcos magneticos 2D finos (zero tubos ou caixas translucidas)",
+  "blocos_roteiro": [
+    "Bloco 1 (0s-3s): Gancho Duplo - frigideira da Dona Marta voando da janela direto pro Zeca no frame 0",
+    "Bloco 2 (3s-10s): Escalada do Caos - Dona Marta gritando, talheres voando, portao entortando e carro azul deslizando",
+    "Bloco 3 (10s-17s): Gag do Seu Antonio bebendo cafe impassivel + lixeira voando + Zeca de oculos parando a moeda do mirante no ar",
+    "Bloco 4 (17s-25s): Virada seca (nao sabe desligar) + tudo vindo atras dele + quebra da quarta parede + CTA curto + loop invisivel pro frame 0"
+  ],
+  "texto": "E se você ganhasse o poder de um superímã de dez Tesla? A frigideira da vizinha voa pela janela, os talheres saem atrás e até o carro da rua começa a deslizar na sua direção. O porteiro nem pisca. E você ainda para no ar a moeda que caiu lá do mirante: aura no máximo. Só tem um problema: ele não sabe desligar. Comenta o que ele faz com esse poder!",
+  "contagem_palavras": 71,
+  "youtube": {
+    "titulo": "E se voce ganhasse o PODER de um SUPERIMA de 10 TESLA?! (Mundo do Zeca Ep 2) #Shorts",
+    "descricao": "A frigideira da Dona Marta, os talheres, a lixeira, o portao e ate o carro da rua voando na direcao do Zeca... so tem um problema: ele nao sabe desligar! Comenta o que o Zeca faz com esse poder!\n\n#Shorts #zeca #mundodozeca #superima #animacao3d #humor #aura",
+    "tags": [
+      "shorts",
+      "zeca",
+      "mundo do zeca",
+      "superima",
+      "10 tesla",
+      "animacao 3d",
+      "humor",
+      "aura"
+    ]
+  }
+}
