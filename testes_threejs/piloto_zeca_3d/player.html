@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Piloto Zeca 3D - Superima Gigante no Meio da Rua</title>
+<style>
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./vendor/Poppins-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./vendor/Poppins-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: #060501;
+    font-family: 'Poppins', sans-serif;
+  }
+  #stage { position: relative; overflow: hidden; }
+  #webgl, #overlay {
+    position: absolute; left: 0; top: 0; display: block;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="webgl"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { buildWorld } from './scene3d.js';
+import { StickCharacter } from './characters.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+const FPS = 30;
+
+const stage = document.getElementById('stage');
+stage.style.width = W + 'px';
+stage.style.height = H + 'px';
+
+const webglCanvas = document.getElementById('webgl');
+webglCanvas.width = W;
+webglCanvas.height = H;
+webglCanvas.style.width = W + 'px';
+webglCanvas.style.height = H + 'px';
+
+const overlay = document.getElementById('overlay');
+overlay.width = W;
+overlay.height = H;
+overlay.style.width = W + 'px';
+overlay.style.height = H + 'px';
+const octx = overlay.getContext('2d');
+
+const tsData = await (await fetch('./timestamps.json')).json();
+const M = tsData.marcos_quadros;
+const CAPTIONS = tsData.legendas;
+const WORDS = tsData.palavras;
+const TOTAL_FRAMES = tsData.total_quadros; // 630 (21.000s exatos @ 30fps)
+
+await document.fonts.load('700 72px Poppins');
+await document.fonts.load('800 72px Poppins');
+await document.fonts.ready;
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.04;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const roomEnv = new RoomEnvironment();
+scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+scene.environmentIntensity = 0.40;
+roomEnv.dispose();
+pmrem.dispose();
+
+const world = buildWorld(scene);
+
+// Protagonista oficial Zeca + Vizinha Dona Marta em PlaneGeometry 2D com sombra real no 3D
+const zeca = new StickCharacter('zeca');
+zeca.mesh.position.set(-1.95, 0.02, 0.35);
+scene.add(zeca.mesh);
+
+const neighbor = new StickCharacter('neighbor');
+neighbor.mesh.position.set(-5.15, 0.08, -1.85);
+scene.add(neighbor.mesh);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.2, 165);
+
+// ================= POS-PROCESSAMENTO GLSL (DoF 12-tap Vogel, Chicote, Zoom Radial, Fusao) =================
+const rtMain = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+rtMain.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);
+
+const rtPrev = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+const postUniforms = {
+  tColor: { value: rtMain.texture },
+  tDepth: { value: rtMain.depthTexture },
+  tPrev: { value: rtPrev.texture },
+  uRes: { value: new THREE.Vector2(W, H) },
+  uNear: { value: camera.near },
+  uFar: { value: camera.far },
+  uFocusDist: { value: 4.5 },
+  uFocusBand: { value: 1.5 },
+  uFocusFalloff: { value: 4.5 },
+  uDofStrength: { value: 0.0 },
+  uBlurDir: { value: new THREE.Vector2(0, 0) },
+  uBlurAmt: { value: 0.0 },
+  uRadialBlur: { value: 0.0 },
+  uDissolve: { value: 0.0 },
+  uVignette: { value: 0.07 },
+};
+
+const postMat = new THREE.ShaderMaterial({
+  uniforms: postUniforms,
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    #include <packing>
+    uniform sampler2D tColor;
+    uniform sampler2D tDepth;
+    uniform sampler2D tPrev;
+    uniform vec2 uRes;
+    uniform float uNear;
+    uniform float uFar;
+    uniform float uFocusDist;
+    uniform float uFocusBand;
+    uniform float uFocusFalloff;
+    uniform float uDofStrength;
+    uniform vec2 uBlurDir;
+    uniform float uBlurAmt;
+    uniform float uRadialBlur;
+    uniform float uDissolve;
+    uniform float uVignette;
+    varying vec2 vUv;
+
+    float getViewZ(vec2 uv) {
+      float fragCoordZ = texture2D(tDepth, uv).x;
+      return -perspectiveDepthToViewZ(fragCoordZ, uNear, uFar);
+    }
+
+    vec3 sampleScene(vec2 uv) {
+      vec3 c = texture2D(tColor, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+      if (uDissolve > 0.001) {
+        vec3 p = texture2D(tPrev, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+        c = mix(p, c, uDissolve);
+      }
+      return c;
+    }
+
+    void main() {
+      vec3 col = sampleScene(vUv);
+
+      if (uDofStrength > 0.01) {
+        float depth = getViewZ(vUv);
+        float coc = clamp((abs(depth - uFocusDist) - uFocusBand) / max(0.5, uFocusFalloff), 0.0, 1.0) * uDofStrength;
+        if (coc > 0.04) {
+          vec2 texel = (1.0 / uRes) * (coc * 16.5 * (uRes.x / 1080.0));
+          vec3 acc = col;
+          float totalW = 1.0;
+          const float GA = 2.39996323;
+          for (int i = 1; i <= 12; i++) {
+            float fi = float(i);
+            float r = sqrt(fi / 12.0);
+            float a = fi * GA;
+            vec2 off = vec2(cos(a), sin(a)) * r * texel;
+            float dTap = getViewZ(clamp(vUv + off, vec2(0.002), vec2(0.998)));
+            float w = (dTap + 0.35 >= depth) ? 1.0 : 0.32;
+            acc += sampleScene(vUv + off) * w;
+            totalW += w;
+          }
+          col = acc / totalW;
+        }
+      }
+
+      if (uBlurAmt > 0.001) {
+        vec3 acc = vec3(0.0);
+        const int TAPS = 11;
+        for (int i = 0; i < TAPS; i++) {
+          float k = (float(i) / float(TAPS - 1)) - 0.5;
+          acc += sampleScene(vUv + uBlurDir * (k * uBlurAmt));
+        }
+        col = acc / float(TAPS);
+      }
+
+      if (uRadialBlur > 0.001) {
+        vec2 dir = vUv - vec2(0.5, 0.44);
+        vec3 acc = vec3(0.0);
+        const int RTAPS = 9;
+        for (int i = 0; i < RTAPS; i++) {
+          float k = float(i) / float(RTAPS - 1);
+          acc += sampleScene(vUv - dir * (k * uRadialBlur));
+        }
+        col = acc / float(RTAPS);
+      }
+
+      float luma = dot(col, vec3(0.299, 0.587, 0.114));
+      col = mix(vec3(luma), col, 1.04);
+      vec2 vc = (vUv - 0.5) * vec2(1.0, 1.12);
+      float vig = 1.0 - smoothstep(0.52, 0.96, length(vc)) * uVignette;
+      col *= vig;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ================= INTERPOLACAO DETERMINISTICA =================
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - k, 3);
+const eIn = k => k * k * k;
+const eIO = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const lerpV3 = (a, b, k) => new THREE.Vector3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+
+function getTalkAmount(t) {
+  for (let i = 0; i < WORDS.length; i++) {
+    const w = WORDS[i];
+    if (t >= w.t0 && t <= w.t1) {
+      const u = (t - w.t0) / Math.max(0.05, w.t1 - w.t0);
+      return 0.45 + 0.55 * Math.abs(Math.sin(u * Math.PI * 2.2));
+    }
+  }
+  return 0.0;
+}
+
+function getActiveCaption(frameIdx) {
+  for (let i = 0; i < CAPTIONS.length; i++) {
+    const c = CAPTIONS[i];
+    if (frameIdx >= c.f0 && frameIdx < c.f1) return c.text;
+  }
+  return '';
+}
+
+/** 18 planos cinematograficos alternando corte seco, chicote borrado (8q), zoom seco (6q + speedlines) e fusao (5q). */
+function computeShotCamera(f) {
+  const c = {
+    pos: new THREE.Vector3(-1.35, 1.48, 7.65),
+    look: new THREE.Vector3(-0.75, 0.88, 0.10),
+    fov: 44,
+    dof: 0.0,
+    focusDist: 6.5,
+    focusBand: 2.5,
+    focusFalloff: 6.0,
+    blurDir: [0, 0],
+    blurAmt: 0.0,
+    radialBlur: 0.0,
+    speedlines: 0.0,
+    dissolve: 0.0,
+    prevCam: null,
+  };
+
+  // S01: GANCHO DUPLO (0..f_gigante-1) - Zeca inteiro puxando a alavanca + Superima inteiro + legenda limpa abaixo dos pes!
+  if (f < M.f_gigante) {
+    const rushStart = M.f_gigante - 3;
+    const p0 = [-1.42, 1.48, 8.35];
+    const p1 = [-1.25, 1.50, 7.95];
+    const lk = [-0.82, 0.82, 0.15];
+    if (f < rushStart) {
+      const s = f / Math.max(1, rushStart);
+      c.pos.copy(lerpV3(p0, p1, eIO(s)));
+      c.look.set(...lk);
+      c.fov = 45;
+      c.dof = 0.20;
+      c.focusDist = 7.6;
+      c.focusBand = 3.4;
+      c.focusFalloff = 7.8;
+    } else {
+      const k = eIn((f - rushStart + 1) / 3);
+      c.pos.copy(lerpV3(p1, [0.45, 1.75, 5.15], k));
+      c.look.copy(lerpV3(lk, [0.0, 1.15, 0.0], k));
+      c.fov = lerp(45, 38, k);
+      c.radialBlur = 0.055 * k;
+    }
+    return c;
+  }
+
+  // S02: PULSO DO SUPERIMA 3D (f_gigante..f_em2-1) - entrada com freio (6q) + DoF forte no superima vermelho!
+  if (f < M.f_em2) {
+    const lf = f - M.f_gigante;
+    const tot = M.f_em2 - M.f_gigante;
+    const pStart = [0.65, 1.88, 6.05];
+    const pBrake = [0.22, 1.72, 5.25];
+    const pEnd = [-0.15, 1.66, 4.90];
+    if (lf < 6) {
+      const k = eOut((lf + 1) / 6);
+      c.pos.copy(lerpV3(pStart, pBrake, k));
+      c.radialBlur = (1 - k) * 0.025;
+    } else {
+      const k = eIO((lf - 6) / Math.max(1, tot - 6));
+      c.pos.copy(lerpV3(pBrake, pEnd, k));
+    }
+    c.look.set(0.0, 1.02, 0.0);
+    c.fov = 39;
+    c.dof = 1.0;
+    c.focusDist = c.pos.distanceTo(new THREE.Vector3(0, 1.4, 0));
+    c.focusBand = 1.45;
+    c.focusFalloff = 3.0;
+    return c;
+  }
+
+  // S03: BOLSO DO ZECA & CHAVES (f_em2..f_voam-9) - plano medio focado no Zeca vendo chaves e moedas sairem do bolso!
+  if (f < M.f_voam - 8) {
+    c.pos.set(-3.15, 1.44, 6.25);
+    c.look.set(-1.35, 0.86, 0.25);
+    c.fov = 43;
+    c.dof = 0.28;
+    c.focusDist = 5.9;
+    c.focusBand = 2.6;
+    c.focusFalloff = 6.2;
+    return c;
+  }
+
+  // S04: CHICOTE BORRADO 8q (f_voam-8..f_voam-1)
+  if (f < M.f_voam) {
+    const k = (f - (M.f_voam - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-3.15, 1.44, 6.25], [1.45, 1.85, 5.45], eIO(k)));
+    c.look.copy(lerpV3([-1.35, 0.86, 0.25], [-0.45, 1.15, 0.10], eIO(k)));
+    c.fov = lerp(43, 41, k);
+    c.blurDir = [0.95, 0.28];
+    c.blurAmt = 0.048 + 0.056 * bell;
+    return c;
+  }
+
+  // S05: MOEDAS E CHAVES VOANDO PARA O SUPERIMA (f_voam..f_monstro-1)
+  if (f < M.f_monstro) {
+    const k = eOut(clamp((f - M.f_voam) / Math.max(1, M.f_monstro - M.f_voam), 0, 1));
+    c.pos.copy(lerpV3([1.45, 1.85, 5.45], [0.95, 1.75, 5.85], k));
+    c.look.set(-0.45, 1.12, 0.10);
+    c.fov = 41;
+    c.dof = 0.35;
+    c.focusDist = 5.6;
+    c.focusBand = 2.4;
+    c.focusFalloff = 5.5;
+    return c;
+  }
+
+  // S06: DETALHE HEROI 3D COM DOF CREMOSO (f_monstro..f_frig-5) - Superima INTEIRO + placa "SUPERIMA 10 TESLA" 100% ACIMA da legenda!
+  if (f < M.f_frig - 4) {
+    const lf = f - M.f_monstro;
+    const tot = (M.f_frig - 4) - M.f_monstro;
+    const pStart = [-0.55, 1.72, 6.65];
+    const pBrake = [-0.22, 1.52, 6.15];
+    const pEnd = [0.22, 1.48, 5.85];
+    if (lf < 6) {
+      const k = eOut((lf + 1) / 6);
+      c.pos.copy(lerpV3(pStart, pBrake, k));
+      c.radialBlur = (1 - k) * 0.024;
+    } else {
+      const k = eIO((lf - 6) / Math.max(1, tot - 6));
+      c.pos.copy(lerpV3(pBrake, pEnd, k));
+    }
+    c.look.set(0.0, 0.56, 0.0);
+    c.fov = 39;
+    c.dof = 1.0;
+    c.focusDist = c.pos.distanceTo(new THREE.Vector3(0, 1.35, 0));
+    c.focusBand = 1.65;
+    c.focusFalloff = 2.9;
+    return c;
+  }
+
+  // S07: VIZINHA DONA MARTA + FRIGIDEIRA 3D VOANDO DA MAO DELA PRO SUPERIMA (f_frig-4..f_carro-9)
+  if (f < M.f_carro - 8) {
+    const k = eIO(clamp((f - (M.f_frig - 4)) / Math.max(1, (M.f_carro - 8) - (M.f_frig - 4)), 0, 1));
+    c.pos.copy(lerpV3([-5.85, 1.50, 4.35], [-5.65, 1.52, 4.55], k));
+    c.look.set(-4.45, 0.94, -1.70);
+    c.fov = 48;
+    c.dof = 0.18;
+    c.focusDist = 6.2;
+    c.focusBand = 3.2;
+    c.focusFalloff = 7.0;
+    return c;
+  }
+
+  // S08: CHICOTE LATERAL PARA O CARRO (8q: f_carro-8..f_carro-1)
+  if (f < M.f_carro) {
+    const k = (f - (M.f_carro - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    c.pos.copy(lerpV3([-5.35, 1.54, 3.85], [-2.55, 1.72, -1.45], eIO(k)));
+    c.look.copy(lerpV3([-4.35, 0.92, -1.75], [1.75, 0.96, -9.85], eIO(k)));
+    c.fov = lerp(44, 43, k);
+    c.blurDir = [0.98, 0.14];
+    c.blurAmt = 0.052 + 0.058 * bell;
+    return c;
+  }
+
+  // S09: CARRO AZUL 1963 ARRASTANDO OS PNEUS COM FUMACA (f_carro..f_escor1-1) - angulo 3/4 cinematografico (ref_11!)
+  if (f < M.f_escor1) {
+    const k = eIO(clamp((f - M.f_carro) / Math.max(1, M.f_escor1 - M.f_carro), 0, 1));
+    c.pos.copy(lerpV3([-2.55, 1.72, -1.45], [-2.85, 1.85, 0.85], k));
+    c.look.copy(lerpV3([1.75, 0.96, -9.85], [1.35, 0.90, -7.25], k));
+    c.fov = 43;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S10: PLANO ABERTO RUA INTEIRA - ZECA 100% DENTRO A ESQUERDA + SUPERIMA NO MEIO + CARRO ESCORREGANDO A DIREITA!
+  if (f < M.f_placa) {
+    const k = eOut(clamp((f - M.f_escor1) / Math.max(1, M.f_placa - M.f_escor1), 0, 1));
+    c.pos.copy(lerpV3([-1.65, 2.22, 11.85], [-1.35, 2.38, 12.35], k));
+    c.look.set(-0.62, 0.96, -1.80);
+    c.fov = 46;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S11: PLACA "PARE" + LIXEIRA CORRUGADA ENTORTANDO/VOANDO (f_placa..f_poste-1)
+  if (f < M.f_poste) {
+    const k = eIO(clamp((f - M.f_placa) / Math.max(1, M.f_poste - M.f_placa), 0, 1));
+    c.pos.copy(lerpV3([0.65, 1.62, 3.85], [0.25, 1.72, 4.55], k));
+    c.look.set(3.45, 1.18, -3.90);
+    c.fov = 42;
+    c.dof = 0.30;
+    c.focusDist = 8.4;
+    c.focusBand = 2.8;
+    c.focusFalloff = 6.5;
+    return c;
+  }
+
+  // S12: POSTE DE RUA ENTORTANDO NA DIRECAO DO IMA (f_poste..f_entortam-1)
+  if (f < M.f_entortam) {
+    c.pos.set(1.15, 2.05, 5.45);
+    c.look.set(-3.45, 2.05, -5.85);
+    c.fov = 44;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S13: CLOSE EXTREMO NO ZECA EM PANICO - ZOOM SECO 6q + RISCOS BRANCOS DE VELOCIDADE 15q (ref_06!)
+  if (f < M.f_panico - 8) {
+    const lf = f - M.f_entortam;
+    const zPos = zeca.mesh.position;
+    const pStart = [zPos.x - 1.20, 1.56, zPos.z + 4.35];
+    const pClose = [zPos.x - 0.65, 1.48, zPos.z + 2.70];
+    const lookHead = [zPos.x, 1.24, zPos.z];
+    const zk = lf < 6 ? eOut((lf + 1) / 6) : 1.0;
+    c.pos.copy(lerpV3(pStart, pClose, zk));
+    c.look.set(...lookHead);
+    c.fov = lerp(43, 33, zk);
+    c.radialBlur = lf < 6 ? (1 - zk) * 0.052 : 0.0;
+    c.speedlines = lf < 15 ? (1.0 - lf / 15.0) : 0.0;
+    c.dof = 0.72;
+    c.focusDist = 2.75;
+    c.focusBand = 0.90;
+    c.focusFalloff = 2.6;
+    return c;
+  }
+
+  // S14: CHICOTE PARA CORRIDA NA ALAVANCA (8q: f_panico-8..f_panico-1)
+  if (f < M.f_panico) {
+    const k = (f - (M.f_panico - 8) + 0.5) / 8;
+    const bell = Math.sin(k * Math.PI);
+    const zPos = zeca.mesh.position;
+    c.pos.copy(lerpV3([zPos.x - 0.65, 1.48, zPos.z + 2.70], [-2.15, 1.56, 8.25], eIO(k)));
+    c.look.copy(lerpV3([zPos.x, 1.24, zPos.z], [-0.95, 0.88, 0.35], eIO(k)));
+    c.fov = lerp(33, 44, k);
+    c.blurDir = [0.85, 0.52];
+    c.blurAmt = 0.050 + 0.058 * bell;
+    return c;
+  }
+
+  // S15: ZECA CORRE E PULA NA ALAVANCA (f_panico..f_alavanca-1)
+  if (f < M.f_alavanca) {
+    const k = eIO(clamp((f - M.f_panico) / Math.max(1, M.f_alavanca - M.f_panico), 0, 1));
+    c.pos.copy(lerpV3([-2.15, 1.56, 8.25], [-1.75, 1.52, 7.35], k));
+    c.look.set(-0.95, 0.88, 0.35);
+    c.fov = 44;
+    c.dof = 0.0;
+    return c;
+  }
+
+  // S16: ZECA ESCORREGA NA MOEDA (f_alavanca..f_escor2-6) - angulo baixo comico mostrando a moeda e o salto!
+  if (f < M.f_escor2 - 5) {
+    c.pos.set(-3.05, 1.28, 5.95);
+    c.look.set(-1.15, 0.88, 0.55);
+    c.fov = 44;
+    c.dof = 0.25;
+    c.focusDist = 5.6;
+    c.focusBand = 2.6;
+    c.focusFalloff = 6.2;
+    return c;
+  }
+
+  // S18 helper: GIRO FINAL QUE ENQUADRA ZECA + SUPERIMA 100% INTEIROS E FECHA EXATO NO QUADRO 0 (LOOP INVISIVEL!)
+  function heroLoopOrbit(frameVal) {
+    const k = clamp((frameVal - M.f_escor2) / Math.max(1, TOTAL_FRAMES - M.f_escor2), 0, 1);
+    const ang = lerp(0.14, -0.17, eIO(k));
+    const rad = lerp(7.65, 8.35, eIO(k));
+    const cx = Math.sin(ang) * rad;
+    const cz = Math.cos(ang) * rad;
+    const cy = lerp(1.78, 1.48, eIO(k));
+    const target = new THREE.Vector3(lerp(-0.62, -0.82, eIO(k)), lerp(0.92, 0.82, eIO(k)), lerp(0.05, 0.15, eIO(k)));
+    return {
+      pos: new THREE.Vector3(cx, cy, cz),
+      look: target,
+      fov: lerp(42, 45, eIO(k)),
+      dof: lerp(0.58, 0.20, eIO(k)),
+      focusDist: Math.hypot(cx - target.x, cy - 1.25, cz - target.z),
+      focusBand: lerp(2.0, 3.4, eIO(k)),
+      focusFalloff: lerp(4.2, 7.8, eIO(k)),
+    };
+  }
+
+  // S17: FUSAO CURTA DE 5 QUADROS (f_escor2-5..f_escor2-1)
+  if (f < M.f_escor2) {
+    const k = (f - (M.f_escor2 - 5) + 1) / 6;
+    const dst = heroLoopOrbit(M.f_escor2);
+    c.pos.copy(dst.pos);
+    c.look.copy(dst.look);
+    c.fov = dst.fov;
+    c.dof = dst.dof;
+    c.focusDist = dst.focusDist;
+    c.focusBand = dst.focusBand;
+    c.focusFalloff = dst.focusFalloff;
+    c.dissolve = k;
+    c.prevCam = {
+      pos: new THREE.Vector3(-3.05, 1.28, 5.95),
+      look: new THREE.Vector3(-1.15, 0.88, 0.55),
+      fov: 44,
+    };
+    return c;
+  }
+
+  // S18: GIRO HEROI 3D + LOOP INVISIVEL DE VOLTA AO QUADRO 0!
+  const orb = heroLoopOrbit(f);
+  c.pos.copy(orb.pos);
+  c.look.copy(orb.look);
+  c.fov = orb.fov;
+  c.dof = orb.dof;
+  c.focusDist = orb.focusDist;
+  c.focusBand = orb.focusBand;
+  c.focusFalloff = orb.focusFalloff;
+  return c;
+}
+
+/** Atuacao viva (trocas a cada 0.3s-0.6s!), fisica comica do superima, moedas, frigideira, carro, placa e poste! */
+function updateWorldAndActors(f) {
+  const t = f / FPS;
+  const talk = getTalkAmount(t);
+
+  // Piscadas deterministicas de 4 quadros
+  const zBlink = (f % 83 >= 16 && f % 83 <= 19) && !(f >= M.f_entortam && f < M.f_panico);
+  const nBlink = (f % 97 >= 40 && f % 97 <= 43);
+
+  // 1. ZECA: posicao + pose + expressao forte mudando a cada ~0.4s-0.6s!
+  let zX = -1.95, zZ = 0.35, zY = 0.02;
+  let zPose = 'pull_lever', zExpr = 'smug', zSweat = false, zWind = 0, zTilt = 0;
+
+  if (f < 16) {
+    zPose = 'pull_lever'; zExpr = 'smug'; zTilt = -0.04;
+  } else if (f < M.f_gigante) {
+    zPose = 'pull_lever'; zExpr = 'amazed'; zTilt = 0.06;
+  } else if (f < M.f_em2) {
+    zPose = 'point_magnet'; zExpr = 'amazed'; zTilt = -0.05;
+  } else if (f < M.f_em2 + 24) {
+    zPose = 'pocket_yank'; zExpr = 'focus'; zWind = 14; zTilt = 0.05;
+  } else if (f < M.f_voam) {
+    zPose = 'pocket_yank'; zExpr = 'bug_eyes'; zSweat = true; zWind = 22; zTilt = -0.06;
+  } else if (f < M.f_monstro) {
+    zPose = 'point_magnet'; zExpr = 'jaw_drop'; zSweat = true; zWind = 20;
+  } else if (f < M.f_carro) {
+    zX = -2.15; zZ = 0.85;
+    zPose = 'panic_brace'; zExpr = 'jaw_drop'; zSweat = true; zWind = 24;
+  } else if (f < M.f_placa) {
+    zX = -2.35; zZ = 1.35;
+    zPose = 'panic_brace'; zExpr = 'panic'; zSweat = true; zWind = 28;
+  } else if (f < M.f_entortam) {
+    zX = -2.35; zZ = 1.35;
+    zPose = 'panic_brace'; zExpr = 'bug_eyes'; zSweat = true; zWind = 32;
+  } else if (f < M.f_entortam + 22) {
+    // Close S13 parte 1: bug_eyes
+    zX = -2.35; zZ = 1.35;
+    zPose = 'panic_brace'; zExpr = 'bug_eyes'; zSweat = true; zWind = 35; zTilt = -0.07;
+  } else if (f < M.f_panico) {
+    // Close S13 parte 2: jaw_drop extremo!
+    zX = -2.35; zZ = 1.35;
+    zPose = 'panic_brace'; zExpr = 'jaw_drop'; zSweat = true; zWind = 38; zTilt = 0.06;
+  } else if (f < M.f_alavanca) {
+    // S15: Zeca corre e pula em direcao a alavanca!
+    const rk = clamp((f - M.f_panico) / Math.max(1, M.f_alavanca - M.f_panico), 0, 1);
+    zX = lerp(-2.65, -2.05, eIO(rk));
+    zZ = lerp(1.65, 1.15, eIO(rk));
+    zPose = 'run_lever'; zExpr = 'panic'; zSweat = true; zWind = 30;
+  } else if (f < M.f_escor2) {
+    // S16: Escorrega na moeda!
+    const sk = clamp((f - M.f_alavanca) / Math.max(1, M.f_escor2 - M.f_alavanca), 0, 1);
+    zX = lerp(-2.05, -1.95, eOut(sk));
+    zZ = lerp(1.15, 0.45, eOut(sk));
+    zY = 0.02 + Math.sin(sk * Math.PI) * 0.28;
+    zPose = 'slip_dive'; zExpr = 'dizzy'; zSweat = true; zWind = 25;
+  } else {
+    // S18: Loop invisivel! Zeca cai/firma a mao na alavanca e volta exatamente a pose do quadro 0!
+    const lk = clamp((f - M.f_escor2) / Math.max(1, TOTAL_FRAMES - M.f_escor2), 0, 1);
+    zX = -1.95; zZ = 0.35; zY = 0.02;
+    zPose = lk < 0.42 ? 'slip_dive' : 'pull_lever';
+    zExpr = lk < 0.42 ? 'dizzy' : (lk < 0.75 ? 'panic' : 'smug');
+    zSweat = lk < 0.72;
+    zWind = lerp(22, 0, lk);
+  }
+
+  zeca.mesh.position.set(zX, zY, zZ);
+  zeca.draw({ t, pose: zPose, expr: zExpr, talk, blink: zBlink, sweat: zSweat, prop: null, faceDir: 1, headTilt: zTilt, windX: zWind });
+
+  // 2. VIZINHA DONA MARTA (chocada vendo a frigideira voar da mao!)
+  const nExpr = f < M.f_frig - 4 ? 'smug' : (f < M.f_carro ? 'jaw_drop' : 'bug_eyes');
+  const nPose = f < M.f_frig - 4 ? 'idle' : 'neighbor_shock';
+  neighbor.draw({ t, pose: nPose, expr: nExpr, talk: 0, blink: nBlink, sweat: f >= M.f_frig - 4, prop: 'spoon', faceDir: 1, headTilt: f >= M.f_frig ? -0.06 : 0 });
+
+  // 3. ALAVANCA + FLUXO MAGNETICO DO SUPERIMA 3D
+  const lev = world.magnet.userData.leverPivot;
+  if (f < 18) {
+    lev.rotation.x = lerp(-0.62, 0.58, eOut(f / 18));
+  } else if (f >= M.f_escor2 && f < M.f_escor2 + 22) {
+    // Zeca escorrega e bate na alavanca pra cima e de volta pra baixo!
+    const bk = (f - M.f_escor2) / 22;
+    lev.rotation.x = 0.58 - Math.sin(bk * Math.PI) * 1.05;
+  } else {
+    lev.rotation.x = 0.58;
+  }
+  const flux = world.magnet.userData.fluxGrp;
+  const activeField = f >= 10;
+  flux.visible = activeField;
+  if (activeField) {
+    const pulse = 1.0 + Math.sin(t * 14.0) * 0.08;
+    flux.scale.set(pulse, 1.0 + Math.cos(t * 14.0) * 0.06, pulse);
+    flux.rotation.y = Math.sin(t * 5.0) * 0.14;
+  }
+  // Vibracao sutil do superima sob carga extrema
+  const vib = f >= M.f_carro ? Math.sin(t * 42.0) * 0.015 : 0;
+  world.magnet.position.set(vib, 0.02, 0.0);
+
+  // 4. MOEDAS & CHAVES VOANDO DO BOLSO DO ZECA PARA OS POLOS DO SUPERIMA
+  const coinTargets = [
+    [-0.64, 2.34, 0.34], [-0.42, 2.18, 0.34], [0.58, 2.40, 0.34],
+    [0.72, 2.18, 0.34], [-0.74, 1.85, 0.35], [0.68, 1.82, 0.35],
+  ];
+  world.flying.coins.forEach((coin, i) => {
+    const startF = M.f_em2 + i * 5;
+    const flyDur = 22;
+    const k = clamp((f - startF) / flyDur, 0, 1);
+    const p0 = [-1.85, 0.85 + (i % 3) * 0.10, 0.42];
+    const p1 = coinTargets[i];
+    if (f < startF) {
+      coin.visible = false;
+    } else {
+      coin.visible = true;
+      const e = eIO(k);
+      const arcY = Math.sin(e * Math.PI) * (0.45 + (i % 2) * 0.25);
+      coin.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e) + arcY, lerp(p0[2], p1[2], e));
+      coin.rotation.set(k < 1 ? t * 14 + i : 0.2 * (i - 2), k < 1 ? t * 11 : 0.15 * i, 0.4 * i);
+    }
+  });
+
+  const keyTargets = [[-0.56, 2.08, 0.36], [0.50, 2.26, 0.36]];
+  world.flying.keys.forEach((kMesh, i) => {
+    const startF = M.f_em2 + 6 + i * 10;
+    const k = clamp((f - startF) / 24, 0, 1);
+    if (f < startF) {
+      kMesh.visible = false;
+    } else {
+      kMesh.visible = true;
+      const e = eIO(k);
+      kMesh.position.set(lerp(-1.82, keyTargets[i][0], e), lerp(0.92, keyTargets[i][1], e) + Math.sin(e * Math.PI) * 0.52, lerp(0.45, keyTargets[i][2], e));
+      kMesh.rotation.set(0.15, 0.2, k < 1 ? t * 12 + i : (i === 0 ? -0.45 : 0.55));
+    }
+  });
+
+  // Chave inglesa ja colada ou grudando no arco vermelho em S02+
+  const wk = clamp((f - M.f_gigante) / 16, 0, 1);
+  world.flying.wrench.visible = f >= M.f_gigante;
+  world.flying.wrench.position.set(lerp(2.2, 0.78, eOut(wk)), lerp(0.35, 1.56, eOut(wk)) + Math.sin(wk * Math.PI) * 0.4, lerp(0.8, 0.36, eOut(wk)));
+  world.flying.wrench.rotation.set(0, 0, 1.18 + (1 - wk) * 5.0);
+
+  // 5. FRIGIDEIRA DE FERRO VOANDO DA VIZINHA DIRETO PRO POLO NORTE EM S07!
+  const skStart = M.f_frig + 6;
+  const skK = clamp((f - skStart) / 34, 0, 1);
+  const skE = eIO(skK);
+  world.flying.skillet.position.set(
+    lerp(-4.25, -0.78, skE),
+    lerp(1.48, 2.48, skE) + Math.sin(skE * Math.PI) * 0.32,
+    lerp(-1.55, 0.36, skE)
+  );
+  world.flying.skillet.rotation.set(
+    lerp(1.05, 1.48, skE),
+    lerp(-0.35, -0.25, skE),
+    lerp(-0.45, -0.55, skE) + (skK < 1 && skK > 0 ? Math.sin(skK * Math.PI * 3) * 0.35 : 0)
+  );
+
+  // 6. CARRO AZUL 1963 ARRASTANDO OS PNEUS E ESCORREGANDO PELO ASFALTO EM S09..S18!
+  const carK = clamp((f - M.f_carro) / (M.f_escor2 - M.f_carro), 0, 1);
+  const carE = eIO(carK);
+  const carX = lerp(2.15, 1.38, carE);
+  const carZ = lerp(-12.2, -4.6, carE);
+  // Guinada lateral dramatica enquanto escorrega!
+  const carYaw = lerp(0.0, -0.34, clamp((f - M.f_escor1) / 48, 0, 1));
+  world.car.position.set(carX, 0.02, carZ);
+  world.car.rotation.y = carYaw;
+  // Rodas travadas (ou girando bem devagar arrastando!) + fumaca branca nos pneus!
+  const skidding = f >= M.f_carro && f < M.f_escor2 + 20;
+  world.car.userData.smokePuffs.forEach((puff, i) => {
+    puff.visible = skidding;
+    if (skidding) {
+      const cyc = (t * 2.8 + i * 0.17) % 1.0;
+      const sx = i % 2 === 0 ? -0.82 : 0.82;
+      puff.position.set(sx + Math.sin(i * 3.1) * 0.12, 0.24 + cyc * 0.65, -1.35 - cyc * 1.45);
+      const sc = 0.55 + cyc * 1.25;
+      puff.scale.setScalar(sc);
+    }
+  });
+
+  // 7. PLACA "PARE", LIXEIRA CORRUGADA E POSTE DE RUA ENTORTANDO NA DIRECAO DO SUPERIMA!
+  const bendK = eIO(clamp((f - M.f_placa) / 52, 0, 1));
+  world.stopSign.rotation.z = lerp(0.0, 0.58, bendK);
+  world.stopSign.rotation.x = lerp(0.0, 0.16, bendK);
+
+  // Lixeira desliza da calcada direita para perto do ima!
+  const trK = eIO(clamp((f - M.f_placa - 6) / 42, 0, 1));
+  world.flying.trashCan.position.set(lerp(4.15, 1.42, trK), 0.04 + Math.sin(trK * Math.PI) * 0.28, lerp(-2.5, -0.45, trK));
+  world.flying.trashCan.rotation.z = lerp(0.0, 0.42, trK);
+
+  // Poste curvo entorta fortemente para +X/+Z em direcao ao superima!
+  const lampK = eIO(clamp((f - M.f_poste) / 36, 0, 1));
+  world.streetLamp.rotation.z = lerp(0.0, -0.42, lampK);
+  world.streetLamp.rotation.x = lerp(0.0, 0.18, lampK);
+}
+
+/** Riscos brancos de velocidade (15q) + legenda Poppins Bold branca com contorno preto fixa em 71.6%! */
+function drawOverlay(f, speedlinesAlpha) {
+  octx.clearRect(0, 0, W, H);
+
+  if (speedlinesAlpha > 0.01) {
+    octx.save();
+    octx.translate(W * 0.5, H * 0.41);
+    octx.strokeStyle = `rgba(255, 255, 255, ${0.84 * speedlinesAlpha})`;
+    octx.lineCap = 'round';
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + Math.sin(i * 17.3) * 0.04;
+      const r0 = W * (0.36 + 0.07 * Math.abs(Math.sin(i * 7.1 + f * 0.6)));
+      const r1 = W * (0.88 + 0.28 * Math.abs(Math.cos(i * 5.3)));
+      octx.lineWidth = (W / 1080) * (3.5 + (i % 3) * 2.5);
+      octx.beginPath();
+      octx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
+      octx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      octx.stroke();
+    }
+    octx.restore();
+  }
+
+  const txt = getActiveCaption(f);
+  if (txt) {
+    const fontSize = Math.round(W * (74 / 1080));
+    const strokeW = W * 0.0145;
+    const baseY = H * 0.716; // Exatos 71.6% da altura conforme Secao 8 de 01-guia-palito-3d.md!
+
+    octx.save();
+    octx.font = `800 ${fontSize}px Poppins, sans-serif`;
+    octx.textAlign = 'center';
+    octx.textBaseline = 'alphabetic';
+    octx.lineJoin = 'round';
+    octx.miterLimit = 2;
+
+    octx.shadowColor = 'rgba(0, 0, 0, 0.52)';
+    octx.shadowBlur = W * 0.010;
+    octx.shadowOffsetX = 0;
+    octx.shadowOffsetY = W * 0.005;
+
+    octx.strokeStyle = '#060501';
+    octx.lineWidth = strokeW;
+    octx.strokeText(txt, W * 0.5, baseY);
+
+    octx.shadowColor = 'transparent';
+    octx.fillStyle = '#FFFFFF';
+    octx.fillText(txt, W * 0.5, baseY);
+    octx.restore();
+  }
+}
+
+window.renderFrame = function renderFrame(frameIdx) {
+  const f = clamp(Math.floor(frameIdx), 0, TOTAL_FRAMES - 1);
+  updateWorldAndActors(f);
+
+  const shot = computeShotCamera(f);
+
+  if (shot.dissolve > 0.001 && shot.prevCam) {
+    camera.fov = shot.prevCam.fov;
+    camera.position.copy(shot.prevCam.pos);
+    camera.lookAt(shot.prevCam.look);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    zeca.faceCamera(camera);
+    neighbor.faceCamera(camera);
+    renderer.setRenderTarget(rtPrev);
+    renderer.render(scene, camera);
+  }
+
+  camera.fov = shot.fov;
+  camera.position.copy(shot.pos);
+  camera.lookAt(shot.look);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  zeca.faceCamera(camera);
+  neighbor.faceCamera(camera);
+
+  renderer.setRenderTarget(rtMain);
+  renderer.render(scene, camera);
+
+  postUniforms.uFocusDist.value = shot.focusDist;
+  postUniforms.uFocusBand.value = shot.focusBand;
+  postUniforms.uFocusFalloff.value = shot.focusFalloff;
+  postUniforms.uDofStrength.value = shot.dof;
+  postUniforms.uBlurDir.value.set(shot.blurDir[0], shot.blurDir[1]);
+  postUniforms.uBlurAmt.value = shot.blurAmt;
+  postUniforms.uRadialBlur.value = shot.radialBlur;
+  postUniforms.uDissolve.value = shot.dissolve;
+
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+
+  drawOverlay(f, shot.speedlines);
+
+  return { frame: f, caption: getActiveCaption(f) };
+};
+
+const compCanvas = document.createElement('canvas');
+compCanvas.width = W;
+compCanvas.height = H;
+const compCtx = compCanvas.getContext('2d');
+
+window.captureFrame = function captureFrame(frameIdx, quality = 0.94) {
+  window.renderFrame(frameIdx);
+  compCtx.drawImage(webglCanvas, 0, 0);
+  compCtx.drawImage(overlay, 0, 0);
+  return compCanvas.toDataURL('image/jpeg', quality).split(',')[1];
+};
+
+window.renderFrame(0);
+window.__META__ = { width: W, height: H, fps: FPS, totalFrames: TOTAL_FRAMES, fontsLoaded: document.fonts.check('800 72px Poppins') };
+window.__READY__ = true;
+</script>
+</body>
+</html>

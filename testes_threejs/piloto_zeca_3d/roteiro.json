@@ -1,0 +1,32 @@
+{
+  "titulo": "Zeca liga um superima gigante no meio da rua!",
+  "protagonista": "Zeca",
+  "duracao_exata_s": 21.0,
+  "fps": 30,
+  "total_quadros": 630,
+  "idioma": "pt-BR",
+  "voz": "pt-BR-AntonioNeural",
+  "rate_tts": "+6%",
+  "loop_invisivel": true,
+  "objeto_heroi_3d": "Superima industrial gigante de neodimio em ferradura (10 Tesla) com alavanca articulada, polos cromados N/S e placa esmaltada unica",
+  "mapa_fonetico_tts": {
+    "superímã": "superímã",
+    "neodímio": "neodímio"
+  },
+  "texto": "Zeca liga um superímã gigante no meio da rua! Em dois segundos, chaves e moedas voam do bolso dele. O monstro de neodímio puxa até a frigideira da vizinha! O carro estacionado arrasta os pneus e escorrega pelo asfalto. Placa de trânsito, lixeira e poste entortam na direção do Zeca! Em pânico, ele pula na alavanca, escorrega e, de novo, o...",
+  "contagem_palavras": 61,
+  "youtube": {
+    "titulo": "Zeca ligou um SUPERIMA gigante no meio da rua! #Shorts",
+    "descricao": "Em dois segundos chaves, moedas, a frigideira da vizinha, o carro estacionado, a placa de transito, a lixeira e o poste inteiro comecam a deslizar na direcao do Zeca!\n\n#Shorts #zeca #animacao #3d #curiosidades #humor",
+    "tags": [
+      "shorts",
+      "zeca",
+      "superima",
+      "neodimio",
+      "animacao 3d",
+      "humor",
+      "curiosidades",
+      "youtube shorts"
+    ]
+  }
+}

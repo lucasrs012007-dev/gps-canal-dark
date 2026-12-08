@@ -1,0 +1,700 @@
+{
+  "duracao": 21.0,
+  "fps": 30,
+  "total_quadros": 630,
+  "texto": "Zeca liga um superímã gigante no meio da rua! Em dois segundos, chaves e moedas voam do bolso dele. O monstro de neodímio puxa até a frigideira da vizinha! O carro estacionado arrasta os pneus e escorrega pelo asfalto. Placa de trânsito, lixeira e poste entortam na direção do Zeca! Em pânico, ele pula na alavanca, escorrega e, de novo, o...",
+  "palavras": [
+    {
+      "text": "Zeca",
+      "t0": 0.0396,
+      "t1": 0.4051
+    },
+    {
+      "text": "liga",
+      "t0": 0.4168,
+      "t1": 0.6855
+    },
+    {
+      "text": "um",
+      "t0": 0.6972,
+      "t1": 0.7556
+    },
+    {
+      "text": "superímã",
+      "t0": 0.7673,
+      "t1": 1.2814
+    },
+    {
+      "text": "gigante",
+      "t0": 1.2931,
+      "t1": 1.7955
+    },
+    {
+      "text": "no",
+      "t0": 1.8072,
+      "t1": 1.9006
+    },
+    {
+      "text": "meio",
+      "t0": 1.9123,
+      "t1": 2.181
+    },
+    {
+      "text": "da",
+      "t0": 2.1927,
+      "t1": 2.3096
+    },
+    {
+      "text": "rua!",
+      "t0": 2.3213,
+      "t1": 2.7068
+    },
+    {
+      "text": "Em",
+      "t0": 2.856,
+      "t1": 2.9641
+    },
+    {
+      "text": "dois",
+      "t0": 2.9758,
+      "t1": 3.2211
+    },
+    {
+      "text": "segundos,",
+      "t0": 3.2329,
+      "t1": 3.782
+    },
+    {
+      "text": "chaves",
+      "t0": 3.9806,
+      "t1": 4.3312
+    },
+    {
+      "text": "e",
+      "t0": 4.3429,
+      "t1": 4.4246
+    },
+    {
+      "text": "moedas",
+      "t0": 4.4363,
+      "t1": 4.8686
+    },
+    {
+      "text": "voam",
+      "t0": 4.8803,
+      "t1": 5.149
+    },
+    {
+      "text": "do",
+      "t0": 5.1607,
+      "t1": 5.2542
+    },
+    {
+      "text": "bolso",
+      "t0": 5.2659,
+      "t1": 5.6514
+    },
+    {
+      "text": "dele.",
+      "t0": 5.6631,
+      "t1": 5.9785
+    },
+    {
+      "text": "O",
+      "t0": 6.1584,
+      "t1": 6.2119
+    },
+    {
+      "text": "monstro",
+      "t0": 6.2236,
+      "t1": 6.6909
+    },
+    {
+      "text": "de",
+      "t0": 6.7026,
+      "t1": 6.7726
+    },
+    {
+      "text": "neodímio",
+      "t0": 6.7843,
+      "t1": 7.2868
+    },
+    {
+      "text": "puxa",
+      "t0": 7.2985,
+      "t1": 7.6139
+    },
+    {
+      "text": "até",
+      "t0": 7.6256,
+      "t1": 7.8242
+    },
+    {
+      "text": "a",
+      "t0": 7.8358,
+      "t1": 7.8943
+    },
+    {
+      "text": "frigideira",
+      "t0": 7.906,
+      "t1": 8.5018
+    },
+    {
+      "text": "da",
+      "t0": 8.5135,
+      "t1": 8.6187
+    },
+    {
+      "text": "vizinha!",
+      "t0": 8.6304,
+      "t1": 9.1562
+    },
+    {
+      "text": "O",
+      "t0": 9.3231,
+      "t1": 9.4355
+    },
+    {
+      "text": "carro",
+      "t0": 9.4471,
+      "t1": 9.7392
+    },
+    {
+      "text": "estacionado",
+      "t0": 9.7509,
+      "t1": 10.3234
+    },
+    {
+      "text": "arrasta",
+      "t0": 10.3351,
+      "t1": 10.709
+    },
+    {
+      "text": "os",
+      "t0": 10.7207,
+      "t1": 10.8141
+    },
+    {
+      "text": "pneus",
+      "t0": 10.8258,
+      "t1": 11.1413
+    },
+    {
+      "text": "e",
+      "t0": 11.153,
+      "t1": 11.2581
+    },
+    {
+      "text": "escorrega",
+      "t0": 11.2698,
+      "t1": 11.7839
+    },
+    {
+      "text": "pelo",
+      "t0": 11.7956,
+      "t1": 11.9708
+    },
+    {
+      "text": "asfalto.",
+      "t0": 11.9824,
+      "t1": 12.4966
+    },
+    {
+      "text": "Placa",
+      "t0": 12.6733,
+      "t1": 12.968
+    },
+    {
+      "text": "de",
+      "t0": 12.9797,
+      "t1": 13.0966
+    },
+    {
+      "text": "trânsito,",
+      "t0": 13.1082,
+      "t1": 13.5756
+    },
+    {
+      "text": "lixeira",
+      "t0": 13.8209,
+      "t1": 14.2649
+    },
+    {
+      "text": "e",
+      "t0": 14.2766,
+      "t1": 14.335
+    },
+    {
+      "text": "poste",
+      "t0": 14.3466,
+      "t1": 14.7322
+    },
+    {
+      "text": "entortam",
+      "t0": 14.7439,
+      "t1": 15.223
+    },
+    {
+      "text": "na",
+      "t0": 15.2347,
+      "t1": 15.3281
+    },
+    {
+      "text": "direção",
+      "t0": 15.3398,
+      "t1": 15.7838
+    },
+    {
+      "text": "do",
+      "t0": 15.7954,
+      "t1": 15.9123
+    },
+    {
+      "text": "Zeca!",
+      "t0": 15.9239,
+      "t1": 16.3096
+    },
+    {
+      "text": "Em",
+      "t0": 16.494,
+      "t1": 16.6322
+    },
+    {
+      "text": "pânico,",
+      "t0": 16.6438,
+      "t1": 17.1112
+    },
+    {
+      "text": "ele",
+      "t0": 17.3683,
+      "t1": 17.5552
+    },
+    {
+      "text": "pula",
+      "t0": 17.5669,
+      "t1": 17.8706
+    },
+    {
+      "text": "na",
+      "t0": 17.8823,
+      "t1": 17.9525
+    },
+    {
+      "text": "alavanca,",
+      "t0": 17.9642,
+      "t1": 18.5249
+    },
+    {
+      "text": "escorrega",
+      "t0": 18.747,
+      "t1": 19.3545
+    },
+    {
+      "text": "e,",
+      "t0": 19.3662,
+      "t1": 19.5298
+    },
+    {
+      "text": "de",
+      "t0": 19.6933,
+      "t1": 19.8451
+    },
+    {
+      "text": "novo,",
+      "t0": 19.8569,
+      "t1": 20.2192
+    },
+    {
+      "text": "o...",
+      "t0": 20.5813,
+      "t1": 20.8149
+    }
+  ],
+  "legendas": [
+    {
+      "text": "Zeca liga",
+      "t0": 0.0,
+      "t1": 0.6972,
+      "f0": 0,
+      "f1": 21
+    },
+    {
+      "text": "um superímã",
+      "t0": 0.6972,
+      "t1": 1.2931,
+      "f0": 21,
+      "f1": 39
+    },
+    {
+      "text": "gigante",
+      "t0": 1.2931,
+      "t1": 1.8072,
+      "f0": 39,
+      "f1": 54
+    },
+    {
+      "text": "no meio",
+      "t0": 1.8072,
+      "t1": 2.1927,
+      "f0": 54,
+      "f1": 66
+    },
+    {
+      "text": "da rua!",
+      "t0": 2.1927,
+      "t1": 2.856,
+      "f0": 66,
+      "f1": 86
+    },
+    {
+      "text": "Em dois",
+      "t0": 2.856,
+      "t1": 3.2329,
+      "f0": 86,
+      "f1": 97
+    },
+    {
+      "text": "segundos,",
+      "t0": 3.2329,
+      "t1": 3.9806,
+      "f0": 97,
+      "f1": 119
+    },
+    {
+      "text": "chaves e",
+      "t0": 3.9806,
+      "t1": 4.4363,
+      "f0": 119,
+      "f1": 133
+    },
+    {
+      "text": "moedas",
+      "t0": 4.4363,
+      "t1": 4.8803,
+      "f0": 133,
+      "f1": 146
+    },
+    {
+      "text": "voam",
+      "t0": 4.8803,
+      "t1": 5.1607,
+      "f0": 146,
+      "f1": 155
+    },
+    {
+      "text": "do bolso",
+      "t0": 5.1607,
+      "t1": 5.6631,
+      "f0": 155,
+      "f1": 170
+    },
+    {
+      "text": "dele.",
+      "t0": 5.6631,
+      "t1": 6.1584,
+      "f0": 170,
+      "f1": 185
+    },
+    {
+      "text": "O monstro",
+      "t0": 6.1584,
+      "t1": 6.7026,
+      "f0": 185,
+      "f1": 201
+    },
+    {
+      "text": "de neodímio",
+      "t0": 6.7026,
+      "t1": 7.2985,
+      "f0": 201,
+      "f1": 219
+    },
+    {
+      "text": "puxa até",
+      "t0": 7.2985,
+      "t1": 7.8358,
+      "f0": 219,
+      "f1": 235
+    },
+    {
+      "text": "a frigideira",
+      "t0": 7.8358,
+      "t1": 8.5135,
+      "f0": 235,
+      "f1": 255
+    },
+    {
+      "text": "da vizinha!",
+      "t0": 8.5135,
+      "t1": 9.3231,
+      "f0": 255,
+      "f1": 280
+    },
+    {
+      "text": "O carro",
+      "t0": 9.3231,
+      "t1": 9.7509,
+      "f0": 280,
+      "f1": 293
+    },
+    {
+      "text": "estacionado",
+      "t0": 9.7509,
+      "t1": 10.3351,
+      "f0": 293,
+      "f1": 310
+    },
+    {
+      "text": "arrasta",
+      "t0": 10.3351,
+      "t1": 10.7207,
+      "f0": 310,
+      "f1": 322
+    },
+    {
+      "text": "os pneus",
+      "t0": 10.7207,
+      "t1": 11.153,
+      "f0": 322,
+      "f1": 335
+    },
+    {
+      "text": "e escorrega",
+      "t0": 11.153,
+      "t1": 11.7956,
+      "f0": 335,
+      "f1": 354
+    },
+    {
+      "text": "pelo asfalto.",
+      "t0": 11.7956,
+      "t1": 12.6733,
+      "f0": 354,
+      "f1": 380
+    },
+    {
+      "text": "Placa de",
+      "t0": 12.6733,
+      "t1": 13.1082,
+      "f0": 380,
+      "f1": 393
+    },
+    {
+      "text": "trânsito,",
+      "t0": 13.1082,
+      "t1": 13.8209,
+      "f0": 393,
+      "f1": 415
+    },
+    {
+      "text": "lixeira",
+      "t0": 13.8209,
+      "t1": 14.2766,
+      "f0": 415,
+      "f1": 428
+    },
+    {
+      "text": "e poste",
+      "t0": 14.2766,
+      "t1": 14.7439,
+      "f0": 428,
+      "f1": 442
+    },
+    {
+      "text": "entortam",
+      "t0": 14.7439,
+      "t1": 15.2347,
+      "f0": 442,
+      "f1": 457
+    },
+    {
+      "text": "na direção",
+      "t0": 15.2347,
+      "t1": 15.7954,
+      "f0": 457,
+      "f1": 474
+    },
+    {
+      "text": "do Zeca!",
+      "t0": 15.7954,
+      "t1": 16.494,
+      "f0": 474,
+      "f1": 495
+    },
+    {
+      "text": "Em pânico,",
+      "t0": 16.494,
+      "t1": 17.3683,
+      "f0": 495,
+      "f1": 521
+    },
+    {
+      "text": "ele pula",
+      "t0": 17.3683,
+      "t1": 17.8823,
+      "f0": 521,
+      "f1": 536
+    },
+    {
+      "text": "na alavanca,",
+      "t0": 17.8823,
+      "t1": 18.747,
+      "f0": 536,
+      "f1": 562
+    },
+    {
+      "text": "escorrega",
+      "t0": 18.747,
+      "t1": 19.3662,
+      "f0": 562,
+      "f1": 581
+    },
+    {
+      "text": "e, de novo,",
+      "t0": 19.3662,
+      "t1": 20.5813,
+      "f0": 581,
+      "f1": 617
+    },
+    {
+      "text": "o...",
+      "t0": 20.5813,
+      "t1": 21.0,
+      "f0": 617,
+      "f1": 630
+    }
+  ],
+  "planos": [
+    {
+      "id": "S01_gancho_alavanca",
+      "f0": 0,
+      "f1": 39,
+      "transicao": "abertura"
+    },
+    {
+      "id": "S02_pulso_superima",
+      "f0": 39,
+      "f1": 86,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S03_zeca_bolso_chaves",
+      "f0": 86,
+      "f1": 138,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S04_chicote_moedas",
+      "f0": 138,
+      "f1": 146,
+      "transicao": "chicote_8q"
+    },
+    {
+      "id": "S05_moedas_colando",
+      "f0": 146,
+      "f1": 187,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S06_heroi_3d_dof",
+      "f0": 187,
+      "f1": 233,
+      "transicao": "corte_seco_freio"
+    },
+    {
+      "id": "S07_vizinha_frigideira",
+      "f0": 233,
+      "f1": 275,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S08_chicote_carro",
+      "f0": 275,
+      "f1": 283,
+      "transicao": "chicote_lateral_8q"
+    },
+    {
+      "id": "S09_carro_arrasta",
+      "f0": 283,
+      "f1": 338,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S10_carro_escorrega",
+      "f0": 338,
+      "f1": 380,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S11_placa_lixeira",
+      "f0": 380,
+      "f1": 430,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S12_poste_entorta",
+      "f0": 430,
+      "f1": 442,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S13_close_zeca_panico",
+      "f0": 442,
+      "f1": 491,
+      "transicao": "zoom_seco_6q"
+    },
+    {
+      "id": "S14_chicote_corrida",
+      "f0": 491,
+      "f1": 499,
+      "transicao": "chicote_8q"
+    },
+    {
+      "id": "S15_zeca_pula",
+      "f0": 499,
+      "f1": 539,
+      "transicao": "apos_chicote"
+    },
+    {
+      "id": "S16_escorrega_moeda",
+      "f0": 539,
+      "f1": 557,
+      "transicao": "corte_seco"
+    },
+    {
+      "id": "S17_fusao_giro_final",
+      "f0": 557,
+      "f1": 562,
+      "transicao": "fusao_5q"
+    },
+    {
+      "id": "S18_giro_heroi_loop",
+      "f0": 562,
+      "f1": 630,
+      "transicao": "apos_fusao"
+    }
+  ],
+  "marcos_quadros": {
+    "f_gigante": 39,
+    "f_em2": 86,
+    "f_chaves": 119,
+    "f_voam": 146,
+    "f_monstro": 187,
+    "f_frig": 237,
+    "f_carro": 283,
+    "f_arrasta": 310,
+    "f_escor1": 338,
+    "f_placa": 380,
+    "f_poste": 430,
+    "f_entortam": 442,
+    "f_panico": 499,
+    "f_alavanca": 539,
+    "f_escor2": 562
+  },
+  "audio_metricas": {
+    "rms_db": -17.53,
+    "pico_db": -3.93,
+    "piso_min_250ms_db": -27.54,
+    "duracao_fala_s": 20.815
+  }
+}
