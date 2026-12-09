@@ -1,0 +1,302 @@
+{
+  "versao_schema": "1.0",
+  "slug": "ref03_mano_wolf_ether2050_ep52",
+  "arquivo_origem": "refs/videos/ref03_mano_wolf_ether2050_ep52.mp4",
+  "sha256": "6d2fff1bead1ad2b6b11f2259fd6e3f2b1a83fa2fd60b2ebcc95bd08aa019ec0",
+  "data_processamento": "2026-12-09T12:38:17+00:00",
+  "possui_audio": true,
+  "transcricao_status": "transcrito_faster_whisper",
+  "transcricao_observacao": "Transcricao local concluida com faster-whisper (small, idioma=pt).",
+  "faixa_audio": {
+    "codec": "aac",
+    "sample_rate_hz": 44100,
+    "canais": 2,
+    "channel_layout": "stereo",
+    "bitrate_bps": 32052,
+    "duracao_audio_s": 132.8
+  },
+  "loudness": {
+    "mean_volume_db": -17.0,
+    "max_volume_db": -0.5,
+    "integrated_lufs": -14.2,
+    "lra_lu": 3.1,
+    "true_peak_dbfs": -0.4
+  },
+  "silencedetect_config": {
+    "noise_db": -35.0,
+    "min_duration_s": 0.25
+  },
+  "segmentos_silencio": [],
+  "segmentos_fala": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 132.8,
+      "duracao_s": 132.8
+    }
+  ],
+  "metricas_fala": {
+    "tempo_total_fala_s": 132.8,
+    "tempo_total_silencio_s": 0,
+    "densidade_fala_pct": 100.0,
+    "maior_pausa_s": 0.0,
+    "pausas_acima_0_5s": 0
+  },
+  "texto_completo": "O Gabi, assassino Level 55, tinha no pulso a única coisa que escondia ele dos capuzes vermelhos. Antes de vender, ele pôs o elo uma última vez, na frente do espelho da taverna. Level 20, Level 8, qualquer um, tirou e deslogou. No celular, o mercado do Eather, R$ 88 mil, vendido. De volta à taverna, o Bruno, Alia e o Tell estavam na mesa de sempre. Desde a clareira, ninguém tinha falado direito com ele. O Gabi abriu a bolsa e fez quatro montes iguais, R$ 22 mil para cada, um ano de aluguel. O elo era dos quatro, vocês que disseram, lá atrás. E empurrou um monte para cada um, olhando no olho. O Bruno não pegou. Tu vendeu a única coisa que te escondia do monge. Eu não quero me esconder de vocês. E soltou a sombra. De propósito, em cima da mesa, ela subiu, olhou para os três e sentou do lado do Gabi. Quatro sombras, cinco minutos. Depois eu fico com um quarto da estamina. É tudo. O Tell estendeu a mão para a sombra. Ela apertou. Alia foi a última. Pegou o monte dela. Da próxima vez, tu conta antes da mão no ombro. Antes. Morsego Vampiro, que passa três noites sem sangue, morre. Quem volta cheio, divide com quem voltou vazio. E ele lembra quem já dividiu com ele. Quem nunca divide, um dia volta vazio e recebe pouco. O Gabi tinha dividido. Agora os três lembravam. No dia seguinte, os quatro foram no salão de Guildas. Na Guilda Antiga, ainda tinha cinco nomes. Um deles cinza, o monge, deslogado. Os quatro saíram. Na Guilda Antiga, ficou um nome só e registraram outra. Mil reais de taxa, 250 de cada. Nome, elo partido. A Antiga dizia Level 58, puxada por um 150 que nunca existiu. A Guilda Nova, Level 40. De verdade, o mural acendeu a primeira missão. Level 40. Recuperar drop roubado. Lugar, os porões embaixo do mercado de Aurim. No canto do papel, uma mão fechada segurando uma moeda. A toca dos capuzes era embaixo do mercado onde o Gabi tinha acabado de vender o elo. A missão diz 40. Os nove da clareira eram todos 60. Eles entram na toca antes do monge voltar? Ou não confiam num número que já mentiu uma vez? Curte e me segue para parte 53.",
+  "segmentos_transcricao": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 5.28,
+      "texto": "O Gabi, assassino Level 55, tinha no pulso a única coisa que escondia ele dos capuzes"
+    },
+    {
+      "inicio_s": 5.28,
+      "fim_s": 6.28,
+      "texto": "vermelhos."
+    },
+    {
+      "inicio_s": 6.28,
+      "fim_s": 10.8,
+      "texto": "Antes de vender, ele pôs o elo uma última vez, na frente do espelho da taverna."
+    },
+    {
+      "inicio_s": 10.8,
+      "fim_s": 14.96,
+      "texto": "Level 20, Level 8, qualquer um, tirou e deslogou."
+    },
+    {
+      "inicio_s": 14.96,
+      "fim_s": 19.56,
+      "texto": "No celular, o mercado do Eather, R$ 88 mil, vendido."
+    },
+    {
+      "inicio_s": 19.56,
+      "fim_s": 23.52,
+      "texto": "De volta à taverna, o Bruno, Alia e o Tell estavam na mesa de sempre."
+    },
+    {
+      "inicio_s": 23.52,
+      "fim_s": 26.4,
+      "texto": "Desde a clareira, ninguém tinha falado direito com ele."
+    },
+    {
+      "inicio_s": 26.4,
+      "fim_s": 31.92,
+      "texto": "O Gabi abriu a bolsa e fez quatro montes iguais, R$ 22 mil para cada, um ano de aluguel."
+    },
+    {
+      "inicio_s": 31.92,
+      "fim_s": 35.04,
+      "texto": "O elo era dos quatro, vocês que disseram, lá atrás."
+    },
+    {
+      "inicio_s": 35.04,
+      "fim_s": 37.92,
+      "texto": "E empurrou um monte para cada um, olhando no olho."
+    },
+    {
+      "inicio_s": 37.92,
+      "fim_s": 39.28,
+      "texto": "O Bruno não pegou."
+    },
+    {
+      "inicio_s": 39.28,
+      "fim_s": 41.8,
+      "texto": "Tu vendeu a única coisa que te escondia do monge."
+    },
+    {
+      "inicio_s": 41.8,
+      "fim_s": 43.6,
+      "texto": "Eu não quero me esconder de vocês."
+    },
+    {
+      "inicio_s": 43.6,
+      "fim_s": 44.92,
+      "texto": "E soltou a sombra."
+    },
+    {
+      "inicio_s": 44.92,
+      "fim_s": 49.64,
+      "texto": "De propósito, em cima da mesa, ela subiu, olhou para os três e sentou do lado do"
+    },
+    {
+      "inicio_s": 49.64,
+      "fim_s": 50.64,
+      "texto": "Gabi."
+    },
+    {
+      "inicio_s": 50.64,
+      "fim_s": 52.44,
+      "texto": "Quatro sombras, cinco minutos."
+    },
+    {
+      "inicio_s": 52.44,
+      "fim_s": 54.48,
+      "texto": "Depois eu fico com um quarto da estamina."
+    },
+    {
+      "inicio_s": 54.48,
+      "fim_s": 55.48,
+      "texto": "É tudo."
+    },
+    {
+      "inicio_s": 55.48,
+      "fim_s": 57.12,
+      "texto": "O Tell estendeu a mão para a sombra."
+    },
+    {
+      "inicio_s": 57.12,
+      "fim_s": 58.12,
+      "texto": "Ela apertou."
+    },
+    {
+      "inicio_s": 58.12,
+      "fim_s": 59.28,
+      "texto": "Alia foi a última."
+    },
+    {
+      "inicio_s": 59.28,
+      "fim_s": 60.68,
+      "texto": "Pegou o monte dela."
+    },
+    {
+      "inicio_s": 60.68,
+      "fim_s": 63.36,
+      "texto": "Da próxima vez, tu conta antes da mão no ombro."
+    },
+    {
+      "inicio_s": 63.36,
+      "fim_s": 64.36,
+      "texto": "Antes."
+    },
+    {
+      "inicio_s": 64.36,
+      "fim_s": 67.48,
+      "texto": "Morsego Vampiro, que passa três noites sem sangue, morre."
+    },
+    {
+      "inicio_s": 67.48,
+      "fim_s": 70.16,
+      "texto": "Quem volta cheio, divide com quem voltou vazio."
+    },
+    {
+      "inicio_s": 70.16,
+      "fim_s": 72.28,
+      "texto": "E ele lembra quem já dividiu com ele."
+    },
+    {
+      "inicio_s": 72.28,
+      "fim_s": 75.88,
+      "texto": "Quem nunca divide, um dia volta vazio e recebe pouco."
+    },
+    {
+      "inicio_s": 75.88,
+      "fim_s": 77.48,
+      "texto": "O Gabi tinha dividido."
+    },
+    {
+      "inicio_s": 77.48,
+      "fim_s": 79.24,
+      "texto": "Agora os três lembravam."
+    },
+    {
+      "inicio_s": 79.24,
+      "fim_s": 82.12,
+      "texto": "No dia seguinte, os quatro foram no salão de Guildas."
+    },
+    {
+      "inicio_s": 82.12,
+      "fim_s": 84.52,
+      "texto": "Na Guilda Antiga, ainda tinha cinco nomes."
+    },
+    {
+      "inicio_s": 84.52,
+      "fim_s": 87.52,
+      "texto": "Um deles cinza, o monge, deslogado."
+    },
+    {
+      "inicio_s": 87.52,
+      "fim_s": 88.68,
+      "texto": "Os quatro saíram."
+    },
+    {
+      "inicio_s": 88.68,
+      "fim_s": 92.28,
+      "texto": "Na Guilda Antiga, ficou um nome só e registraram outra."
+    },
+    {
+      "inicio_s": 92.28,
+      "fim_s": 95.2,
+      "texto": "Mil reais de taxa, 250 de cada."
+    },
+    {
+      "inicio_s": 95.2,
+      "fim_s": 97.0,
+      "texto": "Nome, elo partido."
+    },
+    {
+      "inicio_s": 97.0,
+      "fim_s": 102.12,
+      "texto": "A Antiga dizia Level 58, puxada por um 150 que nunca existiu."
+    },
+    {
+      "inicio_s": 102.12,
+      "fim_s": 104.24,
+      "texto": "A Guilda Nova, Level 40."
+    },
+    {
+      "inicio_s": 104.24,
+      "fim_s": 107.16,
+      "texto": "De verdade, o mural acendeu a primeira missão."
+    },
+    {
+      "inicio_s": 107.16,
+      "fim_s": 108.28,
+      "texto": "Level 40."
+    },
+    {
+      "inicio_s": 108.28,
+      "fim_s": 109.88,
+      "texto": "Recuperar drop roubado."
+    },
+    {
+      "inicio_s": 109.88,
+      "fim_s": 112.68,
+      "texto": "Lugar, os porões embaixo do mercado de Aurim."
+    },
+    {
+      "inicio_s": 112.68,
+      "fim_s": 116.0,
+      "texto": "No canto do papel, uma mão fechada segurando uma moeda."
+    },
+    {
+      "inicio_s": 116.0,
+      "fim_s": 120.48,
+      "texto": "A toca dos capuzes era embaixo do mercado onde o Gabi tinha acabado de vender o elo."
+    },
+    {
+      "inicio_s": 120.48,
+      "fim_s": 122.04,
+      "texto": "A missão diz 40."
+    },
+    {
+      "inicio_s": 122.04,
+      "fim_s": 124.56,
+      "texto": "Os nove da clareira eram todos 60."
+    },
+    {
+      "inicio_s": 124.56,
+      "fim_s": 126.92,
+      "texto": "Eles entram na toca antes do monge voltar?"
+    },
+    {
+      "inicio_s": 126.92,
+      "fim_s": 129.68,
+      "texto": "Ou não confiam num número que já mentiu uma vez?"
+    },
+    {
+      "inicio_s": 129.68,
+      "fim_s": 132.12,
+      "texto": "Curte e me segue para parte 53."
+    }
+  ]
+}

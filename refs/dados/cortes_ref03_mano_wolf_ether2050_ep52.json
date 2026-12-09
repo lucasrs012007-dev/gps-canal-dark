@@ -1,0 +1,635 @@
+{
+  "versao_schema": "1.0",
+  "slug": "ref03_mano_wolf_ether2050_ep52",
+  "arquivo_origem": "refs/videos/ref03_mano_wolf_ether2050_ep52.mp4",
+  "sha256": "6d2fff1bead1ad2b6b11f2259fd6e3f2b1a83fa2fd60b2ebcc95bd08aa019ec0",
+  "data_processamento": "2026-12-09T12:38:17+00:00",
+  "video": {
+    "duracao_s": 132.8,
+    "duracao_hms": "02:12.80",
+    "largura": 576,
+    "altura": 1024,
+    "aspect_ratio": "9:16",
+    "fps": 30.0,
+    "codec_video": "h264",
+    "bitrate_bps": 311597,
+    "total_frames": 3981
+  },
+  "folha_contato": {
+    "arquivo": "refs/folhas/folha_ref03_mano_wolf_ether2050_ep52.jpg",
+    "fps": 2.0,
+    "colunas": 10,
+    "linhas": 27,
+    "largura_celula_px": 240,
+    "timestamp_queimado": true,
+    "fonte_ttf": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+  },
+  "deteccao_cortes": {
+    "metodo": "ffmpeg_select_scene_metadata",
+    "threshold_inicial": 0.3,
+    "threshold_aplicado": 0.3
+  },
+  "estatisticas_planos": {
+    "total_cortes": 41,
+    "total_planos": 42,
+    "duracao_media_s": 3.162,
+    "duracao_min_s": 0.7,
+    "duracao_max_s": 16.867,
+    "cortes_por_minuto": 18.52
+  },
+  "cortes": [
+    {
+      "indice": 1,
+      "tempo_s": 16.867,
+      "tempo_hms": "00:16.87",
+      "scene_score": 0.3106
+    },
+    {
+      "indice": 2,
+      "tempo_s": 18.733,
+      "tempo_hms": "00:18.73",
+      "scene_score": 0.3378
+    },
+    {
+      "indice": 3,
+      "tempo_s": 20.6,
+      "tempo_hms": "00:20.60",
+      "scene_score": 0.5136
+    },
+    {
+      "indice": 4,
+      "tempo_s": 26.367,
+      "tempo_hms": "00:26.37",
+      "scene_score": 0.3257
+    },
+    {
+      "indice": 5,
+      "tempo_s": 27.433,
+      "tempo_hms": "00:27.43",
+      "scene_score": 0.4237
+    },
+    {
+      "indice": 6,
+      "tempo_s": 31.867,
+      "tempo_hms": "00:31.87",
+      "scene_score": 0.4748
+    },
+    {
+      "indice": 7,
+      "tempo_s": 33.233,
+      "tempo_hms": "00:33.23",
+      "scene_score": 0.3648
+    },
+    {
+      "indice": 8,
+      "tempo_s": 35.0,
+      "tempo_hms": "00:35.00",
+      "scene_score": 0.3374
+    },
+    {
+      "indice": 9,
+      "tempo_s": 36.767,
+      "tempo_hms": "00:36.77",
+      "scene_score": 0.3586
+    },
+    {
+      "indice": 10,
+      "tempo_s": 37.9,
+      "tempo_hms": "00:37.90",
+      "scene_score": 0.3557
+    },
+    {
+      "indice": 11,
+      "tempo_s": 39.233,
+      "tempo_hms": "00:39.23",
+      "scene_score": 0.4402
+    },
+    {
+      "indice": 12,
+      "tempo_s": 41.767,
+      "tempo_hms": "00:41.77",
+      "scene_score": 0.4882
+    },
+    {
+      "indice": 13,
+      "tempo_s": 44.9,
+      "tempo_hms": "00:44.90",
+      "scene_score": 0.3536
+    },
+    {
+      "indice": 14,
+      "tempo_s": 47.733,
+      "tempo_hms": "00:47.73",
+      "scene_score": 0.3614
+    },
+    {
+      "indice": 15,
+      "tempo_s": 48.7,
+      "tempo_hms": "00:48.70",
+      "scene_score": 0.3724
+    },
+    {
+      "indice": 16,
+      "tempo_s": 54.5,
+      "tempo_hms": "00:54.50",
+      "scene_score": 0.3175
+    },
+    {
+      "indice": 17,
+      "tempo_s": 55.2,
+      "tempo_hms": "00:55.20",
+      "scene_score": 0.3491
+    },
+    {
+      "indice": 18,
+      "tempo_s": 57.033,
+      "tempo_hms": "00:57.03",
+      "scene_score": 0.3507
+    },
+    {
+      "indice": 19,
+      "tempo_s": 57.933,
+      "tempo_hms": "00:57.93",
+      "scene_score": 0.4218
+    },
+    {
+      "indice": 20,
+      "tempo_s": 60.6,
+      "tempo_hms": "01:00.60",
+      "scene_score": 0.4436
+    },
+    {
+      "indice": 21,
+      "tempo_s": 63.3,
+      "tempo_hms": "01:03.30",
+      "scene_score": 0.4467
+    },
+    {
+      "indice": 22,
+      "tempo_s": 77.4,
+      "tempo_hms": "01:17.40",
+      "scene_score": 0.4377
+    },
+    {
+      "indice": 23,
+      "tempo_s": 79.2,
+      "tempo_hms": "01:19.20",
+      "scene_score": 0.5201
+    },
+    {
+      "indice": 24,
+      "tempo_s": 82.033,
+      "tempo_hms": "01:22.03",
+      "scene_score": 0.6341
+    },
+    {
+      "indice": 25,
+      "tempo_s": 90.933,
+      "tempo_hms": "01:30.93",
+      "scene_score": 0.5012
+    },
+    {
+      "indice": 26,
+      "tempo_s": 92.267,
+      "tempo_hms": "01:32.27",
+      "scene_score": 0.4645
+    },
+    {
+      "indice": 27,
+      "tempo_s": 93.5,
+      "tempo_hms": "01:33.50",
+      "scene_score": 0.5119
+    },
+    {
+      "indice": 28,
+      "tempo_s": 95.2,
+      "tempo_hms": "01:35.20",
+      "scene_score": 0.4455
+    },
+    {
+      "indice": 29,
+      "tempo_s": 95.9,
+      "tempo_hms": "01:35.90",
+      "scene_score": 0.6055
+    },
+    {
+      "indice": 30,
+      "tempo_s": 97.0,
+      "tempo_hms": "01:37.00",
+      "scene_score": 0.9404
+    },
+    {
+      "indice": 31,
+      "tempo_s": 104.2,
+      "tempo_hms": "01:44.20",
+      "scene_score": 0.4449
+    },
+    {
+      "indice": 32,
+      "tempo_s": 105.167,
+      "tempo_hms": "01:45.17",
+      "scene_score": 0.4786
+    },
+    {
+      "indice": 33,
+      "tempo_s": 107.2,
+      "tempo_hms": "01:47.20",
+      "scene_score": 0.4957
+    },
+    {
+      "indice": 34,
+      "tempo_s": 108.3,
+      "tempo_hms": "01:48.30",
+      "scene_score": 0.3076
+    },
+    {
+      "indice": 35,
+      "tempo_s": 109.9,
+      "tempo_hms": "01:49.90",
+      "scene_score": 0.4125
+    },
+    {
+      "indice": 36,
+      "tempo_s": 116.0,
+      "tempo_hms": "01:56.00",
+      "scene_score": 0.6101
+    },
+    {
+      "indice": 37,
+      "tempo_s": 120.433,
+      "tempo_hms": "02:00.43",
+      "scene_score": 0.4365
+    },
+    {
+      "indice": 38,
+      "tempo_s": 122.067,
+      "tempo_hms": "02:02.07",
+      "scene_score": 0.423
+    },
+    {
+      "indice": 39,
+      "tempo_s": 124.533,
+      "tempo_hms": "02:04.53",
+      "scene_score": 0.5422
+    },
+    {
+      "indice": 40,
+      "tempo_s": 126.867,
+      "tempo_hms": "02:06.87",
+      "scene_score": 0.6545
+    },
+    {
+      "indice": 41,
+      "tempo_s": 129.7,
+      "tempo_hms": "02:09.70",
+      "scene_score": 0.467
+    }
+  ],
+  "planos": [
+    {
+      "plano": 1,
+      "inicio_s": 0.0,
+      "fim_s": 16.867,
+      "duracao_s": 16.867
+    },
+    {
+      "plano": 2,
+      "inicio_s": 16.867,
+      "fim_s": 18.733,
+      "duracao_s": 1.866
+    },
+    {
+      "plano": 3,
+      "inicio_s": 18.733,
+      "fim_s": 20.6,
+      "duracao_s": 1.867
+    },
+    {
+      "plano": 4,
+      "inicio_s": 20.6,
+      "fim_s": 26.367,
+      "duracao_s": 5.767
+    },
+    {
+      "plano": 5,
+      "inicio_s": 26.367,
+      "fim_s": 27.433,
+      "duracao_s": 1.066
+    },
+    {
+      "plano": 6,
+      "inicio_s": 27.433,
+      "fim_s": 31.867,
+      "duracao_s": 4.434
+    },
+    {
+      "plano": 7,
+      "inicio_s": 31.867,
+      "fim_s": 33.233,
+      "duracao_s": 1.366
+    },
+    {
+      "plano": 8,
+      "inicio_s": 33.233,
+      "fim_s": 35.0,
+      "duracao_s": 1.767
+    },
+    {
+      "plano": 9,
+      "inicio_s": 35.0,
+      "fim_s": 36.767,
+      "duracao_s": 1.767
+    },
+    {
+      "plano": 10,
+      "inicio_s": 36.767,
+      "fim_s": 37.9,
+      "duracao_s": 1.133
+    },
+    {
+      "plano": 11,
+      "inicio_s": 37.9,
+      "fim_s": 39.233,
+      "duracao_s": 1.333
+    },
+    {
+      "plano": 12,
+      "inicio_s": 39.233,
+      "fim_s": 41.767,
+      "duracao_s": 2.534
+    },
+    {
+      "plano": 13,
+      "inicio_s": 41.767,
+      "fim_s": 44.9,
+      "duracao_s": 3.133
+    },
+    {
+      "plano": 14,
+      "inicio_s": 44.9,
+      "fim_s": 47.733,
+      "duracao_s": 2.833
+    },
+    {
+      "plano": 15,
+      "inicio_s": 47.733,
+      "fim_s": 48.7,
+      "duracao_s": 0.967
+    },
+    {
+      "plano": 16,
+      "inicio_s": 48.7,
+      "fim_s": 54.5,
+      "duracao_s": 5.8
+    },
+    {
+      "plano": 17,
+      "inicio_s": 54.5,
+      "fim_s": 55.2,
+      "duracao_s": 0.7
+    },
+    {
+      "plano": 18,
+      "inicio_s": 55.2,
+      "fim_s": 57.033,
+      "duracao_s": 1.833
+    },
+    {
+      "plano": 19,
+      "inicio_s": 57.033,
+      "fim_s": 57.933,
+      "duracao_s": 0.9
+    },
+    {
+      "plano": 20,
+      "inicio_s": 57.933,
+      "fim_s": 60.6,
+      "duracao_s": 2.667
+    },
+    {
+      "plano": 21,
+      "inicio_s": 60.6,
+      "fim_s": 63.3,
+      "duracao_s": 2.7
+    },
+    {
+      "plano": 22,
+      "inicio_s": 63.3,
+      "fim_s": 77.4,
+      "duracao_s": 14.1
+    },
+    {
+      "plano": 23,
+      "inicio_s": 77.4,
+      "fim_s": 79.2,
+      "duracao_s": 1.8
+    },
+    {
+      "plano": 24,
+      "inicio_s": 79.2,
+      "fim_s": 82.033,
+      "duracao_s": 2.833
+    },
+    {
+      "plano": 25,
+      "inicio_s": 82.033,
+      "fim_s": 90.933,
+      "duracao_s": 8.9
+    },
+    {
+      "plano": 26,
+      "inicio_s": 90.933,
+      "fim_s": 92.267,
+      "duracao_s": 1.334
+    },
+    {
+      "plano": 27,
+      "inicio_s": 92.267,
+      "fim_s": 93.5,
+      "duracao_s": 1.233
+    },
+    {
+      "plano": 28,
+      "inicio_s": 93.5,
+      "fim_s": 95.2,
+      "duracao_s": 1.7
+    },
+    {
+      "plano": 29,
+      "inicio_s": 95.2,
+      "fim_s": 95.9,
+      "duracao_s": 0.7
+    },
+    {
+      "plano": 30,
+      "inicio_s": 95.9,
+      "fim_s": 97.0,
+      "duracao_s": 1.1
+    },
+    {
+      "plano": 31,
+      "inicio_s": 97.0,
+      "fim_s": 104.2,
+      "duracao_s": 7.2
+    },
+    {
+      "plano": 32,
+      "inicio_s": 104.2,
+      "fim_s": 105.167,
+      "duracao_s": 0.967
+    },
+    {
+      "plano": 33,
+      "inicio_s": 105.167,
+      "fim_s": 107.2,
+      "duracao_s": 2.033
+    },
+    {
+      "plano": 34,
+      "inicio_s": 107.2,
+      "fim_s": 108.3,
+      "duracao_s": 1.1
+    },
+    {
+      "plano": 35,
+      "inicio_s": 108.3,
+      "fim_s": 109.9,
+      "duracao_s": 1.6
+    },
+    {
+      "plano": 36,
+      "inicio_s": 109.9,
+      "fim_s": 116.0,
+      "duracao_s": 6.1
+    },
+    {
+      "plano": 37,
+      "inicio_s": 116.0,
+      "fim_s": 120.433,
+      "duracao_s": 4.433
+    },
+    {
+      "plano": 38,
+      "inicio_s": 120.433,
+      "fim_s": 122.067,
+      "duracao_s": 1.634
+    },
+    {
+      "plano": 39,
+      "inicio_s": 122.067,
+      "fim_s": 124.533,
+      "duracao_s": 2.466
+    },
+    {
+      "plano": 40,
+      "inicio_s": 124.533,
+      "fim_s": 126.867,
+      "duracao_s": 2.334
+    },
+    {
+      "plano": 41,
+      "inicio_s": 126.867,
+      "fim_s": 129.7,
+      "duracao_s": 2.833
+    },
+    {
+      "plano": 42,
+      "inicio_s": 129.7,
+      "fim_s": 132.8,
+      "duracao_s": 3.1
+    }
+  ],
+  "quadros_chave": [
+    {
+      "indice": 1,
+      "tempo_s": 0.0,
+      "tempo_hms": "00:00.00",
+      "motivo": "gancho0s",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q01_00s000_gancho0s.jpg"
+    },
+    {
+      "indice": 2,
+      "tempo_s": 1.0,
+      "tempo_hms": "00:01.00",
+      "motivo": "gancho1s",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q02_01s000_gancho1s.jpg"
+    },
+    {
+      "indice": 3,
+      "tempo_s": 2.0,
+      "tempo_hms": "00:02.00",
+      "motivo": "gancho2s",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q03_02s000_gancho2s.jpg"
+    },
+    {
+      "indice": 4,
+      "tempo_s": 3.0,
+      "tempo_hms": "00:03.00",
+      "motivo": "gancho3s",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q04_03s000_gancho3s.jpg"
+    },
+    {
+      "indice": 5,
+      "tempo_s": 79.28,
+      "tempo_hms": "01:19.28",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q05_79s280_corte.jpg",
+      "scene_score": 0.5201
+    },
+    {
+      "indice": 6,
+      "tempo_s": 82.113,
+      "tempo_hms": "01:22.11",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q06_82s113_corte.jpg",
+      "scene_score": 0.6341
+    },
+    {
+      "indice": 7,
+      "tempo_s": 95.98,
+      "tempo_hms": "01:35.98",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q07_95s980_corte.jpg",
+      "scene_score": 0.6055
+    },
+    {
+      "indice": 8,
+      "tempo_s": 97.08,
+      "tempo_hms": "01:37.08",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q08_97s080_corte.jpg",
+      "scene_score": 0.9404
+    },
+    {
+      "indice": 9,
+      "tempo_s": 116.08,
+      "tempo_hms": "01:56.08",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q09_116s080_corte.jpg",
+      "scene_score": 0.6101
+    },
+    {
+      "indice": 10,
+      "tempo_s": 124.613,
+      "tempo_hms": "02:04.61",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q10_124s613_corte.jpg",
+      "scene_score": 0.5422
+    },
+    {
+      "indice": 11,
+      "tempo_s": 126.947,
+      "tempo_hms": "02:06.95",
+      "motivo": "corte",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q11_126s947_corte.jpg",
+      "scene_score": 0.6545
+    },
+    {
+      "indice": 12,
+      "tempo_s": 132.65,
+      "tempo_hms": "02:12.65",
+      "motivo": "loop_final",
+      "arquivo": "refs/quadros/ref03_mano_wolf_ether2050_ep52/q12_132s650_loop_final.jpg"
+    }
+  ]
+}

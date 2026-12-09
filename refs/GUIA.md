@@ -322,10 +322,11 @@ Total atual: **12 quadros reais** (resolucao `360x640`, formato `.png`, `3.759.6
 
 ### 14.2 Estado atual das pastas `refs/videos/`, `refs/folhas/` e `refs/dados/`
 
-- **`refs/videos/`:** contem `refs/videos/README.md`. Atualmente com **0 arquivos `.mp4`** de referencia externa (todos os `.mp4` colocados aqui sao ignorados pelo `.gitignore` via `refs/videos/*.mp4` e `refs/videos/**/*.mp4`).
-- **`refs/folhas/`:** criada com `.gitkeep`, pronta para receber automaticamente as folhas de contato 2 fps com timestamp queimado (`folha_<slug>.jpg`) geradas por `python3 refs/processar_refs.py`. (Folhas comparativas internas de episodios ja produzidos permanecem em `testes_threejs/*/out/` sem duplicacao.)
-- **`refs/dados/`:** contem `refs/dados/indice_refs.json` (schema `1.0`, JSON valido, `total_videos_indexados: 0`), pronto para acumular `cortes_<slug>.json` e `transcricao_<slug>.json` para cada novo `.mp4` adicionado em `refs/videos/`.
-- **`refs/processar_refs.py`:** motor automatico REA em Python 3 stdlib + FFmpeg/ffprobe, 100% idempotente por SHA-256 (suporta `--force`, `--scene-threshold`, `--fps`, `--refs-dir`).
+- **`refs/videos/`:** contem `refs/videos/README.md`, `refs/videos/fila_tiktok.json` (Lote 01) e **5 arquivos `.mp4`** de referencia TikTok (`ref01_rmhkaiser_tiranossauro_p5.mp4` ate `ref05_rmhkaiser_eden_ep2.mp4`), mantidos intactos no ambiente local.
+- **`refs/folhas/`:** contem as **5 folhas de contato 2 fps** com timestamp queimado (`folha_ref01_rmhkaiser_tiranossauro_p5.jpg` ate `folha_ref05_rmhkaiser_eden_ep2.jpg`) geradas por `python3 refs/processar_refs.py`.
+- **`refs/quadros/`:** contem `demo_01_palito_3d/` (12 quadros Ricks Clips) + **5 pastas de Lote 01** com **12 quadros-chave por video** (`60` quadros no total: `q01..q04` gancho `0..3 s`, viradas de corte e `q12` fechamento).
+- **`refs/dados/`:** contem `refs/dados/indice_refs.json` (schema `1.0`, `total_videos_indexados: 5`), os 5 `cortes_<slug>.json` e os 5 `transcricao_<slug>.json` com metricas acusticas reais + transcricao verbatim em pt-BR via `faster-whisper` (`small`).
+- **`refs/processar_refs.py`:** motor automatico REA em Python 3 + FFmpeg/ffprobe + `faster-whisper` (decodificacao PCM 16 kHz via `ffmpeg` para evitar bug do PyAV), 100% idempotente por SHA-256 (suporta `--force`, `--scene-threshold`, `--fps`, `--refs-dir`).
 
 ### 14.3 Fontes complementares preservadas no repositorio
 
@@ -388,4 +389,88 @@ Sempre que um novo `.mp4` de referencia for colocado em `refs/videos/`:
 - **Base inicial ancorada (Ricks Clips - 2 Shorts de referencia, 12 quadros resgatados):**
   - **Quadros:** `refs/quadros/demo_01_palito_3d/ref_01_v1_medio_acao.png` ate `ref_12_v2_gestos_letreiro.png`.
   - **Achados incorporados:** todas as medidas das Secoes 1 a 13 deste guia (30 fps, 9 planos em 10s, cortes a cada `0,7..1,7 s` no gancho, 4 tipos de transicao alternados, chicote `3..12 q`, legenda fixa em `71,6%` com 1..3 palavras, cabeca branca 27% com contorno 2,2%..2,5%, DoF forte no objeto heroi 3D, piso de audio `> -38 dB`).
-- **Novos `.mp4` em `refs/videos/` processados nesta rodada:** `0` videos externos presentes em `refs/videos/` (`refs/dados/indice_refs.json` inicializado com `total_videos_indexados: 0`). Assim que novos `.mp4` forem adicionados em `refs/videos/`, rodar `python3 refs/processar_refs.py`, executar o protocolo 15.2 e acrescentar aqui uma nova entrada datada com os achados REA.
+- **Lote 01 (2026-12-09 - 5 referencias TikTok de `refs/videos/fila_tiktok.json`, `total_videos_indexados: 5`):**
+  - `ref01_rmhkaiser_tiranossauro_p5` (`@rmhkaiser`, 76,50 s, 446,1k views)
+  - `ref02_toonscartoons00_nivel_um_p1` (`@toonscartoons00`, 108,61 s, 257,1k views)
+  - `ref03_mano_wolf_ether2050_ep52` (`@mano_wolf`, 132,80 s, 120,9k views)
+  - `ref04_mano_wolf_ether2050_ep40` (`@mano_wolf`, 137,51 s, 109,0k views)
+  - `ref05_rmhkaiser_eden_ep2` (`@rmhkaiser`, 138,93 s, 59,4k views)
+  - Detalhamento completo, metricas medidas e protocolo de diferenciacao registrados na secao `## Lote 01 - Engenharia REA (5 Referencias TikTok)` abaixo.
+
+---
+
+## Lote 01 - Engenharia REA (5 Referencias TikTok)
+
+Consolidacao da engenharia reversa em paralelo (`Watch` + `REA Video` + `Shot Director`) sobre os 5 videos de `refs/videos/fila_tiktok.json` (`594,36 s` totais), usando exclusivamente numeros medidos em `refs/dados/cortes_*.json`, `refs/dados/transcricao_*.json`, folhas `2 fps` em `refs/folhas/` e `60` quadros-chave em `refs/quadros/`.
+
+### a) Tabela comparativa com metricas medidas dos 5 videos
+
+| Video (`slug`) | Criador / Views | Formato / Duracao | Cortes (`0.30` / real visual) | Tempo medio plano (`0.30` / real) | Fala e audio (`LUFS` / `LRA` / `ppm`) | Gancho `0s..3s` (Frame 0 + 1a frase) | Micro-viradas (ritmo) | Fechamento (Cliffhanger / Loop) |
+|---|---|---|---|---|---|---|---|---|
+| `ref01_rmhkaiser_tiranossauro_p5` | `@rmhkaiser` / `446,1k` | `1080x1920`, `60 fps`, `76,50 s` | `24` (`18,8/m`) / `40..44` (`31,4..34,5/m`) | `3,06 s` (med `1,87 s`) / `~1,87 s` | `260 pal`, `203,9 ppm`, `-14,2 LUFS`, `LRA 3,0 LU`, fala `100%`, piso `-31,0 dB` | Poster homem-rato 5m no banco + whip-pan (`1,9s`) + `"O Otavio absorve tudo o que come. Comeu um rato que guarda a pancada..."` (`~11 pal` em `0..3s`) | `11` viradas (`1` a cada **`6,9 s`**); `~14` ambientes/modos visuais | Cliffhanger no apice: close de Otavio sorrindo com femur + T-Rex de osso levitando -> `"Segue ai... parte 6"` (sem loop) |
+| `ref02_toonscartoons00_nivel_um_p1` | `@toonscartoons00` / `257,1k` | `1080x1920`, `60 fps`*, `108,61 s` | `30` (`16,6/m`) / `61` (`33,7/m`) | `3,50 s` (med `2,00 s`) / `~1,75 s` | `290 pal`, `160,2 ppm`, `-14,7 LUFS`, `LRA 3,2 LU`, fala `100%`, piso `-41,2 dB` (p05 `-34,5 dB`) | Holograma ciano + `"CARREGANDO 0%"` -> materializa `"BETO Nv. 1"` -> parede acende dourada ate `"400x"` + `"E se tu acordasse nivel 1 no jogo que ja zerou 400 vezes?"` | `10` viradas (`1` a cada **`10,9 s`**); ciclo logica gamer vs ciencia real | Inversao de genero: marcas de garra no chao + portao do chefe `"Tava aberto. De dentro."` + `"CONTINUA NA PARTE 2"` (sem loop) |
+| `ref03_mano_wolf_ether2050_ep52` | `@mano_wolf` / `120,9k` | `576x1024`, `30 fps`, `132,80 s` | `41` (`18,5/m`) / `70` (`31,6/m`) | `3,16 s` (med `1,87 s`) / `1,87 s` | `391 pal`, `176,7 ppm`, `-14,2 LUFS`, `LRA 3,1 LU`, fala `100%`, piso `-40,0 dB` (p05 `-35,4 dB`) | Gabi `Lv 55` na taverna -> corte `2,57s` no pulso/elo brilhando + `"O Gabi, assassino Level 55, tinha no pulso a unica coisa que escondia ele dos capuzes vermelhos."` | `9` viradas (`1` a cada **`14,8 s`**); `1` card cientifico (`13,1s`, morcegos-vampiro) | Dilema binario A vs B (entrar na toca vs desconfiar do Lv 40) + selo `PARTE 53` + `"Curte e me segue..."` (sem loop) |
+| `ref04_mano_wolf_ether2050_ep40` | `@mano_wolf` / `109,0k` | `576x1024`, `30 fps`, `137,51 s` | `40` (`17,5/m`) / `56` (`24,4/m`) | `3,35 s` (med `2,17 s`) / `2,41 s` | `417 pal`, `181,9 ppm`, `-14,3 LUFS`, `LRA 2,9 LU`, fala `99,7%`, piso `-37,9 dB` (p05 `-32,8 dB`) | Detalhe do cajado com chama vermelha na areia + tag `"Epico"` (`1..2s`) + `"Um cajado epico de um mago level 64 caido na terra."` | `9` viradas (`1` a cada **`15,3 s`**); `3` cards cientificos (`~35s` no meio) | Relogio (`10s` do rastro) + dilema espacial (esquerda pegadas vs direita grupo) + selo `PARTE 41` (sem loop) |
+| `ref05_rmhkaiser_eden_ep2` | `@rmhkaiser` / `59,4k` | `576x1024`, `30 fps`, `138,93 s` | `66` (`28,5/m`) / `79..84` (`34,1..36,3/m`) | `2,07 s` (med `1,70 s`) / `~1,65 s` | `460 pal`, `198,7 ppm`, `-14,2 LUFS`, `LRA 4,9 LU`, fala `100%`, vale `-24,8 dB` | Rodo com garra de lagosta + card `"Autodestruicao 10"` estatico por `2,70s` + `"Autodestruicao em 10. 9."` (`~6,3 pal` em `0..3s`) | `7` viradas (`1` a cada **`19,8 s`**); preso `56,8s` (41%) no mesmo quarto escuro | Climax em `124..126s` esfriado por `9,1s` de aula de cordas vocais + plano aberto distante -> `"Na parte 3"` (sem loop) |
+
+*Nota forense:* em `ref01`, `ref02`, `ref03` e `ref04`, o detector automatico `scene > 0.30` funde trocas reais de plano dentro de cenarios escuros (masmorra, taverna, diagramas sobre fundo escuro ou cards `#0f3037`). A auditoria visual nas folhas `2 fps` com limiar `0.12..0.20` revelou que todos os 4 videos acima de 100k views operam em cadencia visual real de **`1,75 s` a `2,41 s` por plano (`24` a `34` trocas/min)**. Em `ref02`, o container esta em `60 fps` com quadros repetidos (`MAD=0.0`), indicando animacao em cadencia menor reembalada para `60 fps`.
+
+### b) DNA comum dos 3 criadores e autopsia dos outliers (`446,1k` vs `59,4k`)
+
+#### Os 6 pilares comuns que seguram `109k` a `446k` views em videos longos (76s a 138s)
+
+1. **Formula hibrida "Ficcao/Fantasia + Ciencia Real + Analogia Popular":** os 3 criadores usam exatamente o mesmo motor de valor compartilhavel. Em vez de fantasia solta, toda cena de poder/acao esbarra numa regra real de fisica ou biologia traduzida com analogia imediata:
+   - `@rmhkaiser` (`ref01`): tecido mole em femur de T-Rex de 68M anos + sensor de laser (`luz 100%/0%`) + camera termica burlada com hortela (`33 C -> 20 C`).
+   - `@toonscartoons00` (`ref02`): aco = 8x agua (`140 kg` = "2 geladeiras num cabo") + fadiga muscular ATP = "celular velho caindo de 94% para 5%" + tempo de reacao humano (`0,25 s`).
+   - `@mano_wolf` (`ref03`/`ref04`): cor de chamas/estrelas, adrenalina pos-luta, gradiente olfativo em caes farejadores e reciprocidade alimentar em morcegos-vampiro (cards proprietarios `#0f3037`).
+2. **Correlacao direta entre ritmo de micro-viradas e alcance:** a frequencia de viradas narrativas acompanha monotonicamente as views no lote inteiro:
+   - `ref01`: **1 virada a cada `6,9 s`** (`76,5 s`) -> **`446,1k` views**
+   - `ref02`: **1 virada a cada `10,9 s`** (`108,6 s`) -> **`257,1k` views**
+   - `ref03`: **1 virada a cada `14,8 s`** (`132,8 s`, evoluiu de 3 para 1 card) -> **`120,9k` views**
+   - `ref04`: **1 virada a cada `15,3 s`** (`137,5 s`, 3 cards longos) -> **`109,0k` views**
+   - `ref05`: **1 virada a cada `19,8 s`** (`138,9 s`, vale de `56,8 s`) -> **`59,4k` views**
+3. **Audio cirurgico de narrador unico (`-14,2` a `-14,7 LUFS`, `LRA 2,9..3,2 LU`):** nos 4 videos campeoes (`ref01..ref04`), ha um unico narrador direto (`160..204 ppm`, `2,67..3,40 pal/s`), compressao uniforme (`LRA ~3 LU`), cama sonora continua (`99,7%..100%` de densidade) e zero buraco de silencio.
+4. **Frame 0 composto como poster + regra inteligivel para publico frio:** zero fade-in preto, zero vinheta. Os dois maiores outliers (`ref01` 446k e `ref02` 257k) passam no "teste do desconhecido": mesmo sendo `Parte 5` (`ref01`), em `1,96 s` qualquer pessoa entende a mecanica inteira do mundo.
+5. **Legenda de `1..3` palavras com destaque amarelo-ouro (`#EBBA3E` / `#F4B732`) e protecao anti-colisao:** os 3 criadores usam 1 palavra-chave em amarelo-ouro por bloco e protegem o objeto heroi contra colisao (nos videos campeoes, zero texto cobrindo props importantes).
+6. **Cliffhanger seriado de alto risco + fidelizacao de serie:** em formatos >60s, nenhum usa loop invisivel; todos fecham no apice de uma ameaca ou dilema binario (`PARTE 2/6/41/53`) com continuidade real de inventario e evolucao de personagem (`Lv 36 -> Lv 55`, cajado azul mantido 12 episodios depois no `@mano_wolf`) e marca d'agua organica embutida na arte (`@rmhkaiser`, `@gabriel.cta`).
+
+#### Diagnostico critico: por que `ref01` bateu `446,1k` e `ref05` ficou em `59,4k` (`7,51x` menos) sendo do MESMO criador (`@rmhkaiser`)
+
+- **Custo de producao maior NAO salvou o roteiro:** `ref05` teve 3 vozes atuadas, mix estereo amplo, trilha emotiva, HUDs translucidos e mais cortes brutos (`28,5/min`), mas perdeu em 6 pontos objetivos:
+  1. **Barreira de lore nos `0..3 s`:** `ref01` entrega `~11 pal` e a regra universal em `1,96 s`; `ref05` entrega apenas `~6,3 pal` (`"Autodestruicao em 10. 9."`) sem explicar quem e Rodo, o que e a pedra ou qual e o poder, ficando `2,70 s` parado no mesmo enquadramento.
+  2. **Promessa do titulo atrasada para `81%` do video:** em `ref01`, o Tiranossauro entra aos `13,0 s` (`17%`); em `ref05`, o cobrador prometido no titulo so bate na porta aos `112,4 s` (`81%`).
+  3. **Vale visual e narrativo de `56,8 s` (41% do video):** `ref05` fica preso no mesmo quarto escuro alternando bustos (apenas `4` locais fisicos no video inteiro), enquanto `ref01` troca de ambiente/paleta `~14` vezes em `76,5 s` (`1` mundo novo a cada `5,5 s`).
+  4. **Duracao inchada (`+81,6%`) e drama lento:** `138,9 s` com quedas emotivas de audio (`LRA 4,9 LU`, vale `-24,8 dB`) e 3 vozes teatrais retem apenas fas existentes, sem furar bolha fria.
+  5. **Legenda colidindo com arte + HUD miudo:** em `ref05`, a legenda trava sobre `@rmhkaiser` na camiseta (`q02`, `q03`) e os cards glassmorphism tem letras pequenas demais no mobile.
+  6. **Climax esfriado antes do corte final:** em `ref05`, o auge (porta explodindo em `124..126 s`) e seguido por `9,1 s` de explicacao anatomica + plano aberto distante, enquanto `ref01` corta no apice ascendente em close magnetico.
+
+#### Compatibilidade tecnica do `ref02` (`@toonscartoons00`, 257,1k) e da serie `@mano_wolf` com nosso Three.js
+
+- **`ref02` (`@toonscartoons00`) - Nota de aderencia `8,0/10` (Risco Medio):** toda a camada de HUD RPG, contadores (`400x`), infografias 2D (`0,25 s`, balanca de densidade, cilindro de forca), impact frames anime (`FACA` vermelho/preto), cenarios low-poly com bloom e estrutura de cliffhanger sao 100% replicaveis em Three.js + `#overlay` Canvas 2D sem Blender. Os dois pontos de atrito sao o rig 3D multi-angulo do protagonista (resolvivel evoluindo `StickCharacter` para 4 vistas 2D: frente, 3/4, perfil e costas) e a duracao de `109 s` (`3.258` quadros, recomendada adaptacao para `55..75 s` ou render em 6 shards no workflow Turbo).
+- **`ref03`/`ref04` (`@mano_wolf`) - Engenharia de serie 100% transferivel:** manter nosso visual superior 2D-em-3D (sem regredir para 2D chapado nem resolucao `576x1024`), adotando a continuidade de inventario/objetos no predio do Zeca, no maximo **1 card didatico cientifico curto** (evolucao validada do EP 40 -> EP 52) e o fechamento em **Dilema Binario espacial (Esquerda A vs Direita B) + selo `PARTE N+1`** exclusivamente quando o episodio fizer parte de uma minisserie.
+
+### c) MODO REA - CLONAR VS. TRANSFORMAR NO THREE.JS
+
+| Camada / Mecanica | O que CLONAR (engenharia viral medida no Lote 01) | O que TRANSFORMAR (diferencial original no Three.js + humor BR) |
+|---|---|---|
+| **Premissa e Gancho (`0..3 s`)** | Frame 0 como poster de choque imediato + regra universal completa explicada em `<= 2..4 s` (`~10..12 pal` nos `0..3 s`), testada para publico frio mesmo em continuacoes (`ref01`, `ref02`). | Fantasias cotidianas e urbanas com humor brasileiro protagonizadas pelo **Zeca** e elenco do predio (Dona Marta, Seu Antonio, Turista), nunca copiando T-Rex/Ether/masmorras medievais. |
+| **Motor de retencao longa** | Ciclo `Fantasia/Acao -> Ciencia Real conferida -> Analogia Popular -> Gag ou Risco Real`, com **1 micro-virada a cada `6..11 s`** e promessa do titulo entregue antes dos `15 s`. | Ciencia real ligada a situacoes brasileiras concretas (ex.: fisica no predio, sensores, pressao, inercia, temperatura) com analogias populares locais (geladeira, celular velho, aluguel, cafe do porteiro). |
+| **Ritmo visual e cortes** | Cadencia visual real de **`1,7..2,0 s` por plano (`30..34` trocas/min)** alternando plano aberto, medio, detalhe DoF, close, chicote borrado (`uBlurDir`) e trocas claras de paleta/luz por ato (nunca ficar >12s no mesmo quarto escuro como `ref05`). | Camera 3D real em Three.js com paralaxe em 3 camadas, `RoomEnvironment`, sombras `customDepthMaterial` e 4 transicoes alternadas (corte seco, chicote `6..8q`, zoom seco `6q` + speedlines `15q`, fusao `5q`). |
+| **Linguagem 2D-em-3D + Overlays** | Formato hibrido 2D-em-3D do `ref01` + overlays tecnicos limpos do `ref02` (contadores, barra de limite, impact frame 2D de 0,5..0,7s, diagrama de ciencia de `2..4 s` com numeros grandes legiveis no celular). | Bonecos palito 2D autorais (cabeca branca `#fcf9f5`, contorno `#060501`, poses assimetricas `bodyLean`, evolucao opcional para perfil/costas 2D) + **shader termico/raio-X direto no passe GLSL** + objetos heroi 3D esculpidos (`LatheGeometry`/`ExtrudeGeometry`). |
+| **Audio e voz** | Narrador unico firme e ritmado (`175..205 ppm` / `2,9..3,4 pal/s`), `-14 LUFS`, `LRA ~3,0 LU`, cama musical continua (`100%` densidade, piso `> -35 dB`) e SFX cravados na fisica da cena. | Voz oficial brasileira **Nikolas - Animation - Narrative** (`qFUlzR6oDn8rdvk5O5jr`, `eleven_flash_v2_5`, `speed=1.08`), room tone `-40 dB`, fades `55/70 ms`, pausas `<= 220 ms`, estereo real `aac 192k 48 kHz` (nunca `32 kbps` mono nem 3 vozes lentas de `ref05`). |
+| **Legenda e marca organica** | Blocos curtos de `1..3` palavras, troca seca na fala, **1 palavra-chave destacada em amarelo-ouro (`#F4B732`)** e zero colisao com props ou rosto; arroba do canal embutido de forma limpa na arquitetura/placas (nunca sobre a legenda). | Preservar `Poppins Bold/ExtraBold` `74..76 px` em **caixa normal com acentuacao pt-BR** (zero `ALL CAPS`) e **base fixa em `71,6%` com zona morta `66%..78%`**, restringindo HUDs/diagramas a faixa superior segura (`12%..56%`). |
+| **Duracao e fechamento** | Encerrar sempre no apice crescente (sem pausa expositiva pos-climax como `ref05`): **loop invisivel** em Shorts fechados (`15..35 s`) ou **cliffhanger visual + Dilema Binario / `PARTE N+1`** em episodios seriados (`55..76 s`). | Producao em `1080x1920 @ 30 fps` (previa obrigatoria em `540x960`) usando nosso workflow paralelo **Turbo (6 shards)** para episodios de `45..76 s` sem travar CPU local. |
+
+### d) Recomendacao direta: qual 1 estilo/estrutura atacar primeiro na demo curta de 10 a 15s (`540x960`)
+
+- **Escolha unica recomendada:** atacar primeiro a **estrutura hibrida `ref01` (`@rmhkaiser` Tiranossauro P5 - `446,1k` views)** combinada com **1 camada grafica cirurgica do `ref02` (mini-diagrama 2D / visao tecnica GLSL no `#overlay`)**, mantendo 100% do universo e elenco do **Zeca 2D-em-3D**.
+- **Por que `ref01` vence como primeiro teste (vs. `ref02` e `ref03/ref04`):**
+  1. **Maxima aderencia nativa ao nosso motor Three.js (`9,5/10` sem Blender):** `ref01` ja e nativamente 2D-em-3D com 1 narrador direto e cenas rapidas. Nao exige modelar personagens 3D rigados (`ref02`) nem regredir para 2D chapado (`ref03/ref04`).
+  2. **Maior teto viral com menor custo de renderizacao:** `446,1k` views em `76,5 s` (`5.831` views por segundo de video, contra `2.367` em `ref02` e `910` em `ref03`), provando que densidade de micro-viradas (`1` a cada `~7 s`) + fato cientifico + gag esperta supera videos de mais de 2 minutos.
+  3. **Cabe inteira numa demo tecnica de `12` a `15 s` (`360..450` quadros em `540x960`):** permite provar em um unico teste rapido todas as novas armas extraidas do Lote 01 (Frame 0 poster de choque, regra completa em `<= 2 s`, chicote borrado, **shader GLSL de visao termica / raio-X + mini-diagrama cientifico 2D** no `#overlay`, destaque amarelo-ouro em 1 palavra-chave da legenda em caixa normal e close final no apice).
+- **Blueprint pronto de 4 beats para a proxima demo de `12..15 s` (`540x960`, ainda nao produzida):**
+  - **`0,0..2,5 s` (Gancho Poster + Regra Completa):** Frame 0 de choque visual com Zeca em acao absurda no predio/rua + regra da premissa inteira em 1 frase curta (`<= 2,0 s`, ~10 palavras) + chicote borrado (`6..8 q`).
+  - **`2,5..6,5 s` (Obstaculo + Ciencia Real Visual):** mudanca brusca de paleta/luz + obstaculo fisico real + mini-diagrama 2D de `2..3 s` com numero gigante legivel no terco superior (fora da zona `66%..78%`).
+  - **`6,5..10,5 s` (Gag Esperta + Shader GLSL Especial):** solucao absurda/genial do Zeca aplicando a ciencia real com efeito de shader (ex.: visao termica/raio-X em split-screen ou impact frame 2D de `0,5 s`).
+  - **`10,5..14,0 s` (Climax Ascendente):** close expressivo no apice (com objeto heroi 3D em destaque + respiro no topo), fechando em loop invisivel ou corte seco de suspense `PARTE 2` sem nenhuma pausa expositiva depois do pico.
+

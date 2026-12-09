@@ -1,0 +1,287 @@
+{
+  "versao_schema": "1.0",
+  "slug": "ref02_toonscartoons00_nivel_um_p1",
+  "arquivo_origem": "refs/videos/ref02_toonscartoons00_nivel_um_p1.mp4",
+  "sha256": "8d61d09fc8736872d488e0c8af368852f202e4c0e0b92ef1357ac41acfd2460d",
+  "data_processamento": "2026-12-09T12:37:58+00:00",
+  "possui_audio": true,
+  "transcricao_status": "transcrito_faster_whisper",
+  "transcricao_observacao": "Transcricao local concluida com faster-whisper (small, idioma=pt).",
+  "faixa_audio": {
+    "codec": "aac",
+    "sample_rate_hz": 44100,
+    "canais": 2,
+    "channel_layout": "stereo",
+    "bitrate_bps": 72550,
+    "duracao_audio_s": 108.608
+  },
+  "loudness": {
+    "mean_volume_db": -17.4,
+    "max_volume_db": -1.3,
+    "integrated_lufs": -14.7,
+    "lra_lu": 3.2,
+    "true_peak_dbfs": -1.2
+  },
+  "silencedetect_config": {
+    "noise_db": -35.0,
+    "min_duration_s": 0.25
+  },
+  "segmentos_silencio": [],
+  "segmentos_fala": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 108.608,
+      "duracao_s": 108.608
+    }
+  ],
+  "metricas_fala": {
+    "tempo_total_fala_s": 108.608,
+    "tempo_total_silencio_s": 0,
+    "densidade_fala_pct": 100.0,
+    "maior_pausa_s": 0.0,
+    "pausas_acima_0_5s": 0
+  },
+  "texto_completo": "E se tu acordasse nível 1 no jogo que já zerou 400 vezes? O Beto acordou e correu direto pra parede. No jogo, ali tem um bug que pula 3 horas de história. Batendo de cara. Aqui, parede é parede. A melhor espada do jogo tava atrás da cachoeira, ali do lado. 2 metros de aço. No menu, quase não pesava. Não saiu do chão. Aço pesa quase 8 vezes mais que água. Aquilo dava 140kg. 2 geladeiras num cabo. O Beto saiu com a faca de pão do tutorial. Primeiro inimigo. 1 rato. O mais fraco do jogo. O Beto deu o primeiro golpe e errou. Aqui, a mira não é automática. Aí bateu sem parar, como sempre fez. 10 segundos depois, o braço não levantava. Teu corpo guarda força máxima por poucos segundos. Pra encher de novo, leva minutos. Que nem celular velho. Cai rápido e demora na tomada. O rato não esperou. Morreu a canela. A vida caiu pra menos da metade. O Beto conhecia esse rato de cor. Pulinho, pulinho, pulão. Sempre na perna esquerda. Gente leva 1 quarto de segundo pra reagir. A mordida é mais rápida. Então ele parou de reagir e passou a adivinhar. Na primeira, errou tempo e levou outra mordida. Na segunda, tirou a perna antes. O rato passou reto. Faka. Nível 2. Pra curar, bebeu 6 poções de uma vez, como no jogo. Aqui, poção é líquido e estômago tem limite. Vumei tudo em cima do rato. Poção de cura. O rato levantou. Só que o rato nem olhou pro Beto. Fugia do portão do chefe final que só abre no fim do jogo. Tava aberto. De dentro. Segue aí pra ver o Beto descobrir quem abriu na parte 2.",
+  "segmentos_transcricao": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 4.72,
+      "texto": "E se tu acordasse nível 1 no jogo que já zerou 400 vezes?"
+    },
+    {
+      "inicio_s": 4.72,
+      "fim_s": 7.76,
+      "texto": "O Beto acordou e correu direto pra parede."
+    },
+    {
+      "inicio_s": 7.76,
+      "fim_s": 11.48,
+      "texto": "No jogo, ali tem um bug que pula 3 horas de história."
+    },
+    {
+      "inicio_s": 11.48,
+      "fim_s": 12.84,
+      "texto": "Batendo de cara."
+    },
+    {
+      "inicio_s": 12.84,
+      "fim_s": 15.16,
+      "texto": "Aqui, parede é parede."
+    },
+    {
+      "inicio_s": 15.16,
+      "fim_s": 18.96,
+      "texto": "A melhor espada do jogo tava atrás da cachoeira, ali do lado."
+    },
+    {
+      "inicio_s": 18.96,
+      "fim_s": 20.76,
+      "texto": "2 metros de aço."
+    },
+    {
+      "inicio_s": 20.76,
+      "fim_s": 22.84,
+      "texto": "No menu, quase não pesava."
+    },
+    {
+      "inicio_s": 22.84,
+      "fim_s": 24.36,
+      "texto": "Não saiu do chão."
+    },
+    {
+      "inicio_s": 24.36,
+      "fim_s": 27.4,
+      "texto": "Aço pesa quase 8 vezes mais que água."
+    },
+    {
+      "inicio_s": 27.4,
+      "fim_s": 29.88,
+      "texto": "Aquilo dava 140kg."
+    },
+    {
+      "inicio_s": 29.88,
+      "fim_s": 31.8,
+      "texto": "2 geladeiras num cabo."
+    },
+    {
+      "inicio_s": 31.8,
+      "fim_s": 34.48,
+      "texto": "O Beto saiu com a faca de pão do tutorial."
+    },
+    {
+      "inicio_s": 34.48,
+      "fim_s": 35.6,
+      "texto": "Primeiro inimigo."
+    },
+    {
+      "inicio_s": 35.6,
+      "fim_s": 36.52,
+      "texto": "1 rato."
+    },
+    {
+      "inicio_s": 36.52,
+      "fim_s": 38.04,
+      "texto": "O mais fraco do jogo."
+    },
+    {
+      "inicio_s": 38.04,
+      "fim_s": 40.4,
+      "texto": "O Beto deu o primeiro golpe e errou."
+    },
+    {
+      "inicio_s": 40.4,
+      "fim_s": 42.84,
+      "texto": "Aqui, a mira não é automática."
+    },
+    {
+      "inicio_s": 42.84,
+      "fim_s": 45.64,
+      "texto": "Aí bateu sem parar, como sempre fez."
+    },
+    {
+      "inicio_s": 45.64,
+      "fim_s": 48.72,
+      "texto": "10 segundos depois, o braço não levantava."
+    },
+    {
+      "inicio_s": 48.72,
+      "fim_s": 52.0,
+      "texto": "Teu corpo guarda força máxima por poucos segundos."
+    },
+    {
+      "inicio_s": 52.0,
+      "fim_s": 54.32,
+      "texto": "Pra encher de novo, leva minutos."
+    },
+    {
+      "inicio_s": 54.32,
+      "fim_s": 55.64,
+      "texto": "Que nem celular velho."
+    },
+    {
+      "inicio_s": 55.64,
+      "fim_s": 57.96,
+      "texto": "Cai rápido e demora na tomada."
+    },
+    {
+      "inicio_s": 57.96,
+      "fim_s": 59.4,
+      "texto": "O rato não esperou."
+    },
+    {
+      "inicio_s": 59.4,
+      "fim_s": 60.84,
+      "texto": "Morreu a canela."
+    },
+    {
+      "inicio_s": 60.84,
+      "fim_s": 63.2,
+      "texto": "A vida caiu pra menos da metade."
+    },
+    {
+      "inicio_s": 63.2,
+      "fim_s": 65.28,
+      "texto": "O Beto conhecia esse rato de cor."
+    },
+    {
+      "inicio_s": 65.28,
+      "fim_s": 67.04,
+      "texto": "Pulinho, pulinho, pulão."
+    },
+    {
+      "inicio_s": 67.04,
+      "fim_s": 68.76,
+      "texto": "Sempre na perna esquerda."
+    },
+    {
+      "inicio_s": 68.76,
+      "fim_s": 71.36,
+      "texto": "Gente leva 1 quarto de segundo pra reagir."
+    },
+    {
+      "inicio_s": 71.36,
+      "fim_s": 73.2,
+      "texto": "A mordida é mais rápida."
+    },
+    {
+      "inicio_s": 73.2,
+      "fim_s": 76.36,
+      "texto": "Então ele parou de reagir e passou a adivinhar."
+    },
+    {
+      "inicio_s": 76.36,
+      "fim_s": 79.44,
+      "texto": "Na primeira, errou tempo e levou outra mordida."
+    },
+    {
+      "inicio_s": 79.44,
+      "fim_s": 81.72,
+      "texto": "Na segunda, tirou a perna antes."
+    },
+    {
+      "inicio_s": 81.72,
+      "fim_s": 83.28,
+      "texto": "O rato passou reto."
+    },
+    {
+      "inicio_s": 83.28,
+      "fim_s": 84.16,
+      "texto": "Faka."
+    },
+    {
+      "inicio_s": 84.16,
+      "fim_s": 85.52,
+      "texto": "Nível 2."
+    },
+    {
+      "inicio_s": 85.52,
+      "fim_s": 89.08,
+      "texto": "Pra curar, bebeu 6 poções de uma vez, como no jogo."
+    },
+    {
+      "inicio_s": 89.08,
+      "fim_s": 92.36,
+      "texto": "Aqui, poção é líquido e estômago tem limite."
+    },
+    {
+      "inicio_s": 92.36,
+      "fim_s": 94.48,
+      "texto": "Vumei tudo em cima do rato."
+    },
+    {
+      "inicio_s": 94.48,
+      "fim_s": 95.8,
+      "texto": "Poção de cura."
+    },
+    {
+      "inicio_s": 95.8,
+      "fim_s": 97.04,
+      "texto": "O rato levantou."
+    },
+    {
+      "inicio_s": 97.04,
+      "fim_s": 99.2,
+      "texto": "Só que o rato nem olhou pro Beto."
+    },
+    {
+      "inicio_s": 99.2,
+      "fim_s": 102.92,
+      "texto": "Fugia do portão do chefe final que só abre no fim do jogo."
+    },
+    {
+      "inicio_s": 102.92,
+      "fim_s": 103.96,
+      "texto": "Tava aberto."
+    },
+    {
+      "inicio_s": 103.96,
+      "fim_s": 105.04,
+      "texto": "De dentro."
+    },
+    {
+      "inicio_s": 105.04,
+      "fim_s": 108.4,
+      "texto": "Segue aí pra ver o Beto descobrir quem abriu na parte 2."
+    }
+  ]
+}

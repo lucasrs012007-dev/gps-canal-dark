@@ -1,0 +1,507 @@
+{
+  "versao_schema": "1.0",
+  "slug": "ref05_rmhkaiser_eden_ep2",
+  "arquivo_origem": "refs/videos/ref05_rmhkaiser_eden_ep2.mp4",
+  "sha256": "f0f671c3aa9da77d2e1c697d579ba348a1ccd09fbd556d84829a9a5e8784cc54",
+  "data_processamento": "2026-12-09T12:38:57+00:00",
+  "possui_audio": true,
+  "transcricao_status": "transcrito_faster_whisper",
+  "transcricao_observacao": "Transcricao local concluida com faster-whisper (small, idioma=pt).",
+  "faixa_audio": {
+    "codec": "aac",
+    "sample_rate_hz": 44100,
+    "canais": 2,
+    "channel_layout": "stereo",
+    "bitrate_bps": 32053,
+    "duracao_audio_s": 138.901
+  },
+  "loudness": {
+    "mean_volume_db": -16.8,
+    "max_volume_db": -0.8,
+    "integrated_lufs": -14.2,
+    "lra_lu": 4.9,
+    "true_peak_dbfs": -0.6
+  },
+  "silencedetect_config": {
+    "noise_db": -35.0,
+    "min_duration_s": 0.25
+  },
+  "segmentos_silencio": [],
+  "segmentos_fala": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 138.933,
+      "duracao_s": 138.933
+    }
+  ],
+  "metricas_fala": {
+    "tempo_total_fala_s": 138.933,
+    "tempo_total_silencio_s": 0,
+    "densidade_fala_pct": 100.0,
+    "maior_pausa_s": 0.0,
+    "pausas_acima_0_5s": 0
+  },
+  "texto_completo": "Autodestruição em 10. 9. A pedra se fundiu no cérebro dele. Se ela apagar, o rodo apaga junto. Espera! Eu te achei num esqueleto. O teu doutor não vai voltar! Eu fui feita pra um dono só. 6. Então fica comigo! A última ordem dele. Eu não posso ficar com ninguém. 4. Eu nunca consegui usar poder nenhum. Todos me queimaram! Hoje foi a primeira vez que deu certo. O voo não voltou. A Lucita em 10 anos. Se eu apagar, quem cuida dela? 2. Ninguém? Então olha pra mim. Eu sou ninguém. Pela primeira vez, a pedra olhou pro próprio dono. Rodo. 17 anos. Poder copiar. 1 é copiar. Fizeram ela pra ler poder. Ninguém pensou no que acontece quando quem ler também copia. Tá bom. Vamos ver no que vai dar. A contagem parou num 1. 2 regras. Ninguém sabe que eu existo. E eu não trabalho de graça. Cada leitura dela roda no cérebro dele. E o cérebro cobra em dor de cabeça e sangue no nariz. No outro dia, ele foi pedir serviço na toca dos carregadores. Riram do eco. O teste era um dia de serviço. Aguentou? Fica. Primeira carga. Ele ergueu. E a perna quase cedeu. O cálcio dessa casca saiu dos seus ossos, genio. O peso vai na garra. Não na perna. Ele travou a garra embaixo da carga. E deixou a casca aguentar. 2. A garra pesa e puxa ele pro lado. Então ele levou a carga no outro ombro. De contrapeso. 3. Esmagar sucata. E a pinça não abria. Aqueles nervos nunca existiram no braço dele. Ele não sabia qual puxar. Aí ele olhou o garrasta azul trabalhando. E a pedra mostrou o músculo que o cara usava. O nariz dele sangrou. Mas a pinça abriu. No fim da tarde, ele amassava ferro que nem o garrasta azul. Quase. Ganhou a vaga. E a diária. O aluguel custava dez dessas. Chegou em casa com comida. E com um corte feio na mão. A Lucie segurou a mão dele. Metade do corte fechou. E abriu na mão dela. A pedra mostrou a ficha da irmã. Em baixo, quanto vale uma curandeira nesse mundo? Lucie, nunca faz isso na frente de ninguém. Promete. Bateram na porta. Era o cobrador do aluguel. Só mostrou o papel. Prazo vencido. Depois mostrou outro. Um contrato. E olhou pra Lucie. Olhou demais. O rodo virou a garra. O cobrador puxou o ar. E a porta saiu voando. O rodo foi junto. Até o outro lado da rua. As cordas vocais dele só fazem uma coisa. Aquele grito. Por isso, ele nunca falou uma palavra na vida. O grito dura um fôlego. E o fôlego dele é curto. Segue aí. Na parte 3. Um eco contra o grito.",
+  "segmentos_transcricao": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 2.4,
+      "texto": "Autodestruição em 10. 9."
+    },
+    {
+      "inicio_s": 2.4,
+      "fim_s": 4.2,
+      "texto": "A pedra se fundiu no cérebro dele."
+    },
+    {
+      "inicio_s": 4.2,
+      "fim_s": 6.1,
+      "texto": "Se ela apagar, o rodo apaga junto."
+    },
+    {
+      "inicio_s": 6.1,
+      "fim_s": 8.0,
+      "texto": "Espera! Eu te achei num esqueleto."
+    },
+    {
+      "inicio_s": 8.0,
+      "fim_s": 9.5,
+      "texto": "O teu doutor não vai voltar!"
+    },
+    {
+      "inicio_s": 9.5,
+      "fim_s": 12.0,
+      "texto": "Eu fui feita pra um dono só. 6."
+    },
+    {
+      "inicio_s": 12.0,
+      "fim_s": 13.5,
+      "texto": "Então fica comigo!"
+    },
+    {
+      "inicio_s": 13.5,
+      "fim_s": 15.0,
+      "texto": "A última ordem dele."
+    },
+    {
+      "inicio_s": 15.0,
+      "fim_s": 17.5,
+      "texto": "Eu não posso ficar com ninguém. 4."
+    },
+    {
+      "inicio_s": 17.5,
+      "fim_s": 19.3,
+      "texto": "Eu nunca consegui usar poder nenhum."
+    },
+    {
+      "inicio_s": 19.3,
+      "fim_s": 20.5,
+      "texto": "Todos me queimaram!"
+    },
+    {
+      "inicio_s": 20.5,
+      "fim_s": 22.5,
+      "texto": "Hoje foi a primeira vez que deu certo."
+    },
+    {
+      "inicio_s": 22.5,
+      "fim_s": 23.7,
+      "texto": "O voo não voltou."
+    },
+    {
+      "inicio_s": 23.7,
+      "fim_s": 25.1,
+      "texto": "A Lucita em 10 anos."
+    },
+    {
+      "inicio_s": 25.1,
+      "fim_s": 27.0,
+      "texto": "Se eu apagar, quem cuida dela?"
+    },
+    {
+      "inicio_s": 27.0,
+      "fim_s": 27.7,
+      "texto": "2."
+    },
+    {
+      "inicio_s": 27.7,
+      "fim_s": 29.6,
+      "texto": "Ninguém? Então olha pra mim."
+    },
+    {
+      "inicio_s": 29.6,
+      "fim_s": 30.8,
+      "texto": "Eu sou ninguém."
+    },
+    {
+      "inicio_s": 30.8,
+      "fim_s": 34.0,
+      "texto": "Pela primeira vez, a pedra olhou pro próprio dono."
+    },
+    {
+      "inicio_s": 34.0,
+      "fim_s": 36.0,
+      "texto": "Rodo. 17 anos."
+    },
+    {
+      "inicio_s": 36.0,
+      "fim_s": 37.8,
+      "texto": "Poder copiar."
+    },
+    {
+      "inicio_s": 37.8,
+      "fim_s": 39.0,
+      "texto": "1 é copiar."
+    },
+    {
+      "inicio_s": 39.0,
+      "fim_s": 40.4,
+      "texto": "Fizeram ela pra ler poder."
+    },
+    {
+      "inicio_s": 40.4,
+      "fim_s": 43.4,
+      "texto": "Ninguém pensou no que acontece quando quem ler também copia."
+    },
+    {
+      "inicio_s": 43.4,
+      "fim_s": 44.2,
+      "texto": "Tá bom."
+    },
+    {
+      "inicio_s": 44.2,
+      "fim_s": 45.6,
+      "texto": "Vamos ver no que vai dar."
+    },
+    {
+      "inicio_s": 45.6,
+      "fim_s": 47.2,
+      "texto": "A contagem parou num 1."
+    },
+    {
+      "inicio_s": 47.2,
+      "fim_s": 48.2,
+      "texto": "2 regras."
+    },
+    {
+      "inicio_s": 48.2,
+      "fim_s": 50.1,
+      "texto": "Ninguém sabe que eu existo."
+    },
+    {
+      "inicio_s": 50.1,
+      "fim_s": 51.9,
+      "texto": "E eu não trabalho de graça."
+    },
+    {
+      "inicio_s": 51.9,
+      "fim_s": 54.0,
+      "texto": "Cada leitura dela roda no cérebro dele."
+    },
+    {
+      "inicio_s": 54.0,
+      "fim_s": 56.8,
+      "texto": "E o cérebro cobra em dor de cabeça e sangue no nariz."
+    },
+    {
+      "inicio_s": 56.8,
+      "fim_s": 59.5,
+      "texto": "No outro dia, ele foi pedir serviço na toca dos carregadores."
+    },
+    {
+      "inicio_s": 59.5,
+      "fim_s": 60.3,
+      "texto": "Riram do eco."
+    },
+    {
+      "inicio_s": 60.3,
+      "fim_s": 61.6,
+      "texto": "O teste era um dia de serviço."
+    },
+    {
+      "inicio_s": 61.6,
+      "fim_s": 62.5,
+      "texto": "Aguentou? Fica."
+    },
+    {
+      "inicio_s": 62.5,
+      "fim_s": 63.3,
+      "texto": "Primeira carga."
+    },
+    {
+      "inicio_s": 63.3,
+      "fim_s": 63.9,
+      "texto": "Ele ergueu."
+    },
+    {
+      "inicio_s": 63.9,
+      "fim_s": 65.5,
+      "texto": "E a perna quase cedeu."
+    },
+    {
+      "inicio_s": 65.5,
+      "fim_s": 68.5,
+      "texto": "O cálcio dessa casca saiu dos seus ossos, genio."
+    },
+    {
+      "inicio_s": 68.5,
+      "fim_s": 70.3,
+      "texto": "O peso vai na garra."
+    },
+    {
+      "inicio_s": 70.3,
+      "fim_s": 71.3,
+      "texto": "Não na perna."
+    },
+    {
+      "inicio_s": 71.3,
+      "fim_s": 73.1,
+      "texto": "Ele travou a garra embaixo da carga."
+    },
+    {
+      "inicio_s": 73.1,
+      "fim_s": 74.3,
+      "texto": "E deixou a casca aguentar."
+    },
+    {
+      "inicio_s": 74.3,
+      "fim_s": 74.9,
+      "texto": "2."
+    },
+    {
+      "inicio_s": 74.9,
+      "fim_s": 76.7,
+      "texto": "A garra pesa e puxa ele pro lado."
+    },
+    {
+      "inicio_s": 76.7,
+      "fim_s": 78.3,
+      "texto": "Então ele levou a carga no outro ombro."
+    },
+    {
+      "inicio_s": 78.3,
+      "fim_s": 79.1,
+      "texto": "De contrapeso."
+    },
+    {
+      "inicio_s": 79.1,
+      "fim_s": 79.6,
+      "texto": "3."
+    },
+    {
+      "inicio_s": 79.6,
+      "fim_s": 80.7,
+      "texto": "Esmagar sucata."
+    },
+    {
+      "inicio_s": 80.7,
+      "fim_s": 81.9,
+      "texto": "E a pinça não abria."
+    },
+    {
+      "inicio_s": 81.9,
+      "fim_s": 84.1,
+      "texto": "Aqueles nervos nunca existiram no braço dele."
+    },
+    {
+      "inicio_s": 84.1,
+      "fim_s": 85.3,
+      "texto": "Ele não sabia qual puxar."
+    },
+    {
+      "inicio_s": 85.3,
+      "fim_s": 87.1,
+      "texto": "Aí ele olhou o garrasta azul trabalhando."
+    },
+    {
+      "inicio_s": 87.1,
+      "fim_s": 89.4,
+      "texto": "E a pedra mostrou o músculo que o cara usava."
+    },
+    {
+      "inicio_s": 89.4,
+      "fim_s": 90.4,
+      "texto": "O nariz dele sangrou."
+    },
+    {
+      "inicio_s": 90.4,
+      "fim_s": 91.4,
+      "texto": "Mas a pinça abriu."
+    },
+    {
+      "inicio_s": 91.4,
+      "fim_s": 94.1,
+      "texto": "No fim da tarde, ele amassava ferro que nem o garrasta azul."
+    },
+    {
+      "inicio_s": 94.1,
+      "fim_s": 94.6,
+      "texto": "Quase."
+    },
+    {
+      "inicio_s": 94.6,
+      "fim_s": 95.3,
+      "texto": "Ganhou a vaga."
+    },
+    {
+      "inicio_s": 95.3,
+      "fim_s": 96.0,
+      "texto": "E a diária."
+    },
+    {
+      "inicio_s": 96.0,
+      "fim_s": 97.6,
+      "texto": "O aluguel custava dez dessas."
+    },
+    {
+      "inicio_s": 97.6,
+      "fim_s": 98.9,
+      "texto": "Chegou em casa com comida."
+    },
+    {
+      "inicio_s": 98.9,
+      "fim_s": 100.3,
+      "texto": "E com um corte feio na mão."
+    },
+    {
+      "inicio_s": 100.3,
+      "fim_s": 101.7,
+      "texto": "A Lucie segurou a mão dele."
+    },
+    {
+      "inicio_s": 101.7,
+      "fim_s": 103.0,
+      "texto": "Metade do corte fechou."
+    },
+    {
+      "inicio_s": 103.0,
+      "fim_s": 104.1,
+      "texto": "E abriu na mão dela."
+    },
+    {
+      "inicio_s": 104.1,
+      "fim_s": 105.7,
+      "texto": "A pedra mostrou a ficha da irmã."
+    },
+    {
+      "inicio_s": 105.7,
+      "fim_s": 108.4,
+      "texto": "Em baixo, quanto vale uma curandeira nesse mundo?"
+    },
+    {
+      "inicio_s": 108.4,
+      "fim_s": 111.5,
+      "texto": "Lucie, nunca faz isso na frente de ninguém."
+    },
+    {
+      "inicio_s": 111.5,
+      "fim_s": 112.4,
+      "texto": "Promete."
+    },
+    {
+      "inicio_s": 112.4,
+      "fim_s": 113.2,
+      "texto": "Bateram na porta."
+    },
+    {
+      "inicio_s": 113.2,
+      "fim_s": 114.3,
+      "texto": "Era o cobrador do aluguel."
+    },
+    {
+      "inicio_s": 115.3,
+      "fim_s": 116.4,
+      "texto": "Só mostrou o papel."
+    },
+    {
+      "inicio_s": 116.4,
+      "fim_s": 117.3,
+      "texto": "Prazo vencido."
+    },
+    {
+      "inicio_s": 117.3,
+      "fim_s": 118.4,
+      "texto": "Depois mostrou outro."
+    },
+    {
+      "inicio_s": 118.4,
+      "fim_s": 119.2,
+      "texto": "Um contrato."
+    },
+    {
+      "inicio_s": 119.2,
+      "fim_s": 120.2,
+      "texto": "E olhou pra Lucie."
+    },
+    {
+      "inicio_s": 120.2,
+      "fim_s": 121.2,
+      "texto": "Olhou demais."
+    },
+    {
+      "inicio_s": 121.2,
+      "fim_s": 122.4,
+      "texto": "O rodo virou a garra."
+    },
+    {
+      "inicio_s": 122.4,
+      "fim_s": 123.6,
+      "texto": "O cobrador puxou o ar."
+    },
+    {
+      "inicio_s": 123.6,
+      "fim_s": 124.7,
+      "texto": "E a porta saiu voando."
+    },
+    {
+      "inicio_s": 124.7,
+      "fim_s": 125.5,
+      "texto": "O rodo foi junto."
+    },
+    {
+      "inicio_s": 125.5,
+      "fim_s": 126.7,
+      "texto": "Até o outro lado da rua."
+    },
+    {
+      "inicio_s": 126.7,
+      "fim_s": 128.9,
+      "texto": "As cordas vocais dele só fazem uma coisa."
+    },
+    {
+      "inicio_s": 128.9,
+      "fim_s": 129.7,
+      "texto": "Aquele grito."
+    },
+    {
+      "inicio_s": 129.7,
+      "fim_s": 132.3,
+      "texto": "Por isso, ele nunca falou uma palavra na vida."
+    },
+    {
+      "inicio_s": 132.3,
+      "fim_s": 134.1,
+      "texto": "O grito dura um fôlego."
+    },
+    {
+      "inicio_s": 134.1,
+      "fim_s": 135.8,
+      "texto": "E o fôlego dele é curto."
+    },
+    {
+      "inicio_s": 135.8,
+      "fim_s": 136.3,
+      "texto": "Segue aí."
+    },
+    {
+      "inicio_s": 136.3,
+      "fim_s": 137.1,
+      "texto": "Na parte 3."
+    },
+    {
+      "inicio_s": 137.1,
+      "fim_s": 138.9,
+      "texto": "Um eco contra o grito."
+    }
+  ]
+}

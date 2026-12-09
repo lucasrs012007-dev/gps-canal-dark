@@ -1,7 +1,278 @@
 {
   "versao_schema": "1.0",
-  "atualizado_em": "2026-12-09T11:01:13+00:00",
+  "atualizado_em": "2026-12-09T12:38:57+00:00",
   "diretorio_videos": "refs/videos",
-  "total_videos_indexados": 0,
-  "videos": {}
+  "total_videos_indexados": 5,
+  "videos": {
+    "ref01_rmhkaiser_tiranossauro_p5": {
+      "slug": "ref01_rmhkaiser_tiranossauro_p5",
+      "arquivo_origem": "refs/videos/ref01_rmhkaiser_tiranossauro_p5.mp4",
+      "nome_arquivo": "ref01_rmhkaiser_tiranossauro_p5.mp4",
+      "tamanho_bytes": 6811240,
+      "mtime_epoch": 1796819678.544,
+      "sha256": "bcc47fd83e679142034611b595c78fe470697f3367f7751a417dde1fc140605e",
+      "data_processamento": "2026-12-09T12:36:29+00:00",
+      "caminhos": {
+        "folha_contato": "refs/folhas/folha_ref01_rmhkaiser_tiranossauro_p5.jpg",
+        "quadros_dir": "refs/quadros/ref01_rmhkaiser_tiranossauro_p5",
+        "quadros_arquivos": [
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q01_00s000_gancho0s.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q02_01s000_gancho1s.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q03_02s000_gancho2s.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q04_03s000_gancho3s.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q05_05s663_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q06_24s530_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q07_25s863_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q08_52s313_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q09_53s847_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q10_63s313_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q11_74s280_corte.jpg",
+          "refs/quadros/ref01_rmhkaiser_tiranossauro_p5/q12_76s351_loop_final.jpg"
+        ],
+        "cortes_json": "refs/dados/cortes_ref01_rmhkaiser_tiranossauro_p5.json",
+        "transcricao_json": "refs/dados/transcricao_ref01_rmhkaiser_tiranossauro_p5.json"
+      },
+      "resumo_video": {
+        "duracao_s": 76.501,
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 60.0
+      },
+      "resumo_cortes": {
+        "total_cortes": 24,
+        "total_planos": 25,
+        "duracao_media_s": 3.06,
+        "duracao_min_s": 0.6,
+        "duracao_max_s": 12.183,
+        "cortes_por_minuto": 18.82
+      },
+      "resumo_audio": {
+        "possui_audio": true,
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "mean_volume_db": -16.7,
+        "max_volume_db": -1.4,
+        "integrated_lufs": -14.2,
+        "densidade_fala_pct": 100.0,
+        "transcricao_status": "transcrito_faster_whisper"
+      }
+    },
+    "ref02_toonscartoons00_nivel_um_p1": {
+      "slug": "ref02_toonscartoons00_nivel_um_p1",
+      "arquivo_origem": "refs/videos/ref02_toonscartoons00_nivel_um_p1.mp4",
+      "nome_arquivo": "ref02_toonscartoons00_nivel_um_p1.mp4",
+      "tamanho_bytes": 8343013,
+      "mtime_epoch": 1796819678.636,
+      "sha256": "8d61d09fc8736872d488e0c8af368852f202e4c0e0b92ef1357ac41acfd2460d",
+      "data_processamento": "2026-12-09T12:37:58+00:00",
+      "caminhos": {
+        "folha_contato": "refs/folhas/folha_ref02_toonscartoons00_nivel_um_p1.jpg",
+        "quadros_dir": "refs/quadros/ref02_toonscartoons00_nivel_um_p1",
+        "quadros_arquivos": [
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q01_00s000_gancho0s.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q02_01s000_gancho1s.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q03_02s000_gancho2s.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q04_03s000_gancho3s.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q05_11s697_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q06_19s080_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q07_49s180_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q08_83s713_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q09_84s430_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q10_104s180_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q11_105s297_corte.jpg",
+          "refs/quadros/ref02_toonscartoons00_nivel_um_p1/q12_108s458_loop_final.jpg"
+        ],
+        "cortes_json": "refs/dados/cortes_ref02_toonscartoons00_nivel_um_p1.json",
+        "transcricao_json": "refs/dados/transcricao_ref02_toonscartoons00_nivel_um_p1.json"
+      },
+      "resumo_video": {
+        "duracao_s": 108.608,
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 60.0
+      },
+      "resumo_cortes": {
+        "total_cortes": 30,
+        "total_planos": 31,
+        "duracao_media_s": 3.503,
+        "duracao_min_s": 0.717,
+        "duracao_max_s": 14.417,
+        "cortes_por_minuto": 16.57
+      },
+      "resumo_audio": {
+        "possui_audio": true,
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "mean_volume_db": -17.4,
+        "max_volume_db": -1.3,
+        "integrated_lufs": -14.7,
+        "densidade_fala_pct": 100.0,
+        "transcricao_status": "transcrito_faster_whisper"
+      }
+    },
+    "ref03_mano_wolf_ether2050_ep52": {
+      "slug": "ref03_mano_wolf_ether2050_ep52",
+      "arquivo_origem": "refs/videos/ref03_mano_wolf_ether2050_ep52.mp4",
+      "nome_arquivo": "ref03_mano_wolf_ether2050_ep52.mp4",
+      "tamanho_bytes": 5172522,
+      "mtime_epoch": 1796819678.692,
+      "sha256": "6d2fff1bead1ad2b6b11f2259fd6e3f2b1a83fa2fd60b2ebcc95bd08aa019ec0",
+      "data_processamento": "2026-12-09T12:38:17+00:00",
+      "caminhos": {
+        "folha_contato": "refs/folhas/folha_ref03_mano_wolf_ether2050_ep52.jpg",
+        "quadros_dir": "refs/quadros/ref03_mano_wolf_ether2050_ep52",
+        "quadros_arquivos": [
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q01_00s000_gancho0s.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q02_01s000_gancho1s.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q03_02s000_gancho2s.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q04_03s000_gancho3s.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q05_79s280_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q06_82s113_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q07_95s980_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q08_97s080_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q09_116s080_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q10_124s613_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q11_126s947_corte.jpg",
+          "refs/quadros/ref03_mano_wolf_ether2050_ep52/q12_132s650_loop_final.jpg"
+        ],
+        "cortes_json": "refs/dados/cortes_ref03_mano_wolf_ether2050_ep52.json",
+        "transcricao_json": "refs/dados/transcricao_ref03_mano_wolf_ether2050_ep52.json"
+      },
+      "resumo_video": {
+        "duracao_s": 132.8,
+        "largura": 576,
+        "altura": 1024,
+        "fps": 30.0
+      },
+      "resumo_cortes": {
+        "total_cortes": 41,
+        "total_planos": 42,
+        "duracao_media_s": 3.162,
+        "duracao_min_s": 0.7,
+        "duracao_max_s": 16.867,
+        "cortes_por_minuto": 18.52
+      },
+      "resumo_audio": {
+        "possui_audio": true,
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "mean_volume_db": -17.0,
+        "max_volume_db": -0.5,
+        "integrated_lufs": -14.2,
+        "densidade_fala_pct": 100.0,
+        "transcricao_status": "transcrito_faster_whisper"
+      }
+    },
+    "ref04_mano_wolf_ether2050_ep40": {
+      "slug": "ref04_mano_wolf_ether2050_ep40",
+      "arquivo_origem": "refs/videos/ref04_mano_wolf_ether2050_ep40.mp4",
+      "nome_arquivo": "ref04_mano_wolf_ether2050_ep40.mp4",
+      "tamanho_bytes": 4297311,
+      "mtime_epoch": 1796819678.744,
+      "sha256": "cfd0c9fecc72909b168c54441ee7aadda089db75cc32cfc4df645c77cb3b56eb",
+      "data_processamento": "2026-12-09T12:38:36+00:00",
+      "caminhos": {
+        "folha_contato": "refs/folhas/folha_ref04_mano_wolf_ether2050_ep40.jpg",
+        "quadros_dir": "refs/quadros/ref04_mano_wolf_ether2050_ep40",
+        "quadros_arquivos": [
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q01_00s000_gancho0s.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q02_01s000_gancho1s.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q03_02s000_gancho2s.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q04_03s000_gancho3s.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q05_25s280_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q06_36s613_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q07_50s480_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q08_62s980_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q09_73s947_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q10_101s080_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q11_103s347_corte.jpg",
+          "refs/quadros/ref04_mano_wolf_ether2050_ep40/q12_137s364_loop_final.jpg"
+        ],
+        "cortes_json": "refs/dados/cortes_ref04_mano_wolf_ether2050_ep40.json",
+        "transcricao_json": "refs/dados/transcricao_ref04_mano_wolf_ether2050_ep40.json"
+      },
+      "resumo_video": {
+        "duracao_s": 137.514,
+        "largura": 576,
+        "altura": 1024,
+        "fps": 30.0
+      },
+      "resumo_cortes": {
+        "total_cortes": 40,
+        "total_planos": 41,
+        "duracao_media_s": 3.354,
+        "duracao_min_s": 1.033,
+        "duracao_max_s": 12.5,
+        "cortes_por_minuto": 17.45
+      },
+      "resumo_audio": {
+        "possui_audio": true,
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "mean_volume_db": -17.1,
+        "max_volume_db": -0.0,
+        "integrated_lufs": -14.3,
+        "densidade_fala_pct": 99.71,
+        "transcricao_status": "transcrito_faster_whisper"
+      }
+    },
+    "ref05_rmhkaiser_eden_ep2": {
+      "slug": "ref05_rmhkaiser_eden_ep2",
+      "arquivo_origem": "refs/videos/ref05_rmhkaiser_eden_ep2.mp4",
+      "nome_arquivo": "ref05_rmhkaiser_eden_ep2.mp4",
+      "tamanho_bytes": 7582355,
+      "mtime_epoch": 1796819678.812,
+      "sha256": "f0f671c3aa9da77d2e1c697d579ba348a1ccd09fbd556d84829a9a5e8784cc54",
+      "data_processamento": "2026-12-09T12:38:57+00:00",
+      "caminhos": {
+        "folha_contato": "refs/folhas/folha_ref05_rmhkaiser_eden_ep2.jpg",
+        "quadros_dir": "refs/quadros/ref05_rmhkaiser_eden_ep2",
+        "quadros_arquivos": [
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q01_00s000_gancho0s.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q02_01s000_gancho1s.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q03_02s000_gancho2s.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q04_03s000_gancho3s.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q05_52s313_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q06_95s513_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q07_97s813_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q08_99s080_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q09_100s447_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q10_104s313_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q11_119s313_corte.jpg",
+          "refs/quadros/ref05_rmhkaiser_eden_ep2/q12_138s783_loop_final.jpg"
+        ],
+        "cortes_json": "refs/dados/cortes_ref05_rmhkaiser_eden_ep2.json",
+        "transcricao_json": "refs/dados/transcricao_ref05_rmhkaiser_eden_ep2.json"
+      },
+      "resumo_video": {
+        "duracao_s": 138.933,
+        "largura": 576,
+        "altura": 1024,
+        "fps": 30.0
+      },
+      "resumo_cortes": {
+        "total_cortes": 66,
+        "total_planos": 67,
+        "duracao_media_s": 2.074,
+        "duracao_min_s": 0.333,
+        "duracao_max_s": 8.933,
+        "cortes_por_minuto": 28.5
+      },
+      "resumo_audio": {
+        "possui_audio": true,
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "mean_volume_db": -16.8,
+        "max_volume_db": -0.8,
+        "integrated_lufs": -14.2,
+        "densidade_fala_pct": 100.0,
+        "transcricao_status": "transcrito_faster_whisper"
+      }
+    }
+  }
 }

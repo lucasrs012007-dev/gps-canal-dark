@@ -1,0 +1,247 @@
+{
+  "versao_schema": "1.0",
+  "slug": "ref01_rmhkaiser_tiranossauro_p5",
+  "arquivo_origem": "refs/videos/ref01_rmhkaiser_tiranossauro_p5.mp4",
+  "sha256": "bcc47fd83e679142034611b595c78fe470697f3367f7751a417dde1fc140605e",
+  "data_processamento": "2026-12-09T12:36:29+00:00",
+  "possui_audio": true,
+  "transcricao_status": "transcrito_faster_whisper",
+  "transcricao_observacao": "Transcricao local concluida com faster-whisper (small, idioma=pt).",
+  "faixa_audio": {
+    "codec": "aac",
+    "sample_rate_hz": 44100,
+    "canais": 2,
+    "channel_layout": "stereo",
+    "bitrate_bps": 74700,
+    "duracao_audio_s": 76.501
+  },
+  "loudness": {
+    "mean_volume_db": -16.7,
+    "max_volume_db": -1.4,
+    "integrated_lufs": -14.2,
+    "lra_lu": 3.0,
+    "true_peak_dbfs": -1.4
+  },
+  "silencedetect_config": {
+    "noise_db": -35.0,
+    "min_duration_s": 0.25
+  },
+  "segmentos_silencio": [],
+  "segmentos_fala": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 76.501,
+      "duracao_s": 76.501
+    }
+  ],
+  "metricas_fala": {
+    "tempo_total_fala_s": 76.501,
+    "tempo_total_silencio_s": 0,
+    "densidade_fala_pct": 100.0,
+    "maior_pausa_s": 0.0,
+    "pausas_acima_0_5s": 0
+  },
+  "texto_completo": "O Otávio absorve tudo o que come. Comeu um rato que guarda a pancada e virou um bicho de 5 metros. Fugiu do banco num pulo, com a liga no colo. Caíram num matagal, longe de tudo. E o ratão encolheu. O rato deu duas horas e acabou. Agora ele queria o maior bicho que já pisou na terra. Só que fóssil é pedra. E o DNA mais velho já achado tem 2 milhões de anos. O dinossauro, 66. Mas já abriram um fêmore de tiranossauro com tecido mole dentro. Vaso de sangue, ainda flexível. Tinha um osso desses no museu. Procurado, ele não entra lá. No caminho, juntou um fio de cabelo na porta de um salão. E engoliu. A parte que ele come é a parte que ele ganha. Chegou no museu loiro, de caixinho. Passou a tarde observando. De noite, o Wesley apagou as câmeras. No corredor feixe de luz. Ali o Wesley não serve. Sem luz no sensor, o alarme toca. Passaram por baixo. Depois, sensor de calor. Ele não vê gente. Vê diferença de temperatura. O Otávio mastigou o Ortelan até a pele ficar igual à sala. Passou e desligou o painel. A Raquel ficou na rua. Grito é alarme. O esqueleto do salão era réplica, de resina. O de verdade fica no subsolo. O Bruno encostou na porta de aço. Areia sem barulho. Na gaveta, o Femur. O Otávio pegou. Atrás dele, o esqueleto inteiro do salão subiu no ar. O Rafa. Segue aí pra ver o que o Otávio vira na parte 6.",
+  "segmentos_transcricao": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 1.96,
+      "texto": "O Otávio absorve tudo o que come."
+    },
+    {
+      "inicio_s": 1.96,
+      "fim_s": 5.6,
+      "texto": "Comeu um rato que guarda a pancada e virou um bicho de 5 metros."
+    },
+    {
+      "inicio_s": 5.6,
+      "fim_s": 7.92,
+      "texto": "Fugiu do banco num pulo, com a liga no colo."
+    },
+    {
+      "inicio_s": 7.92,
+      "fim_s": 10.0,
+      "texto": "Caíram num matagal, longe de tudo."
+    },
+    {
+      "inicio_s": 10.0,
+      "fim_s": 11.0,
+      "texto": "E o ratão encolheu."
+    },
+    {
+      "inicio_s": 11.0,
+      "fim_s": 13.0,
+      "texto": "O rato deu duas horas e acabou."
+    },
+    {
+      "inicio_s": 13.0,
+      "fim_s": 16.08,
+      "texto": "Agora ele queria o maior bicho que já pisou na terra."
+    },
+    {
+      "inicio_s": 16.08,
+      "fim_s": 17.48,
+      "texto": "Só que fóssil é pedra."
+    },
+    {
+      "inicio_s": 17.48,
+      "fim_s": 20.8,
+      "texto": "E o DNA mais velho já achado tem 2 milhões de anos."
+    },
+    {
+      "inicio_s": 20.8,
+      "fim_s": 22.6,
+      "texto": "O dinossauro, 66."
+    },
+    {
+      "inicio_s": 22.6,
+      "fim_s": 25.8,
+      "texto": "Mas já abriram um fêmore de tiranossauro com tecido mole dentro."
+    },
+    {
+      "inicio_s": 25.8,
+      "fim_s": 27.76,
+      "texto": "Vaso de sangue, ainda flexível."
+    },
+    {
+      "inicio_s": 27.76,
+      "fim_s": 29.12,
+      "texto": "Tinha um osso desses no museu."
+    },
+    {
+      "inicio_s": 29.12,
+      "fim_s": 30.68,
+      "texto": "Procurado, ele não entra lá."
+    },
+    {
+      "inicio_s": 30.68,
+      "fim_s": 33.56,
+      "texto": "No caminho, juntou um fio de cabelo na porta de um salão."
+    },
+    {
+      "inicio_s": 33.56,
+      "fim_s": 34.56,
+      "texto": "E engoliu."
+    },
+    {
+      "inicio_s": 34.56,
+      "fim_s": 36.56,
+      "texto": "A parte que ele come é a parte que ele ganha."
+    },
+    {
+      "inicio_s": 36.56,
+      "fim_s": 38.56,
+      "texto": "Chegou no museu loiro, de caixinho."
+    },
+    {
+      "inicio_s": 38.56,
+      "fim_s": 40.08,
+      "texto": "Passou a tarde observando."
+    },
+    {
+      "inicio_s": 40.08,
+      "fim_s": 42.24,
+      "texto": "De noite, o Wesley apagou as câmeras."
+    },
+    {
+      "inicio_s": 42.24,
+      "fim_s": 43.8,
+      "texto": "No corredor feixe de luz."
+    },
+    {
+      "inicio_s": 43.8,
+      "fim_s": 45.12,
+      "texto": "Ali o Wesley não serve."
+    },
+    {
+      "inicio_s": 45.12,
+      "fim_s": 47.12,
+      "texto": "Sem luz no sensor, o alarme toca."
+    },
+    {
+      "inicio_s": 47.12,
+      "fim_s": 48.16,
+      "texto": "Passaram por baixo."
+    },
+    {
+      "inicio_s": 48.16,
+      "fim_s": 49.72,
+      "texto": "Depois, sensor de calor."
+    },
+    {
+      "inicio_s": 49.72,
+      "fim_s": 50.64,
+      "texto": "Ele não vê gente."
+    },
+    {
+      "inicio_s": 50.64,
+      "fim_s": 52.24,
+      "texto": "Vê diferença de temperatura."
+    },
+    {
+      "inicio_s": 52.24,
+      "fim_s": 55.52,
+      "texto": "O Otávio mastigou o Ortelan até a pele ficar igual à sala."
+    },
+    {
+      "inicio_s": 55.52,
+      "fim_s": 57.16,
+      "texto": "Passou e desligou o painel."
+    },
+    {
+      "inicio_s": 57.24,
+      "fim_s": 58.48,
+      "texto": "A Raquel ficou na rua."
+    },
+    {
+      "inicio_s": 58.48,
+      "fim_s": 59.64,
+      "texto": "Grito é alarme."
+    },
+    {
+      "inicio_s": 59.64,
+      "fim_s": 62.08,
+      "texto": "O esqueleto do salão era réplica, de resina."
+    },
+    {
+      "inicio_s": 62.08,
+      "fim_s": 63.84,
+      "texto": "O de verdade fica no subsolo."
+    },
+    {
+      "inicio_s": 63.84,
+      "fim_s": 65.76,
+      "texto": "O Bruno encostou na porta de aço."
+    },
+    {
+      "inicio_s": 65.76,
+      "fim_s": 67.0,
+      "texto": "Areia sem barulho."
+    },
+    {
+      "inicio_s": 67.0,
+      "fim_s": 68.36,
+      "texto": "Na gaveta, o Femur."
+    },
+    {
+      "inicio_s": 68.36,
+      "fim_s": 69.32,
+      "texto": "O Otávio pegou."
+    },
+    {
+      "inicio_s": 69.32,
+      "fim_s": 72.52,
+      "texto": "Atrás dele, o esqueleto inteiro do salão subiu no ar."
+    },
+    {
+      "inicio_s": 72.52,
+      "fim_s": 73.2,
+      "texto": "O Rafa."
+    },
+    {
+      "inicio_s": 73.2,
+      "fim_s": 75.96,
+      "texto": "Segue aí pra ver o que o Otávio vira na parte 6."
+    }
+  ]
+}

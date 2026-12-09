@@ -571,10 +571,28 @@ def extract_keyframes(
 def try_local_whisper(video_path: Path) -> tuple[str, str | None, list[dict[str, Any]], str]:
     """Tenta transcrever localmente se faster_whisper ou whisper estiverem instalados."""
     try:
+        import numpy as np  # type: ignore
         from faster_whisper import WhisperModel  # type: ignore
 
+        raw_pcm = subprocess.check_output(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                str(video_path),
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-f",
+                "f32le",
+                "-",
+            ]
+        )
+        audio_np = np.frombuffer(raw_pcm, dtype=np.float32)
         model = WhisperModel("small", device="cpu", compute_type="int8")
-        segments_iter, info = model.transcribe(str(video_path), vad_filter=True)
+        segments_iter, info = model.transcribe(audio_np, vad_filter=False, beam_size=1)
         segs: list[dict[str, Any]] = []
         texts: list[str] = []
         for s in segments_iter:

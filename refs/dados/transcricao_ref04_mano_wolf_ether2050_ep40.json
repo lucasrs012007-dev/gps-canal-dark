@@ -1,0 +1,348 @@
+{
+  "versao_schema": "1.0",
+  "slug": "ref04_mano_wolf_ether2050_ep40",
+  "arquivo_origem": "refs/videos/ref04_mano_wolf_ether2050_ep40.mp4",
+  "sha256": "cfd0c9fecc72909b168c54441ee7aadda089db75cc32cfc4df645c77cb3b56eb",
+  "data_processamento": "2026-12-09T12:38:36+00:00",
+  "possui_audio": true,
+  "transcricao_status": "transcrito_faster_whisper",
+  "transcricao_observacao": "Transcricao local concluida com faster-whisper (small, idioma=pt).",
+  "faixa_audio": {
+    "codec": "aac",
+    "sample_rate_hz": 44100,
+    "canais": 2,
+    "channel_layout": "stereo",
+    "bitrate_bps": 32043,
+    "duracao_audio_s": 137.514
+  },
+  "loudness": {
+    "mean_volume_db": -17.1,
+    "max_volume_db": -0.0,
+    "integrated_lufs": -14.3,
+    "lra_lu": 2.9,
+    "true_peak_dbfs": 0.3
+  },
+  "silencedetect_config": {
+    "noise_db": -35.0,
+    "min_duration_s": 0.25
+  },
+  "segmentos_silencio": [
+    {
+      "inicio_s": 137.115,
+      "fim_s": 137.533,
+      "duracao_s": 0.418
+    }
+  ],
+  "segmentos_fala": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 137.115,
+      "duracao_s": 137.115
+    }
+  ],
+  "metricas_fala": {
+    "tempo_total_fala_s": 137.115,
+    "tempo_total_silencio_s": 0.418,
+    "densidade_fala_pct": 99.71,
+    "maior_pausa_s": 0.418,
+    "pausas_acima_0_5s": 0
+  },
+  "texto_completo": "Um cajado épico de um mago level 64 caído na terra. E no grupo? Só a Lia pode usar. O Gabi pegou o cajado, pensou no aluguel, pensou de novo e estendeu pra Lia. Tu tá me dando um cajado de level 64? Imprestando. Pra sempre. O Bruno olhou pro Téu. O Téu olhou pro céu. A Lia acendeu o cajado novo. E a chama não saiu laranja, saiu branca, puxando pro azul. Coisa quente brilha conforme o calor. O ferro no ferreiro fica vermelho. Depois amarelo, depois quase branco. Nas estrelas vai até o azul. As azuis são as mais quentes do céu. A Lia mirou numa pedra. Um segundo parada. A bola de fogo atravessou a pedra e deixou um buraco do tamanho de uma cabeça. O Téu baixou o arco. Lembra de nunca brigar com ela. Lá fora do jogo, na cadeira, as mãos do Gabi tremiam. Door não passa pro corpo. Medo passa. A adrenalina deixa o músculo pronto pra correr. Quando a luta acaba, ele demora pra desligar e fica tremendo sozinho uns minutos. É a mesma tremedeira depois de um susto no trânsito. E ainda tinha um presente do level 35 esperando. O Gabi abriu. Rastro. Por 10 segundos, ele vê as pegadas de quem passou por ali nos últimos minutos. As mais novas brilham mais forte. Cachorro farejador faz isso de verdade. Num teste, cães descobriram pra que lado a pessoa tinha ido cheirando só uns 5 passos. A pegada mais nova tem um pouco mais de cheiro. Ele seguei o mais forte. O Gabi acendeu o rastro. As pegadas do arqueiro brilharam vermelhas, correndo pra trilha. Só que não eram as únicas. Três pares de pegadas novas, fazendo uma roda em volta do campo. Longe. Paradas atrás das pedras. Gente que assistiu a luta inteira e não fez nada. Ladrão de drop não caça sozinho. E agora, eles sabem quem matou um level 64. As três trilhas iam pro mesmo lado que o arqueiro. Alia apagou a chama. Eles vão contar pra Guilda. O Bruno levantou o escudo. A missão é pro Leste. A Mina. Do outro lado do desfiladeiro, o Monge tinha visto tudo. Levantou a mão e apontou pro Leste. O Gabi olhou pro Leste. Depois pras pegadas vermelhas, ainda acesas, apagando uma por uma. O rastro dura 10 segundos. O Gabi segue o rastro até a Guilda dos ladrões antes de apagar? Ou vai com o grupo pra Mina? Curte e me segue para parte 41.",
+  "segmentos_transcricao": [
+    {
+      "inicio_s": 0.0,
+      "fim_s": 4.28,
+      "texto": "Um cajado épico de um mago level 64 caído na terra."
+    },
+    {
+      "inicio_s": 4.28,
+      "fim_s": 5.28,
+      "texto": "E no grupo?"
+    },
+    {
+      "inicio_s": 5.28,
+      "fim_s": 6.6,
+      "texto": "Só a Lia pode usar."
+    },
+    {
+      "inicio_s": 6.6,
+      "fim_s": 11.56,
+      "texto": "O Gabi pegou o cajado, pensou no aluguel, pensou de novo e estendeu pra Lia."
+    },
+    {
+      "inicio_s": 11.56,
+      "fim_s": 14.48,
+      "texto": "Tu tá me dando um cajado de level 64?"
+    },
+    {
+      "inicio_s": 14.48,
+      "fim_s": 15.48,
+      "texto": "Imprestando."
+    },
+    {
+      "inicio_s": 15.48,
+      "fim_s": 16.48,
+      "texto": "Pra sempre."
+    },
+    {
+      "inicio_s": 16.48,
+      "fim_s": 17.88,
+      "texto": "O Bruno olhou pro Téu."
+    },
+    {
+      "inicio_s": 17.88,
+      "fim_s": 19.36,
+      "texto": "O Téu olhou pro céu."
+    },
+    {
+      "inicio_s": 19.36,
+      "fim_s": 21.36,
+      "texto": "A Lia acendeu o cajado novo."
+    },
+    {
+      "inicio_s": 21.36,
+      "fim_s": 25.32,
+      "texto": "E a chama não saiu laranja, saiu branca, puxando pro azul."
+    },
+    {
+      "inicio_s": 25.32,
+      "fim_s": 27.52,
+      "texto": "Coisa quente brilha conforme o calor."
+    },
+    {
+      "inicio_s": 27.52,
+      "fim_s": 29.4,
+      "texto": "O ferro no ferreiro fica vermelho."
+    },
+    {
+      "inicio_s": 29.4,
+      "fim_s": 31.84,
+      "texto": "Depois amarelo, depois quase branco."
+    },
+    {
+      "inicio_s": 31.84,
+      "fim_s": 33.8,
+      "texto": "Nas estrelas vai até o azul."
+    },
+    {
+      "inicio_s": 33.8,
+      "fim_s": 36.48,
+      "texto": "As azuis são as mais quentes do céu."
+    },
+    {
+      "inicio_s": 36.48,
+      "fim_s": 37.96,
+      "texto": "A Lia mirou numa pedra."
+    },
+    {
+      "inicio_s": 37.96,
+      "fim_s": 39.12,
+      "texto": "Um segundo parada."
+    },
+    {
+      "inicio_s": 39.12,
+      "fim_s": 43.52,
+      "texto": "A bola de fogo atravessou a pedra e deixou um buraco do tamanho de uma cabeça."
+    },
+    {
+      "inicio_s": 43.52,
+      "fim_s": 44.96,
+      "texto": "O Téu baixou o arco."
+    },
+    {
+      "inicio_s": 44.96,
+      "fim_s": 46.68,
+      "texto": "Lembra de nunca brigar com ela."
+    },
+    {
+      "inicio_s": 46.68,
+      "fim_s": 50.32,
+      "texto": "Lá fora do jogo, na cadeira, as mãos do Gabi tremiam."
+    },
+    {
+      "inicio_s": 50.32,
+      "fim_s": 52.04,
+      "texto": "Door não passa pro corpo."
+    },
+    {
+      "inicio_s": 52.04,
+      "fim_s": 53.2,
+      "texto": "Medo passa."
+    },
+    {
+      "inicio_s": 53.2,
+      "fim_s": 55.76,
+      "texto": "A adrenalina deixa o músculo pronto pra correr."
+    },
+    {
+      "inicio_s": 55.76,
+      "fim_s": 60.2,
+      "texto": "Quando a luta acaba, ele demora pra desligar e fica tremendo sozinho uns minutos."
+    },
+    {
+      "inicio_s": 60.2,
+      "fim_s": 62.88,
+      "texto": "É a mesma tremedeira depois de um susto no trânsito."
+    },
+    {
+      "inicio_s": 62.88,
+      "fim_s": 66.0,
+      "texto": "E ainda tinha um presente do level 35 esperando."
+    },
+    {
+      "inicio_s": 66.0,
+      "fim_s": 67.0,
+      "texto": "O Gabi abriu."
+    },
+    {
+      "inicio_s": 67.0,
+      "fim_s": 68.0,
+      "texto": "Rastro."
+    },
+    {
+      "inicio_s": 68.0,
+      "fim_s": 71.88,
+      "texto": "Por 10 segundos, ele vê as pegadas de quem passou por ali nos últimos minutos."
+    },
+    {
+      "inicio_s": 71.88,
+      "fim_s": 73.92,
+      "texto": "As mais novas brilham mais forte."
+    },
+    {
+      "inicio_s": 73.92,
+      "fim_s": 76.24,
+      "texto": "Cachorro farejador faz isso de verdade."
+    },
+    {
+      "inicio_s": 76.24,
+      "fim_s": 81.04,
+      "texto": "Num teste, cães descobriram pra que lado a pessoa tinha ido cheirando só uns 5 passos."
+    },
+    {
+      "inicio_s": 81.04,
+      "fim_s": 83.68,
+      "texto": "A pegada mais nova tem um pouco mais de cheiro."
+    },
+    {
+      "inicio_s": 83.68,
+      "fim_s": 85.24,
+      "texto": "Ele seguei o mais forte."
+    },
+    {
+      "inicio_s": 85.24,
+      "fim_s": 86.92,
+      "texto": "O Gabi acendeu o rastro."
+    },
+    {
+      "inicio_s": 86.92,
+      "fim_s": 90.28,
+      "texto": "As pegadas do arqueiro brilharam vermelhas, correndo pra trilha."
+    },
+    {
+      "inicio_s": 90.28,
+      "fim_s": 91.92,
+      "texto": "Só que não eram as únicas."
+    },
+    {
+      "inicio_s": 91.92,
+      "fim_s": 95.68,
+      "texto": "Três pares de pegadas novas, fazendo uma roda em volta do campo."
+    },
+    {
+      "inicio_s": 95.68,
+      "fim_s": 96.68,
+      "texto": "Longe."
+    },
+    {
+      "inicio_s": 96.68,
+      "fim_s": 98.04,
+      "texto": "Paradas atrás das pedras."
+    },
+    {
+      "inicio_s": 98.04,
+      "fim_s": 100.96,
+      "texto": "Gente que assistiu a luta inteira e não fez nada."
+    },
+    {
+      "inicio_s": 100.96,
+      "fim_s": 103.24,
+      "texto": "Ladrão de drop não caça sozinho."
+    },
+    {
+      "inicio_s": 103.24,
+      "fim_s": 106.88,
+      "texto": "E agora, eles sabem quem matou um level 64."
+    },
+    {
+      "inicio_s": 106.88,
+      "fim_s": 109.48,
+      "texto": "As três trilhas iam pro mesmo lado que o arqueiro."
+    },
+    {
+      "inicio_s": 109.48,
+      "fim_s": 111.16,
+      "texto": "Alia apagou a chama."
+    },
+    {
+      "inicio_s": 111.16,
+      "fim_s": 112.64,
+      "texto": "Eles vão contar pra Guilda."
+    },
+    {
+      "inicio_s": 112.64,
+      "fim_s": 114.24,
+      "texto": "O Bruno levantou o escudo."
+    },
+    {
+      "inicio_s": 114.24,
+      "fim_s": 115.52,
+      "texto": "A missão é pro Leste."
+    },
+    {
+      "inicio_s": 115.52,
+      "fim_s": 116.52,
+      "texto": "A Mina."
+    },
+    {
+      "inicio_s": 116.52,
+      "fim_s": 119.48,
+      "texto": "Do outro lado do desfiladeiro, o Monge tinha visto tudo."
+    },
+    {
+      "inicio_s": 119.48,
+      "fim_s": 121.64,
+      "texto": "Levantou a mão e apontou pro Leste."
+    },
+    {
+      "inicio_s": 121.64,
+      "fim_s": 123.4,
+      "texto": "O Gabi olhou pro Leste."
+    },
+    {
+      "inicio_s": 123.4,
+      "fim_s": 127.8,
+      "texto": "Depois pras pegadas vermelhas, ainda acesas, apagando uma por uma."
+    },
+    {
+      "inicio_s": 127.8,
+      "fim_s": 129.72,
+      "texto": "O rastro dura 10 segundos."
+    },
+    {
+      "inicio_s": 129.72,
+      "fim_s": 133.04,
+      "texto": "O Gabi segue o rastro até a Guilda dos ladrões antes de apagar?"
+    },
+    {
+      "inicio_s": 133.04,
+      "fim_s": 134.6,
+      "texto": "Ou vai com o grupo pra Mina?"
+    },
+    {
+      "inicio_s": 134.6,
+      "fim_s": 136.68,
+      "texto": "Curte e me segue para parte 41."
+    }
+  ]
+}
