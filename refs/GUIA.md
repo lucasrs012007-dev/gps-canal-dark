@@ -181,9 +181,10 @@ Lente em torno de `40` a `45` graus de campo vertical (`fov`, ate `50-54` em pla
 
 ### 9.2 Faixas calibradas para producao em pt-BR no Three.js
 
-- **Demo tecnica 10s (300 quadros):** `25` a `30` palavras, ~`11` planos, ritmo ~`2,5` a `3,0` palavras/s.
-- **Formato enxuto de alta retencao (Mundo do Zeca 3D, 15s a 28s / 450 a 840 quadros):** `55` a `95` palavras, `16` a `20` planos, 4 tipos de transicao alternados, loop invisivel obrigatorio.
-- **Formato medio/completo (41s a 60s / 1.230 a 1.800 quadros):** `120` a `175` palavras (~`2,5` a `3,1` palavras/s), `22` a `30+` planos, mantendo mudanca visual a cada `0,7` a `1,7` s nas fases de gancho e escalada.
+- **Regra fixa - SEM DEMO DESCARTAVEL:** e proibido produzir prototipos curtos descartaveis de 10 a 15 s apenas para teste. Todo projeto novo ja nasce como episodio completo pronto para postar em um dos tres formatos abaixo, passando apenas por validacao de quadros-chave + folha comparativa `540x960` + Agente Critico antes do render final `1080x1920` no workflow Turbo (6 shards).
+- **Formato enxuto de alta retencao (Mundo do Zeca 3D, `15..28 s` / `450..840` quadros):** `55` a `95` palavras, `16` a `20` planos, 4 tipos de transicao alternados, loop invisivel obrigatorio.
+- **Formato completo (`41..60 s` / `1.230..1.800` quadros):** `120` a `175` palavras (~`2,5` a `3,1` palavras/s), `22` a `30+` planos, mantendo mudanca visual a cada `0,7` a `1,7` s nas fases de gancho e escalada.
+- **Formato seriado/longo estilo `ref01` (`55..76 s` / `1.650..2.280` quadros):** calibrado no campeao `ref01` (`76,5 s`, `260` palavras, `203,9 ppm` / `3,40` palavras/s, `40..44` trocas visuais reais e `1` micro-virada a cada `6,9 s`), encerrando em cliffhanger no apice (`PARTE N+1`) ou dilema binario.
 
 ---
 
@@ -196,7 +197,7 @@ Lente em torno de `40` a `45` graus de campo vertical (`fov`, ate `50-54` em pla
 3. **Virada para explicacao ou escalada (`2` a `7 s`):** frase curta que abre o contexto ("Sabe por que?") ou dispara a cadeia de consequencias visuais. Em episodios baseados em fatos reais, entram aqui lugar, epoca e problema.
 4. **Explicacao / escalada com objeto heroi 3D:** o objeto heroi aparece em detalhe com DoF e movimento de camera longo/orbital ou em crescendo de micro-planos (~`0,7` a `1,7 s`).
 5. **Rigidez factual e concisao:** frases curtas, uma ideia por frase. Em episodios de curiosidade/historia real, todo fato dito deve ser verdadeiro e conferido antes com 2 a 4 fontes salvas em `FONTE_FATO.md` e `roteiro.json`.
-6. **Para teste de 10 segundos:** gancho, lugar e ano, o problema, a solucao (`25` a `30` palavras).
+6. **Regra fixa - SEM DEMO DESCARTAVEL:** zero roteiros descartaveis de 10 a 15 segundos. Todo roteiro ja nasce completo e pronto para postar (`15..28 s`, `41..60 s` ou `55..76 s`), sendo validado em `540x960` por folha comparativa contra `refs/quadros/` + Agente Critico antes do render final `1080x1920` no workflow Turbo.
 7. **Anti-repeticao de gancho:** nunca abrir com cliches repetidos ("Voce! E, voce mesmo!"). Rotacionar entre choque visual no caos, pergunta "E se...?", acao estranha em terceira pessoa, choque de numero absurdo ou falsa vantagem + quebra.
 
 ### 10.2 Regras do loop invisivel
@@ -239,6 +240,7 @@ Padrao obrigatorio consolidado em `testes_threejs/mundo_zeca_ep02_ima/gerar_audi
   3. **Pausas curtas e fade-out final de loop:** pausas entre frases estritamente `<= 220 ms` (alvo `175 ms`, `MAX_INTER_PAUSE_S = 0.175`) e fade-out final suave de `200 ms` (`TAIL_FADEOUT_S = 0.200`, faixa `180..220 ms`, mantendo `tail_80ms_db > -55.0 dB`).
   4. **Contagem exata de amostras e sincronia:** `n_samples = total_frames * 1600` (`48000 Hz / 30 fps`), com folga entre o fim da fala e o fim do video (`tail_gap`) entre `0.00 s` e `0.65 s`.
 - **Fallback controlado (somente se ElevenLabs indisponivel em prototipo local):** Edge TTS `pt-BR-AntonioNeural` em ritmo natural (`+6%` a `+15%`, `atempo <= 1.05`), separando `texto` (legenda) de `texto_tts` (mapa fonetico com mesmo numero de tokens para `WordBoundary`) e aplicando EQ suave anti-metalico (`highpass=f=85`, leve corpo em `210 Hz`, atenuacao de estridencia em `3.8 kHz` e `6.2 kHz`). Nunca misturar dois provedores de voz no mesmo episodio.
+- **Atualizacao pos-REA de Audio do Lote 01 (ver subsecao `### e)` em `## Lote 01 - Engenharia REA (5 Referencias TikTok)`):** o registro `Nikolas` acima permanece preservado como referencia historica do Mundo do Zeca Ep 1 e Ep 2, mas fica reservado apenas a episodios explicitamente cartoon/comedia juvenil acelerada (exigindo correcao para `LUFS -14,2`, `LRA <= 3,2 LU`, EQ sem excesso de brilho em `2,8/6,5 kHz` e velocidade controlada `speed=0.96`, `stability=0.58`, `style=0.05`). Para episodios no DNA viral de alta retencao (`ref01`/`ref02`, registro masculino grave/medio-grave `108..118 Hz`), adotar as vozes recomendadas na subsecao `### e)` (Top 3 ElevenLabs PT-BR: `Yuri`, `Rafael Valente` ou `Lendario`; ou Gemini 3.8 Flash TTS com `Orus`/`Charon`).
 
 ---
 
@@ -253,11 +255,13 @@ Padrao obrigatorio consolidado em `testes_threejs/mundo_zeca_ep02_ima/gerar_audi
 5. Renderize a previa rapida `540x960` (`python3 render.py --mode compare --workers 2`), gere a folha comparativa lado a lado com `refs/quadros/` e, no final, gere a folha `2 fps` + folha de quadros em volta de cada corte.
 6. Escreva a revisao critica (`REVISAO_AGENTE_CRITICO.md`) listando tudo que esta errado e corrija em 2 a 4 rodadas curtas antes do render 1080p final.
 
-### 12.2 Regra de ancora visual fixa e render seguro
+### 12.2 Regra de ancora visual fixa, SEM DEMO DESCARTAVEL e render seguro
 
-- **Nunca** pule para o render 1080p final antes da aprovacao visual na folha comparativa `540x960` contra `refs/quadros/`.
+- **Regra fixa - SEM DEMO DESCARTAVEL:** nao crie prototipos curtos descartaveis de 10 a 15 s para validar ideia ou estilo. Todo projeto ja nasce como episodio completo pronto para postar (`15..28 s`, `41..60 s` ou `55..76 s`), validado por quadros-chave + folha comparativa `540x960` + revisao do Agente Critico antes do render final.
+- **Nunca** pule para o render `1080x1920` final antes da aprovacao visual na folha comparativa `540x960` contra `refs/quadros/`.
 - **Nunca** use apenas o ultimo video gerado por IA como referencia unica do proximo episodio; compare sempre contra `refs/GUIA.md`, `refs/quadros/` e `refs/folhas/`.
-- Renderize `1080x1920` em lotes retomaveis para evitar timeout no SwiftShader headless:
+- **Caminho padrao de render final (`1080x1920`):** apos a aprovacao da folha `540x960` e de `REVISAO_AGENTE_CRITICO.md`, dispare o workflow paralelo Turbo no GitHub Actions (`render_zeca_3d_turbo.yml`, 6 shards) para gerar o MP4 final completo sem gargalo de CPU local.
+- **Plano B local (lotes retomaveis):** quando precisar renderizar localmente em `1080x1920` no SwiftShader headless sem timeout, use lotes retomaveis:
   ```bash
   python3 render.py --mode final --workers 2 --max-frames 60 --keep-frames
   python3 render.py --mode final --workers 2 --resume --max-frames 60 --keep-frames
@@ -325,7 +329,7 @@ Total atual: **12 quadros reais** (resolucao `360x640`, formato `.png`, `3.759.6
 - **`refs/videos/`:** contem `refs/videos/README.md`, `refs/videos/fila_tiktok.json` (Lote 01) e **5 arquivos `.mp4`** de referencia TikTok (`ref01_rmhkaiser_tiranossauro_p5.mp4` ate `ref05_rmhkaiser_eden_ep2.mp4`), mantidos intactos no ambiente local.
 - **`refs/folhas/`:** contem as **5 folhas de contato 2 fps** com timestamp queimado (`folha_ref01_rmhkaiser_tiranossauro_p5.jpg` ate `folha_ref05_rmhkaiser_eden_ep2.jpg`) geradas por `python3 refs/processar_refs.py`.
 - **`refs/quadros/`:** contem `demo_01_palito_3d/` (12 quadros Ricks Clips) + **5 pastas de Lote 01** com **12 quadros-chave por video** (`60` quadros no total: `q01..q04` gancho `0..3 s`, viradas de corte e `q12` fechamento).
-- **`refs/dados/`:** contem `refs/dados/indice_refs.json` (schema `1.0`, `total_videos_indexados: 5`), os 5 `cortes_<slug>.json` e os 5 `transcricao_<slug>.json` com metricas acusticas reais + transcricao verbatim em pt-BR via `faster-whisper` (`small`).
+- **`refs/dados/`:** contem `refs/dados/indice_refs.json` (schema `1.0`, `total_videos_indexados: 5`), os 5 `cortes_<slug>.json`, os 5 `transcricao_<slug>.json` (metricas acusticas basicas + transcricao verbatim em pt-BR via `faster-whisper` `small`) e `refs/dados/rea_audio_lote01.json` (auditoria acustica completa YIN/STFT/ebur128/ducking dos 5 videos + baseline `Nikolas` + Top 3 vozes PT-BR ElevenLabs + blueprint Gemini 3.8 Flash TTS).
 - **`refs/processar_refs.py`:** motor automatico REA em Python 3 + FFmpeg/ffprobe + `faster-whisper` (decodificacao PCM 16 kHz via `ffmpeg` para evitar bug do PyAV), 100% idempotente por SHA-256 (suporta `--force`, `--scene-threshold`, `--fps`, `--refs-dir`).
 
 ### 14.3 Fontes complementares preservadas no repositorio
@@ -457,20 +461,155 @@ Consolidacao da engenharia reversa em paralelo (`Watch` + `REA Video` + `Shot Di
 | **Motor de retencao longa** | Ciclo `Fantasia/Acao -> Ciencia Real conferida -> Analogia Popular -> Gag ou Risco Real`, com **1 micro-virada a cada `6..11 s`** e promessa do titulo entregue antes dos `15 s`. | Ciencia real ligada a situacoes brasileiras concretas (ex.: fisica no predio, sensores, pressao, inercia, temperatura) com analogias populares locais (geladeira, celular velho, aluguel, cafe do porteiro). |
 | **Ritmo visual e cortes** | Cadencia visual real de **`1,7..2,0 s` por plano (`30..34` trocas/min)** alternando plano aberto, medio, detalhe DoF, close, chicote borrado (`uBlurDir`) e trocas claras de paleta/luz por ato (nunca ficar >12s no mesmo quarto escuro como `ref05`). | Camera 3D real em Three.js com paralaxe em 3 camadas, `RoomEnvironment`, sombras `customDepthMaterial` e 4 transicoes alternadas (corte seco, chicote `6..8q`, zoom seco `6q` + speedlines `15q`, fusao `5q`). |
 | **Linguagem 2D-em-3D + Overlays** | Formato hibrido 2D-em-3D do `ref01` + overlays tecnicos limpos do `ref02` (contadores, barra de limite, impact frame 2D de 0,5..0,7s, diagrama de ciencia de `2..4 s` com numeros grandes legiveis no celular). | Bonecos palito 2D autorais (cabeca branca `#fcf9f5`, contorno `#060501`, poses assimetricas `bodyLean`, evolucao opcional para perfil/costas 2D) + **shader termico/raio-X direto no passe GLSL** + objetos heroi 3D esculpidos (`LatheGeometry`/`ExtrudeGeometry`). |
-| **Audio e voz** | Narrador unico firme e ritmado (`175..205 ppm` / `2,9..3,4 pal/s`), `-14 LUFS`, `LRA ~3,0 LU`, cama musical continua (`100%` densidade, piso `> -35 dB`) e SFX cravados na fisica da cena. | Voz oficial brasileira **Nikolas - Animation - Narrative** (`qFUlzR6oDn8rdvk5O5jr`, `eleven_flash_v2_5`, `speed=1.08`), room tone `-40 dB`, fades `55/70 ms`, pausas `<= 220 ms`, estereo real `aac 192k 48 kHz` (nunca `32 kbps` mono nem 3 vozes lentas de `ref05`). |
+| **Audio e voz** | Narrador masculino unico grave/medio-grave (`108..118 Hz`, `DP 25,5..29,9 Hz`), `160..204 ppm`, `-14,2..-14,7 LUFS`, `LRA 2,9..3,2 LU`, mono/dual-mono centrado (`S-M <= -42 dB`), `47..56` SFX/min e cama limpa com ducking sub-70Hz (`ref01`). | Adotar Top 3 vozes PT-BR ElevenLabs (`Yuri`, `Rafael Valente` ou `Lendario`) ou Gemini 3.8 Flash TTS (`Orus`/`Charon`) com mix mono/dual-mono (`-14,2 LUFS`, `LRA <= 3,2 LU`, `TP <= -1,2 dBTP`, `aac 192k 48 kHz`, room tone `> -35 dB`, ducking sub-70Hz); reservar `Nikolas` apenas a episodios cartoon juvenis corrigidos (detalhes em `### e)`). |
 | **Legenda e marca organica** | Blocos curtos de `1..3` palavras, troca seca na fala, **1 palavra-chave destacada em amarelo-ouro (`#F4B732`)** e zero colisao com props ou rosto; arroba do canal embutido de forma limpa na arquitetura/placas (nunca sobre a legenda). | Preservar `Poppins Bold/ExtraBold` `74..76 px` em **caixa normal com acentuacao pt-BR** (zero `ALL CAPS`) e **base fixa em `71,6%` com zona morta `66%..78%`**, restringindo HUDs/diagramas a faixa superior segura (`12%..56%`). |
 | **Duracao e fechamento** | Encerrar sempre no apice crescente (sem pausa expositiva pos-climax como `ref05`): **loop invisivel** em Shorts fechados (`15..35 s`) ou **cliffhanger visual + Dilema Binario / `PARTE N+1`** em episodios seriados (`55..76 s`). | Producao em `1080x1920 @ 30 fps` (previa obrigatoria em `540x960`) usando nosso workflow paralelo **Turbo (6 shards)** para episodios de `45..76 s` sem travar CPU local. |
 
-### d) Recomendacao direta: qual 1 estilo/estrutura atacar primeiro na demo curta de 10 a 15s (`540x960`)
+### d) Regra fixa (SEM DEMO DESCARTAVEL) e recomendacao direta para o proximo episodio completo
 
-- **Escolha unica recomendada:** atacar primeiro a **estrutura hibrida `ref01` (`@rmhkaiser` Tiranossauro P5 - `446,1k` views)** combinada com **1 camada grafica cirurgica do `ref02` (mini-diagrama 2D / visao tecnica GLSL no `#overlay`)**, mantendo 100% do universo e elenco do **Zeca 2D-em-3D**.
-- **Por que `ref01` vence como primeiro teste (vs. `ref02` e `ref03/ref04`):**
-  1. **Maxima aderencia nativa ao nosso motor Three.js (`9,5/10` sem Blender):** `ref01` ja e nativamente 2D-em-3D com 1 narrador direto e cenas rapidas. Nao exige modelar personagens 3D rigados (`ref02`) nem regredir para 2D chapado (`ref03/ref04`).
-  2. **Maior teto viral com menor custo de renderizacao:** `446,1k` views em `76,5 s` (`5.831` views por segundo de video, contra `2.367` em `ref02` e `910` em `ref03`), provando que densidade de micro-viradas (`1` a cada `~7 s`) + fato cientifico + gag esperta supera videos de mais de 2 minutos.
-  3. **Cabe inteira numa demo tecnica de `12` a `15 s` (`360..450` quadros em `540x960`):** permite provar em um unico teste rapido todas as novas armas extraidas do Lote 01 (Frame 0 poster de choque, regra completa em `<= 2 s`, chicote borrado, **shader GLSL de visao termica / raio-X + mini-diagrama cientifico 2D** no `#overlay`, destaque amarelo-ouro em 1 palavra-chave da legenda em caixa normal e close final no apice).
-- **Blueprint pronto de 4 beats para a proxima demo de `12..15 s` (`540x960`, ainda nao produzida):**
-  - **`0,0..2,5 s` (Gancho Poster + Regra Completa):** Frame 0 de choque visual com Zeca em acao absurda no predio/rua + regra da premissa inteira em 1 frase curta (`<= 2,0 s`, ~10 palavras) + chicote borrado (`6..8 q`).
-  - **`2,5..6,5 s` (Obstaculo + Ciencia Real Visual):** mudanca brusca de paleta/luz + obstaculo fisico real + mini-diagrama 2D de `2..3 s` com numero gigante legivel no terco superior (fora da zona `66%..78%`).
-  - **`6,5..10,5 s` (Gag Esperta + Shader GLSL Especial):** solucao absurda/genial do Zeca aplicando a ciencia real com efeito de shader (ex.: visao termica/raio-X em split-screen ou impact frame 2D de `0,5 s`).
-  - **`10,5..14,0 s` (Climax Ascendente):** close expressivo no apice (com objeto heroi 3D em destaque + respiro no topo), fechando em loop invisivel ou corte seco de suspense `PARTE 2` sem nenhuma pausa expositiva depois do pico.
+- **Regra obrigatoria fixa - SEM DEMO DESCARTAVEL:** todo projeto novo ja nasce como **episodio completo pronto para postar** (`24..35 s` fechado com loop invisivel ou `45..75 s` completo/seriado), passando apenas por validacao de quadros-chave + folha comparativa `540x960` + revisao do Agente Critico antes do render final `1080x1920` no workflow paralelo Turbo (`render_zeca_3d_turbo.yml`, 6 shards). E proibido gastar ciclos em prototipos descartaveis de 10 a 15 s.
+- **Escolha unica recomendada para o proximo episodio completo:** atacar diretamente a **estrutura hibrida `ref01` (`@rmhkaiser` Tiranossauro P5 - `446,1k` views)** combinada com **1 camada grafica cirurgica do `ref02` (mini-diagrama 2D / shader GLSL termico ou raio-X no `#overlay`)**, mantendo 100% o universo e elenco do **Zeca 2D-em-3D**.
+- **Justificativa objetiva pelos numeros medidos:**
+  1. **Maior eficiencia viral por segundo do lote:** `ref01` entregou **`446,1k` views em `76,5 s` (`5.831` views/s)**, contra `2.367` views/s em `ref02` (`257,1k` em `108,6 s`) e `910` views/s em `ref03` (`120,9k` em `132,8 s`).
+  2. **Maxima aderencia nativa ao nosso Three.js sem Blender (`9,5/10`):** `ref01` ja opera em 2D-em-3D com narrador unico firme e ritmo acelerado, sem exigir rig 3D multi-angulo (`ref02`, `8,0/10`) nem regredir para 2D chapado (`ref03`/`ref04`).
+  3. **Densidade comprovada de micro-viradas e entrega cedo da promessa:** `1` micro-virada a cada **`~6,9 s`** (`11` viradas e `~14` ambientes/modos visuais em `76,5 s`), com a promessa central entrando aos `13,0 s` (`17%` do video, contra `81%` no `ref05`).
+  4. **Zero retrabalho em prototipo descartavel:** todas as evolucoes extraidas do Lote 01 (Frame 0 poster, regra universal em `<= 2 s`, shader GLSL termico/raio-X, mini-diagrama 2D limpo no terco superior, destaque amarelo-ouro `#F4B732` em 1 palavra-chave em caixa normal e voz grave/medio-grave da subsecao `### e)`) ja entram prontas no episodio completo publicavel.
+- **Arquitetura executavel em 4 atos para o proximo episodio completo (`45..75 s` seriado/completo ou `24..35 s` fechado com loop invisivel):**
+  - **Ato 1 - Gancho Poster + Regra Universal (`0..3 s` no fechado / `0..5 s` no `45..75 s`):** Frame 0 de choque visual no predio/avenida do Zeca + regra completa da premissa explicada em `<= 2..3 s` (`~10..11` palavras nos `0..3 s`, `3,0..3,7 pal/s`), 100% inteligivel para publico frio + chicote borrado (`6..8 q`) com SFX cravado.
+  - **Ato 2 - Entrega da Promessa + Ciencia Real Visual (`3..13 s` no fechado / `5..22 s` no `45..75 s`):** entrega rapida do elemento prometido no titulo (antes de `17%..25%` da duracao) + troca brusca de ambiente/paleta + primeiro obstaculo fisico real ilustrado com **1 mini-diagrama 2D limpo de `2..4 s`** (numeros grandes no terco superior `12%..56%`, fora da zona morta `66%..78%`) e analogia popular brasileira.
+  - **Ato 3 - Escalada com Micro-viradas + Shader GLSL (`13..24 s` no fechado / `22..56 s` no `45..75 s`):** ciclo `Acao -> Ciencia Real -> Gag Esperta do Zeca` sustentando **1 micro-virada a cada `6..9 s`** e cadencia visual de `1,7..2,0 s` por plano, combinando 4 tipos de transicao + **1 camada cirurgica de shader GLSL termico ou raio-X** (ou impact frame 2D de `0,5..0,7 s`), sem nunca permanecer mais de `12 s` no mesmo ambiente.
+  - **Ato 4 - Climax Ascendente + Fechamento (`24..35 s` no fechado / `56..75 s` no `45..75 s`):** close expressivo no apice sobre o objeto heroi 3D com respiro no topo e zero pausa expositiva pos-climax. Em formato fechado (`24..35 s`), retorna pixel-a-pixel ao `f0000` (loop invisivel + fade-out `200 ms`); em formato seriado (`45..75 s`), corta no pico ascendente em cliffhanger visual / dilema binario + selo `PARTE 2`.
+- **Gate obrigatorio antes do render final:** gerar previa e folha comparativa `540x960` lado a lado com `refs/quadros/`, executar revisao `REVISAO_AGENTE_CRITICO.md` + `python3 auditar_secao13.py` (`ALL PASS`) e so entao disparar o render final `1080x1920` via workflow paralelo Turbo (`render_zeca_3d_turbo.yml`, 6 shards).
+
+### e) REA de Audio, Cadencia e Blueprint de Voz (ElevenLabs + Gemini TTS)
+
+Auditoria acustica completa salva em `refs/dados/rea_audio_lote01.json` (YIN F0 exato em `75..900 Hz` pre-filtrado, STFT 40 ms, `ebur128`, largura estereo Mid/Side, ducking `<70 Hz`, transientes SFX e `faster-whisper`) sobre os 5 videos do Lote 01, cruzada contra o baseline atual `Nikolas` (`ep01` e `ep02`) e `18` vozes masculinas auditadas com `0` creditos gastos.
+
+#### 1) Tabela acustica medida (`ref01..ref05` + baseline `Nikolas` em `ep01` e `ep02`)
+
+| Faixa (`duracao` / `views`) | `F0` med (Hz) | `p10..p90` / `DP` (Hz) | `>175 Hz` | Centroide / Sub `<150 Hz` | Taxa (`ppm` / `0..3s` pal/s) | Pausas/min (`med / p90 / max ms`) | `LUFS` / `LRA` / `TP` | Estereo (`S-M` dB) | Voz/Trilha + Ducking `<70 Hz` | `SFX/min` | Piso `250ms` / Zero |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ref01` (`76,5 s` / `446,1k`) | `118,3` (m-gr) | `95,8..165,5` / `29,9` | `6,8%` | `2.499,9 Hz` / `25,93%` | `203,9` / `3,67` | `98,0/m` (`90 / 150 / 210`) | `-14,2` / `3,0 LU` / `-1,4` | `-42,4` (`corr 0,9999`) | `+9,65 dB` / **`+2,00 dB`** (claro) | `47,1/m` | `-32,88 dB` / `0,17%` |
+| `ref02` (`108,6 s` / `257,1k`) | `108,0` (gr) | `84,3..142,8` / `25,5` | `1,4%` | `2.178,9 Hz` / `30,75%` | `160,2` / `2,75` | `108,8/m` (`110 / 380 / 640`) | `-14,7` / `3,2 LU` / `-1,2` | `-106,59` (`corr 1,0`) | `+14,63 dB` / `-9,11 dB` (n/o) | `55,8/m` | `-45,67 dB` (`p05 -34,74`) / `0,28%` |
+| `ref03` (`132,8 s` / `120,9k`) | `118,4` (m-gr) | `96,0..158,5` / `26,5` | `3,6%` | `2.318,6 Hz` / `25,08%` | `176,6` / `3,03` | `83,6/m` (`120 / 390 / 510`) | `-14,2` / `3,1 LU` / `-0,4` | `-66,36` (`corr 1,0`) | `+18,98 dB` / `-1,27 dB` (n/o) | `59,6/m` | `-41,19 dB` (`p05 -35,39`) / `0,28%` |
+| `ref04` (`137,5 s` / `109,0k`) | `111,6` (gr) | `88,0..150,9` / `25,7` | `2,9%` | `2.356,0 Hz` / `30,53%` | `181,9` / `2,57` | `89,9/m` (`100 / 325 / 590`) | `-14,3` / `2,9 LU` / `+0,3` | `-58,48` (`corr 1,0`) | `+16,97 dB` / `+0,21 dB` (leve) | `62,4/m` | `-53,17 dB` (`p05 -32,66`) / `0,23%` |
+| `ref05` (`138,9 s` / `59,4k`) | `143,3` (med*) | `88,3..235,1` / `58,8` | `35,1%` | `2.232,7 Hz` / `20,84%` | `198,7` / `2,11` | `19,4/m` (`90 / 262 / 330`) | `-14,2` / `4,9 LU` / `-0,6` | `-15,52` (`corr 0,9454`) | `+14,82 dB` / `-8,46 dB` (n/o) | `33,7/m` | `-35,65 dB` (`p05 -27,47`) / `0,11%` |
+| `Nikolas ep01` (`40,8 s`) | `208,5` (m-ag) | `131,9..265,2` / `50,5` | `72,4%` | `2.854,4 Hz` / `3,12%` | `230,7` / `4,40` | `9` int (`60 / n/m / 100`) | `-17,8` / `2,9 LU` / `-4,1` | `-159,39` (mono) | `n/m` | `n/m` | `n/m` |
+| `Nikolas ep02` (`18,4 s`) | `162,4` (med) | `118,8..234,1` / `45,6` | `39,9%` | `2.972,1 Hz` / `5,22%` | `231,9` / `3,86` | `0` int (`0 / n/m / 0`) | `-18,1` / `4,8 LU` / `-3,4` | `-159,21` (mono) | `n/m` | `n/m` | `n/m` |
+
+*Legenda:* `gr` = grave (`<115 Hz`), `m-gr` = medio-grave (`115..140 Hz`), `med` = medio (`140..175 Hz`), `m-ag` = medio-agudo (`175..220 Hz`), `med*` = multimodal multivoz/dialogo (`ref05`), `n/o` = nao observado, `n/m` = nao medido no bloco de baseline do JSON. Em `ep01`/`ep02`, os valores mascarados nos timestamps exatos de fala sao `207,9 Hz` e `162,0 Hz`.
+
+#### 2) Contraste objetivo dos campeoes (`ref01` 446,1k + `ref02` 257,1k) vs. `ref05` (59,4k)
+
+Os numeros isolam 5 diferenciais acusticos objetivos entre os dois campeoes (media `F0 113,15 Hz`, `LRA 3,1 LU`) e o pior desempenho do lote (`ref05`, inclusive no teste intra-criador `@rmhkaiser` `ref01` vs `ref05`, fator `7,5x` em views):
+
+1. **Voz masculina unica grave/medio-grave e estavel vs. multivoz dispersa:** `ref01` (`118,3 Hz`, `DP 29,9 Hz`, `6,8% > 175 Hz`) e `ref02` (`108,0 Hz`, `DP 25,5 Hz`, `1,4% > 175 Hz`) sustentam autoridade continua com sub-grave `<150 Hz` de `25,93%..30,75%`. Ja `ref05` alterna dialogos/vozes, subindo a mediana para `143,3 Hz` (`+30,15 Hz`), dobrando a dispersao (`DP 58,8 Hz`, `+31,1 Hz`), jogando `35,1%` dos quadros acima de `175 Hz` (`+31,0 pp`) e caindo para `20,84%` de sub-grave.
+2. **Constancia dinamica travada (`LRA 3,0..3,2 LU`) vs. oscilacao teatral (`4,9 LU`):** todos os 4 videos >100k travam `LRA` entre `2,9` e `3,2 LU` (`ref01 3,0`, `ref02 3,2`), garantindo volume firme no celular; `ref05` abre para `4,9 LU` (`+1,8 LU` vs media dos campeoes, `+1,9 LU` intra-criador).
+3. **Mono/dual-mono centrado (`S-M <= -42 dB`) vs. estereo aberto (`-15,52 dB`):** os 4 videos >100k sao praticamente mono ou dual-mono exato (`ref01 -42,4 dB`, `ref02 -106,59 dB`, `ref03 -66,36 dB`, `ref04 -58,48 dB`, `corr >= 0,9999`). Apenas `ref05` abre imagem estereo moderada (`S-M -15,52 dB`, `corr 0,9454`, diferenca de `-58,98 dB` frente a media dos campeoes), reduzindo pressao vocal central no alto-falante do celular.
+4. **Micro-pausas vocais limpas (`98..109/min`) vs. mascaramento nos medios (`19,4/min`):** em `ref01` (`98,0/min`, todas `<= 210 ms`, `p10` vocal `-38,99 dB`) e `ref02` (`108,8/min`, pausas dramaticas ate `640 ms`, `p10 -47,23 dB`), a trilha nao briga com a banda `250..3500 Hz`. Em `ref05`, a cama sonora trava o `p10` vocal em `-34,09 dB` (`+9,02 dB` acima da media dos campeoes), derrubando micro-respiros detectaveis em cerca de `5x` (`19,4/min`).
+5. **Gancho `0..3 s` mais veloz, ataques de SFX mais nitidos e ducking sub-70Hz no `ref01`:** os campeoes abrem em `3,67 pal/s` (`ref01`) e `2,75 pal/s` (`ref02`, media `3,21 pal/s`) com `47,1` a `55,8` SFX/min (ataque rapido `7,21..7,44 dB`), contra `2,11 pal/s` (`0..3 s`), `33,7` SFX/min e limiar de ataque `6,01 dB` em `ref05`. Alem disso, `ref01` exibe **ducking objetivo no sub-grave `<70 Hz` (`+2,00 dB` RMS / `+2,57 dB` mediana nas pausas)**, contra queda de `-8,46 dB` no `ref05` (`+10,46 dB` de delta intra-criador).
+
+#### 3) Receita obrigatoria de mixagem (`DNA Lote 01`)
+
+- **Loudness e dinamica:** integrado entre **`-14,2` e `-14,7 LUFS`** (alvo **`-14,2 LUFS`**, tolerancia `+/- 0,5 LU`), **`LRA <= 3,2 LU`** (faixa `2,9..3,2 LU`) e True Peak **`<= -1,2 dBTP`** (alvo `-1,4 dBTP`).
+- **Imagem estereo:** **mono/dual-mono centrado** (`S-M <= -40 dB`, `correlacao >= 0,999`) para maxima pressao vocal e consistencia em celular.
+- **Relacao voz vs. trilha e ducking:** voz **`+9,5` a `+15 dB`** acima da cama (medidos `+9,65 dB` em `ref01` e `+14,63 dB` em `ref02`), cama limpa na banda vocal `250..3500 Hz` (sem mascarar micro-respiros) e **ducking de grave sub-70Hz** via `sidechaincompress`, deixando o grave respirar ~`+2 dB` nas pausas como no `ref01`.
+- **Cadencia de pausas, SFX e continuidade:** **`47` a `60` transientes/SFX por minuto** cravados na fisica da cena e nos cortes; preservar micro-pausas vocais naturais (`mediana 90..110 ms`, teto interno `<= 210 ms` no modo `ref01` ou `<= 640 ms` em viradas dramaticas no modo `ref02`, usando `stop_duration=0.15..0.18 s` sem destruir respiros de `80..120 ms`); **room tone + cama continuos** (`piso min 250ms > -35 dB`, silencio digital zero `< 0,3%`, fade final suave).
+- **Comandos FFmpeg de referencia (`pos_processamento_ffmpeg_dna_ref01`):**
+  - Voz solo (`voz_bruta.wav -> voz_tratada_mono.wav`; ajustar `atempo` dinamicamente conforme WPM medido: `1.00` se ja estiver em `190..205 WPM`, teto `<= 1.14`):
+    ```bash
+    ffmpeg -y -i voz_bruta.wav -af "highpass=f=70,equalizer=f=125:t=q:w=1.1:g=1.8,equalizer=f=320:t=q:w=1.2:g=-1.2,equalizer=f=5500:t=q:w=1.4:g=-1.5,silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-36dB:window=0.02,acompressor=threshold=-20dB:ratio=3.0:attack=8:release=85:makeup=2.0,atempo=1.06,pan=mono|c0=0.5*c0+0.5*c1" -ar 48000 -ac 1 voz_tratada_mono.wav
+    ```
+  - Mix com ducking + masterizacao `loudnorm` (`voz_tratada_mono.wav` + `cama_musical.wav -> mix_final_dna_ref01.wav`):
+    ```bash
+    ffmpeg -y -i voz_tratada_mono.wav -i cama_musical.wav -filter_complex "[1:a]pan=mono|c0=0.5*c0+0.5*c1,volume=-14dB[bed];[0:a]asplit=2[v_mix][v_sc];[bed][v_sc]sidechaincompress=threshold=0.03:ratio=4.0:attack=15:release=140[bed_duck];[v_mix][bed_duck]amix=inputs=2:duration=first:normalize=0,pan=stereo|c0=c0|c1=c0,loudnorm=I=-14.2:LRA=3.0:TP=-1.4" -ar 48000 -ac 2 mix_final_dna_ref01.wav
+    ```
+
+#### 4) Veredito honesto sobre o baseline atual (`Nikolas`, `qFUlzR6oDn8rdvk5O5jr`)
+
+- **Desvios reais medidos (`ep01` e `ep02`):**
+  - `F0` mediano em **`162,4 Hz`** (`ep02`, mascarado `162,0 Hz`) a **`208,5 Hz`** (`ep01`, mascarado `207,9 Hz`): **`+44` a `+90 Hz` acima do `ref01` (`118,3 Hz`)** e **`+54` a `+100 Hz` acima do `ref02` (`108,0 Hz`)**, com `39,9%` (`ep02`) a `72,4%` (`ep01`) dos quadros voiced acima de `175 Hz` (vs `6,8%` e `1,4%` nos campeoes).
+  - Dispersao de pitch quase `2x` maior: **`DP 45,6..50,5 Hz`** (proximo do contra-exemplo `ref05` de `58,8 Hz`).
+  - Deficit severo de sub-grave `<150 Hz` (**`3,12%..5,22%`** vs `25,93%..30,75%`) e excesso de brilho/medios-agudos (centroide `2.854,4..2.972,1 Hz`, presenca `500..2500 Hz` em `38,09%..43,24%`), agravado pelo EQ antigo (`highpass=f=85`, `+2,0 dB` em `2800 Hz`, `+1,5 dB` em `6500 Hz`).
+  - Velocidade acima do teto ideal (**`230,7..231,9 WPM`** / `3,85..3,87 pal/s`, `13%` acima do `ref01`), zerando pausas internas no `ep02` (`0` pausas `>= 60 ms`; `9` no `ep01`, med `60 ms`, max `100 ms`).
+  - Volume final quase `4 dB` abaixo do alvo (**`-17,8..-18,1 LUFS`**) e **`LRA 4,8 LU`** no `ep02` (praticamente igual ao `ref05` de `4,9 LU`).
+- **Veredito direto:** **NAO** - ajustar apenas `speed`, `style` e `stability` no `Nikolas` **nao** replica o DNA vocal grave/medio-grave dos campeoes (`108..118 Hz`). Mesmo no ajuste corretivo maximo, o `F0` mediano permanece em `~150..165 Hz` (medio).
+- **Ajuste corretivo maximo se mantiver `Nikolas` (somente para episodios cartoon/comedia juvenil acelerada):** `stability=0.58`, `similarity_boost=0.80`, `style=0.05`, `speed=0.96`, `use_speaker_boost=true` (`eleven_flash_v2_5`, `language_code="pt"`), removendo boosts em `2800`/`6500 Hz`, aplicando `+2 dB` em `150 Hz` e masterizando em `-14,2 LUFS` / `LRA 3,0 LU` (reduz para `~195..205 WPM` e `DP ~30..35 Hz`).
+- **Orientacao de migracao:** para episodios no DNA de alta retencao `ref01`/`ref02` ("E se...?", ciencia real, suspense firme), migrar para uma das 3 vozes ElevenLabs abaixo ou para o blueprint Gemini 3.8 Flash TTS.
+
+#### 5) Top 3 vozes candidatas da ElevenLabs (100% PT-BR nativas, medidas em 0 creditos)
+
+*Nota de transparencia da auditoria somente-leitura:* os endpoints autenticados `GET /v1/models`, `GET /v1/voices`, `GET /v1/voices/qFUlzR6oDn8rdvk5O5jr` e `GET /v1/shared-voices` retornaram HTTP `401` (`missing_permissions: voices_read` / `models_read`) na chave atual restrita a TTS. Os `18` candidatos masculinos (`11` PT-BR da vitrine oficial `elevenlabs.io/text-to-speech/portuguese` + `7` premades de `GET /v1/voices` publico, HTTP `200`) tiveram seus previews MP3 publicos medidos na mesma regua YIN/STFT/`faster-whisper` com **`0` creditos gastos** (calibracao YIN cruzada sobre `ref01`/`ref02` com delta de `-1,4`/`-2,8 Hz` e centroide identico). Vozes da Voice Library na API exigem plano pago (`Starter US$ 6/mes+`); confirmar multiplicador `1x`/`2x` no painel ElevenLabs apos liberar `voices_read` (base `eleven_flash_v2_5` = `0,5` cred/char = `US$ 0,04/1k chars` em `1x`).
+
+| # | Voz (`voice_id`) e Categoria / Custo | Medicoes do Preview (YIN / STFT / Whisper) | Justificativa Tecnica | Parametros Exatos (`eleven_flash_v2_5`, `pt`, `speaker_boost=true`) |
+|---|---|---|---|---|
+| 1 | **`Yuri - Deep, Imposing and Confident`** (`WSBwiRQRmi2mEG7BfKwS`) - Voice Library (Social Media, PT-BR nativo); API paga `Starter+`, confirmar `1x`/`2x` | `F0 107,8 Hz` (`p10..p90 87,9..142,1`, `DP 20,5 Hz`, `95,1%` em `75..150 Hz`, `0,0% > 175 Hz`, grave); centroide `2.717,5 Hz`; sub `11,56%` (corpo `50,20%`); `171,8 WPM` (`179,2` ativo, `2,86 pal/s`) | Melhor aderencia global ao DNA combinado `ref01` + `ref02`: crava `-0,2 Hz` vs `ref02` (`108,0 Hz`) no mesmo envelope `p10..p90`, com ritmo conversacional rapido nativo que atinge `203,9 WPM` do `ref01` sem artificializar (EQ `+2 dB` em `115 Hz` e `-1,5 dB` acima de `5 kHz`). | **`ref01`:** `stability=0.50`, `similarity_boost=0.80`, `style=0.12`, `speed=1.12`. **`ref02`:** `stability=0.58`, `similarity_boost=0.82`, `style=0.08`, `speed=0.96`. |
+| 2 | **`Rafael Valente - Smooth and Captivating`** (`dX7gRq1dIvLTgUaWpEFn`) - Voice Library (Narration, PT-BR nativo); API paga `Starter+`, confirmar `1x`/`2x` | `F0 121,5 Hz` (`p10..p90 111,9..142,3`, `DP 13,2 Hz`, `94,8%` em `75..150 Hz`, `0,0% > 175 Hz`, medio-grave); centroide `2.698,4 Hz`; sub `16,87%` (corpo `52,05%`); `139,2 WPM` (`144,6` ativo, `2,32 pal/s`) | Melhor clone timbrico puro do campeao #1 `ref01` (`+3,2 Hz` vs `118,3 Hz`, corpo vocal espelhado `52,05%` vs `53,24%` e menor dispersao do Top 3 com `DP 13,2 Hz`). Exige aceleracao leve no FFmpeg para `ref01` e encaixa direto no `ref02`. | **`ref01`:** `stability=0.48`, `similarity_boost=0.80`, `style=0.15`, `speed=1.18` + FFmpeg `silenceremove` (`max 150 ms`) + `atempo=1.10` (`1.08..1.12`) para `~195..205 WPM`. **`ref02`:** `stability=0.55`, `similarity_boost=0.82`, `style=0.10`, `speed=1.10`. |
+| 3 | **`Lendario - Cheerful, Vibrant and Fun`** (`4za2kOXGgUd57HRSQ1fn`) - Voice Library (Social Media, PT-BR nativo); API paga `Starter+`, confirmar `1x`/`2x` | `F0 115,5 Hz` (`p10..p90 96,4..144,4`, `DP 18,6 Hz`, `94,2%` em `75..150 Hz`, `0,0% > 175 Hz`, medio-grave); centroide `2.723,9 Hz`; sub `22,48%` (corpo `58,09%`, presenca `16,37%`); `138,8 WPM` (`149,7` ativo, `2,31 pal/s`) | Melhor substituto direto do `Nikolas` para o Mundo do Zeca com humor/ironia e corpo grave dos campeoes (`115,5 Hz`, a `+2,35 Hz` da media `113,15 Hz`; `p10 96,4` vs `95,8 Hz` e assinatura espectral mais fiel ao `ref01`). Segurar `style` baixo para entrega seca. | **`ref01`:** `stability=0.52`, `similarity_boost=0.80`, `style=0.10`, `speed=1.18` + FFmpeg `silenceremove` (`max 150 ms`) + `atempo=1.10` para `~195..205 WPM`. **`ref02`:** `stability=0.58`, `similarity_boost=0.82`, `style=0.05`, `speed=1.08`. |
+
+- **Mencoes honrosas medidas (alternativas especificas):**
+  - `Dyego - News Presenter` (`eUAnqvLQWNX29twcYLUM`, Voice Library PT-BR): `F0 99,7 Hz` (`p10..p90 85,3..127,3`, `DP 16,1 Hz`), centroide `1.987,8 Hz`, sub `25,99%`, `132,7 WPM` - ideal para suspense frio/jornalistico seco no molde `ref02` (ritmo nativo lento).
+  - `Flavio Francisco - Deep and Captivating` (`x6uRgOliu4lpcrqMH3s1`, Voice Library PT-BR): `F0 98,5 Hz` (`p10..p90 89,9..118,4`, `DP 12,2 Hz`), centroide `1.293,8 Hz`, sub `49,08%`, `182,0 WPM` - baritono-baixo documental/sombrio, menos cortante em celular que `ref01`.
+  - `Brian - Deep, Resonant and Comforting` (`nPczCjzI2devNBz1zQrb`, Premade oficial `GET /v1/voices`, `pt-BR` verificado): `F0 111,0 Hz` (`p10..p90 75,1..130,9`, `DP 21,4 Hz`), centroide `3.224,2 Hz`, sub `32,04%`, `199,7 WPM` - contingencia premade com custo garantido `1x` sem taxa de criador (ressalva: base americana, possivel leve sotaque em girias BR).
+
+#### 6) Blueprint equivalente gratuito/barato no Gemini 3.x Flash TTS (`gemini-3.8-flash-tts` / `gemini-3.8-flash-lite-tts`)
+
+- **Nomenclatura oficial (dez/2026):** para a referencia "Gemini 3.0 Flash TTS", os modelos oficiais em GA em dez/2026 sao **`gemini-3.8-flash-tts`** (flagship criativo, 130 idiomas incluindo `pt-BR`, 30 vozes pre-construidas + Extended Voice Library `2.000+` vozes + Voice Design/Remixing) e **`gemini-3.8-flash-lite-tts`** (101 idiomas incluindo `pt-BR`, mesmo schema `speech_metadata.style` + tags inline, output de audio `33%` mais barato). **Nao usar** modelos preview descontinuados (`gemini-2.5-flash-preview-tts` e `gemini-2.5-pro-preview-tts`, encerramento final `18/12/2026`; nem `gemini-3.1-flash-tts-preview`, em desativacao).
+- **Speakers masculinos recomendados:**
+  - **`Orus`** (`Lower middle pitch | Firm, serious, no-nonsense`) -> principal para estilo **`ref01`** (`118,3 Hz`, `203,9 WPM`, seco e assertivo).
+  - **`Charon`** (`Lower pitch | Informative and steady`) -> principal para estilo **`ref02`** (`108,0 Hz`, `160,2 WPM`, grave e estavel com pausas limpas).
+  - **Alternativas:** **`Alnilam`** (`Lower middle pitch | Firm, direct, commanding`, fraseado mais imperativo) e **`Fenrir`** (`Lower middle pitch | Excitable, high-energy`, para Mundo do Zeca energico com contencao de pitch no `style`). Opcionalmente, criar timbre proprio (`~115 Hz`) via Extended Voice Library (`2.000+` presets) ou Voice Design (`client.voices.create` com `type='prompted'`, `store=True`).
+- **Regra critica de sintese e tags inline:** na linha Gemini 3.8 TTS, o campo `text` e lido **verbatim** (instrucoes escritas no texto podem ser narradas em voz alta). Coloque toda direcao sustentada em `speech_metadata.style` e use no `text` apenas `<short pause>` (`1..3` vezes por Short de `45..75 s` antes de viradas/punchlines) e `<breath>` (`1..2` vezes antes de frases longas). Evite `<shout>`, `<scream>`, `<laugh>` exagerado e pausas consecutivas (abrem `LRA > 4,5 LU` e elevam `F0 > 175 Hz`, padrao negativo de `ref05`).
+- **Prompts `speech_metadata.style` prontos para copiar:**
+  - Estilo **`ref01`** (rapido, seco, `~195..205 WPM`):
+    ```text
+    Brazilian Portuguese (pt-BR) native male narrator, neutral urban Southeastern accent. Dry, firm, grounded lower-middle vocal register (steady chest voice, never shrill or high-pitched). Brisk conversational storytelling pace around 195 to 205 words per minute, crisp diction, punchy hook in the first 3 seconds. Keep internal pauses very tight (under 180 ms), direct and matter-of-fact delivery with subtle dry irony, zero melodrama, zero commercial announcer hype, no theatrical singing intonation.
+    ```
+  - Estilo **`ref02`** (grave, cadenciado, `~160 WPM`):
+    ```text
+    Brazilian Portuguese (pt-BR) native male narrator, neutral urban accent. Deep, steady, calm chest voice with low pitch variance and dry suspense authority. Measured storytelling pace around 160 words per minute, crisp consonants, clean deliberate pauses only at major plot turns, zero melodrama, zero shouting.
+    ```
+- **Snippet de chamada (1 request/Short para aproveitar Free Tier ~`10 RPD`) + `timestamps.json` local:**
+  ```python
+  from google import genai
+  from google.genai import types
+
+  client = genai.Client()  # requer google-genai >= 2.3.0 e GEMINI_API_KEY
+  response = client.models.generate_content(
+      model='gemini-3.8-flash-tts',  # ou 'gemini-3.8-flash-lite-tts'
+      contents=types.Content(
+          role='user',
+          parts=[
+              types.Part(
+                  text=roteiro_com_tags_inline,
+                  speech_metadata=types.SpeechMetadata(
+                      speaker='Narrador',
+                      style=speech_metadata_style_ref01,
+                  ),
+              )
+          ],
+      ),
+      config=types.GenerateContentConfig(
+          response_modalities=['AUDIO'],
+          speech_config=types.SpeechConfig(
+              voice_config=types.VoiceConfig(voice='Orus')  # ou 'Charon' para ref02
+          ),
+      ),
+  )
+  # Enviar o roteiro inteiro do Short em 1 unica chamada (1 RPD) para aproveitar o Free Tier (10 RPD).
+  ```
+  *Nota sobre `timestamps.json`:* diferente de ElevenLabs `/with-timestamps`, o Gemini TTS retorna audio WAV/PCM sem word timestamps nativos; gerar `timestamps.json` localmente com `faster-whisper` (`word_timestamps=True`) a custo zero apos a sintese e aplicar a cadeia FFmpeg do item `3)` acima.
+- **Tabela comparativa real de custo** (base: Short padrao estilo `ref01` de `75 s`, `~255` palavras, `~1.500` caracteres PT-BR, `~380` tokens de texto input + prompt `style`, `1.875` tokens de audio output a `25 tokens/s`):
+
+| Provedor / Modelo / Faixa | Preco Base / Cota | Custo por Short (`75 s`) | Custo por `30` Shorts/mes | Observacao de Economia |
+|---|---|---|---|---|
+| `gemini-3.8-flash-tts` (Free Tier AI Studio) | `US$ 0,00` (~`3 RPM` / `10.000 TPM` / `10 RPD`) | **`US$ 0,00`** | **`US$ 0,00`** | Ate `10` Shorts/dia em 1 request/Short (sujeito aos termos do Free Tier); economia de `100%` |
+| `gemini-3.8-flash-tts` (Paid ate `2026-12-31`) | `US$ 0,50/1M` in + `US$ 9,00/1M` out (`US$ 0,0137/min`) | **`US$ 0,0171`** | **`US$ 0,51`** | `3,5x` mais barato que ElevenLabs API `1x` |
+| `gemini-3.8-flash-tts` (Paid a partir de `2027-01-01`) | `US$ 1,00/1M` in + `US$ 18,00/1M` out (`US$ 0,0274/min`) | **`US$ 0,0341`** | **`US$ 1,02`** | `1,76x` mais barato que ElevenLabs API `1x` |
+| `gemini-3.8-flash-lite-tts` (Free Tier AI Studio) | `US$ 0,00` (cota por projeto no AI Studio) | **`US$ 0,00`** | **`US$ 0,00`** | Gratuito na cota AI Studio |
+| `gemini-3.8-flash-lite-tts` (Paid ate `2026-12-31`) | `US$ 0,50/1M` in + `US$ 6,00/1M` out (`US$ 0,0092/min`) | **`US$ 0,0114`** | **`US$ 0,34`** | `5,2x` mais barato que ElevenLabs API `1x` |
+| `gemini-3.8-flash-lite-tts` (Paid a partir de `2027-01-01`) | `US$ 1,00/1M` in + `US$ 12,00/1M` out (`US$ 0,0184/min`) | **`US$ 0,0229`** | **`US$ 0,69`** | `2,62x` mais barato que ElevenLabs API `1x` |
+| ElevenLabs `eleven_flash_v2_5` (API pay-as-you-go `1x`) | `0,5` cred/char = `US$ 0,04/1k chars` (`~US$ 0,048/min`) | **`US$ 0,060`** | **`US$ 1,80`** | Plano Starter `US$ 6/mes` (~`60 min` Flash = `US$ 0,10/min` efetivo) |
+| ElevenLabs `eleven_flash_v2_5` (Voice Library `rate=2x`) | `2x` sobre `eleven_flash_v2_5` | **`US$ 0,120`** | **`US$ 3,60`** | Economia do Gemini chega a `5x..10x` contra `rate=2x` ou Starter subutilizado |
+
 

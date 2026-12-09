@@ -1,0 +1,1412 @@
+{
+  "versao_schema": "1.0",
+  "lote": "lote_01",
+  "agente_fase1": "@audio-dna",
+  "gerado_em_utc": "2026-12-09T13:27:39Z",
+  "fontes_cruzadas": [
+    "refs/videos/fila_tiktok.json",
+    "refs/videos/ref01..ref05 (*.mp4)",
+    "refs/dados/transcricao_*.json",
+    "refs/dados/cortes_*.json"
+  ],
+  "metodologia": {
+    "decodificacao": "Audio completo decodificado via FFmpeg em PCM float32 estereo 44100 Hz (L, R, Mid=(L+R)/2, Side=(L-R)/2) e mono 16000 Hz para estimativa de pitch fundamental F0.",
+    "pitch_f0": "Algoritmo YIN exato (de Cheveigne & Kawahara 2002) com interpolacao parabolica em janelas de 40 ms (hop 10 ms), sinal pre-filtrado por Butterworth zero-phase ordem 4 (48 dB/oit) em 75..900 Hz para manter harmonicos sem erro de oitava, busca de F0 restrita a 75..340 Hz, limiar CMNDF < 0.15 e mascara de energia vocal (banda 250..3500 Hz > mediana_fala - 8 dB). Escala de classificacao F0: grave (<115 Hz), medio-grave (115-140 Hz), medio (140-175 Hz), medio-agudo (175-220 Hz), agudo (>220 Hz). Referencia cruzada com pre-filtro estreito 75..340 Hz incluida em f0_mediana_prefiltro_75_340hz_hz.",
+    "espectro_e_brilho": "STFT com janela Hann de 40 ms (hop 10 ms, FFT 2048, resolucao 21.5 Hz). Centroide espectral medio e rolloff 85% calculados sobre magnitude |X| (padrao MIR/librosa) em 0..22050 Hz e tambem em 0..8000 Hz. Distribuicao percentual por banda calculada sobre potencia espectral |X|^2 relativa a energia total (soma das 5 bandas = 100%).",
+    "taxa_fala": "Palavras totais contadas por tokens alfanumericos Unicode sobre texto_completo de transcricao_<slug>.json, divididas pela duracao PCM decodificada. Janelas 0..3s e 0..10s calculadas por sobreposicao proporcional exata dos segmentos de transcricao_<slug>.json.",
+    "pausas_vocais": "Envelope RMS em janelas de 20 ms (hop 10 ms) sobre sinal mono filtrado na banda vocal 250..3500 Hz (Butterworth zero-phase ordem 4). Mediana de fala calculada em dois passos (mediana dos quadros acima de mediana_global - 10 dB). Micro-pausas vocais definidas como trechos contiguos >= 60 ms com RMS vocal <= mediana_fala - 10 dB. Metricas principais reportam pausas internas (excluindo fade de borda no inicio/fim do arquivo); totais com bordas e lista de bordas tambem sao registrados.",
+    "loudness_e_estereo": "Loudness integrado (LUFS), LRA (LU) e True Peak (dBFS) medidos via FFmpeg ebur128=peak=true; mean_volume e max_volume via FFmpeg volumedetect (validados em 100% de concordancia com transcricao_*.json). Largura estereo via RMS de Mid=(L+R)/2 e Side=(L-R)/2 em dBFS e correlacao de Pearson L/R.",
+    "relacao_voz_trilha_e_ducking": "Comparacao entre quadros de fala ativa e interior (descontando 20 ms em cada extremidade) de micro-pausas vocais internas >= 120 ms na banda total, banda vocal (250..3500 Hz), sub-250 Hz e sub-70 Hz (20..70 Hz, abaixo da fundamental masculina, isolando o grave da cama musical para detectar ducking objetivo).",
+    "transientes_sfx": "Estimativa baseada em onset/fluxo espectral sem separacao de stems: STFT Hann 20 ms (hop 10 ms, FFT 1024), fluxo espectral positivo log-comprimido (log1p(10*|X|)) nas bandas >2000 Hz e <180 Hz normalizado por mediana/MAD, combinando picos acima de mediana + 3.0 * MAD (distancia minima 0.45 s) com exigencia de salto rapido de envelope RMS em 20 ms acima de mediana + 3.0 * 1.4826 * MAD (+/- 20 ms) para rejeitar parte dos ataques silabicos comuns. O fluxo espectral puro tambem e reportado para transparencia e cruzado com cortes_*.json.",
+    "continuidade_piso": "Janelas deslizantes de 250 ms (hop 50 ms) para piso minimo e p05 em dBFS, RMS dos ultimos 200 ms (tail_200ms_db) e percentual de amostras com |x| < 1e-4 (silencio digital zero)."
+  },
+  "videos": [
+    {
+      "slug": "ref01_rmhkaiser_tiranossauro_p5",
+      "arquivo": "ref01_rmhkaiser_tiranossauro_p5.mp4",
+      "criador": "@rmhkaiser",
+      "titulo": "E se tu pudesse virar o bicho que tu comesse, e escolhesse um tiranossauro? Parte 5",
+      "views_aprox": 446100,
+      "duracao_audio_pcm_s": 76.511,
+      "duracao_audio_ffprobe_s": 76.501,
+      "faixa_tecnica": {
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "bitrate_bps": 74700,
+        "cortes_visuais_total": 24,
+        "cortes_visuais_por_min": 18.82
+      },
+      "perfil_vocal": {
+        "pitch_f0": {
+          "f0_mediana_hz": 118.3,
+          "f0_p10_hz": 95.8,
+          "f0_p25_hz": 106.7,
+          "f0_p75_hz": 137.3,
+          "f0_p90_hz": 165.5,
+          "f0_iqr_hz": 30.6,
+          "f0_desvio_padrao_hz": 29.9,
+          "f0_gancho_0_3s_mediana_hz": 156.2,
+          "f0_mediana_prefiltro_75_340hz_hz": 115.3,
+          "f0_janelas_voiced_qtd": 2052,
+          "f0_janelas_voiced_pct": 26.8,
+          "f0_faixa_75_150hz_pct": 82.9,
+          "f0_acima_175hz_pct": 6.8,
+          "classificacao_f0": "medio-grave",
+          "estrutura_vocal_detectada": "unimodal_narrador_unico"
+        },
+        "brilho_e_espectro": {
+          "centroide_espectral_medio_hz": 2499.9,
+          "rolloff_85_hz": 4858.7,
+          "centroide_espectral_0_8khz_hz": 1592.5,
+          "rolloff_85_0_8khz_hz": 2899.3,
+          "sub_grave_0_150hz_pct": 25.93,
+          "corpo_vocal_150_500hz_pct": 53.24,
+          "presenca_500_2500hz_pct": 16.4,
+          "brilho_ar_2500_8000hz_pct": 3.83,
+          "acima_8000hz_pct": 0.59
+        },
+        "taxa_fala": {
+          "palavras_totais": 260,
+          "palavras_por_seg": 3.398,
+          "palavras_por_min": 203.9,
+          "palavras_0_3s": 11.0,
+          "palavras_por_seg_0_3s": 3.67,
+          "palavras_por_min_0_3s": 220.0,
+          "palavras_0_10s": 37.0,
+          "palavras_por_seg_0_10s": 3.7,
+          "palavras_por_min_0_10s": 222.0,
+          "segmentos_transcricao_qtd": 40,
+          "duracao_media_segmento_s": 1.9
+        },
+        "pausas_vocais": {
+          "qtd_pausas_vocais": 125,
+          "pausa_mediana_ms": 90.0,
+          "pausa_p90_ms": 150.0,
+          "maior_pausa_ms": 210.0,
+          "pausas_por_min": 98.0,
+          "tempo_total_pausas_vocais_s": 12.35,
+          "densidade_vocal_banda_pct": 83.86,
+          "qtd_pausas_vocais_com_bordas": 126,
+          "maior_pausa_com_borda_ms": 650.0,
+          "pausas_borda": [
+            {
+              "posicao": "fim",
+              "inicio_s": 75.85,
+              "fim_s": 76.5,
+              "duracao_ms": 650.0
+            }
+          ],
+          "mediana_fala_banda_vocal_db": -25.45,
+          "limiar_pausa_banda_vocal_db": -35.45,
+          "p10_banda_vocal_db": -38.99,
+          "densidade_fala_silencedetect_pct": 100.0
+        }
+      },
+      "mixagem_e_sound_design": {
+        "loudness": {
+          "integrated_lufs": -14.2,
+          "lra_lu": 3.0,
+          "true_peak_dbfs": -1.4,
+          "mean_volume_db": -16.7,
+          "max_volume_db": -1.4
+        },
+        "largura_estereo": {
+          "mid_rms_db": -16.69,
+          "side_rms_db": -59.09,
+          "side_minus_mid_db": -42.4,
+          "correlacao_estereo_lr": 0.9999,
+          "classificacao_estereo": "praticamente_mono"
+        },
+        "relacao_voz_trilha_e_ducking": {
+          "qtd_pausas_referencia_120ms": 33,
+          "nivel_fala_db": -15.7,
+          "nivel_cama_pausa_db": -25.35,
+          "relacao_voz_trilha_db": 9.65,
+          "nivel_fala_mediana_db": -17.54,
+          "nivel_cama_pausa_mediana_db": -30.09,
+          "relacao_voz_trilha_mediana_db": 12.54,
+          "relacao_voz_trilha_banda_vocal_db": 19.89,
+          "sub_250hz_fala_db": -19.89,
+          "sub_250hz_cama_pausa_db": -30.26,
+          "sub_250hz_delta_pausa_menos_fala_db": -10.38,
+          "sub_70hz_fala_db": -35.74,
+          "sub_70hz_cama_pausa_db": -33.74,
+          "sub_70hz_delta_pausa_menos_fala_db": 2.0,
+          "sub_70hz_mediana_delta_pausa_menos_fala_db": 2.57,
+          "ducking_status": "sim_evidencia_clara_sub70hz",
+          "evidencia_ducking": "Evidencia objetiva de ducking/compressao no grave puro (<70 Hz): o sub-grave sobe +2.00 dB em RMS (+2.57 dB na mediana) durante micro-pausas >=120 ms (de -35.74 dB na fala para -33.74 dB nas pausas). Em <250 Hz ocorre queda (-10.38 dB) porque a fundamental da voz masculina (100-250 Hz) cessa na pausa."
+        },
+        "transientes_sfx": {
+          "transientes_sfx_total": 60,
+          "transientes_sfx_por_min": 47.1,
+          "transientes_fluxo_espectral_puro_total": 107,
+          "transientes_fluxo_espectral_puro_por_min": 83.9,
+          "limiar_envelope_rapido_20ms_db": 7.21,
+          "cortes_visuais_com_transiente_sfx_250ms_qtd": 11,
+          "cortes_visuais_com_transiente_sfx_250ms_pct": 45.8,
+          "cortes_visuais_com_fluxo_puro_250ms_pct": 79.2,
+          "nota_metodologica": "Estimativa sem separacao de stems: transientes_sfx exige coincidencia entre pico de fluxo espectral nas bandas >2000 Hz e <180 Hz (> mediana + 3.0 * MAD) e ataque rapido de envelope RMS em 20 ms (> mediana + 3.0 * 1.4826 * MAD, distancia minima 0.45 s), filtrando parte das silabas comuns."
+        },
+        "continuidade_room_tone_piso": {
+          "piso_min_250ms_db": -32.88,
+          "piso_p05_250ms_db": -26.36,
+          "tail_200ms_db": -29.48,
+          "silencio_digital_zero_pct": 0.1656,
+          "silencio_digital_zero_estereo_pct": 0.1424
+        }
+      }
+    },
+    {
+      "slug": "ref02_toonscartoons00_nivel_um_p1",
+      "arquivo": "ref02_toonscartoons00_nivel_um_p1.mp4",
+      "criador": "@toonscartoons00",
+      "titulo": "E se tu acordasse nível um no jogo que já zerou quatrocentas vezes? Parte 1",
+      "views_aprox": 257100,
+      "duracao_audio_pcm_s": 108.648,
+      "duracao_audio_ffprobe_s": 108.608,
+      "faixa_tecnica": {
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "bitrate_bps": 72550,
+        "cortes_visuais_total": 30,
+        "cortes_visuais_por_min": 16.57
+      },
+      "perfil_vocal": {
+        "pitch_f0": {
+          "f0_mediana_hz": 108.0,
+          "f0_p10_hz": 84.3,
+          "f0_p25_hz": 92.9,
+          "f0_p75_hz": 127.3,
+          "f0_p90_hz": 142.8,
+          "f0_iqr_hz": 34.4,
+          "f0_desvio_padrao_hz": 25.5,
+          "f0_gancho_0_3s_mediana_hz": 110.8,
+          "f0_mediana_prefiltro_75_340hz_hz": 105.1,
+          "f0_janelas_voiced_qtd": 2312,
+          "f0_janelas_voiced_pct": 21.3,
+          "f0_faixa_75_150hz_pct": 94.0,
+          "f0_acima_175hz_pct": 1.4,
+          "classificacao_f0": "grave",
+          "estrutura_vocal_detectada": "unimodal_narrador_unico"
+        },
+        "brilho_e_espectro": {
+          "centroide_espectral_medio_hz": 2178.9,
+          "rolloff_85_hz": 4071.2,
+          "centroide_espectral_0_8khz_hz": 1522.1,
+          "rolloff_85_0_8khz_hz": 2851.3,
+          "sub_grave_0_150hz_pct": 30.75,
+          "corpo_vocal_150_500hz_pct": 52.8,
+          "presenca_500_2500hz_pct": 12.41,
+          "brilho_ar_2500_8000hz_pct": 3.42,
+          "acima_8000hz_pct": 0.61
+        },
+        "taxa_fala": {
+          "palavras_totais": 290,
+          "palavras_por_seg": 2.669,
+          "palavras_por_min": 160.2,
+          "palavras_0_3s": 8.26,
+          "palavras_por_seg_0_3s": 2.75,
+          "palavras_por_min_0_3s": 165.3,
+          "palavras_0_10s": 28.23,
+          "palavras_por_seg_0_10s": 2.82,
+          "palavras_por_min_0_10s": 169.4,
+          "segmentos_transcricao_qtd": 48,
+          "duracao_media_segmento_s": 2.26
+        },
+        "pausas_vocais": {
+          "qtd_pausas_vocais": 197,
+          "pausa_mediana_ms": 110.0,
+          "pausa_p90_ms": 380.0,
+          "maior_pausa_ms": 640.0,
+          "pausas_por_min": 108.8,
+          "tempo_total_pausas_vocais_s": 31.27,
+          "densidade_vocal_banda_pct": 71.22,
+          "qtd_pausas_vocais_com_bordas": 199,
+          "maior_pausa_com_borda_ms": 640.0,
+          "pausas_borda": [
+            {
+              "posicao": "inicio",
+              "inicio_s": 0.0,
+              "fim_s": 0.06,
+              "duracao_ms": 60.0
+            },
+            {
+              "posicao": "fim",
+              "inicio_s": 108.2,
+              "fim_s": 108.63,
+              "duracao_ms": 430.0
+            }
+          ],
+          "mediana_fala_banda_vocal_db": -26.16,
+          "limiar_pausa_banda_vocal_db": -36.16,
+          "p10_banda_vocal_db": -47.23,
+          "densidade_fala_silencedetect_pct": 100.0
+        }
+      },
+      "mixagem_e_sound_design": {
+        "loudness": {
+          "integrated_lufs": -14.7,
+          "lra_lu": 3.2,
+          "true_peak_dbfs": -1.2,
+          "mean_volume_db": -17.4,
+          "max_volume_db": -1.3
+        },
+        "largura_estereo": {
+          "mid_rms_db": -17.42,
+          "side_rms_db": -124.01,
+          "side_minus_mid_db": -106.59,
+          "correlacao_estereo_lr": 1.0,
+          "classificacao_estereo": "dual_mono_exato"
+        },
+        "relacao_voz_trilha_e_ducking": {
+          "qtd_pausas_referencia_120ms": 96,
+          "nivel_fala_db": -15.72,
+          "nivel_cama_pausa_db": -30.34,
+          "relacao_voz_trilha_db": 14.63,
+          "nivel_fala_mediana_db": -17.38,
+          "nivel_cama_pausa_mediana_db": -36.85,
+          "relacao_voz_trilha_mediana_db": 19.47,
+          "relacao_voz_trilha_banda_vocal_db": 23.54,
+          "sub_250hz_fala_db": -19.09,
+          "sub_250hz_cama_pausa_db": -34.47,
+          "sub_250hz_delta_pausa_menos_fala_db": -15.38,
+          "sub_70hz_fala_db": -31.36,
+          "sub_70hz_cama_pausa_db": -40.48,
+          "sub_70hz_delta_pausa_menos_fala_db": -9.11,
+          "sub_70hz_mediana_delta_pausa_menos_fala_db": -20.79,
+          "ducking_status": "nao_observado",
+          "evidencia_ducking": "Sem evidencia de ducking ativo com subida de grave nas pausas: tanto <250 Hz (-15.38 dB) quanto <70 Hz (-9.11 dB RMS, -20.79 dB mediana) caem nas micro-pausas >=120 ms, indicando cama musical baixa/esparsa ou graves concentrados em impactos durante a fala."
+        },
+        "transientes_sfx": {
+          "transientes_sfx_total": 101,
+          "transientes_sfx_por_min": 55.8,
+          "transientes_fluxo_espectral_puro_total": 153,
+          "transientes_fluxo_espectral_puro_por_min": 84.5,
+          "limiar_envelope_rapido_20ms_db": 7.44,
+          "cortes_visuais_com_transiente_sfx_250ms_qtd": 16,
+          "cortes_visuais_com_transiente_sfx_250ms_pct": 53.3,
+          "cortes_visuais_com_fluxo_puro_250ms_pct": 83.3,
+          "nota_metodologica": "Estimativa sem separacao de stems: transientes_sfx exige coincidencia entre pico de fluxo espectral nas bandas >2000 Hz e <180 Hz (> mediana + 3.0 * MAD) e ataque rapido de envelope RMS em 20 ms (> mediana + 3.0 * 1.4826 * MAD, distancia minima 0.45 s), filtrando parte das silabas comuns."
+        },
+        "continuidade_room_tone_piso": {
+          "piso_min_250ms_db": -45.67,
+          "piso_p05_250ms_db": -34.74,
+          "tail_200ms_db": -35.11,
+          "silencio_digital_zero_pct": 0.2835,
+          "silencio_digital_zero_estereo_pct": 0.2835
+        }
+      }
+    },
+    {
+      "slug": "ref03_mano_wolf_ether2050_ep52",
+      "arquivo": "ref03_mano_wolf_ether2050_ep52.mp4",
+      "criador": "@mano_wolf",
+      "titulo": "Ether 2050 Ep 52",
+      "views_aprox": 120900,
+      "duracao_audio_pcm_s": 132.843,
+      "duracao_audio_ffprobe_s": 132.8,
+      "faixa_tecnica": {
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "bitrate_bps": 32052,
+        "cortes_visuais_total": 41,
+        "cortes_visuais_por_min": 18.52
+      },
+      "perfil_vocal": {
+        "pitch_f0": {
+          "f0_mediana_hz": 118.4,
+          "f0_p10_hz": 96.0,
+          "f0_p25_hz": 105.5,
+          "f0_p75_hz": 135.9,
+          "f0_p90_hz": 158.5,
+          "f0_iqr_hz": 30.4,
+          "f0_desvio_padrao_hz": 26.5,
+          "f0_gancho_0_3s_mediana_hz": 140.9,
+          "f0_mediana_prefiltro_75_340hz_hz": 116.8,
+          "f0_janelas_voiced_qtd": 3577,
+          "f0_janelas_voiced_pct": 26.9,
+          "f0_faixa_75_150hz_pct": 84.7,
+          "f0_acima_175hz_pct": 3.6,
+          "classificacao_f0": "medio-grave",
+          "estrutura_vocal_detectada": "unimodal_narrador_unico"
+        },
+        "brilho_e_espectro": {
+          "centroide_espectral_medio_hz": 2318.6,
+          "rolloff_85_hz": 4389.4,
+          "centroide_espectral_0_8khz_hz": 1527.6,
+          "rolloff_85_0_8khz_hz": 2742.9,
+          "sub_grave_0_150hz_pct": 25.08,
+          "corpo_vocal_150_500hz_pct": 54.65,
+          "presenca_500_2500hz_pct": 15.84,
+          "brilho_ar_2500_8000hz_pct": 3.84,
+          "acima_8000hz_pct": 0.59
+        },
+        "taxa_fala": {
+          "palavras_totais": 391,
+          "palavras_por_seg": 2.943,
+          "palavras_por_min": 176.6,
+          "palavras_0_3s": 9.09,
+          "palavras_por_seg_0_3s": 3.03,
+          "palavras_por_min_0_3s": 181.8,
+          "palavras_0_10s": 30.17,
+          "palavras_por_seg_0_10s": 3.02,
+          "palavras_por_min_0_10s": 181.0,
+          "segmentos_transcricao_qtd": 51,
+          "duracao_media_segmento_s": 2.59
+        },
+        "pausas_vocais": {
+          "qtd_pausas_vocais": 185,
+          "pausa_mediana_ms": 120.0,
+          "pausa_p90_ms": 390.0,
+          "maior_pausa_ms": 510.0,
+          "pausas_por_min": 83.6,
+          "tempo_total_pausas_vocais_s": 35.28,
+          "densidade_vocal_banda_pct": 73.44,
+          "qtd_pausas_vocais_com_bordas": 186,
+          "maior_pausa_com_borda_ms": 800.0,
+          "pausas_borda": [
+            {
+              "posicao": "fim",
+              "inicio_s": 132.03,
+              "fim_s": 132.83,
+              "duracao_ms": 800.0
+            }
+          ],
+          "mediana_fala_banda_vocal_db": -25.57,
+          "limiar_pausa_banda_vocal_db": -35.57,
+          "p10_banda_vocal_db": -42.94,
+          "densidade_fala_silencedetect_pct": 100.0
+        }
+      },
+      "mixagem_e_sound_design": {
+        "loudness": {
+          "integrated_lufs": -14.2,
+          "lra_lu": 3.1,
+          "true_peak_dbfs": -0.4,
+          "mean_volume_db": -17.0,
+          "max_volume_db": -0.5
+        },
+        "largura_estereo": {
+          "mid_rms_db": -17.0,
+          "side_rms_db": -83.36,
+          "side_minus_mid_db": -66.36,
+          "correlacao_estereo_lr": 1.0,
+          "classificacao_estereo": "dual_mono_exato"
+        },
+        "relacao_voz_trilha_e_ducking": {
+          "qtd_pausas_referencia_120ms": 95,
+          "nivel_fala_db": -15.34,
+          "nivel_cama_pausa_db": -34.32,
+          "relacao_voz_trilha_db": 18.98,
+          "nivel_fala_mediana_db": -16.94,
+          "nivel_cama_pausa_mediana_db": -37.92,
+          "relacao_voz_trilha_mediana_db": 20.98,
+          "relacao_voz_trilha_banda_vocal_db": 22.24,
+          "sub_250hz_fala_db": -19.61,
+          "sub_250hz_cama_pausa_db": -36.2,
+          "sub_250hz_delta_pausa_menos_fala_db": -16.59,
+          "sub_70hz_fala_db": -39.74,
+          "sub_70hz_cama_pausa_db": -41.01,
+          "sub_70hz_delta_pausa_menos_fala_db": -1.27,
+          "sub_70hz_mediana_delta_pausa_menos_fala_db": -2.08,
+          "ducking_status": "nao_observado",
+          "evidencia_ducking": "Sem evidencia de ducking ativo com subida de grave nas pausas: tanto <250 Hz (-16.59 dB) quanto <70 Hz (-1.27 dB RMS, -2.08 dB mediana) caem nas micro-pausas >=120 ms, indicando cama musical baixa/esparsa ou graves concentrados em impactos durante a fala."
+        },
+        "transientes_sfx": {
+          "transientes_sfx_total": 132,
+          "transientes_sfx_por_min": 59.6,
+          "transientes_fluxo_espectral_puro_total": 196,
+          "transientes_fluxo_espectral_puro_por_min": 88.5,
+          "limiar_envelope_rapido_20ms_db": 7.35,
+          "cortes_visuais_com_transiente_sfx_250ms_qtd": 31,
+          "cortes_visuais_com_transiente_sfx_250ms_pct": 75.6,
+          "cortes_visuais_com_fluxo_puro_250ms_pct": 85.4,
+          "nota_metodologica": "Estimativa sem separacao de stems: transientes_sfx exige coincidencia entre pico de fluxo espectral nas bandas >2000 Hz e <180 Hz (> mediana + 3.0 * MAD) e ataque rapido de envelope RMS em 20 ms (> mediana + 3.0 * 1.4826 * MAD, distancia minima 0.45 s), filtrando parte das silabas comuns."
+        },
+        "continuidade_room_tone_piso": {
+          "piso_min_250ms_db": -41.19,
+          "piso_p05_250ms_db": -35.39,
+          "tail_200ms_db": -38.72,
+          "silencio_digital_zero_pct": 0.2835,
+          "silencio_digital_zero_estereo_pct": 0.283
+        }
+      }
+    },
+    {
+      "slug": "ref04_mano_wolf_ether2050_ep40",
+      "arquivo": "ref04_mano_wolf_ether2050_ep40.mp4",
+      "criador": "@mano_wolf",
+      "titulo": "Ether 2050 Ep 40",
+      "views_aprox": 109000,
+      "duracao_audio_pcm_s": 137.533,
+      "duracao_audio_ffprobe_s": 137.514,
+      "faixa_tecnica": {
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "bitrate_bps": 32043,
+        "cortes_visuais_total": 40,
+        "cortes_visuais_por_min": 17.45
+      },
+      "perfil_vocal": {
+        "pitch_f0": {
+          "f0_mediana_hz": 111.6,
+          "f0_p10_hz": 88.0,
+          "f0_p25_hz": 99.2,
+          "f0_p75_hz": 127.8,
+          "f0_p90_hz": 150.9,
+          "f0_iqr_hz": 28.6,
+          "f0_desvio_padrao_hz": 25.7,
+          "f0_gancho_0_3s_mediana_hz": 111.5,
+          "f0_mediana_prefiltro_75_340hz_hz": 109.0,
+          "f0_janelas_voiced_qtd": 3274,
+          "f0_janelas_voiced_pct": 23.8,
+          "f0_faixa_75_150hz_pct": 89.6,
+          "f0_acima_175hz_pct": 2.9,
+          "classificacao_f0": "grave",
+          "estrutura_vocal_detectada": "unimodal_narrador_unico"
+        },
+        "brilho_e_espectro": {
+          "centroide_espectral_medio_hz": 2356.0,
+          "rolloff_85_hz": 4376.2,
+          "centroide_espectral_0_8khz_hz": 1512.2,
+          "rolloff_85_0_8khz_hz": 2676.8,
+          "sub_grave_0_150hz_pct": 30.53,
+          "corpo_vocal_150_500hz_pct": 49.87,
+          "presenca_500_2500hz_pct": 14.42,
+          "brilho_ar_2500_8000hz_pct": 4.41,
+          "acima_8000hz_pct": 0.77
+        },
+        "taxa_fala": {
+          "palavras_totais": 417,
+          "palavras_por_seg": 3.032,
+          "palavras_por_min": 181.9,
+          "palavras_0_3s": 7.71,
+          "palavras_por_seg_0_3s": 2.57,
+          "palavras_por_min_0_3s": 154.2,
+          "palavras_0_10s": 29.28,
+          "palavras_por_seg_0_10s": 2.93,
+          "palavras_por_min_0_10s": 175.7,
+          "segmentos_transcricao_qtd": 59,
+          "duracao_media_segmento_s": 2.32
+        },
+        "pausas_vocais": {
+          "qtd_pausas_vocais": 206,
+          "pausa_mediana_ms": 100.0,
+          "pausa_p90_ms": 325.0,
+          "maior_pausa_ms": 590.0,
+          "pausas_por_min": 89.9,
+          "tempo_total_pausas_vocais_s": 31.7,
+          "densidade_vocal_banda_pct": 76.95,
+          "qtd_pausas_vocais_com_bordas": 207,
+          "maior_pausa_com_borda_ms": 860.0,
+          "pausas_borda": [
+            {
+              "posicao": "fim",
+              "inicio_s": 136.66,
+              "fim_s": 137.52,
+              "duracao_ms": 860.0
+            }
+          ],
+          "mediana_fala_banda_vocal_db": -26.35,
+          "limiar_pausa_banda_vocal_db": -36.35,
+          "p10_banda_vocal_db": -42.21,
+          "densidade_fala_silencedetect_pct": 99.71
+        }
+      },
+      "mixagem_e_sound_design": {
+        "loudness": {
+          "integrated_lufs": -14.3,
+          "lra_lu": 2.9,
+          "true_peak_dbfs": 0.3,
+          "mean_volume_db": -17.1,
+          "max_volume_db": -0.0
+        },
+        "largura_estereo": {
+          "mid_rms_db": -17.08,
+          "side_rms_db": -75.57,
+          "side_minus_mid_db": -58.48,
+          "correlacao_estereo_lr": 1.0,
+          "classificacao_estereo": "dual_mono_exato"
+        },
+        "relacao_voz_trilha_e_ducking": {
+          "qtd_pausas_referencia_120ms": 92,
+          "nivel_fala_db": -15.64,
+          "nivel_cama_pausa_db": -32.6,
+          "relacao_voz_trilha_db": 16.97,
+          "nivel_fala_mediana_db": -17.38,
+          "nivel_cama_pausa_mediana_db": -35.09,
+          "relacao_voz_trilha_mediana_db": 17.71,
+          "relacao_voz_trilha_banda_vocal_db": 20.86,
+          "sub_250hz_fala_db": -19.35,
+          "sub_250hz_cama_pausa_db": -35.03,
+          "sub_250hz_delta_pausa_menos_fala_db": -15.68,
+          "sub_70hz_fala_db": -37.46,
+          "sub_70hz_cama_pausa_db": -37.25,
+          "sub_70hz_delta_pausa_menos_fala_db": 0.21,
+          "sub_70hz_mediana_delta_pausa_menos_fala_db": 1.26,
+          "ducking_status": "leve_ou_estavel_sub70hz",
+          "evidencia_ducking": "Leve elevacao de sub-grave (<70 Hz) nas pausas (+0.21 dB RMS, +1.26 dB mediana), indicando cama continua de grave com ducking sutil ou compressao de barramento. Em <250 Hz ha queda de -15.68 dB pela saida da fundamental vocal."
+        },
+        "transientes_sfx": {
+          "transientes_sfx_total": 143,
+          "transientes_sfx_por_min": 62.4,
+          "transientes_fluxo_espectral_puro_total": 195,
+          "transientes_fluxo_espectral_puro_por_min": 85.1,
+          "limiar_envelope_rapido_20ms_db": 6.86,
+          "cortes_visuais_com_transiente_sfx_250ms_qtd": 24,
+          "cortes_visuais_com_transiente_sfx_250ms_pct": 60.0,
+          "cortes_visuais_com_fluxo_puro_250ms_pct": 70.0,
+          "nota_metodologica": "Estimativa sem separacao de stems: transientes_sfx exige coincidencia entre pico de fluxo espectral nas bandas >2000 Hz e <180 Hz (> mediana + 3.0 * MAD) e ataque rapido de envelope RMS em 20 ms (> mediana + 3.0 * 1.4826 * MAD, distancia minima 0.45 s), filtrando parte das silabas comuns."
+        },
+        "continuidade_room_tone_piso": {
+          "piso_min_250ms_db": -53.17,
+          "piso_p05_250ms_db": -32.66,
+          "tail_200ms_db": -57.48,
+          "silencio_digital_zero_pct": 0.2301,
+          "silencio_digital_zero_estereo_pct": 0.2283
+        }
+      }
+    },
+    {
+      "slug": "ref05_rmhkaiser_eden_ep2",
+      "arquivo": "ref05_rmhkaiser_eden_ep2.mp4",
+      "criador": "@rmhkaiser",
+      "titulo": "Ele convenceu a pedra a não explodir. Aí o cobrador bateu na porta. Quem ganha: o Eco ou o grito? ÉDEN, EP 2",
+      "views_aprox": 59400,
+      "duracao_audio_pcm_s": 138.926,
+      "duracao_audio_ffprobe_s": 138.901,
+      "faixa_tecnica": {
+        "codec": "aac",
+        "sample_rate_hz": 44100,
+        "canais": 2,
+        "bitrate_bps": 32053,
+        "cortes_visuais_total": 66,
+        "cortes_visuais_por_min": 28.5
+      },
+      "perfil_vocal": {
+        "pitch_f0": {
+          "f0_mediana_hz": 143.3,
+          "f0_p10_hz": 88.3,
+          "f0_p25_hz": 108.7,
+          "f0_p75_hz": 197.3,
+          "f0_p90_hz": 235.1,
+          "f0_iqr_hz": 88.7,
+          "f0_desvio_padrao_hz": 58.8,
+          "f0_gancho_0_3s_mediana_hz": 212.9,
+          "f0_mediana_prefiltro_75_340hz_hz": 131.7,
+          "f0_janelas_voiced_qtd": 3110,
+          "f0_janelas_voiced_pct": 22.4,
+          "f0_faixa_75_150hz_pct": 54.4,
+          "f0_acima_175hz_pct": 35.1,
+          "classificacao_f0": "medio",
+          "estrutura_vocal_detectada": "multimodal_multivoz_dialogo"
+        },
+        "brilho_e_espectro": {
+          "centroide_espectral_medio_hz": 2232.7,
+          "rolloff_85_hz": 4423.4,
+          "centroide_espectral_0_8khz_hz": 1594.0,
+          "rolloff_85_0_8khz_hz": 3134.2,
+          "sub_grave_0_150hz_pct": 20.84,
+          "corpo_vocal_150_500hz_pct": 54.89,
+          "presenca_500_2500hz_pct": 19.33,
+          "brilho_ar_2500_8000hz_pct": 4.27,
+          "acima_8000hz_pct": 0.66
+        },
+        "taxa_fala": {
+          "palavras_totais": 460,
+          "palavras_por_seg": 3.311,
+          "palavras_por_min": 198.7,
+          "palavras_0_3s": 6.33,
+          "palavras_por_seg_0_3s": 2.11,
+          "palavras_por_min_0_3s": 126.7,
+          "palavras_0_10s": 31.6,
+          "palavras_por_seg_0_10s": 3.16,
+          "palavras_por_min_0_10s": 189.6,
+          "segmentos_transcricao_qtd": 92,
+          "duracao_media_segmento_s": 1.5
+        },
+        "pausas_vocais": {
+          "qtd_pausas_vocais": 45,
+          "pausa_mediana_ms": 90.0,
+          "pausa_p90_ms": 262.0,
+          "maior_pausa_ms": 330.0,
+          "pausas_por_min": 19.4,
+          "tempo_total_pausas_vocais_s": 5.4,
+          "densidade_vocal_banda_pct": 96.11,
+          "qtd_pausas_vocais_com_bordas": 45,
+          "maior_pausa_com_borda_ms": 330.0,
+          "pausas_borda": [],
+          "mediana_fala_banda_vocal_db": -25.91,
+          "limiar_pausa_banda_vocal_db": -35.91,
+          "p10_banda_vocal_db": -34.09,
+          "densidade_fala_silencedetect_pct": 100.0
+        }
+      },
+      "mixagem_e_sound_design": {
+        "loudness": {
+          "integrated_lufs": -14.2,
+          "lra_lu": 4.9,
+          "true_peak_dbfs": -0.6,
+          "mean_volume_db": -16.8,
+          "max_volume_db": -0.8
+        },
+        "largura_estereo": {
+          "mid_rms_db": -16.96,
+          "side_rms_db": -32.47,
+          "side_minus_mid_db": -15.52,
+          "correlacao_estereo_lr": 0.9454,
+          "classificacao_estereo": "estereo_moderado"
+        },
+        "relacao_voz_trilha_e_ducking": {
+          "qtd_pausas_referencia_120ms": 14,
+          "nivel_fala_db": -16.73,
+          "nivel_cama_pausa_db": -31.56,
+          "relacao_voz_trilha_db": 14.82,
+          "nivel_fala_mediana_db": -19.49,
+          "nivel_cama_pausa_mediana_db": -35.1,
+          "relacao_voz_trilha_mediana_db": 15.61,
+          "relacao_voz_trilha_banda_vocal_db": 19.3,
+          "sub_250hz_fala_db": -21.17,
+          "sub_250hz_cama_pausa_db": -34.09,
+          "sub_250hz_delta_pausa_menos_fala_db": -12.92,
+          "sub_70hz_fala_db": -36.08,
+          "sub_70hz_cama_pausa_db": -44.54,
+          "sub_70hz_delta_pausa_menos_fala_db": -8.46,
+          "sub_70hz_mediana_delta_pausa_menos_fala_db": -9.58,
+          "ducking_status": "nao_observado",
+          "evidencia_ducking": "Sem evidencia de ducking ativo com subida de grave nas pausas: tanto <250 Hz (-12.92 dB) quanto <70 Hz (-8.46 dB RMS, -9.58 dB mediana) caem nas micro-pausas >=120 ms, indicando cama musical baixa/esparsa ou graves concentrados em impactos durante a fala."
+        },
+        "transientes_sfx": {
+          "transientes_sfx_total": 78,
+          "transientes_sfx_por_min": 33.7,
+          "transientes_fluxo_espectral_puro_total": 193,
+          "transientes_fluxo_espectral_puro_por_min": 83.4,
+          "limiar_envelope_rapido_20ms_db": 6.01,
+          "cortes_visuais_com_transiente_sfx_250ms_qtd": 27,
+          "cortes_visuais_com_transiente_sfx_250ms_pct": 40.9,
+          "cortes_visuais_com_fluxo_puro_250ms_pct": 74.2,
+          "nota_metodologica": "Estimativa sem separacao de stems: transientes_sfx exige coincidencia entre pico de fluxo espectral nas bandas >2000 Hz e <180 Hz (> mediana + 3.0 * MAD) e ataque rapido de envelope RMS em 20 ms (> mediana + 3.0 * 1.4826 * MAD, distancia minima 0.45 s), filtrando parte das silabas comuns."
+        },
+        "continuidade_room_tone_piso": {
+          "piso_min_250ms_db": -35.65,
+          "piso_p05_250ms_db": -27.47,
+          "tail_200ms_db": -20.18,
+          "silencio_digital_zero_pct": 0.113,
+          "silencio_digital_zero_estereo_pct": 0.0058
+        }
+      }
+    }
+  ],
+  "contraste_campeoes_vs_ref05": {
+    "definicao": "Contraste numerico entre os 2 campeoes de audiencia (ref01 446,1k + ref02 257,1k) e o menor desempenho do lote (ref05 59,4k), incluindo comparacao controlada intra-criador (@rmhkaiser: ref01 vs ref05).",
+    "vetores_resumo": {
+      "ref01_446k": {
+        "views_aprox": 446100,
+        "duracao_s": 76.511,
+        "f0_mediana_hz": 118.3,
+        "f0_desvio_padrao_hz": 29.9,
+        "f0_acima_175hz_pct": 6.8,
+        "sub_grave_0_150hz_pct": 25.93,
+        "presenca_500_2500hz_pct": 16.4,
+        "palavras_por_seg": 3.398,
+        "palavras_por_seg_0_3s": 3.67,
+        "pausas_por_min": 98.0,
+        "pausa_mediana_ms": 90.0,
+        "pausa_p90_ms": 150.0,
+        "maior_pausa_ms": 210.0,
+        "p10_banda_vocal_db": -38.99,
+        "integrated_lufs": -14.2,
+        "lra_lu": 3.0,
+        "true_peak_dbfs": -1.4,
+        "side_minus_mid_db": -42.4,
+        "correlacao_estereo_lr": 0.9999,
+        "relacao_voz_trilha_db": 9.65,
+        "sub_70hz_delta_pausa_menos_fala_db": 2.0,
+        "transientes_sfx_por_min": 47.1,
+        "limiar_envelope_rapido_20ms_db": 7.21,
+        "tail_200ms_db": -29.48
+      },
+      "ref02_257k": {
+        "views_aprox": 257100,
+        "duracao_s": 108.648,
+        "f0_mediana_hz": 108.0,
+        "f0_desvio_padrao_hz": 25.5,
+        "f0_acima_175hz_pct": 1.4,
+        "sub_grave_0_150hz_pct": 30.75,
+        "presenca_500_2500hz_pct": 12.41,
+        "palavras_por_seg": 2.669,
+        "palavras_por_seg_0_3s": 2.75,
+        "pausas_por_min": 108.8,
+        "pausa_mediana_ms": 110.0,
+        "pausa_p90_ms": 380.0,
+        "maior_pausa_ms": 640.0,
+        "p10_banda_vocal_db": -47.23,
+        "integrated_lufs": -14.7,
+        "lra_lu": 3.2,
+        "true_peak_dbfs": -1.2,
+        "side_minus_mid_db": -106.59,
+        "correlacao_estereo_lr": 1.0,
+        "relacao_voz_trilha_db": 14.63,
+        "sub_70hz_delta_pausa_menos_fala_db": -9.11,
+        "transientes_sfx_por_min": 55.8,
+        "limiar_envelope_rapido_20ms_db": 7.44,
+        "tail_200ms_db": -35.11
+      },
+      "media_campeoes_ref01_ref02": {
+        "duracao_s": 92.58,
+        "f0_mediana_hz": 113.15,
+        "f0_desvio_padrao_hz": 27.7,
+        "f0_acima_175hz_pct": 4.1,
+        "sub_grave_0_150hz_pct": 28.34,
+        "presenca_500_2500hz_pct": 14.4,
+        "palavras_por_seg": 3.03,
+        "palavras_por_seg_0_3s": 3.21,
+        "pausas_por_min": 103.4,
+        "pausa_mediana_ms": 100.0,
+        "pausa_p90_ms": 265.0,
+        "maior_pausa_ms": 425.0,
+        "p10_banda_vocal_db": -43.11,
+        "integrated_lufs": -14.45,
+        "lra_lu": 3.1,
+        "true_peak_dbfs": -1.3,
+        "side_minus_mid_db": -74.5,
+        "correlacao_estereo_lr": 1.0,
+        "relacao_voz_trilha_db": 12.14,
+        "sub_70hz_delta_pausa_menos_fala_db": -3.55,
+        "transientes_sfx_por_min": 51.45,
+        "limiar_envelope_rapido_20ms_db": 7.33,
+        "tail_200ms_db": -32.3
+      },
+      "ref05_59k": {
+        "views_aprox": 59400,
+        "duracao_s": 138.926,
+        "f0_mediana_hz": 143.3,
+        "f0_desvio_padrao_hz": 58.8,
+        "f0_acima_175hz_pct": 35.1,
+        "sub_grave_0_150hz_pct": 20.84,
+        "presenca_500_2500hz_pct": 19.33,
+        "palavras_por_seg": 3.311,
+        "palavras_por_seg_0_3s": 2.11,
+        "pausas_por_min": 19.4,
+        "pausa_mediana_ms": 90.0,
+        "pausa_p90_ms": 262.0,
+        "maior_pausa_ms": 330.0,
+        "p10_banda_vocal_db": -34.09,
+        "integrated_lufs": -14.2,
+        "lra_lu": 4.9,
+        "true_peak_dbfs": -0.6,
+        "side_minus_mid_db": -15.52,
+        "correlacao_estereo_lr": 0.9454,
+        "relacao_voz_trilha_db": 14.82,
+        "sub_70hz_delta_pausa_menos_fala_db": -8.46,
+        "transientes_sfx_por_min": 33.7,
+        "limiar_envelope_rapido_20ms_db": 6.01,
+        "tail_200ms_db": -20.18
+      },
+      "ref03_121k_contexto": {
+        "views_aprox": 120900,
+        "duracao_s": 132.843,
+        "f0_mediana_hz": 118.4,
+        "f0_desvio_padrao_hz": 26.5,
+        "f0_acima_175hz_pct": 3.6,
+        "sub_grave_0_150hz_pct": 25.08,
+        "presenca_500_2500hz_pct": 15.84,
+        "palavras_por_seg": 2.943,
+        "palavras_por_seg_0_3s": 3.03,
+        "pausas_por_min": 83.6,
+        "pausa_mediana_ms": 120.0,
+        "pausa_p90_ms": 390.0,
+        "maior_pausa_ms": 510.0,
+        "p10_banda_vocal_db": -42.94,
+        "integrated_lufs": -14.2,
+        "lra_lu": 3.1,
+        "true_peak_dbfs": -0.4,
+        "side_minus_mid_db": -66.36,
+        "correlacao_estereo_lr": 1.0,
+        "relacao_voz_trilha_db": 18.98,
+        "sub_70hz_delta_pausa_menos_fala_db": -1.27,
+        "transientes_sfx_por_min": 59.6,
+        "limiar_envelope_rapido_20ms_db": 7.35,
+        "tail_200ms_db": -38.72
+      },
+      "ref04_109k_contexto": {
+        "views_aprox": 109000,
+        "duracao_s": 137.533,
+        "f0_mediana_hz": 111.6,
+        "f0_desvio_padrao_hz": 25.7,
+        "f0_acima_175hz_pct": 2.9,
+        "sub_grave_0_150hz_pct": 30.53,
+        "presenca_500_2500hz_pct": 14.42,
+        "palavras_por_seg": 3.032,
+        "palavras_por_seg_0_3s": 2.57,
+        "pausas_por_min": 89.9,
+        "pausa_mediana_ms": 100.0,
+        "pausa_p90_ms": 325.0,
+        "maior_pausa_ms": 590.0,
+        "p10_banda_vocal_db": -42.21,
+        "integrated_lufs": -14.3,
+        "lra_lu": 2.9,
+        "true_peak_dbfs": 0.3,
+        "side_minus_mid_db": -58.48,
+        "correlacao_estereo_lr": 1.0,
+        "relacao_voz_trilha_db": 16.97,
+        "sub_70hz_delta_pausa_menos_fala_db": 0.21,
+        "transientes_sfx_por_min": 62.4,
+        "limiar_envelope_rapido_20ms_db": 6.86,
+        "tail_200ms_db": -57.48
+      }
+    },
+    "delta_media_campeoes_menos_ref05": {
+      "duracao_s": -46.35,
+      "f0_mediana_hz": -30.15,
+      "f0_desvio_padrao_hz": -31.1,
+      "f0_acima_175hz_pct": -31.0,
+      "sub_grave_0_150hz_pct": 7.5,
+      "presenca_500_2500hz_pct": -4.93,
+      "palavras_por_seg": -0.28,
+      "palavras_por_seg_0_3s": 1.1,
+      "pausas_por_min": 84.0,
+      "pausa_mediana_ms": 10.0,
+      "pausa_p90_ms": 3.0,
+      "maior_pausa_ms": 95.0,
+      "p10_banda_vocal_db": -9.02,
+      "integrated_lufs": -0.25,
+      "lra_lu": -1.8,
+      "true_peak_dbfs": -0.7,
+      "side_minus_mid_db": -58.98,
+      "correlacao_estereo_lr": 0.05,
+      "relacao_voz_trilha_db": -2.68,
+      "sub_70hz_delta_pausa_menos_fala_db": 4.91,
+      "transientes_sfx_por_min": 17.75,
+      "limiar_envelope_rapido_20ms_db": 1.32,
+      "tail_200ms_db": -12.12
+    },
+    "delta_intra_criador_rmhkaiser_ref01_menos_ref05": {
+      "duracao_s": -62.41,
+      "f0_mediana_hz": -25.0,
+      "f0_desvio_padrao_hz": -28.9,
+      "f0_acima_175hz_pct": -28.3,
+      "sub_grave_0_150hz_pct": 5.09,
+      "presenca_500_2500hz_pct": -2.93,
+      "palavras_por_seg": 0.09,
+      "palavras_por_seg_0_3s": 1.56,
+      "pausas_por_min": 78.6,
+      "pausa_mediana_ms": 0.0,
+      "pausa_p90_ms": -112.0,
+      "maior_pausa_ms": -120.0,
+      "p10_banda_vocal_db": -4.9,
+      "integrated_lufs": 0.0,
+      "lra_lu": -1.9,
+      "true_peak_dbfs": -0.8,
+      "side_minus_mid_db": -26.88,
+      "correlacao_estereo_lr": 0.05,
+      "relacao_voz_trilha_db": -5.17,
+      "sub_70hz_delta_pausa_menos_fala_db": 10.46,
+      "transientes_sfx_por_min": 13.4,
+      "limiar_envelope_rapido_20ms_db": 1.2,
+      "tail_200ms_db": -9.3
+    },
+    "achados_principais": [
+      "Estabilidade vocal e registro F0: os campeoes usam narrador masculino unico grave/medio-grave (ref01 118.3 Hz, ref02 108.0 Hz; media 113.15 Hz) com desvio padrao de F0 baixo (29.9 e 25.5 Hz; apenas 6.8% e 1.4% acima de 175 Hz). Ja ref05 alterna multiplas vozes/dialogos (pedra/IA, adolescente gritando e narrador), elevando a mediana para 143.3 Hz, dobrando a dispersao (desvio padrao 58.8 Hz, +31.1 Hz) com 35.1% dos quadros voiced acima de 175 Hz.",
+      "Constancia dinamica (LRA) e inteligibilidade: todos os 4 videos acima de 100k travam o LRA entre 2.9 e 3.2 LU (ref01 3.0 LU, ref02 3.2 LU; media 3.1 LU), enquanto ref05 abre para 4.9 LU (+1.8 LU), sinalizando oscilacao dramatica menos constante para escuta em celular.",
+      "Largura estereo (mono centrado vs estereo): ref01 (S-M -42.4 dB, corr 0.9999), ref02 (-106.59 dB, corr 1.0), ref03 (-66.36 dB) e ref04 (-58.48 dB) sao praticamente mono ou dual-mono exato. Somente ref05 tem imagem estereo real (S-M -15.52 dB, corr 0.9454), indicando trilha/ambientes estereo mais presentes.",
+      "Ritmo de pausas vocais e mascaramento na banda de fala (250-3500 Hz): ref01 (98.0 pausas/min, todas internas <= 210.0 ms) e ref02 (108.8 pausas/min, pausas dramaticas ate 640.0 ms) exibem micro-respiros nitidos porque a banda vocal cai para p10 de -38.99 dB e -47.23 dB. Em ref05 o p10 da banda vocal nao desce abaixo de -34.09 dB (mascaramento de cama sonora nos medios), derrubando as micro-pausas detectaveis para apenas 19.4/min (cerca de 5x menos).",
+      "Gancho acustico 0..3s e energia de ataque: ref01 abre a 3.67 palavras/s e ref02 a 2.75 palavras/s (media 3.21 pal/s), contra 2.11 palavras/s em ref05 ('Autodestruicao em 10. 9.'). Na nitidez de transientes/SFX (fluxo espectral + ataque rapido de 20 ms), os campeoes registram 47.1/min (ref01) e 55.8/min (ref02) contra 33.7/min em ref05, cujo piso musical suaviza os saltos de envelope (limiar de ataque 6.01 dB vs 7.21-7.44 dB nos campeoes).",
+      "Comparacao controlada intra-criador (@rmhkaiser: ref01 446,1k vs ref05 59,4k, fator 7.5x em views): ref01 e quase metade da duracao (76.511s vs 138.926s), tem mais corpo sub-grave <150 Hz (25.93% vs 20.84%), voz unica centrada em mono com ducking claro de sub-grave <70 Hz (+2.00 dB nas pausas vs -8.46 dB em ref05), LRA mais firme (3.0 vs 4.9 LU) e gancho 0..3s 74% mais rapido (3.67 vs 2.11 pal/s)."
+    ]
+  },
+  "recomendacoes_voz": {
+    "agente_fase2": "@voice-scout",
+    "atualizado_em_utc": "2026-12-09T13:38:00Z",
+    "creditos_elevenlabs_gastos": 0,
+    "auditoria_acesso_api_elevenlabs": {
+      "chave_env_lida_somente_em_memoria": true,
+      "endpoints_autenticados_testados": [
+        {
+          "endpoint": "GET https://api.elevenlabs.io/v1/models",
+          "http_status": 401,
+          "erro_api": "missing_permissions (falta permissao models_read na chave atual)"
+        },
+        {
+          "endpoint": "GET https://api.elevenlabs.io/v1/voices",
+          "http_status": 401,
+          "erro_api": "missing_permissions (falta permissao voices_read na chave atual)"
+        },
+        {
+          "endpoint": "GET https://api.elevenlabs.io/v1/voices/qFUlzR6oDn8rdvk5O5jr",
+          "http_status": 401,
+          "erro_api": "missing_permissions (falta permissao voices_read na chave atual)"
+        },
+        {
+          "endpoint": "GET https://api.elevenlabs.io/v1/shared-voices?language=pt&gender=male&...",
+          "http_status": 401,
+          "erro_api": "missing_permissions (falta permissao voices_read na chave atual)"
+        }
+      ],
+      "fontes_publicas_oficiais_verificadas": [
+        {
+          "endpoint": "GET https://api.elevenlabs.io/v1/voices (sem chave)",
+          "http_status": 200,
+          "resultado": "21 vozes premade oficiais da ElevenLabs retornadas com verified_languages (incluindo pt-BR) e preview_url publico."
+        },
+        {
+          "endpoint": "GET https://api.elevenlabs.io/v1/shared-voices?page_size=3 (sem chave, sem filtros)",
+          "http_status": 200,
+          "resultado": "Retorna 3 vozes publicas; filtros ou page_size > 3 exigem login (HTTP 401 not_logged_in)."
+        },
+        {
+          "endpoint": "GET https://elevenlabs.io/text-to-speech/portuguese e https://elevenlabs.io/pt/text-to-speech/portuguese",
+          "http_status": 200,
+          "resultado": "Vitrine oficial de Portugues da ElevenLabs Voice Library com 20 vozes verificadas (11 masculinas), cada uma contendo voiceId real, categoria, descricao e previewUrl MP3 publico gratuito."
+        }
+      ],
+      "nota_operacional": "A chave ELEVENLABS_API_KEY atual em .env possui escopo restrito (TTS funcional, sem permissoes voices_read e models_read). Todos os 18 candidatos masculinos (11 pt-BR da vitrine oficial + 7 premades) tiveram seus previews MP3 publicos baixados temporariamente em /tmp/, medidos com a mesma rotina YIN F0 + STFT centroide + faster-whisper WPM (0 creditos gastos) e removidos em seguida. Para consultar rate (1x/2x) e free_users_allowed via API, basta adicionar a permissao voices_read na chave no painel ElevenLabs."
+    },
+    "calibracao_yin_contra_audio_dna": {
+      "nota": "Validacao da rotina YIN + STFT usada em @voice-scout sobre os proprios arquivos de referencia de @audio-dna para garantir comparacao na mesma regua.",
+      "ref01_medido_vs_fase1": {
+        "f0_mediana_hz_fase2": 116.9,
+        "f0_mediana_hz_fase1": 118.3,
+        "delta_f0_hz": -1.4,
+        "centroide_hz_fase2": 2499.9,
+        "centroide_hz_fase1": 2499.9,
+        "integrated_lufs_fase2": -14.2,
+        "lra_lu_fase2": 3.0
+      },
+      "ref02_medido_vs_fase1": {
+        "f0_mediana_hz_fase2": 105.2,
+        "f0_mediana_hz_fase1": 108.0,
+        "delta_f0_hz": -2.8,
+        "centroide_hz_fase2": 2178.9,
+        "centroide_hz_fase1": 2178.9,
+        "integrated_lufs_fase2": -14.7,
+        "lra_lu_fase2": 3.2
+      }
+    },
+    "baseline_atual_nikolas": {
+      "voice_name": "Nikolas - Animation - Narrative",
+      "voice_id": "qFUlzR6oDn8rdvk5O5jr",
+      "model_id_usado": "eleven_flash_v2_5",
+      "language_code": "pt",
+      "settings_atuais": {
+        "stability": 0.3,
+        "similarity_boost": 0.8,
+        "style": 0.35,
+        "speed_ep01": 1.07,
+        "speed_ep02": 1.08,
+        "use_speaker_boost": true
+      },
+      "voice_eq_atual_ffmpeg": "highpass=f=85,equalizer=f=180:t=q:w=1.2:g=1.2,equalizer=f=2800:t=q:w=1.4:g=2.0,treble=g=1.5:f=6500",
+      "medicoes_reais": {
+        "mundo_zeca_ep01_predio": {
+          "arquivo": "testes_threejs/mundo_zeca_ep01_predio/audio/mix_final.wav",
+          "duracao_s": 40.833,
+          "f0_mediana_hz": 208.5,
+          "f0_mediana_mascarado_palavras_hz": 207.9,
+          "f0_p10_hz": 131.9,
+          "f0_p25_hz": 165.6,
+          "f0_p75_hz": 234.6,
+          "f0_p90_hz": 265.2,
+          "f0_desvio_padrao_hz": 50.5,
+          "f0_gancho_0_3s_hz": 198.1,
+          "f0_mediana_prefiltro_75_340hz_hz": 193.4,
+          "f0_faixa_75_150hz_pct": 17.8,
+          "f0_acima_175hz_pct": 72.4,
+          "classificacao_f0": "medio-agudo",
+          "centroide_espectral_medio_hz": 2854.4,
+          "centroide_0_8khz_hz": 1417.9,
+          "rolloff_85_hz": 5873.9,
+          "bandas_pct": {
+            "sub_grave_0_150hz": 3.12,
+            "corpo_vocal_150_500hz": 50.4,
+            "presenca_500_2500hz": 43.24,
+            "brilho_ar_2500_8000hz": 2.11,
+            "acima_8000hz": 1.14
+          },
+          "palavras_totais": 157,
+          "palavras_por_seg": 3.845,
+          "palavras_por_min": 230.7,
+          "palavras_por_seg_0_3s": 4.4,
+          "palavras_por_min_0_3s": 264.1,
+          "wpm_sobre_span_fala": 232.3,
+          "pausas_internas_qtd": 9,
+          "pausa_mediana_ms": 60.0,
+          "maior_pausa_ms": 100.0,
+          "integrated_lufs": -17.8,
+          "lra_lu": 2.9,
+          "true_peak_dbfs": -4.1,
+          "side_minus_mid_db": -159.39
+        },
+        "mundo_zeca_ep02_ima": {
+          "arquivo": "testes_threejs/mundo_zeca_ep02_ima/audio/mix_final.wav",
+          "duracao_s": 18.367,
+          "f0_mediana_hz": 162.4,
+          "f0_mediana_mascarado_palavras_hz": 162.0,
+          "f0_p10_hz": 118.8,
+          "f0_p25_hz": 132.8,
+          "f0_p75_hz": 198.9,
+          "f0_p90_hz": 234.1,
+          "f0_desvio_padrao_hz": 45.6,
+          "f0_gancho_0_3s_hz": 128.0,
+          "f0_mediana_prefiltro_75_340hz_hz": 141.2,
+          "f0_faixa_75_150hz_pct": 40.3,
+          "f0_acima_175hz_pct": 39.9,
+          "classificacao_f0": "medio",
+          "centroide_espectral_medio_hz": 2972.1,
+          "centroide_0_8khz_hz": 1461.8,
+          "rolloff_85_hz": 6159.7,
+          "bandas_pct": {
+            "sub_grave_0_150hz": 5.22,
+            "corpo_vocal_150_500hz": 53.85,
+            "presenca_500_2500hz": 38.09,
+            "brilho_ar_2500_8000hz": 1.57,
+            "acima_8000hz": 1.26
+          },
+          "palavras_totais": 71,
+          "palavras_por_seg": 3.866,
+          "palavras_por_min": 231.9,
+          "palavras_por_seg_0_3s": 3.86,
+          "palavras_por_min_0_3s": 231.9,
+          "wpm_sobre_span_fala": 236.8,
+          "pausas_internas_qtd": 0,
+          "pausa_mediana_ms": 0.0,
+          "maior_pausa_ms": 0.0,
+          "integrated_lufs": -18.1,
+          "lra_lu": 4.8,
+          "true_peak_dbfs": -3.4,
+          "side_minus_mid_db": -159.21
+        }
+      },
+      "avaliacao_honesta_vs_campeoes": {
+        "veredito_direto": "NAO: o Nikolas ajustado apenas em speed/style/stability NAO consegue replicar o DNA vocal grave/medio-grave dos campeoes ref01 (118.3 Hz) e ref02 (108.0 Hz). Mesmo isolado nos timestamps exatos de fala, o Nikolas opera entre 162.0 Hz (ep02, mais declarativo) e 207.9 Hz (ep01, com exclamacoes), ou seja, +44 a +90 Hz acima do ref01 e +54 a +100 Hz acima do ref02, com dispersao de pitch quase 2x maior (DP 45.6..50.5 Hz vs 25.5..29.9 Hz nos campeoes, muito perto do contra-exemplo ref05 de 58.8 Hz).",
+        "desvios_criticos_medidos": [
+          "Registro F0 muito alto para suspense/hipotese firme: 39.9% (ep02) a 72.4% (ep01) dos quadros voiced ficam acima de 175 Hz, contra apenas 6.8% no ref01 e 1.4% no ref02.",
+          "Deficit severo de sub-grave vocal (<150 Hz): 3.12%..5.22% no Nikolas vs 25.93% (ref01) e 30.75% (ref02), agravado pelo highpass=f=85 Hz e pelo timbre juvenil de animacao.",
+          "Excesso de brilho e medios-agudos: centroide em 2854..2972 Hz (e presenca 500-2500 Hz em 38.1%..43.2% vs 12.4%..16.4% nos campeoes), amplificado pelo EQ atual (+2.0 dB em 2800 Hz e +1.5 dB em 6500 Hz).",
+          "Velocidade acima do teto ideal: 230.7..231.9 WPM (3.85..3.87 pal/s) com speed=1.07..1.08, passando 13% do proprio ref01 (203.9 WPM) e zerando micro-pausas perceptiveis no ep02 (0 pausas >= 60 ms detectadas na banda vocal).",
+          "Volume final muito baixo e LRA solto no ep02: -17.8..-18.1 LUFS (quase 4 dB abaixo dos -14.2..-14.7 LUFS dos campeoes) e LRA de 4.8 LU no ep02 (igual ao contra-exemplo ref05 de 4.9 LU)."
+        ],
+        "ajuste_maximo_possivel_se_mantiver_nikolas": {
+          "settings_corretivos": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.58,
+            "similarity_boost": 0.8,
+            "style": 0.05,
+            "speed": 0.96,
+            "use_speaker_boost": true
+          },
+          "efeito_esperado": "Reduz a taxa de fala para ~195..205 WPM, derruba o DP de F0 para ~30..35 Hz (menos gritinhos de exclamacao) e, trocando o EQ (remover boosts em 2800/6500 Hz e aplicar +2 dB em 150 Hz + loudnorm -14.2 LUFS / LRA 3.0 LU), melhora muito a inteligibilidade. Ainda assim, o F0 mediano ficara em ~150..165 Hz (medio), nunca em 108..118 Hz.",
+          "quando_usar_nikolas": "Manter apenas para episodios explicitamente cartoon/comedia juvenil da serie Mundo do Zeca onde se deseje timbre de garoto/animacao acelerada; para formatos 'E se...?' de alta retencao estilo @rmhkaiser (ref01) e @toonscartoons00 (ref02), migrar para uma das 3 candidatas graves/medio-graves abaixo."
+        }
+      }
+    },
+    "top3_elevenlabs_candidatas": [
+      {
+        "rank": 1,
+        "voice_id": "WSBwiRQRmi2mEG7BfKwS",
+        "nome": "Yuri - Deep, Imposing and Confident",
+        "idioma_sotaque_verificado": "pt-BR nativo (confirmado por descricao oficial e transcricao coloquial do preview: 'Oh, voce sabe que fazer sempre a mesma coisa nao traz resultados diferentes, ne? Agora, se quiser mudar de verdade, clica no botao abaixo e vem comigo.')",
+        "fonte_verificacao": "Vitrine oficial ElevenLabs Portuguese Voice Library (https://elevenlabs.io/text-to-speech/portuguese, HTTP 200) + preview MP3 publico medido via YIN/STFT/faster-whisper",
+        "categoria_custo": {
+          "origem": "Voice Library (comunidade/profissional, categoria Social Media)",
+          "free_users_allowed": "nao_na_api (plano Free da ElevenLabs nao libera vozes da Voice Library na API nem uso comercial; requer Starter US$ 6/mes ou superior)",
+          "rate_multiplicador_custo": "nao_exposto_na_vitrine_publica_devido_401_voices_read (base eleven_flash_v2_5 = 0.5 creditos/caractere = US$ 0.04/1k chars em rate 1x; confirmar se a voz aplica 1x ou 2x no painel ElevenLabs apos liberar voices_read)"
+        },
+        "metricas_preview": {
+          "duracao_preview_s": 9.43,
+          "palavras_preview": 27,
+          "wpm_total_preview": 171.8,
+          "wpm_fala_ativa_preview": 179.2,
+          "palavras_por_seg_preview": 2.86,
+          "f0_mediana_hz": 107.8,
+          "f0_p10_hz": 87.9,
+          "f0_p90_hz": 142.1,
+          "f0_desvio_padrao_hz": 20.5,
+          "f0_mediana_prefiltro_75_340hz_hz": 107.2,
+          "f0_faixa_75_150hz_pct": 95.1,
+          "f0_acima_175hz_pct": 0.0,
+          "classificacao_f0": "grave",
+          "centroide_espectral_medio_hz": 2717.5,
+          "centroide_0_8khz_hz": 1808.3,
+          "sub_grave_0_150hz_pct": 11.56,
+          "corpo_vocal_150_500hz_pct": 50.2,
+          "presenca_500_2500hz_pct": 34.32
+        },
+        "justificativa_tecnica": "Melhor aderencia global ao DNA combinado de ref01 (446,1k) e ref02 (257,1k). Crava o F0 mediano em 107.8 Hz (delta de apenas -0.2 Hz frente ao ref02 de 108.0 Hz e -10.5 Hz frente ao ref01 de 118.3 Hz), repete exatamente o envelope p10-p90 do ref02 (87.9..142.1 Hz vs 84.3..142.8 Hz; 95.1% vs 94.0% na banda 75-150 Hz) e tem zero deriva para o agudo (0.0% > 175 Hz, DP 20.5 Hz). Seu maior diferencial pratico e ja nascer com ritmo conversacional rapido e seco (171.8..179.2 WPM no preview), atingindo os 203.9 WPM do ref01 com um ajuste minimo de speed=1.12 sem artificializar o timbre, enquanto mantem centroide proximo ao ref01 (2717.5 Hz vs 2500 Hz; basta EQ suave de +2 dB em 115 Hz e -1.5 dB acima de 5 kHz).",
+        "parametros_sugeridos": {
+          "preset_ref01_rapido_seco": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.5,
+            "similarity_boost": 0.8,
+            "style": 0.12,
+            "speed": 1.12,
+            "use_speaker_boost": true
+          },
+          "preset_ref02_grave_cadenciado": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.58,
+            "similarity_boost": 0.82,
+            "style": 0.08,
+            "speed": 0.96,
+            "use_speaker_boost": true
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "voice_id": "dX7gRq1dIvLTgUaWpEFn",
+        "nome": "Rafael Valente - Smooth and Captivating",
+        "idioma_sotaque_verificado": "pt-BR nativo (descricao oficial 'Narrador Profissional Brasileiro' + preview PT-BR: 'Minha voz e clara, fluida e cativante, ideal para envolver e conectar o publico em historias, educacao e conteudos informativos.')",
+        "fonte_verificacao": "Vitrine oficial ElevenLabs Portuguese Voice Library (https://elevenlabs.io/text-to-speech/portuguese, HTTP 200) + preview MP3 publico medido via YIN/STFT/faster-whisper",
+        "categoria_custo": {
+          "origem": "Voice Library (comunidade/profissional, categoria Narration)",
+          "free_users_allowed": "nao_na_api (requer plano pago Starter ou superior para API e licenca comercial)",
+          "rate_multiplicador_custo": "nao_exposto_na_vitrine_publica_devido_401_voices_read (base eleven_flash_v2_5 = 0.5 creditos/caractere em 1x; confirmar 1x/2x no painel ElevenLabs)"
+        },
+        "metricas_preview": {
+          "duracao_preview_s": 8.62,
+          "palavras_preview": 20,
+          "wpm_total_preview": 139.2,
+          "wpm_fala_ativa_preview": 144.6,
+          "palavras_por_seg_preview": 2.32,
+          "f0_mediana_hz": 121.5,
+          "f0_p10_hz": 111.9,
+          "f0_p90_hz": 142.3,
+          "f0_desvio_padrao_hz": 13.2,
+          "f0_mediana_prefiltro_75_340hz_hz": 120.7,
+          "f0_faixa_75_150hz_pct": 94.8,
+          "f0_acima_175hz_pct": 0.0,
+          "classificacao_f0": "medio-grave",
+          "centroide_espectral_medio_hz": 2698.4,
+          "centroide_0_8khz_hz": 1760.1,
+          "sub_grave_0_150hz_pct": 16.87,
+          "corpo_vocal_150_500hz_pct": 52.05,
+          "presenca_500_2500hz_pct": 28.21
+        },
+        "justificativa_tecnica": "Melhor clone timbrico puro para o campeao #1 ref01 (@rmhkaiser, 446,1k). Seu F0 mediano de 121.5 Hz fica a apenas +3.2 Hz do ref01 (118.3 Hz), na mesma classificacao medio-grave, com centroide quase identico (2698.4 Hz vs 2499.9 Hz), corpo vocal espelhado (52.05% vs 53.24%) e a maior consistencia de pitch de todo o Top 3 (DP de apenas 13.2 Hz, 0.0% > 175 Hz). Por ter cadencia nativa de narrador de storytelling (139.2 WPM), exige speed=1.18 + silenceremove <= 150 ms (+ atempo=1.08..1.12 no FFmpeg) para atingir os 203.9 WPM do ref01; para o estilo ref02 (160.2 WPM), speed=1.10 entrega o ponto exato sem pos-aceleracao.",
+        "parametros_sugeridos": {
+          "preset_ref01_rapido_seco": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.48,
+            "similarity_boost": 0.8,
+            "style": 0.15,
+            "speed": 1.18,
+            "use_speaker_boost": true,
+            "nota_pos_ffmpeg": "Aplicar silenceremove (max pausa 150 ms) + atempo=1.10 para bater ~195..205 WPM."
+          },
+          "preset_ref02_grave_cadenciado": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.55,
+            "similarity_boost": 0.82,
+            "style": 0.1,
+            "speed": 1.1,
+            "use_speaker_boost": true
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "voice_id": "4za2kOXGgUd57HRSQ1fn",
+        "nome": "Lendario - Cheerful, Vibrant and Fun",
+        "idioma_sotaque_verificado": "pt-BR nativo (descricao oficial 'Voz de um homem de meia-idade, perfeita para redes sociais e narracoes empolgantes, constante e animada' + preview PT-BR: 'Hoje nos vamos mergulhar no incrivel cenario das redes sociais. Vamos juntos explorar as novidades e tendencias cheias de energia e encantamento.')",
+        "fonte_verificacao": "Vitrine oficial ElevenLabs Portuguese Voice Library (https://elevenlabs.io/text-to-speech/portuguese, HTTP 200) + preview MP3 publico medido via YIN/STFT/faster-whisper",
+        "categoria_custo": {
+          "origem": "Voice Library (comunidade/profissional, categoria Social Media)",
+          "free_users_allowed": "nao_na_api (requer plano pago Starter ou superior para API e licenca comercial)",
+          "rate_multiplicador_custo": "nao_exposto_na_vitrine_publica_devido_401_voices_read (base eleven_flash_v2_5 = 0.5 creditos/caractere em 1x; confirmar 1x/2x no painel ElevenLabs)"
+        },
+        "metricas_preview": {
+          "duracao_preview_s": 9.51,
+          "palavras_preview": 22,
+          "wpm_total_preview": 138.8,
+          "wpm_fala_ativa_preview": 149.7,
+          "palavras_por_seg_preview": 2.31,
+          "f0_mediana_hz": 115.5,
+          "f0_p10_hz": 96.4,
+          "f0_p90_hz": 144.4,
+          "f0_desvio_padrao_hz": 18.6,
+          "f0_mediana_prefiltro_75_340hz_hz": 114.8,
+          "f0_faixa_75_150hz_pct": 94.2,
+          "f0_acima_175hz_pct": 0.0,
+          "classificacao_f0": "medio-grave",
+          "centroide_espectral_medio_hz": 2723.9,
+          "centroide_0_8khz_hz": 1885.9,
+          "sub_grave_0_150hz_pct": 22.48,
+          "corpo_vocal_150_500hz_pct": 58.09,
+          "presenca_500_2500hz_pct": 16.37
+        },
+        "justificativa_tecnica": "Melhor substituto direto do Nikolas para o Mundo do Zeca e historias 'E se...?' com pegada de humor/ironia sem abrir mao do corpo grave dos campeoes. Seu F0 mediano (115.5 Hz) crava no centro exato entre ref02 (108.0 Hz) e ref01 (118.3 Hz), a +2.35 Hz da media dos campeoes (113.15 Hz), com p10 identico ao ref01 (96.4 Hz vs 95.8 Hz) e 0.0% acima de 175 Hz. E o candidato de melhor assinatura espectral bruta frente ao ref01: sub-grave 22.48% (vs 25.93%), corpo 58.09% (vs 53.24%) e presenca 16.37% (vs 16.40%). Exige stability=0.52 e style=0.10 para segurar o tom 'alegre/vendedor' e deixar a entrega mais seca, alem de speed=1.18 + atempo=1.10 para atingir ~200 WPM.",
+        "parametros_sugeridos": {
+          "preset_ref01_humor_firme": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.52,
+            "similarity_boost": 0.8,
+            "style": 0.1,
+            "speed": 1.18,
+            "use_speaker_boost": true,
+            "nota_pos_ffmpeg": "Aplicar silenceremove (max pausa 150 ms) + atempo=1.10 para bater ~195..205 WPM."
+          },
+          "preset_ref02_cadenciado": {
+            "model_id": "eleven_flash_v2_5",
+            "language_code": "pt",
+            "stability": 0.58,
+            "similarity_boost": 0.82,
+            "style": 0.05,
+            "speed": 1.08,
+            "use_speaker_boost": true
+          }
+        }
+      }
+    ],
+    "mencoes_honrosas_alternativas_medidas": [
+      {
+        "voice_id": "eUAnqvLQWNX29twcYLUM",
+        "nome": "Dyego - News Presenter",
+        "origem": "Voice Library PT-BR (vitrine oficial ElevenLabs)",
+        "f0_mediana_hz": 99.7,
+        "f0_p10_p90_hz": [
+          85.3,
+          127.3
+        ],
+        "f0_dp_hz": 16.1,
+        "centroide_hz": 1987.8,
+        "sub_grave_0_150hz_pct": 25.99,
+        "wpm_preview": 132.7,
+        "quando_usar": "Melhor opcao para suspense frio/jornalistico seco no molde ref02 (centroide 1988 Hz e sub-grave 25.99% praticamente iguais aos campeoes; porem ritmo nativo lento de 133 WPM)."
+      },
+      {
+        "voice_id": "x6uRgOliu4lpcrqMH3s1",
+        "nome": "Flavio Francisco - Deep and Captivating",
+        "origem": "Voice Library PT-BR (vitrine oficial ElevenLabs)",
+        "f0_mediana_hz": 98.5,
+        "f0_p10_p90_hz": [
+          89.9,
+          118.4
+        ],
+        "f0_dp_hz": 12.2,
+        "centroide_hz": 1293.8,
+        "sub_grave_0_150hz_pct": 49.08,
+        "wpm_preview": 182.0,
+        "quando_usar": "Baritono-baixo muito escuro e documental (sub-grave 49.1%, centroide fechado em 1294 Hz); util para narracao sombria/terror, mas menos cortante em celular que ref01."
+      },
+      {
+        "voice_id": "nPczCjzI2devNBz1zQrb",
+        "nome": "Brian - Deep, Resonant and Comforting",
+        "origem": "Premade oficial ElevenLabs (GET /v1/voices publico, HTTP 200, verified_languages inclui pt-BR)",
+        "f0_mediana_hz": 111.0,
+        "f0_p10_p90_hz": [
+          75.1,
+          130.9
+        ],
+        "f0_dp_hz": 21.4,
+        "centroide_hz": 3224.2,
+        "sub_grave_0_150hz_pct": 32.04,
+        "wpm_preview": 199.7,
+        "quando_usar": "Contingencia premade com custo garantido 1x (sem taxa extra de criador da Voice Library) e acesso imediato; ressalva: voz base americana, pode exibir leve sotaque em girias brasileiras."
+      }
+    ],
+    "blueprint_gemini_flash_tts": {
+      "nota_nomenclatura_e_ciclo_de_vida": {
+        "referencia_usuario": "Gemini 3.0 Flash TTS",
+        "modelos_atuais_oficiais_dez_2026": [
+          {
+            "model_id": "gemini-3.8-flash-tts",
+            "status": "GA (flagship criativo de alta fidelidade, 130 idiomas incluindo pt-BR, 30 vozes pre-construidas + Extended Voice Library 2.000+ vozes + Voice Design/Remixing)",
+            "uso_recomendado": "Episodios principais onde naturalidade, atuacao sutil, pronuncia de girias PT-BR e controle preciso de ritmo sao prioridade."
+          },
+          {
+            "model_id": "gemini-3.8-flash-lite-tts",
+            "status": "GA (alta vazao e menor custo, 101 idiomas incluindo pt-BR, mesmo schema de request com speech_metadata.style e tags inline)",
+            "uso_recomendado": "Producao em escala / testes A-B / lote diario com custo 33% menor no output de audio."
+          }
+        ],
+        "modelos_descontinuados_nao_usar": [
+          "gemini-2.5-flash-preview-tts (descontinuacao na Gemini API em nov/dez 2026; encerramento final 18/12/2026)",
+          "gemini-2.5-pro-preview-tts (encerramento final 18/12/2026)",
+          "gemini-3.1-flash-tts-preview (legado preview em Cloud TTS/Gemini API, em desativacao em nov/dez 2026; migrar para gemini-3.8-flash-tts ou gemini-3.8-flash-lite-tts)"
+        ]
+      },
+      "speakers_masculinos_nativos_recomendados": {
+        "principal_estilo_ref01": {
+          "speaker": "Orus",
+          "perfil_oficial": "Lower middle pitch | Firm, serious, no-nonsense",
+          "justificativa": "Melhor encaixe direto no DNA do ref01 (118.3 Hz, 203.9 WPM, seco e firme). Evita a gravidade lenta de documentario e mantem ataque assertivo sem cair em empolgacao teatral aguda."
+        },
+        "principal_estilo_ref02": {
+          "speaker": "Charon",
+          "perfil_oficial": "Lower pitch | Informative and steady",
+          "justificativa": "Registro mais grave e estavel entre os pre-construidos, ideal para emular o ref02 (108.0 Hz, 160.2 WPM, DP 25.5 Hz) com presenca controlada e pausas dramaticas limpas."
+        },
+        "alternativas_validas": [
+          {
+            "speaker": "Alnilam",
+            "perfil_oficial": "Lower middle pitch | Firm, direct, commanding",
+            "uso": "Alternativa direta ao Orus quando o roteiro pedir mais autoridade imperativa e fraseado cortante."
+          },
+          {
+            "speaker": "Fenrir",
+            "perfil_oficial": "Lower middle pitch | Excitable, high-energy",
+            "uso": "Opcao para Mundo do Zeca mais energico; exige instrucao explicita de contencao de pitch em speech_metadata.style para nao disparar acima de 175 Hz."
+          }
+        ],
+        "recurso_avancado_opcional": "Gemini 3.8 TTS tambem oferece Extended Voice Library (2.000+ presets) e Voice Design (client.voices.create com type='prompted' e store=True) para criar e salvar um timbre masculino brasileiro medio-grave (~115 Hz) sob medida."
+      },
+      "direcao_pronta_para_copiar": {
+        "regra_critica_api_3_8": "Na linha Gemini 3.8 TTS, o campo text e tratado como transcricao verbatim (instrucoes escritas no texto podem ser lidas em voz alta). Coloque TODA direcao sustentada de ritmo, timbre e atitude em speech_metadata.style e use tags inline em colchetes angulares (<short pause>, <breath>) apenas para eventos pontuais.",
+        "speech_metadata_style_ref01_pronto_colar": "Brazilian Portuguese (pt-BR) native male narrator, neutral urban Southeastern accent. Dry, firm, grounded lower-middle vocal register (steady chest voice, never shrill or high-pitched). Brisk conversational storytelling pace around 195 to 205 words per minute, crisp diction, punchy hook in the first 3 seconds. Keep internal pauses very tight (under 180 ms), direct and matter-of-fact delivery with subtle dry irony, zero melodrama, zero commercial announcer hype, no theatrical singing intonation.",
+        "speech_metadata_style_ref02_pronto_colar": "Brazilian Portuguese (pt-BR) native male narrator, neutral urban accent. Deep, steady, calm chest voice with low pitch variance and dry suspense authority. Measured storytelling pace around 160 words per minute, crisp consonants, clean deliberate pauses only at major plot turns, zero melodrama, zero shouting.",
+        "uso_tags_inline": {
+          "tags_permitidas_no_formato": [
+            "<short pause>: usar com parcimonia (1 a 3 vezes por Short de 45-75s) apenas antes de viradas secas ou punchlines ('So tem um problema: <short pause> ele nao sabe desligar.').",
+            "<breath>: usar no maximo 1 a 2 vezes antes de frases longas de escalada para preservar naturalidade humana sem criar silencio morto."
+          ],
+          "tags_a_evitar": "Evitar <shout>, <scream>, <laugh> exagerado ou multiplas pausas consecutivas, pois abrem o LRA acima de 4.5 LU e elevam o F0 acima de 175 Hz (padrao negativo de ref05)."
+        },
+        "exemplo_texto_com_tags_inline": "E se voce ganhasse o poder de um superima de dez Tesla? <short pause> A frigideira da vizinha voa pela janela, os talheres saem atras e ate o carro da rua comeca a deslizar na sua direcao. <breath> O porteiro nem pisca. E voce ainda para no ar a moeda que caiu la do mirante: aura no maximo. So tem um problema: <short pause> ele nao sabe desligar. Comenta o que ele faz com esse poder!",
+        "snippet_python_google_genai": "from google import genai\nfrom google.genai import types\n\nclient = genai.Client()  # requer google-genai >= 2.3.0 e GEMINI_API_KEY\nresponse = client.models.generate_content(\n    model='gemini-3.8-flash-tts',  # ou 'gemini-3.8-flash-lite-tts'\n    contents=types.Content(\n        role='user',\n        parts=[\n            types.Part(\n                text=roteiro_com_tags_inline,\n                speech_metadata=types.SpeechMetadata(\n                    speaker='Narrador',\n                    style=speech_metadata_style_ref01,\n                ),\n            )\n        ],\n    ),\n    config=types.GenerateContentConfig(\n        response_modalities=['AUDIO'],\n        speech_config=types.SpeechConfig(\n            voice_config=types.VoiceConfig(voice='Orus')  # ou 'Charon' para ref02\n        ),\n    ),\n)\n# Enviar o roteiro inteiro do Short em 1 unica chamada (1 RPD) para aproveitar o Free Tier (10 RPD).",
+        "nota_timestamps": "Diferente de ElevenLabs /with-timestamps, o Gemini TTS retorna audio WAV/PCM sem alinhamento de palavra nativo; gerar timestamps.json localmente com faster-whisper (word_timestamps=True) a custo zero apos a sintese."
+      },
+      "pos_processamento_ffmpeg_dna_ref01": {
+        "objetivo": "Aproximar tanto a saida do Gemini 3.8 TTS quanto da ElevenLabs ao vetor vencedor do ref01 (-14.2 LUFS, LRA 3.0 LU, TP -1.4 dBFS, mono centrado, pausas internas <= 180 ms, corpo sub-grave presente e ducking sub-70Hz na cama).",
+        "cadeia_voz_solo": "ffmpeg -y -i voz_bruta.wav -af \"highpass=f=70,equalizer=f=125:t=q:w=1.1:g=1.8,equalizer=f=320:t=q:w=1.2:g=-1.2,equalizer=f=5500:t=q:w=1.4:g=-1.5,silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-36dB:window=0.02,acompressor=threshold=-20dB:ratio=3.0:attack=8:release=85:makeup=2.0,atempo=1.06,pan=mono|c0=0.5*c0+0.5*c1\" -ar 48000 -ac 1 voz_tratada_mono.wav",
+        "nota_atempo": "Ajustar atempo dinamicamente conforme WPM medido (1.00 se ja estiver em 190..205 WPM; nunca passar de 1.14 para evitar artefatos metalicos). Manter stop_duration=0.15..0.18s (nunca zerar micro-respiros de 80..120 ms).",
+        "mix_com_ducking_sub70hz_e_master_ref01": "ffmpeg -y -i voz_tratada_mono.wav -i cama_musical.wav -filter_complex \"[1:a]pan=mono|c0=0.5*c0+0.5*c1,volume=-14dB[bed];[0:a]asplit=2[v_mix][v_sc];[bed][v_sc]sidechaincompress=threshold=0.03:ratio=4.0:attack=15:release=140[bed_duck];[v_mix][bed_duck]amix=inputs=2:duration=first:normalize=0,pan=stereo|c0=c0|c1=c0,loudnorm=I=-14.2:LRA=3.0:TP=-1.4\" -ar 48000 -ac 2 mix_final_dna_ref01.wav",
+        "alvos_validacao_final": {
+          "integrated_lufs": "-14.2 (+/- 0.5 LU)",
+          "lra_lu": "2.9..3.2 LU",
+          "true_peak_dbfs": "<= -1.2 dBFS",
+          "largura_estereo": "dual-mono ou mono centrado (side_minus_mid <= -40 dB)",
+          "pausa_interna_max_ms": "<= 210 ms (modo ref01) ou <= 640 ms (modo ref02)",
+          "piso_min_250ms_db": "> -35 dB (room tone + cama continuos, zero silencio digital)"
+        }
+      },
+      "estimativa_custo_comparada": {
+        "base_calculo": "Short padrao estilo ref01: 75s de duracao (~255 palavras, ~1.500 caracteres PT-BR, ~380 tokens de texto input + prompt style, 1.875 tokens de audio output a 25 tokens/s).",
+        "gemini_3_8_flash_tts": {
+          "free_tier_ai_studio": "US$ 0.00 (cota pratica ~3 RPM / 10.000 TPM / 10 RPD; enviando o roteiro inteiro em 1 requisicao, produz ate 10 Shorts/dia gratuitamente, sujeito aos termos do Free Tier).",
+          "paid_tier_ate_2026_12_31": "US$ 0.50/1M input + US$ 9.00/1M output audio -> US$ 0.0137/min | US$ 0.0171 por Short de 75s | US$ 0.51 por 30 Shorts/mes.",
+          "paid_tier_a_partir_2027_01_01": "US$ 1.00/1M input + US$ 18.00/1M output audio -> US$ 0.0274/min | US$ 0.0341 por Short de 75s | US$ 1.02 por 30 Shorts/mes."
+        },
+        "gemini_3_8_flash_lite_tts": {
+          "free_tier_ai_studio": "US$ 0.00 (disponivel no Free Tier com cota por projeto no AI Studio).",
+          "paid_tier_ate_2026_12_31": "US$ 0.50/1M input + US$ 6.00/1M output audio -> US$ 0.0092/min | US$ 0.0114 por Short de 75s | US$ 0.34 por 30 Shorts/mes.",
+          "paid_tier_a_partir_2027_01_01": "US$ 1.00/1M input + US$ 12.00/1M output audio -> US$ 0.0184/min | US$ 0.0229 por Short de 75s | US$ 0.69 por 30 Shorts/mes."
+        },
+        "elevenlabs_eleven_flash_v2_5": {
+          "api_pay_as_you_go_rate_1x": "0.5 creditos/char = US$ 0.04 por 1.000 chars -> ~US$ 0.048/min (em 204 WPM = ~1.200 chars/min) | US$ 0.060 por Short de 75s | US$ 1.80 por 30 Shorts/mes (em plano Starter US$ 6/mes ~60 min Flash = US$ 0.10/min efetivo; se a voz Voice Library cobrar rate=2x, dobra para US$ 0.120/Short e US$ 3.60/30 Shorts).",
+          "economia_gemini_vs_elevenlabs": "No Free Tier (ate 10 Shorts/dia): economia de 100% (US$ 0 vs US$ 6/mes minimo comercial ElevenLabs). No Paid Tier (vs ElevenLabs API 1x): Gemini 3.8 Flash TTS e 3.5x mais barato em dez/2026 (1.76x em 2027); Gemini 3.8 Flash-Lite TTS e 5.2x mais barato em dez/2026 (2.62x em 2027). Contra vozes Voice Library com rate=2x ou plano Starter subutilizado, a economia chega a 5x..10x."
+        }
+      }
+    }
+  }
+}
