@@ -1,0 +1,29 @@
+{
+  "titulo": "E se o Zeca pulasse de um predio de 30 andares?",
+  "episodio_id": "ep03_zeca_predio_30_andares",
+  "molde": "ref01_hibrido_ref02_vox",
+  "comentario_origem": {
+    "autor": "@douglasmiguel",
+    "texto": "Faz o Zeca pular de um prédio de 30 andares!"
+  },
+  "tts": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "speaker": "Orus",
+    "estilo": "ref01"
+  },
+  "texto": "O Douglas Miguel comentou pro Zeca pular de um prédio de trinta andares. <short pause> Ele pulou. Só que o perigo real são os últimos quatro segundos. <breath> Trinta andares dão noventa metros. No primeiro segundo, o Zeca já passa de trinta e cinco por hora, com a gravidade puxando sem dó. <short pause> Aí ele abre um guarda-chuva achando que é desenho animado. Péssima escolha. A setenta por hora, a pressão do vento estoura as varetas do avesso. <breath> Dois segundos e meio. O Zeca vê a piscina do condomínio lá embaixo e acha que tá salvo. Mas acima de cem, água muda. <short pause> Pela inércia, a água não sai da frente rápido o bastante. Bater naquela piscina nessa velocidade tem quase o mesmo impacto de concreto. <breath> Três segundos. Ele lembra que gatos sobrevivem a quedas gigantes e abre o corpo em estrela pra frear no ar. Só esqueceu um detalhe. <short pause> Um gato pesa pouco e cai bem mais devagar. Já o Zeca passa de cento e quarenta por hora, sem altura pra frear quase nada. <breath> Falta menos de um segundo. Parar de cento e quarenta e cinco pra zero de uma vez gera mais de cem vezes a força G. <short pause> A energia desse impacto seco equivale a um carro batendo num muro na rodovia. Nenhum osso do corpo aguenta esse tranco sozinho. <breath> Lá embaixo, o Seu Antônio toma café na calçada, olha pra cima e vê o Zeca descendo feito meteoro direto pro toldo da padaria. <short pause> A cinco metros do chão, o Zeca abre a mochila, dispara um colchão inflável gigante e sorri. <short pause> Será que salva na parte dois?",
+  "destaques": [
+    "Douglas", "Miguel", "Zeca", "trinta", "andares", "quatro", "segundos",
+    "noventa", "metros", "gravidade", "guarda-chuva", "avesso", "piscina",
+    "salvo", "inércia", "concreto", "gatos", "estrela", "detalhe", "devagar",
+    "cento", "quarenta", "força", "G", "impacto", "carro", "osso", "Seu",
+    "Antônio", "café", "meteoro", "toldo", "mochila", "colchão", "inflável",
+    "salva", "parte", "dois"
+  ],
+  "fontes_conferidas": [
+    "Queda livre de 90 m (30 andares x 3 m): v = sqrt(2*g*h) ~ 42 m/s (~151 km/h sem arrasto; ~140..145 km/h com arrasto humano em queda curta de ~4.3 s).",
+    "Velocidade terminal de gato domestico (Whitney & Mehlhaff, JAVMA 1987): ~97 km/h (~60 mph) devido a baixa relacao massa/area e reflexo de endireitamento.",
+    "Impacto em agua em alta velocidade (>100 km/h): inercia e densidade da agua (1000 kg/m3) impedem deslocamento instantaneo, gerando desaceleracao de dezenas a mais de 100 G."
+  ]
+}

@@ -1,0 +1,7 @@
+# Binarios CC0 baixados sob demanda via fabrica_v2/assets_cc0.py e temporarios locais
+assets_cc0/
+out/frames_preview/
+out/preview_meta.json
+out/chunks/
+audio/timestamps.json
+audio/timestamps_whisper_raw.json

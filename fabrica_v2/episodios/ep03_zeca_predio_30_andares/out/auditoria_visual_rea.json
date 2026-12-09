@@ -1,0 +1,306 @@
+{
+  "versao_schema": "1.0",
+  "gerado_em_utc": "2026-12-09T17:32:25Z",
+  "episodio_dir": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares",
+  "frames_dir": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/out/frames_preview",
+  "audio_arquivo": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/audio/mix_final.wav",
+  "refs_dir": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/refs/quadros/ref01_rmhkaiser_tiranossauro_p5",
+  "folha_comparativa": {
+    "arquivo": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/out/folha_comparativa_ref01.jpg",
+    "largura": 1678,
+    "altura": 4226,
+    "total_pares": 12,
+    "mostrar_zona_legenda": true,
+    "pares": [
+      {
+        "par": 1,
+        "ref_arquivo": "q01_00s000_gancho0s.jpg",
+        "ref_label": "REF01 q01 (00s000 gancho0s)",
+        "ep_arquivo": "f_0000.jpg",
+        "ep_label": "EP f0000",
+        "ep_frame_num": 0
+      },
+      {
+        "par": 2,
+        "ref_arquivo": "q02_01s000_gancho1s.jpg",
+        "ref_label": "REF01 q02 (01s000 gancho1s)",
+        "ep_arquivo": "f_0228.jpg",
+        "ep_label": "EP f0228",
+        "ep_frame_num": 228
+      },
+      {
+        "par": 3,
+        "ref_arquivo": "q03_02s000_gancho2s.jpg",
+        "ref_label": "REF01 q03 (02s000 gancho2s)",
+        "ep_arquivo": "f_0525.jpg",
+        "ep_label": "EP f0525",
+        "ep_frame_num": 525
+      },
+      {
+        "par": 4,
+        "ref_arquivo": "q04_03s000_gancho3s.jpg",
+        "ref_label": "REF01 q04 (03s000 gancho3s)",
+        "ep_arquivo": "f_0750.jpg",
+        "ep_label": "EP f0750",
+        "ep_frame_num": 750
+      },
+      {
+        "par": 5,
+        "ref_arquivo": "q05_05s663_corte.jpg",
+        "ref_label": "REF01 q05 (05s663 corte)",
+        "ep_arquivo": "f_0965.jpg",
+        "ep_label": "EP f0965",
+        "ep_frame_num": 965
+      },
+      {
+        "par": 6,
+        "ref_arquivo": "q06_24s530_corte.jpg",
+        "ref_label": "REF01 q06 (24s530 corte)",
+        "ep_arquivo": "f_1200.jpg",
+        "ep_label": "EP f1200",
+        "ep_frame_num": 1200
+      },
+      {
+        "par": 7,
+        "ref_arquivo": "q07_25s863_corte.jpg",
+        "ref_label": "REF01 q07 (25s863 corte)",
+        "ep_arquivo": "f_1425.jpg",
+        "ep_label": "EP f1425",
+        "ep_frame_num": 1425
+      },
+      {
+        "par": 8,
+        "ref_arquivo": "q08_52s313_corte.jpg",
+        "ref_label": "REF01 q08 (52s313 corte)",
+        "ep_arquivo": "f_1594.jpg",
+        "ep_label": "EP f1594",
+        "ep_frame_num": 1594
+      },
+      {
+        "par": 9,
+        "ref_arquivo": "q09_53s847_corte.jpg",
+        "ref_label": "REF01 q09 (53s847 corte)",
+        "ep_arquivo": "f_1787.jpg",
+        "ep_label": "EP f1787",
+        "ep_frame_num": 1787
+      },
+      {
+        "par": 10,
+        "ref_arquivo": "q10_63s313_corte.jpg",
+        "ref_label": "REF01 q10 (63s313 corte)",
+        "ep_arquivo": "f_2004.jpg",
+        "ep_label": "EP f2004",
+        "ep_frame_num": 2004
+      },
+      {
+        "par": 11,
+        "ref_arquivo": "q11_74s280_corte.jpg",
+        "ref_label": "REF01 q11 (74s280 corte)",
+        "ep_arquivo": "f_2175.jpg",
+        "ep_label": "EP f2175",
+        "ep_frame_num": 2175
+      },
+      {
+        "par": 12,
+        "ref_arquivo": "q12_76s351_loop_final.jpg",
+        "ref_label": "REF01 q12 (76s351 loop_final)",
+        "ep_arquivo": "f_2296.jpg",
+        "ep_label": "EP f2296",
+        "ep_frame_num": 2296
+      }
+    ]
+  },
+  "status_tecnico": "PASS",
+  "resumo_contagem": {
+    "total_checks": 6,
+    "pass": 6,
+    "warn": 0,
+    "fail": 0
+  },
+  "checks_tecnicos_aprovados": true,
+  "checklist_critico_aprovado": true,
+  "bloqueia_turbo": false,
+  "checks": [
+    {
+      "id": "check_1_resolucao",
+      "nome": "Resolucao dos quadros (540x960 ou 1080x1920, 9:16)",
+      "status": "PASS",
+      "bloqueante": false,
+      "resumo": "48 quadros validos em 540x960 (9:16, modo previa_540x960, 0 corrompidos).",
+      "metricas": {
+        "total_quadros": 48,
+        "resolucoes_encontradas": [
+          "540x960"
+        ],
+        "modo_resolucao": "previa_540x960",
+        "arquivos_corrompidos": [],
+        "resolucoes_invalidas": []
+      }
+    },
+    {
+      "id": "check_2_frame0",
+      "nome": "Zero fade-in preto no Frame 0",
+      "status": "PASS",
+      "bloqueante": false,
+      "resumo": "Frame 0 (f_0000.jpg) aberto sem fade-in preto: luma_media=69.76 (>= 28), std_luma=78.66 (>= 14).",
+      "metricas": {
+        "arquivo": "f_0000.jpg",
+        "luma_media": 69.76,
+        "std_luma": 78.66,
+        "pct_pixels_pretos": 23.77,
+        "limiar_luma_media": 28.0,
+        "limiar_std_luma": 14.0
+      }
+    },
+    {
+      "id": "check_3_legenda",
+      "nome": "Zona segura de legenda (66%..78%) e timestamps.json",
+      "status": "PASS",
+      "bloqueante": false,
+      "resumo": "Legenda detectada em 48/48 quadros na faixa 66%..78%, margem X=4.8%..92.0%, timestamps.json OK (99 blocos, max 3 pal).",
+      "metricas": {
+        "quadros_analisados": 48,
+        "quadros_com_legenda_66_78": 48,
+        "x_min_global_pct": 4.81,
+        "x_max_global_pct": 92.04,
+        "quadros_corte_lateral": [],
+        "timestamps": {
+          "encontrado": true,
+          "arquivo": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/timestamps.json",
+          "valido": true,
+          "total_blocos": 99,
+          "bloco0_t0": 0.0,
+          "min_palavras_bloco": 1,
+          "max_palavras_bloco": 3,
+          "qtd_all_caps": 0,
+          "qtd_violacoes_higiene": 0,
+          "erros": []
+        }
+      }
+    },
+    {
+      "id": "check_4_amarelo_ouro",
+      "nome": "Presenca de destaque amarelo-ouro #F4B732 (64%..80%)",
+      "status": "PASS",
+      "bloqueante": false,
+      "resumo": "Destaque amarelo-ouro #F4B732/#EBBA3E detectado em 23/48 quadros (47.9%, pico 10616 px na faixa 64%..80%).",
+      "metricas": {
+        "quadros_analisados": 48,
+        "quadros_com_destaque": 23,
+        "percentual_quadros": 47.9,
+        "max_pixels_amarelo_quadro": 10616,
+        "cores_alvo": [
+          "#F4B732",
+          "#EBBA3E"
+        ],
+        "amostra_quadros": [
+          {
+            "arquivo": "f_0000.jpg",
+            "pixels_amarelo_ouro": 3925
+          },
+          {
+            "arquivo": "f_0075.jpg",
+            "pixels_amarelo_ouro": 1494
+          },
+          {
+            "arquivo": "f_0225.jpg",
+            "pixels_amarelo_ouro": 2600
+          },
+          {
+            "arquivo": "f_0228.jpg",
+            "pixels_amarelo_ouro": 3315
+          },
+          {
+            "arquivo": "f_0675.jpg",
+            "pixels_amarelo_ouro": 3690
+          },
+          {
+            "arquivo": "f_0825.jpg",
+            "pixels_amarelo_ouro": 168
+          },
+          {
+            "arquivo": "f_0856.jpg",
+            "pixels_amarelo_ouro": 1680
+          },
+          {
+            "arquivo": "f_0965.jpg",
+            "pixels_amarelo_ouro": 1925
+          },
+          {
+            "arquivo": "f_0975.jpg",
+            "pixels_amarelo_ouro": 1925
+          },
+          {
+            "arquivo": "f_1050.jpg",
+            "pixels_amarelo_ouro": 4262
+          },
+          {
+            "arquivo": "f_1400.jpg",
+            "pixels_amarelo_ouro": 1213
+          },
+          {
+            "arquivo": "f_1425.jpg",
+            "pixels_amarelo_ouro": 2406
+          }
+        ]
+      }
+    },
+    {
+      "id": "check_5_audio",
+      "nome": "Audio ebur128 Lote 01 (-14.7..-14.2 LUFS, LRA <= 3.2, TP <= -1.0)",
+      "status": "PASS",
+      "bloqueante": false,
+      "resumo": "Audio Lote 01 aprovado: LUFS=-14.20 (-14.7..-14.2), LRA=1.60 LU (<= 3.2), TP=-2.50 dBTP (<= -1.0), S-M=-162.90 dB (<= -42, corr=1.0000).",
+      "metricas": {
+        "arquivo": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/audio/mix_final.wav",
+        "duracao_s": 76.553,
+        "integrated_lufs": -14.2,
+        "lra_lu": 1.6,
+        "true_peak_dbtp": -2.5,
+        "mid_rms_db": -17.1,
+        "side_rms_db": -180.0,
+        "side_minus_mid_db": -162.9,
+        "correlacao_lr": 1.0
+      }
+    },
+    {
+      "id": "check_6_creditos_cc0",
+      "nome": "Creditos CC0 (CREDITOS.md)",
+      "status": "PASS",
+      "bloqueante": false,
+      "resumo": "CREDITOS.md valido para 42 asset(s) CC0: licenca CC0 declarada e 8 URL(s) de origem conferida(s).",
+      "metricas": {
+        "assets_dir_existe": true,
+        "arquivos_assets_cc0": 42,
+        "manifest_encontrado": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/assets_cc0/manifest_assets.json",
+        "manifest_total_assets": 8,
+        "manifest_urls": [
+          "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+          "https://polyhaven.com/a/asphalt_02",
+          "https://polyhaven.com/a/concrete_floor_02",
+          "https://polyhaven.com/a/painted_plaster_wall",
+          "https://polyhaven.com/a/red_brick_03",
+          "https://polyhaven.com/a/plastic_monobloc_chair_01",
+          "https://polyhaven.com/a/metal_trash_can",
+          "https://polyhaven.com/a/street_lamp_01"
+        ],
+        "creditos_exigido": true,
+        "creditos_arquivo": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/CREDITOS.md",
+        "creditos_existe": true,
+        "declara_cc0": true,
+        "urls_no_creditos": [
+          "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+          "https://polyhaven.com/a/asphalt_02",
+          "https://polyhaven.com/a/concrete_floor_02",
+          "https://polyhaven.com/a/painted_plaster_wall",
+          "https://polyhaven.com/a/red_brick_03",
+          "https://polyhaven.com/a/plastic_monobloc_chair_01",
+          "https://polyhaven.com/a/metal_trash_can",
+          "https://polyhaven.com/a/street_lamp_01"
+        ],
+        "urls_faltantes": []
+      }
+    }
+  ],
+  "verificado_em_utc": "2026-12-09T17:33:59Z"
+}

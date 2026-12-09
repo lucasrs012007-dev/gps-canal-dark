@@ -1,0 +1,115 @@
+{
+  "titulo": "E se o Zeca pulasse de um predio de 30 andares?",
+  "episodio_id": "ep03_zeca_predio_30_andares",
+  "fps": 30,
+  "duracao_s": 76.5529,
+  "total_frames": 2297,
+  "frame0_poster": true,
+  "scene_module": "./scene3d_ep03.js",
+  "cc0": {
+    "manifest": "assets_cc0/manifest_assets.json",
+    "resolucao": "1k",
+    "hdris": ["dia_claro_puresky"],
+    "pbrs": ["asfalto_rua", "concreto_calcada", "tijolo_fachada", "reboco_parede"],
+    "glbs": ["cadeira_plastico", "poste_rua", "lixeira_metalica"]
+  },
+  "destaques": [
+    "Douglas", "Miguel", "Zeca", "trinta", "andares", "quatro", "segundos",
+    "noventa", "metros", "gravidade", "guarda-chuva", "avesso", "piscina",
+    "salvo", "inércia", "concreto", "gatos", "estrela", "detalhe", "devagar",
+    "cento", "quarenta", "força", "G", "impacto", "carro", "osso", "Seu",
+    "Antônio", "café", "meteoro", "toldo", "mochila", "colchão", "inflável",
+    "salva", "parte", "dois"
+  ],
+  "cues": [
+    {
+      "tipo": "diagrama",
+      "t0": 7.60,
+      "t1": 12.10,
+      "tipo_grafico": "medidor",
+      "titulo": "QUEDA DE 30 ANDARES",
+      "subtitulo": "1o segundo: gravidade 9,8 m/s2",
+      "valor": "90 m",
+      "unidade": "35+ km/h",
+      "progresso_medidor": 0.42,
+      "min_rotulo": "0 km/h",
+      "max_rotulo": "35 km/h (1s)",
+      "pos_y_pct": 12,
+      "altura_pct": 19
+    },
+    {
+      "tipo": "impacto",
+      "t0": 20.65,
+      "frames": 3,
+      "estilo": "vermelho",
+      "texto": "DO AVESSO!"
+    },
+    {
+      "tipo": "diagrama",
+      "t0": 28.52,
+      "t1": 35.80,
+      "tipo_grafico": "esquema",
+      "titulo": "INERCIA DA AGUA (>100 KM/H)",
+      "subtitulo": "Agua nao desloca a tempo no impacto",
+      "valor": ">100",
+      "unidade": "km/h = concreto",
+      "dados": [
+        { "rotulo": "AGUA", "valor": 100, "texto": "Inercia" },
+        { "rotulo": "CONCRETO", "valor": 100, "texto": "Impacto", "destaque": true }
+      ],
+      "pos_y_pct": 12,
+      "altura_pct": 19
+    },
+    {
+      "tipo": "diagrama",
+      "t0": 43.72,
+      "t1": 49.60,
+      "tipo_grafico": "comparacao",
+      "titulo": "VELOCIDADE NA QUEDA",
+      "subtitulo": "Arrasto aerodinamico: gato vs humano",
+      "valor": "145",
+      "unidade": "km/h (Zeca)",
+      "dados": [
+        { "rotulo": "Gato", "valor": 97, "texto": "~97 km/h" },
+        { "rotulo": "Zeca", "valor": 145, "texto": "145 km/h", "destaque": true }
+      ],
+      "pos_y_pct": 12,
+      "altura_pct": 19
+    },
+    {
+      "tipo": "raiox",
+      "t0": 50.18,
+      "t1": 56.10,
+      "intensidade": 0.90,
+      "rotulo": "SCAN FORCA G: >100 G"
+    },
+    {
+      "tipo": "termico",
+      "t0": 56.20,
+      "t1": 62.95,
+      "intensidade": 0.85,
+      "rotulo": "IMPACTO TERMICO",
+      "temp_min": 24,
+      "temp_max": 145
+    },
+    {
+      "tipo": "speedlines",
+      "t0": 66.80,
+      "t1": 70.10,
+      "intensidade": 0.80
+    },
+    {
+      "tipo": "speedlines",
+      "t0": 71.80,
+      "t1": 76.55,
+      "intensidade": 0.92
+    },
+    {
+      "tipo": "impacto",
+      "t0": 73.20,
+      "frames": 4,
+      "estilo": "ouro",
+      "texto": "PARTE 2?"
+    }
+  ]
+}

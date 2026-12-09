@@ -568,7 +568,10 @@ def sintetizar_gemini_tts(
         raise ValueError("wav_out e obrigatorio quando dry_run=False.")
 
     wav_out_path = pathlib.Path(wav_out)
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+        api_key=api_key,
+        http_options={"api_version": "v1beta"},
+    )
     response = client.models.generate_content(
         model=model_id,
         contents=contents,

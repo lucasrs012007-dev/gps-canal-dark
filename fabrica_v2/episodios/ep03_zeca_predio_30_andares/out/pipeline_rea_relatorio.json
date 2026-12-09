@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "gerado_em_utc": "2026-12-09T17:33:19Z",
+  "episodio_dir": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares",
+  "out_dir": "/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/out",
+  "dry_run": false,
+  "etapas_solicitadas": [
+    "gate_turbo"
+  ],
+  "etapas": {
+    "gate_turbo": {
+      "status": "LIBERADO",
+      "aprovado_turbo_1080p": true,
+      "motivos_bloqueio": [],
+      "checklist_marcados": 4,
+      "checklist_total": 4,
+      "comando_turbo": "gh workflow run render_zeca_3d_turbo.yml -f episodio_dir=fabrica_v2/episodios/ep03_zeca_predio_30_andares",
+      "comando_verificar_gate": "python3 fabrica_v2/auditor_visual_rea.py --out-dir \"/home/antigravity/lucasrs012007-dev/gps-canal-dark/fabrica_v2/episodios/ep03_zeca_predio_30_andares/out\" --verificar-aprovacao"
+    }
+  },
+  "comando_turbo": "gh workflow run render_zeca_3d_turbo.yml -f episodio_dir=fabrica_v2/episodios/ep03_zeca_predio_30_andares",
+  "gate_turbo_liberado": true,
+  "ok": true
+}

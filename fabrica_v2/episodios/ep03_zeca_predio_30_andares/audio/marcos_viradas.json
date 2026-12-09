@@ -1,0 +1,21 @@
+{
+  "duracao_s": 76.5529,
+  "total_frames": 2297,
+  "wpm_medido": 203.78,
+  "viradas": {
+    "v01_gancho_douglas": 0.0,
+    "v02_ele_pulou": 3.82,
+    "v03_30_andares_90m": 7.6,
+    "v04_guarda_chuva": 14.48,
+    "v04b_estouro_avesso": 20.65,
+    "v05_piscina_condominio": 21.78,
+    "v06_inercia_concreto": 28.52,
+    "v07_tres_segundos_gato": 36.38,
+    "v08_gato_vs_zeca_140": 43.72,
+    "v09_menos_1s_forca_g": 50.18,
+    "v10_carro_muro_ossos": 56.2,
+    "v11_seu_antonio_cafe": 63.22,
+    "v12_mochila_colchao": 70.28,
+    "v13_cliffhanger_parte2": 75.28
+  }
+}

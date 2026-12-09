@@ -1,0 +1,3242 @@
+{
+  "titulo": "E se o Zeca pulasse de um predio de 30 andares?",
+  "engine": "threejs",
+  "fps": 30,
+  "duracao_s": 76.5529,
+  "duracao": 76.5529,
+  "total_frames": 2297,
+  "total_quadros": 2297,
+  "palavras_totais": 264,
+  "wpm_medido": 206.92,
+  "sfx_eventos_qtd": 63,
+  "sfx_por_min": 49.38,
+  "texto": "O Douglas Miguel comentou pro Zeca pular de um prédio de trinta andares. Ele pulou. Só que o perigo real são os últimos quatro segundos. Trinta andares dão noventa metros. No primeiro segundo, o Zeca já passa de trinta e cinco por hora, com a gravidade puxando sem dó. Aí ele abre um guarda-chuva achando que é desenho animado. Péssima escolha. A setenta por hora, a pressão do vento estoura as varetas do avesso. Dois segundos e meio. O Zeca vê a piscina do condomínio lá embaixo e acha que tá salvo. Mas acima de cem, água muda. Pela inércia, a água não sai da frente rápido o bastante. Bater naquela piscina nessa velocidade tem quase o mesmo impacto de concreto. Três segundos. Ele lembra que gatos sobrevivem a quedas gigantes e abre o corpo em estrela pra frear no ar. Só esqueceu um detalhe. Um gato pesa pouco e cai bem mais devagar. Já o Zeca passa de cento e quarenta por hora, sem altura pra frear quase nada. Falta menos de um segundo. Parar de cento e quarenta e cinco pra zero de uma vez gera mais de cem vezes a força G. A energia desse impacto seco equivale a um carro batendo num muro na rodovia. Nenhum osso do corpo aguenta esse tranco sozinho. Lá embaixo, o Seu Antônio toma café na calçada, olha pra cima e vê o Zeca descendo feito meteoro direto pro toldo da padaria. A cinco metros do chão, o Zeca abre a mochila, dispara um colchão inflável gigante e sorri. Será que salva na parte dois?",
+  "destaques": [
+    "Douglas",
+    "Miguel",
+    "Zeca",
+    "trinta",
+    "andares",
+    "quatro",
+    "segundos",
+    "noventa",
+    "metros",
+    "gravidade",
+    "guarda-chuva",
+    "avesso",
+    "piscina",
+    "salvo",
+    "inércia",
+    "concreto",
+    "gatos",
+    "estrela",
+    "detalhe",
+    "devagar",
+    "cento",
+    "quarenta",
+    "força",
+    "G",
+    "impacto",
+    "carro",
+    "osso",
+    "Seu",
+    "Antônio",
+    "café",
+    "meteoro",
+    "toldo",
+    "mochila",
+    "colchão",
+    "inflável",
+    "salva",
+    "parte",
+    "dois"
+  ],
+  "palavras": [
+    {
+      "palavra": "O",
+      "text": "O",
+      "t0": 0.0,
+      "t1": 0.2615,
+      "f0": 0,
+      "f1": 8,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Douglas",
+      "text": "Douglas",
+      "t0": 0.2615,
+      "t1": 0.5231,
+      "f0": 8,
+      "f1": 16,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Miguel",
+      "text": "Miguel",
+      "t0": 0.5231,
+      "t1": 0.7846,
+      "f0": 16,
+      "f1": 24,
+      "fim_frase": false
+    },
+    {
+      "palavra": "comentou",
+      "text": "comentou",
+      "t0": 0.7846,
+      "t1": 1.0462,
+      "f0": 24,
+      "f1": 31,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pro",
+      "text": "pro",
+      "t0": 1.0462,
+      "t1": 1.3077,
+      "f0": 31,
+      "f1": 39,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Zeca",
+      "text": "Zeca",
+      "t0": 1.3077,
+      "t1": 1.5692,
+      "f0": 39,
+      "f1": 47,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pular",
+      "text": "pular",
+      "t0": 1.5692,
+      "t1": 1.8308,
+      "f0": 47,
+      "f1": 55,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 1.8308,
+      "t1": 2.0923,
+      "f0": 55,
+      "f1": 63,
+      "fim_frase": false
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 2.0923,
+      "t1": 2.3538,
+      "f0": 63,
+      "f1": 71,
+      "fim_frase": false
+    },
+    {
+      "palavra": "prédio",
+      "text": "prédio",
+      "t0": 2.3538,
+      "t1": 2.6154,
+      "f0": 71,
+      "f1": 78,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 2.6154,
+      "t1": 2.8769,
+      "f0": 78,
+      "f1": 86,
+      "fim_frase": false
+    },
+    {
+      "palavra": "trinta",
+      "text": "trinta",
+      "t0": 2.8769,
+      "t1": 3.1385,
+      "f0": 86,
+      "f1": 94,
+      "fim_frase": false
+    },
+    {
+      "palavra": "andares.",
+      "text": "andares.",
+      "t0": 3.1385,
+      "t1": 3.4,
+      "f0": 94,
+      "f1": 102,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Ele",
+      "text": "Ele",
+      "t0": 3.82,
+      "t1": 4.105,
+      "f0": 115,
+      "f1": 123,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pulou.",
+      "text": "pulou.",
+      "t0": 4.105,
+      "t1": 4.39,
+      "f0": 123,
+      "f1": 132,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Só",
+      "text": "Só",
+      "t0": 4.39,
+      "t1": 4.675,
+      "f0": 132,
+      "f1": 140,
+      "fim_frase": false
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 4.675,
+      "t1": 4.96,
+      "f0": 140,
+      "f1": 149,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 4.96,
+      "t1": 5.245,
+      "f0": 149,
+      "f1": 157,
+      "fim_frase": false
+    },
+    {
+      "palavra": "perigo",
+      "text": "perigo",
+      "t0": 5.245,
+      "t1": 5.53,
+      "f0": 157,
+      "f1": 166,
+      "fim_frase": false
+    },
+    {
+      "palavra": "real",
+      "text": "real",
+      "t0": 5.53,
+      "t1": 5.815,
+      "f0": 166,
+      "f1": 174,
+      "fim_frase": false
+    },
+    {
+      "palavra": "são",
+      "text": "são",
+      "t0": 5.815,
+      "t1": 6.1,
+      "f0": 174,
+      "f1": 183,
+      "fim_frase": false
+    },
+    {
+      "palavra": "os",
+      "text": "os",
+      "t0": 6.1,
+      "t1": 6.385,
+      "f0": 183,
+      "f1": 192,
+      "fim_frase": false
+    },
+    {
+      "palavra": "últimos",
+      "text": "últimos",
+      "t0": 6.385,
+      "t1": 6.67,
+      "f0": 192,
+      "f1": 200,
+      "fim_frase": false
+    },
+    {
+      "palavra": "quatro",
+      "text": "quatro",
+      "t0": 6.67,
+      "t1": 6.955,
+      "f0": 200,
+      "f1": 209,
+      "fim_frase": false
+    },
+    {
+      "palavra": "segundos.",
+      "text": "segundos.",
+      "t0": 6.955,
+      "t1": 7.24,
+      "f0": 209,
+      "f1": 217,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Trinta",
+      "text": "Trinta",
+      "t0": 7.6,
+      "t1": 7.948,
+      "f0": 228,
+      "f1": 238,
+      "fim_frase": false
+    },
+    {
+      "palavra": "andares",
+      "text": "andares",
+      "t0": 7.948,
+      "t1": 8.296,
+      "f0": 238,
+      "f1": 249,
+      "fim_frase": false
+    },
+    {
+      "palavra": "dão",
+      "text": "dão",
+      "t0": 8.296,
+      "t1": 8.644,
+      "f0": 249,
+      "f1": 259,
+      "fim_frase": false
+    },
+    {
+      "palavra": "noventa",
+      "text": "noventa",
+      "t0": 8.644,
+      "t1": 8.992,
+      "f0": 259,
+      "f1": 270,
+      "fim_frase": false
+    },
+    {
+      "palavra": "metros.",
+      "text": "metros.",
+      "t0": 8.992,
+      "t1": 9.34,
+      "f0": 270,
+      "f1": 280,
+      "fim_frase": true
+    },
+    {
+      "palavra": "No",
+      "text": "No",
+      "t0": 9.68,
+      "t1": 9.9147,
+      "f0": 290,
+      "f1": 297,
+      "fim_frase": false
+    },
+    {
+      "palavra": "primeiro",
+      "text": "primeiro",
+      "t0": 9.9147,
+      "t1": 10.1495,
+      "f0": 297,
+      "f1": 304,
+      "fim_frase": false
+    },
+    {
+      "palavra": "segundo,",
+      "text": "segundo,",
+      "t0": 10.1495,
+      "t1": 10.3842,
+      "f0": 304,
+      "f1": 312,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 10.3842,
+      "t1": 10.6189,
+      "f0": 312,
+      "f1": 319,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Zeca",
+      "text": "Zeca",
+      "t0": 10.6189,
+      "t1": 10.8537,
+      "f0": 319,
+      "f1": 326,
+      "fim_frase": false
+    },
+    {
+      "palavra": "já",
+      "text": "já",
+      "t0": 10.8537,
+      "t1": 11.0884,
+      "f0": 326,
+      "f1": 333,
+      "fim_frase": false
+    },
+    {
+      "palavra": "passa",
+      "text": "passa",
+      "t0": 11.0884,
+      "t1": 11.3232,
+      "f0": 333,
+      "f1": 340,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 11.3232,
+      "t1": 11.5579,
+      "f0": 340,
+      "f1": 347,
+      "fim_frase": false
+    },
+    {
+      "palavra": "trinta",
+      "text": "trinta",
+      "t0": 11.5579,
+      "t1": 11.7926,
+      "f0": 347,
+      "f1": 354,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 11.7926,
+      "t1": 12.0274,
+      "f0": 354,
+      "f1": 361,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cinco",
+      "text": "cinco",
+      "t0": 12.0274,
+      "t1": 12.2621,
+      "f0": 361,
+      "f1": 368,
+      "fim_frase": false
+    },
+    {
+      "palavra": "por",
+      "text": "por",
+      "t0": 12.2621,
+      "t1": 12.4968,
+      "f0": 368,
+      "f1": 375,
+      "fim_frase": false
+    },
+    {
+      "palavra": "hora,",
+      "text": "hora,",
+      "t0": 12.4968,
+      "t1": 12.7316,
+      "f0": 375,
+      "f1": 382,
+      "fim_frase": false
+    },
+    {
+      "palavra": "com",
+      "text": "com",
+      "t0": 12.7316,
+      "t1": 12.9663,
+      "f0": 382,
+      "f1": 389,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 12.9663,
+      "t1": 13.2011,
+      "f0": 389,
+      "f1": 396,
+      "fim_frase": false
+    },
+    {
+      "palavra": "gravidade",
+      "text": "gravidade",
+      "t0": 13.2011,
+      "t1": 13.4358,
+      "f0": 396,
+      "f1": 403,
+      "fim_frase": false
+    },
+    {
+      "palavra": "puxando",
+      "text": "puxando",
+      "t0": 13.4358,
+      "t1": 13.6705,
+      "f0": 403,
+      "f1": 410,
+      "fim_frase": false
+    },
+    {
+      "palavra": "sem",
+      "text": "sem",
+      "t0": 13.6705,
+      "t1": 13.9053,
+      "f0": 410,
+      "f1": 417,
+      "fim_frase": false
+    },
+    {
+      "palavra": "dó.",
+      "text": "dó.",
+      "t0": 13.9053,
+      "t1": 14.14,
+      "f0": 417,
+      "f1": 424,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Aí",
+      "text": "Aí",
+      "t0": 14.48,
+      "t1": 14.726,
+      "f0": 434,
+      "f1": 442,
+      "fim_frase": false
+    },
+    {
+      "palavra": "ele",
+      "text": "ele",
+      "t0": 14.726,
+      "t1": 14.972,
+      "f0": 442,
+      "f1": 449,
+      "fim_frase": false
+    },
+    {
+      "palavra": "abre",
+      "text": "abre",
+      "t0": 14.972,
+      "t1": 15.218,
+      "f0": 449,
+      "f1": 457,
+      "fim_frase": false
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 15.218,
+      "t1": 15.464,
+      "f0": 457,
+      "f1": 464,
+      "fim_frase": false
+    },
+    {
+      "palavra": "guarda-chuva",
+      "text": "guarda-chuva",
+      "t0": 15.464,
+      "t1": 15.71,
+      "f0": 464,
+      "f1": 471,
+      "fim_frase": false
+    },
+    {
+      "palavra": "achando",
+      "text": "achando",
+      "t0": 15.71,
+      "t1": 15.956,
+      "f0": 471,
+      "f1": 479,
+      "fim_frase": false
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 15.956,
+      "t1": 16.202,
+      "f0": 479,
+      "f1": 486,
+      "fim_frase": false
+    },
+    {
+      "palavra": "é",
+      "text": "é",
+      "t0": 16.202,
+      "t1": 16.448,
+      "f0": 486,
+      "f1": 493,
+      "fim_frase": false
+    },
+    {
+      "palavra": "desenho",
+      "text": "desenho",
+      "t0": 16.448,
+      "t1": 16.694,
+      "f0": 493,
+      "f1": 501,
+      "fim_frase": false
+    },
+    {
+      "palavra": "animado.",
+      "text": "animado.",
+      "t0": 16.694,
+      "t1": 16.94,
+      "f0": 501,
+      "f1": 508,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Péssima",
+      "text": "Péssima",
+      "t0": 17.22,
+      "t1": 17.6,
+      "f0": 517,
+      "f1": 528,
+      "fim_frase": false
+    },
+    {
+      "palavra": "escolha.",
+      "text": "escolha.",
+      "t0": 17.6,
+      "t1": 17.98,
+      "f0": 528,
+      "f1": 539,
+      "fim_frase": true
+    },
+    {
+      "palavra": "A",
+      "text": "A",
+      "t0": 18.28,
+      "t1": 18.5277,
+      "f0": 548,
+      "f1": 556,
+      "fim_frase": false
+    },
+    {
+      "palavra": "setenta",
+      "text": "setenta",
+      "t0": 18.5277,
+      "t1": 18.7754,
+      "f0": 556,
+      "f1": 563,
+      "fim_frase": false
+    },
+    {
+      "palavra": "por",
+      "text": "por",
+      "t0": 18.7754,
+      "t1": 19.0231,
+      "f0": 563,
+      "f1": 571,
+      "fim_frase": false
+    },
+    {
+      "palavra": "hora,",
+      "text": "hora,",
+      "t0": 19.0231,
+      "t1": 19.2708,
+      "f0": 571,
+      "f1": 578,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 19.2708,
+      "t1": 19.5185,
+      "f0": 578,
+      "f1": 586,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pressão",
+      "text": "pressão",
+      "t0": 19.5185,
+      "t1": 19.7662,
+      "f0": 586,
+      "f1": 593,
+      "fim_frase": false
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 19.7662,
+      "t1": 20.0138,
+      "f0": 593,
+      "f1": 600,
+      "fim_frase": false
+    },
+    {
+      "palavra": "vento",
+      "text": "vento",
+      "t0": 20.0138,
+      "t1": 20.2615,
+      "f0": 600,
+      "f1": 608,
+      "fim_frase": false
+    },
+    {
+      "palavra": "estoura",
+      "text": "estoura",
+      "t0": 20.2615,
+      "t1": 20.5092,
+      "f0": 608,
+      "f1": 615,
+      "fim_frase": false
+    },
+    {
+      "palavra": "as",
+      "text": "as",
+      "t0": 20.5092,
+      "t1": 20.7569,
+      "f0": 615,
+      "f1": 623,
+      "fim_frase": false
+    },
+    {
+      "palavra": "varetas",
+      "text": "varetas",
+      "t0": 20.7569,
+      "t1": 21.0046,
+      "f0": 623,
+      "f1": 630,
+      "fim_frase": false
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 21.0046,
+      "t1": 21.2523,
+      "f0": 630,
+      "f1": 638,
+      "fim_frase": false
+    },
+    {
+      "palavra": "avesso.",
+      "text": "avesso.",
+      "t0": 21.2523,
+      "t1": 21.5,
+      "f0": 638,
+      "f1": 645,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Dois",
+      "text": "Dois",
+      "t0": 21.78,
+      "t1": 22.03,
+      "f0": 653,
+      "f1": 661,
+      "fim_frase": false
+    },
+    {
+      "palavra": "segundos",
+      "text": "segundos",
+      "t0": 22.03,
+      "t1": 22.28,
+      "f0": 661,
+      "f1": 668,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 22.28,
+      "t1": 22.53,
+      "f0": 668,
+      "f1": 676,
+      "fim_frase": false
+    },
+    {
+      "palavra": "meio.",
+      "text": "meio.",
+      "t0": 22.53,
+      "t1": 22.78,
+      "f0": 676,
+      "f1": 683,
+      "fim_frase": true
+    },
+    {
+      "palavra": "O",
+      "text": "O",
+      "t0": 23.12,
+      "t1": 23.3486,
+      "f0": 694,
+      "f1": 700,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Zeca",
+      "text": "Zeca",
+      "t0": 23.3486,
+      "t1": 23.5771,
+      "f0": 700,
+      "f1": 707,
+      "fim_frase": false
+    },
+    {
+      "palavra": "vê",
+      "text": "vê",
+      "t0": 23.5771,
+      "t1": 23.8057,
+      "f0": 707,
+      "f1": 714,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 23.8057,
+      "t1": 24.0343,
+      "f0": 714,
+      "f1": 721,
+      "fim_frase": false
+    },
+    {
+      "palavra": "piscina",
+      "text": "piscina",
+      "t0": 24.0343,
+      "t1": 24.2629,
+      "f0": 721,
+      "f1": 728,
+      "fim_frase": false
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 24.2629,
+      "t1": 24.4914,
+      "f0": 728,
+      "f1": 735,
+      "fim_frase": false
+    },
+    {
+      "palavra": "condomínio",
+      "text": "condomínio",
+      "t0": 24.4914,
+      "t1": 24.72,
+      "f0": 735,
+      "f1": 742,
+      "fim_frase": false
+    },
+    {
+      "palavra": "lá",
+      "text": "lá",
+      "t0": 24.72,
+      "t1": 24.9486,
+      "f0": 742,
+      "f1": 748,
+      "fim_frase": false
+    },
+    {
+      "palavra": "embaixo",
+      "text": "embaixo",
+      "t0": 24.9486,
+      "t1": 25.1771,
+      "f0": 748,
+      "f1": 755,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 25.1771,
+      "t1": 25.4057,
+      "f0": 755,
+      "f1": 762,
+      "fim_frase": false
+    },
+    {
+      "palavra": "acha",
+      "text": "acha",
+      "t0": 25.4057,
+      "t1": 25.6343,
+      "f0": 762,
+      "f1": 769,
+      "fim_frase": false
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 25.6343,
+      "t1": 25.8629,
+      "f0": 769,
+      "f1": 776,
+      "fim_frase": false
+    },
+    {
+      "palavra": "tá",
+      "text": "tá",
+      "t0": 25.8629,
+      "t1": 26.0914,
+      "f0": 776,
+      "f1": 783,
+      "fim_frase": false
+    },
+    {
+      "palavra": "salvo.",
+      "text": "salvo.",
+      "t0": 26.0914,
+      "t1": 26.32,
+      "f0": 783,
+      "f1": 790,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Mas",
+      "text": "Mas",
+      "t0": 26.6,
+      "t1": 26.92,
+      "f0": 798,
+      "f1": 808,
+      "fim_frase": false
+    },
+    {
+      "palavra": "acima",
+      "text": "acima",
+      "t0": 26.92,
+      "t1": 27.24,
+      "f0": 808,
+      "f1": 817,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 27.24,
+      "t1": 27.56,
+      "f0": 817,
+      "f1": 827,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cem,",
+      "text": "cem,",
+      "t0": 27.56,
+      "t1": 27.88,
+      "f0": 827,
+      "f1": 836,
+      "fim_frase": false
+    },
+    {
+      "palavra": "água",
+      "text": "água",
+      "t0": 27.88,
+      "t1": 28.2,
+      "f0": 836,
+      "f1": 846,
+      "fim_frase": false
+    },
+    {
+      "palavra": "muda.",
+      "text": "muda.",
+      "t0": 28.2,
+      "t1": 28.52,
+      "f0": 846,
+      "f1": 856,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Pela",
+      "text": "Pela",
+      "t0": 28.52,
+      "t1": 28.7818,
+      "f0": 856,
+      "f1": 863,
+      "fim_frase": false
+    },
+    {
+      "palavra": "inércia,",
+      "text": "inércia,",
+      "t0": 28.7818,
+      "t1": 29.0436,
+      "f0": 863,
+      "f1": 871,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 29.0436,
+      "t1": 29.3055,
+      "f0": 871,
+      "f1": 879,
+      "fim_frase": false
+    },
+    {
+      "palavra": "água",
+      "text": "água",
+      "t0": 29.3055,
+      "t1": 29.5673,
+      "f0": 879,
+      "f1": 887,
+      "fim_frase": false
+    },
+    {
+      "palavra": "não",
+      "text": "não",
+      "t0": 29.5673,
+      "t1": 29.8291,
+      "f0": 887,
+      "f1": 895,
+      "fim_frase": false
+    },
+    {
+      "palavra": "sai",
+      "text": "sai",
+      "t0": 29.8291,
+      "t1": 30.0909,
+      "f0": 895,
+      "f1": 903,
+      "fim_frase": false
+    },
+    {
+      "palavra": "da",
+      "text": "da",
+      "t0": 30.0909,
+      "t1": 30.3527,
+      "f0": 903,
+      "f1": 911,
+      "fim_frase": false
+    },
+    {
+      "palavra": "frente",
+      "text": "frente",
+      "t0": 30.3527,
+      "t1": 30.6145,
+      "f0": 911,
+      "f1": 918,
+      "fim_frase": false
+    },
+    {
+      "palavra": "rápido",
+      "text": "rápido",
+      "t0": 30.6145,
+      "t1": 30.8764,
+      "f0": 918,
+      "f1": 926,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 30.8764,
+      "t1": 31.1382,
+      "f0": 926,
+      "f1": 934,
+      "fim_frase": false
+    },
+    {
+      "palavra": "bastante.",
+      "text": "bastante.",
+      "t0": 31.1382,
+      "t1": 31.4,
+      "f0": 934,
+      "f1": 942,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Bater",
+      "text": "Bater",
+      "t0": 31.9,
+      "t1": 32.2417,
+      "f0": 957,
+      "f1": 967,
+      "fim_frase": false
+    },
+    {
+      "palavra": "naquela",
+      "text": "naquela",
+      "t0": 32.2417,
+      "t1": 32.5833,
+      "f0": 967,
+      "f1": 977,
+      "fim_frase": false
+    },
+    {
+      "palavra": "piscina",
+      "text": "piscina",
+      "t0": 32.5833,
+      "t1": 32.925,
+      "f0": 977,
+      "f1": 988,
+      "fim_frase": false
+    },
+    {
+      "palavra": "nessa",
+      "text": "nessa",
+      "t0": 32.925,
+      "t1": 33.2667,
+      "f0": 988,
+      "f1": 998,
+      "fim_frase": false
+    },
+    {
+      "palavra": "velocidade",
+      "text": "velocidade",
+      "t0": 33.2667,
+      "t1": 33.6083,
+      "f0": 998,
+      "f1": 1008,
+      "fim_frase": false
+    },
+    {
+      "palavra": "tem",
+      "text": "tem",
+      "t0": 33.6083,
+      "t1": 33.95,
+      "f0": 1008,
+      "f1": 1019,
+      "fim_frase": false
+    },
+    {
+      "palavra": "quase",
+      "text": "quase",
+      "t0": 33.95,
+      "t1": 34.2917,
+      "f0": 1019,
+      "f1": 1029,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 34.2917,
+      "t1": 34.6333,
+      "f0": 1029,
+      "f1": 1039,
+      "fim_frase": false
+    },
+    {
+      "palavra": "mesmo",
+      "text": "mesmo",
+      "t0": 34.6333,
+      "t1": 34.975,
+      "f0": 1039,
+      "f1": 1049,
+      "fim_frase": false
+    },
+    {
+      "palavra": "impacto",
+      "text": "impacto",
+      "t0": 34.975,
+      "t1": 35.3167,
+      "f0": 1049,
+      "f1": 1060,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 35.3167,
+      "t1": 35.6583,
+      "f0": 1060,
+      "f1": 1070,
+      "fim_frase": false
+    },
+    {
+      "palavra": "concreto.",
+      "text": "concreto.",
+      "t0": 35.6583,
+      "t1": 36.0,
+      "f0": 1070,
+      "f1": 1080,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Três",
+      "text": "Três",
+      "t0": 36.38,
+      "t1": 36.66,
+      "f0": 1091,
+      "f1": 1100,
+      "fim_frase": false
+    },
+    {
+      "palavra": "segundos.",
+      "text": "segundos.",
+      "t0": 36.66,
+      "t1": 36.94,
+      "f0": 1100,
+      "f1": 1108,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Ele",
+      "text": "Ele",
+      "t0": 37.4,
+      "t1": 37.66,
+      "f0": 1122,
+      "f1": 1130,
+      "fim_frase": false
+    },
+    {
+      "palavra": "lembra",
+      "text": "lembra",
+      "t0": 37.66,
+      "t1": 37.92,
+      "f0": 1130,
+      "f1": 1138,
+      "fim_frase": false
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 37.92,
+      "t1": 38.18,
+      "f0": 1138,
+      "f1": 1145,
+      "fim_frase": false
+    },
+    {
+      "palavra": "gatos",
+      "text": "gatos",
+      "t0": 38.18,
+      "t1": 38.44,
+      "f0": 1145,
+      "f1": 1153,
+      "fim_frase": false
+    },
+    {
+      "palavra": "sobrevivem",
+      "text": "sobrevivem",
+      "t0": 38.44,
+      "t1": 38.7,
+      "f0": 1153,
+      "f1": 1161,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 38.7,
+      "t1": 38.96,
+      "f0": 1161,
+      "f1": 1169,
+      "fim_frase": false
+    },
+    {
+      "palavra": "quedas",
+      "text": "quedas",
+      "t0": 38.96,
+      "t1": 39.22,
+      "f0": 1169,
+      "f1": 1177,
+      "fim_frase": false
+    },
+    {
+      "palavra": "gigantes",
+      "text": "gigantes",
+      "t0": 39.22,
+      "t1": 39.48,
+      "f0": 1177,
+      "f1": 1184,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 39.48,
+      "t1": 39.74,
+      "f0": 1184,
+      "f1": 1192,
+      "fim_frase": false
+    },
+    {
+      "palavra": "abre",
+      "text": "abre",
+      "t0": 39.74,
+      "t1": 40.0,
+      "f0": 1192,
+      "f1": 1200,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 40.0,
+      "t1": 40.26,
+      "f0": 1200,
+      "f1": 1208,
+      "fim_frase": false
+    },
+    {
+      "palavra": "corpo",
+      "text": "corpo",
+      "t0": 40.26,
+      "t1": 40.52,
+      "f0": 1208,
+      "f1": 1216,
+      "fim_frase": false
+    },
+    {
+      "palavra": "em",
+      "text": "em",
+      "t0": 40.52,
+      "t1": 40.78,
+      "f0": 1216,
+      "f1": 1223,
+      "fim_frase": false
+    },
+    {
+      "palavra": "estrela",
+      "text": "estrela",
+      "t0": 40.78,
+      "t1": 41.04,
+      "f0": 1223,
+      "f1": 1231,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pra",
+      "text": "pra",
+      "t0": 41.04,
+      "t1": 41.3,
+      "f0": 1231,
+      "f1": 1239,
+      "fim_frase": false
+    },
+    {
+      "palavra": "frear",
+      "text": "frear",
+      "t0": 41.3,
+      "t1": 41.56,
+      "f0": 1239,
+      "f1": 1247,
+      "fim_frase": false
+    },
+    {
+      "palavra": "no",
+      "text": "no",
+      "t0": 41.56,
+      "t1": 41.82,
+      "f0": 1247,
+      "f1": 1255,
+      "fim_frase": false
+    },
+    {
+      "palavra": "ar.",
+      "text": "ar.",
+      "t0": 41.82,
+      "t1": 42.08,
+      "f0": 1255,
+      "f1": 1262,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Só",
+      "text": "Só",
+      "t0": 42.36,
+      "t1": 42.625,
+      "f0": 1271,
+      "f1": 1279,
+      "fim_frase": false
+    },
+    {
+      "palavra": "esqueceu",
+      "text": "esqueceu",
+      "t0": 42.625,
+      "t1": 42.89,
+      "f0": 1279,
+      "f1": 1287,
+      "fim_frase": false
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 42.89,
+      "t1": 43.155,
+      "f0": 1287,
+      "f1": 1295,
+      "fim_frase": false
+    },
+    {
+      "palavra": "detalhe.",
+      "text": "detalhe.",
+      "t0": 43.155,
+      "t1": 43.42,
+      "f0": 1295,
+      "f1": 1303,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Um",
+      "text": "Um",
+      "t0": 43.72,
+      "t1": 43.9422,
+      "f0": 1312,
+      "f1": 1318,
+      "fim_frase": false
+    },
+    {
+      "palavra": "gato",
+      "text": "gato",
+      "t0": 43.9422,
+      "t1": 44.1644,
+      "f0": 1318,
+      "f1": 1325,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pesa",
+      "text": "pesa",
+      "t0": 44.1644,
+      "t1": 44.3867,
+      "f0": 1325,
+      "f1": 1332,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pouco",
+      "text": "pouco",
+      "t0": 44.3867,
+      "t1": 44.6089,
+      "f0": 1332,
+      "f1": 1338,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 44.6089,
+      "t1": 44.8311,
+      "f0": 1338,
+      "f1": 1345,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cai",
+      "text": "cai",
+      "t0": 44.8311,
+      "t1": 45.0533,
+      "f0": 1345,
+      "f1": 1352,
+      "fim_frase": false
+    },
+    {
+      "palavra": "bem",
+      "text": "bem",
+      "t0": 45.0533,
+      "t1": 45.2756,
+      "f0": 1352,
+      "f1": 1358,
+      "fim_frase": false
+    },
+    {
+      "palavra": "mais",
+      "text": "mais",
+      "t0": 45.2756,
+      "t1": 45.4978,
+      "f0": 1358,
+      "f1": 1365,
+      "fim_frase": false
+    },
+    {
+      "palavra": "devagar.",
+      "text": "devagar.",
+      "t0": 45.4978,
+      "t1": 45.72,
+      "f0": 1365,
+      "f1": 1372,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Já",
+      "text": "Já",
+      "t0": 46.08,
+      "t1": 46.3125,
+      "f0": 1382,
+      "f1": 1389,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 46.3125,
+      "t1": 46.545,
+      "f0": 1389,
+      "f1": 1396,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Zeca",
+      "text": "Zeca",
+      "t0": 46.545,
+      "t1": 46.7775,
+      "f0": 1396,
+      "f1": 1403,
+      "fim_frase": false
+    },
+    {
+      "palavra": "passa",
+      "text": "passa",
+      "t0": 46.7775,
+      "t1": 47.01,
+      "f0": 1403,
+      "f1": 1410,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 47.01,
+      "t1": 47.2425,
+      "f0": 1410,
+      "f1": 1417,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cento",
+      "text": "cento",
+      "t0": 47.2425,
+      "t1": 47.475,
+      "f0": 1417,
+      "f1": 1424,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 47.475,
+      "t1": 47.7075,
+      "f0": 1424,
+      "f1": 1431,
+      "fim_frase": false
+    },
+    {
+      "palavra": "quarenta",
+      "text": "quarenta",
+      "t0": 47.7075,
+      "t1": 47.94,
+      "f0": 1431,
+      "f1": 1438,
+      "fim_frase": false
+    },
+    {
+      "palavra": "por",
+      "text": "por",
+      "t0": 47.94,
+      "t1": 48.1725,
+      "f0": 1438,
+      "f1": 1445,
+      "fim_frase": false
+    },
+    {
+      "palavra": "hora,",
+      "text": "hora,",
+      "t0": 48.1725,
+      "t1": 48.405,
+      "f0": 1445,
+      "f1": 1452,
+      "fim_frase": false
+    },
+    {
+      "palavra": "sem",
+      "text": "sem",
+      "t0": 48.405,
+      "t1": 48.6375,
+      "f0": 1452,
+      "f1": 1459,
+      "fim_frase": false
+    },
+    {
+      "palavra": "altura",
+      "text": "altura",
+      "t0": 48.6375,
+      "t1": 48.87,
+      "f0": 1459,
+      "f1": 1466,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pra",
+      "text": "pra",
+      "t0": 48.87,
+      "t1": 49.1025,
+      "f0": 1466,
+      "f1": 1473,
+      "fim_frase": false
+    },
+    {
+      "palavra": "frear",
+      "text": "frear",
+      "t0": 49.1025,
+      "t1": 49.335,
+      "f0": 1473,
+      "f1": 1480,
+      "fim_frase": false
+    },
+    {
+      "palavra": "quase",
+      "text": "quase",
+      "t0": 49.335,
+      "t1": 49.5675,
+      "f0": 1480,
+      "f1": 1487,
+      "fim_frase": false
+    },
+    {
+      "palavra": "nada.",
+      "text": "nada.",
+      "t0": 49.5675,
+      "t1": 49.8,
+      "f0": 1487,
+      "f1": 1494,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Falta",
+      "text": "Falta",
+      "t0": 50.18,
+      "t1": 50.4,
+      "f0": 1505,
+      "f1": 1512,
+      "fim_frase": false
+    },
+    {
+      "palavra": "menos",
+      "text": "menos",
+      "t0": 50.4,
+      "t1": 50.62,
+      "f0": 1512,
+      "f1": 1519,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 50.62,
+      "t1": 50.84,
+      "f0": 1519,
+      "f1": 1525,
+      "fim_frase": false
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 50.84,
+      "t1": 51.06,
+      "f0": 1525,
+      "f1": 1532,
+      "fim_frase": false
+    },
+    {
+      "palavra": "segundo.",
+      "text": "segundo.",
+      "t0": 51.06,
+      "t1": 51.28,
+      "f0": 1532,
+      "f1": 1538,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Parar",
+      "text": "Parar",
+      "t0": 51.64,
+      "t1": 51.868,
+      "f0": 1549,
+      "f1": 1556,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 51.868,
+      "t1": 52.096,
+      "f0": 1556,
+      "f1": 1563,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cento",
+      "text": "cento",
+      "t0": 52.096,
+      "t1": 52.324,
+      "f0": 1563,
+      "f1": 1570,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 52.324,
+      "t1": 52.552,
+      "f0": 1570,
+      "f1": 1577,
+      "fim_frase": false
+    },
+    {
+      "palavra": "quarenta",
+      "text": "quarenta",
+      "t0": 52.552,
+      "t1": 52.78,
+      "f0": 1577,
+      "f1": 1583,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 52.78,
+      "t1": 53.008,
+      "f0": 1583,
+      "f1": 1590,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cinco",
+      "text": "cinco",
+      "t0": 53.008,
+      "t1": 53.236,
+      "f0": 1590,
+      "f1": 1597,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pra",
+      "text": "pra",
+      "t0": 53.236,
+      "t1": 53.464,
+      "f0": 1597,
+      "f1": 1604,
+      "fim_frase": false
+    },
+    {
+      "palavra": "zero",
+      "text": "zero",
+      "t0": 53.464,
+      "t1": 53.692,
+      "f0": 1604,
+      "f1": 1611,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 53.692,
+      "t1": 53.92,
+      "f0": 1611,
+      "f1": 1618,
+      "fim_frase": false
+    },
+    {
+      "palavra": "uma",
+      "text": "uma",
+      "t0": 53.92,
+      "t1": 54.148,
+      "f0": 1618,
+      "f1": 1624,
+      "fim_frase": false
+    },
+    {
+      "palavra": "vez",
+      "text": "vez",
+      "t0": 54.148,
+      "t1": 54.376,
+      "f0": 1624,
+      "f1": 1631,
+      "fim_frase": false
+    },
+    {
+      "palavra": "gera",
+      "text": "gera",
+      "t0": 54.376,
+      "t1": 54.604,
+      "f0": 1631,
+      "f1": 1638,
+      "fim_frase": false
+    },
+    {
+      "palavra": "mais",
+      "text": "mais",
+      "t0": 54.604,
+      "t1": 54.832,
+      "f0": 1638,
+      "f1": 1645,
+      "fim_frase": false
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 54.832,
+      "t1": 55.06,
+      "f0": 1645,
+      "f1": 1652,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cem",
+      "text": "cem",
+      "t0": 55.06,
+      "t1": 55.288,
+      "f0": 1652,
+      "f1": 1659,
+      "fim_frase": false
+    },
+    {
+      "palavra": "vezes",
+      "text": "vezes",
+      "t0": 55.288,
+      "t1": 55.516,
+      "f0": 1659,
+      "f1": 1665,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 55.516,
+      "t1": 55.744,
+      "f0": 1665,
+      "f1": 1672,
+      "fim_frase": false
+    },
+    {
+      "palavra": "força",
+      "text": "força",
+      "t0": 55.744,
+      "t1": 55.972,
+      "f0": 1672,
+      "f1": 1679,
+      "fim_frase": false
+    },
+    {
+      "palavra": "G.",
+      "text": "G.",
+      "t0": 55.972,
+      "t1": 56.2,
+      "f0": 1679,
+      "f1": 1686,
+      "fim_frase": true
+    },
+    {
+      "palavra": "A",
+      "text": "A",
+      "t0": 56.2,
+      "t1": 56.5057,
+      "f0": 1686,
+      "f1": 1695,
+      "fim_frase": false
+    },
+    {
+      "palavra": "energia",
+      "text": "energia",
+      "t0": 56.5057,
+      "t1": 56.8114,
+      "f0": 1695,
+      "f1": 1704,
+      "fim_frase": false
+    },
+    {
+      "palavra": "desse",
+      "text": "desse",
+      "t0": 56.8114,
+      "t1": 57.1171,
+      "f0": 1704,
+      "f1": 1714,
+      "fim_frase": false
+    },
+    {
+      "palavra": "impacto",
+      "text": "impacto",
+      "t0": 57.1171,
+      "t1": 57.4229,
+      "f0": 1714,
+      "f1": 1723,
+      "fim_frase": false
+    },
+    {
+      "palavra": "seco",
+      "text": "seco",
+      "t0": 57.4229,
+      "t1": 57.7286,
+      "f0": 1723,
+      "f1": 1732,
+      "fim_frase": false
+    },
+    {
+      "palavra": "equivale",
+      "text": "equivale",
+      "t0": 57.7286,
+      "t1": 58.0343,
+      "f0": 1732,
+      "f1": 1741,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 58.0343,
+      "t1": 58.34,
+      "f0": 1741,
+      "f1": 1750,
+      "fim_frase": false
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 58.34,
+      "t1": 58.6457,
+      "f0": 1750,
+      "f1": 1759,
+      "fim_frase": false
+    },
+    {
+      "palavra": "carro",
+      "text": "carro",
+      "t0": 58.6457,
+      "t1": 58.9514,
+      "f0": 1759,
+      "f1": 1769,
+      "fim_frase": false
+    },
+    {
+      "palavra": "batendo",
+      "text": "batendo",
+      "t0": 58.9514,
+      "t1": 59.2571,
+      "f0": 1769,
+      "f1": 1778,
+      "fim_frase": false
+    },
+    {
+      "palavra": "num",
+      "text": "num",
+      "t0": 59.2571,
+      "t1": 59.5629,
+      "f0": 1778,
+      "f1": 1787,
+      "fim_frase": false
+    },
+    {
+      "palavra": "muro",
+      "text": "muro",
+      "t0": 59.5629,
+      "t1": 59.8686,
+      "f0": 1787,
+      "f1": 1796,
+      "fim_frase": false
+    },
+    {
+      "palavra": "na",
+      "text": "na",
+      "t0": 59.8686,
+      "t1": 60.1743,
+      "f0": 1796,
+      "f1": 1805,
+      "fim_frase": false
+    },
+    {
+      "palavra": "rodovia.",
+      "text": "rodovia.",
+      "t0": 60.1743,
+      "t1": 60.48,
+      "f0": 1805,
+      "f1": 1814,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Nenhum",
+      "text": "Nenhum",
+      "t0": 60.86,
+      "t1": 61.115,
+      "f0": 1826,
+      "f1": 1833,
+      "fim_frase": false
+    },
+    {
+      "palavra": "osso",
+      "text": "osso",
+      "t0": 61.115,
+      "t1": 61.37,
+      "f0": 1833,
+      "f1": 1841,
+      "fim_frase": false
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 61.37,
+      "t1": 61.625,
+      "f0": 1841,
+      "f1": 1849,
+      "fim_frase": false
+    },
+    {
+      "palavra": "corpo",
+      "text": "corpo",
+      "t0": 61.625,
+      "t1": 61.88,
+      "f0": 1849,
+      "f1": 1856,
+      "fim_frase": false
+    },
+    {
+      "palavra": "aguenta",
+      "text": "aguenta",
+      "t0": 61.88,
+      "t1": 62.135,
+      "f0": 1856,
+      "f1": 1864,
+      "fim_frase": false
+    },
+    {
+      "palavra": "esse",
+      "text": "esse",
+      "t0": 62.135,
+      "t1": 62.39,
+      "f0": 1864,
+      "f1": 1872,
+      "fim_frase": false
+    },
+    {
+      "palavra": "tranco",
+      "text": "tranco",
+      "t0": 62.39,
+      "t1": 62.645,
+      "f0": 1872,
+      "f1": 1879,
+      "fim_frase": false
+    },
+    {
+      "palavra": "sozinho.",
+      "text": "sozinho.",
+      "t0": 62.645,
+      "t1": 62.9,
+      "f0": 1879,
+      "f1": 1887,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Lá",
+      "text": "Lá",
+      "t0": 63.22,
+      "t1": 63.495,
+      "f0": 1897,
+      "f1": 1905,
+      "fim_frase": false
+    },
+    {
+      "palavra": "embaixo,",
+      "text": "embaixo,",
+      "t0": 63.495,
+      "t1": 63.77,
+      "f0": 1905,
+      "f1": 1913,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 63.77,
+      "t1": 64.045,
+      "f0": 1913,
+      "f1": 1921,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Seu",
+      "text": "Seu",
+      "t0": 64.045,
+      "t1": 64.32,
+      "f0": 1921,
+      "f1": 1930,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Antônio",
+      "text": "Antônio",
+      "t0": 64.32,
+      "t1": 64.595,
+      "f0": 1930,
+      "f1": 1938,
+      "fim_frase": false
+    },
+    {
+      "palavra": "toma",
+      "text": "toma",
+      "t0": 64.595,
+      "t1": 64.87,
+      "f0": 1938,
+      "f1": 1946,
+      "fim_frase": false
+    },
+    {
+      "palavra": "café",
+      "text": "café",
+      "t0": 64.87,
+      "t1": 65.145,
+      "f0": 1946,
+      "f1": 1954,
+      "fim_frase": false
+    },
+    {
+      "palavra": "na",
+      "text": "na",
+      "t0": 65.145,
+      "t1": 65.42,
+      "f0": 1954,
+      "f1": 1963,
+      "fim_frase": false
+    },
+    {
+      "palavra": "calçada,",
+      "text": "calçada,",
+      "t0": 65.42,
+      "t1": 65.695,
+      "f0": 1963,
+      "f1": 1971,
+      "fim_frase": false
+    },
+    {
+      "palavra": "olha",
+      "text": "olha",
+      "t0": 65.695,
+      "t1": 65.97,
+      "f0": 1971,
+      "f1": 1979,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pra",
+      "text": "pra",
+      "t0": 65.97,
+      "t1": 66.245,
+      "f0": 1979,
+      "f1": 1987,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cima",
+      "text": "cima",
+      "t0": 66.245,
+      "t1": 66.52,
+      "f0": 1987,
+      "f1": 1996,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 66.52,
+      "t1": 66.795,
+      "f0": 1996,
+      "f1": 2004,
+      "fim_frase": false
+    },
+    {
+      "palavra": "vê",
+      "text": "vê",
+      "t0": 66.795,
+      "t1": 67.07,
+      "f0": 2004,
+      "f1": 2012,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 67.07,
+      "t1": 67.345,
+      "f0": 2012,
+      "f1": 2020,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Zeca",
+      "text": "Zeca",
+      "t0": 67.345,
+      "t1": 67.62,
+      "f0": 2020,
+      "f1": 2029,
+      "fim_frase": false
+    },
+    {
+      "palavra": "descendo",
+      "text": "descendo",
+      "t0": 67.62,
+      "t1": 67.895,
+      "f0": 2029,
+      "f1": 2037,
+      "fim_frase": false
+    },
+    {
+      "palavra": "feito",
+      "text": "feito",
+      "t0": 67.895,
+      "t1": 68.17,
+      "f0": 2037,
+      "f1": 2045,
+      "fim_frase": false
+    },
+    {
+      "palavra": "meteoro",
+      "text": "meteoro",
+      "t0": 68.17,
+      "t1": 68.445,
+      "f0": 2045,
+      "f1": 2053,
+      "fim_frase": false
+    },
+    {
+      "palavra": "direto",
+      "text": "direto",
+      "t0": 68.445,
+      "t1": 68.72,
+      "f0": 2053,
+      "f1": 2062,
+      "fim_frase": false
+    },
+    {
+      "palavra": "pro",
+      "text": "pro",
+      "t0": 68.72,
+      "t1": 68.995,
+      "f0": 2062,
+      "f1": 2070,
+      "fim_frase": false
+    },
+    {
+      "palavra": "toldo",
+      "text": "toldo",
+      "t0": 68.995,
+      "t1": 69.27,
+      "f0": 2070,
+      "f1": 2078,
+      "fim_frase": false
+    },
+    {
+      "palavra": "da",
+      "text": "da",
+      "t0": 69.27,
+      "t1": 69.545,
+      "f0": 2078,
+      "f1": 2086,
+      "fim_frase": false
+    },
+    {
+      "palavra": "padaria.",
+      "text": "padaria.",
+      "t0": 69.545,
+      "t1": 69.82,
+      "f0": 2086,
+      "f1": 2095,
+      "fim_frase": true
+    },
+    {
+      "palavra": "A",
+      "text": "A",
+      "t0": 70.28,
+      "t1": 70.5576,
+      "f0": 2108,
+      "f1": 2117,
+      "fim_frase": false
+    },
+    {
+      "palavra": "cinco",
+      "text": "cinco",
+      "t0": 70.5576,
+      "t1": 70.8353,
+      "f0": 2117,
+      "f1": 2125,
+      "fim_frase": false
+    },
+    {
+      "palavra": "metros",
+      "text": "metros",
+      "t0": 70.8353,
+      "t1": 71.1129,
+      "f0": 2125,
+      "f1": 2133,
+      "fim_frase": false
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 71.1129,
+      "t1": 71.3906,
+      "f0": 2133,
+      "f1": 2142,
+      "fim_frase": false
+    },
+    {
+      "palavra": "chão,",
+      "text": "chão,",
+      "t0": 71.3906,
+      "t1": 71.6682,
+      "f0": 2142,
+      "f1": 2150,
+      "fim_frase": false
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 71.6682,
+      "t1": 71.9459,
+      "f0": 2150,
+      "f1": 2158,
+      "fim_frase": false
+    },
+    {
+      "palavra": "Zeca",
+      "text": "Zeca",
+      "t0": 71.9459,
+      "t1": 72.2235,
+      "f0": 2158,
+      "f1": 2167,
+      "fim_frase": false
+    },
+    {
+      "palavra": "abre",
+      "text": "abre",
+      "t0": 72.2235,
+      "t1": 72.5012,
+      "f0": 2167,
+      "f1": 2175,
+      "fim_frase": false
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 72.5012,
+      "t1": 72.7788,
+      "f0": 2175,
+      "f1": 2183,
+      "fim_frase": false
+    },
+    {
+      "palavra": "mochila,",
+      "text": "mochila,",
+      "t0": 72.7788,
+      "t1": 73.0565,
+      "f0": 2183,
+      "f1": 2192,
+      "fim_frase": false
+    },
+    {
+      "palavra": "dispara",
+      "text": "dispara",
+      "t0": 73.0565,
+      "t1": 73.3341,
+      "f0": 2192,
+      "f1": 2200,
+      "fim_frase": false
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 73.3341,
+      "t1": 73.6118,
+      "f0": 2200,
+      "f1": 2208,
+      "fim_frase": false
+    },
+    {
+      "palavra": "colchão",
+      "text": "colchão",
+      "t0": 73.6118,
+      "t1": 73.8894,
+      "f0": 2208,
+      "f1": 2217,
+      "fim_frase": false
+    },
+    {
+      "palavra": "inflável",
+      "text": "inflável",
+      "t0": 73.8894,
+      "t1": 74.1671,
+      "f0": 2217,
+      "f1": 2225,
+      "fim_frase": false
+    },
+    {
+      "palavra": "gigante",
+      "text": "gigante",
+      "t0": 74.1671,
+      "t1": 74.4447,
+      "f0": 2225,
+      "f1": 2233,
+      "fim_frase": false
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 74.4447,
+      "t1": 74.7224,
+      "f0": 2233,
+      "f1": 2242,
+      "fim_frase": false
+    },
+    {
+      "palavra": "sorri.",
+      "text": "sorri.",
+      "t0": 74.7224,
+      "t1": 75.0,
+      "f0": 2242,
+      "f1": 2250,
+      "fim_frase": true
+    },
+    {
+      "palavra": "Será",
+      "text": "Será",
+      "t0": 75.28,
+      "t1": 75.4633,
+      "f0": 2258,
+      "f1": 2264,
+      "fim_frase": false
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 75.4633,
+      "t1": 75.6467,
+      "f0": 2264,
+      "f1": 2269,
+      "fim_frase": false
+    },
+    {
+      "palavra": "salva",
+      "text": "salva",
+      "t0": 75.6467,
+      "t1": 75.83,
+      "f0": 2269,
+      "f1": 2275,
+      "fim_frase": false
+    },
+    {
+      "palavra": "na",
+      "text": "na",
+      "t0": 75.83,
+      "t1": 76.0133,
+      "f0": 2275,
+      "f1": 2280,
+      "fim_frase": false
+    },
+    {
+      "palavra": "parte",
+      "text": "parte",
+      "t0": 76.0133,
+      "t1": 76.1967,
+      "f0": 2280,
+      "f1": 2286,
+      "fim_frase": false
+    },
+    {
+      "palavra": "dois?",
+      "text": "dois?",
+      "t0": 76.1967,
+      "t1": 76.38,
+      "f0": 2286,
+      "f1": 2291,
+      "fim_frase": true
+    }
+  ],
+  "blocos": [
+    {
+      "t0": 0.0,
+      "t1": 0.7846,
+      "f0": 0,
+      "f1": 24,
+      "texto": "O Douglas Miguel",
+      "text": "O Douglas Miguel"
+    },
+    {
+      "t0": 0.7846,
+      "t1": 1.5692,
+      "f0": 24,
+      "f1": 47,
+      "texto": "comentou pro Zeca",
+      "text": "comentou pro Zeca"
+    },
+    {
+      "t0": 1.5692,
+      "t1": 2.3538,
+      "f0": 47,
+      "f1": 71,
+      "texto": "pular de um",
+      "text": "pular de um"
+    },
+    {
+      "t0": 2.3538,
+      "t1": 3.1385,
+      "f0": 71,
+      "f1": 94,
+      "texto": "prédio de trinta",
+      "text": "prédio de trinta"
+    },
+    {
+      "t0": 3.1385,
+      "t1": 3.82,
+      "f0": 94,
+      "f1": 115,
+      "texto": "andares.",
+      "text": "andares."
+    },
+    {
+      "t0": 3.82,
+      "t1": 4.39,
+      "f0": 115,
+      "f1": 132,
+      "texto": "Ele pulou.",
+      "text": "Ele pulou."
+    },
+    {
+      "t0": 4.39,
+      "t1": 5.245,
+      "f0": 132,
+      "f1": 157,
+      "texto": "Só que o",
+      "text": "Só que o"
+    },
+    {
+      "t0": 5.245,
+      "t1": 6.1,
+      "f0": 157,
+      "f1": 183,
+      "texto": "perigo real são",
+      "text": "perigo real são"
+    },
+    {
+      "t0": 6.1,
+      "t1": 6.955,
+      "f0": 183,
+      "f1": 209,
+      "texto": "os últimos quatro",
+      "text": "os últimos quatro"
+    },
+    {
+      "t0": 6.955,
+      "t1": 7.6,
+      "f0": 209,
+      "f1": 228,
+      "texto": "segundos.",
+      "text": "segundos."
+    },
+    {
+      "t0": 7.6,
+      "t1": 8.644,
+      "f0": 228,
+      "f1": 259,
+      "texto": "Trinta andares dão",
+      "text": "Trinta andares dão"
+    },
+    {
+      "t0": 8.644,
+      "t1": 9.68,
+      "f0": 259,
+      "f1": 290,
+      "texto": "noventa metros.",
+      "text": "noventa metros."
+    },
+    {
+      "t0": 9.68,
+      "t1": 10.3842,
+      "f0": 290,
+      "f1": 312,
+      "texto": "No primeiro segundo,",
+      "text": "No primeiro segundo,"
+    },
+    {
+      "t0": 10.3842,
+      "t1": 11.0884,
+      "f0": 312,
+      "f1": 333,
+      "texto": "o Zeca já",
+      "text": "o Zeca já"
+    },
+    {
+      "t0": 11.0884,
+      "t1": 11.7926,
+      "f0": 333,
+      "f1": 354,
+      "texto": "passa de trinta",
+      "text": "passa de trinta"
+    },
+    {
+      "t0": 11.7926,
+      "t1": 12.4968,
+      "f0": 354,
+      "f1": 375,
+      "texto": "e cinco por",
+      "text": "e cinco por"
+    },
+    {
+      "t0": 12.4968,
+      "t1": 13.2011,
+      "f0": 375,
+      "f1": 396,
+      "texto": "hora, com a",
+      "text": "hora, com a"
+    },
+    {
+      "t0": 13.2011,
+      "t1": 13.9053,
+      "f0": 396,
+      "f1": 417,
+      "texto": "gravidade puxando sem",
+      "text": "gravidade puxando sem"
+    },
+    {
+      "t0": 13.9053,
+      "t1": 14.48,
+      "f0": 417,
+      "f1": 434,
+      "texto": "dó.",
+      "text": "dó."
+    },
+    {
+      "t0": 14.48,
+      "t1": 15.218,
+      "f0": 434,
+      "f1": 457,
+      "texto": "Aí ele abre",
+      "text": "Aí ele abre"
+    },
+    {
+      "t0": 15.218,
+      "t1": 15.956,
+      "f0": 457,
+      "f1": 479,
+      "texto": "um guarda-chuva achando",
+      "text": "um guarda-chuva achando"
+    },
+    {
+      "t0": 15.956,
+      "t1": 16.694,
+      "f0": 479,
+      "f1": 501,
+      "texto": "que é desenho",
+      "text": "que é desenho"
+    },
+    {
+      "t0": 16.694,
+      "t1": 17.22,
+      "f0": 501,
+      "f1": 517,
+      "texto": "animado.",
+      "text": "animado."
+    },
+    {
+      "t0": 17.22,
+      "t1": 18.28,
+      "f0": 517,
+      "f1": 548,
+      "texto": "Péssima escolha.",
+      "text": "Péssima escolha."
+    },
+    {
+      "t0": 18.28,
+      "t1": 19.0231,
+      "f0": 548,
+      "f1": 571,
+      "texto": "A setenta por",
+      "text": "A setenta por"
+    },
+    {
+      "t0": 19.0231,
+      "t1": 19.7662,
+      "f0": 571,
+      "f1": 593,
+      "texto": "hora, a pressão",
+      "text": "hora, a pressão"
+    },
+    {
+      "t0": 19.7662,
+      "t1": 20.5092,
+      "f0": 593,
+      "f1": 615,
+      "texto": "do vento estoura",
+      "text": "do vento estoura"
+    },
+    {
+      "t0": 20.5092,
+      "t1": 21.2523,
+      "f0": 615,
+      "f1": 638,
+      "texto": "as varetas do",
+      "text": "as varetas do"
+    },
+    {
+      "t0": 21.2523,
+      "t1": 21.78,
+      "f0": 638,
+      "f1": 653,
+      "texto": "avesso.",
+      "text": "avesso."
+    },
+    {
+      "t0": 21.78,
+      "t1": 22.53,
+      "f0": 653,
+      "f1": 676,
+      "texto": "Dois segundos e",
+      "text": "Dois segundos e"
+    },
+    {
+      "t0": 22.53,
+      "t1": 23.12,
+      "f0": 676,
+      "f1": 694,
+      "texto": "meio.",
+      "text": "meio."
+    },
+    {
+      "t0": 23.12,
+      "t1": 23.8057,
+      "f0": 694,
+      "f1": 714,
+      "texto": "O Zeca vê",
+      "text": "O Zeca vê"
+    },
+    {
+      "t0": 23.8057,
+      "t1": 24.4914,
+      "f0": 714,
+      "f1": 735,
+      "texto": "a piscina do",
+      "text": "a piscina do"
+    },
+    {
+      "t0": 24.4914,
+      "t1": 25.1771,
+      "f0": 735,
+      "f1": 755,
+      "texto": "condomínio lá embaixo",
+      "text": "condomínio lá embaixo"
+    },
+    {
+      "t0": 25.1771,
+      "t1": 25.8629,
+      "f0": 755,
+      "f1": 776,
+      "texto": "e acha que",
+      "text": "e acha que"
+    },
+    {
+      "t0": 25.8629,
+      "t1": 26.6,
+      "f0": 776,
+      "f1": 798,
+      "texto": "tá salvo.",
+      "text": "tá salvo."
+    },
+    {
+      "t0": 26.6,
+      "t1": 27.56,
+      "f0": 798,
+      "f1": 827,
+      "texto": "Mas acima de",
+      "text": "Mas acima de"
+    },
+    {
+      "t0": 27.56,
+      "t1": 28.52,
+      "f0": 827,
+      "f1": 856,
+      "texto": "cem, água muda.",
+      "text": "cem, água muda."
+    },
+    {
+      "t0": 28.52,
+      "t1": 29.0436,
+      "f0": 856,
+      "f1": 871,
+      "texto": "Pela inércia,",
+      "text": "Pela inércia,"
+    },
+    {
+      "t0": 29.0436,
+      "t1": 29.8291,
+      "f0": 871,
+      "f1": 895,
+      "texto": "a água não",
+      "text": "a água não"
+    },
+    {
+      "t0": 29.8291,
+      "t1": 30.6145,
+      "f0": 895,
+      "f1": 918,
+      "texto": "sai da frente",
+      "text": "sai da frente"
+    },
+    {
+      "t0": 30.6145,
+      "t1": 31.9,
+      "f0": 918,
+      "f1": 957,
+      "texto": "rápido o bastante.",
+      "text": "rápido o bastante."
+    },
+    {
+      "t0": 31.9,
+      "t1": 32.925,
+      "f0": 957,
+      "f1": 988,
+      "texto": "Bater naquela piscina",
+      "text": "Bater naquela piscina"
+    },
+    {
+      "t0": 32.925,
+      "t1": 33.95,
+      "f0": 988,
+      "f1": 1019,
+      "texto": "nessa velocidade tem",
+      "text": "nessa velocidade tem"
+    },
+    {
+      "t0": 33.95,
+      "t1": 34.975,
+      "f0": 1019,
+      "f1": 1049,
+      "texto": "quase o mesmo",
+      "text": "quase o mesmo"
+    },
+    {
+      "t0": 34.975,
+      "t1": 36.38,
+      "f0": 1049,
+      "f1": 1091,
+      "texto": "impacto de concreto.",
+      "text": "impacto de concreto."
+    },
+    {
+      "t0": 36.38,
+      "t1": 37.4,
+      "f0": 1091,
+      "f1": 1122,
+      "texto": "Três segundos.",
+      "text": "Três segundos."
+    },
+    {
+      "t0": 37.4,
+      "t1": 38.18,
+      "f0": 1122,
+      "f1": 1145,
+      "texto": "Ele lembra que",
+      "text": "Ele lembra que"
+    },
+    {
+      "t0": 38.18,
+      "t1": 38.96,
+      "f0": 1145,
+      "f1": 1169,
+      "texto": "gatos sobrevivem a",
+      "text": "gatos sobrevivem a"
+    },
+    {
+      "t0": 38.96,
+      "t1": 39.74,
+      "f0": 1169,
+      "f1": 1192,
+      "texto": "quedas gigantes e",
+      "text": "quedas gigantes e"
+    },
+    {
+      "t0": 39.74,
+      "t1": 40.52,
+      "f0": 1192,
+      "f1": 1216,
+      "texto": "abre o corpo",
+      "text": "abre o corpo"
+    },
+    {
+      "t0": 40.52,
+      "t1": 41.3,
+      "f0": 1216,
+      "f1": 1239,
+      "texto": "em estrela pra",
+      "text": "em estrela pra"
+    },
+    {
+      "t0": 41.3,
+      "t1": 42.36,
+      "f0": 1239,
+      "f1": 1271,
+      "texto": "frear no ar.",
+      "text": "frear no ar."
+    },
+    {
+      "t0": 42.36,
+      "t1": 43.155,
+      "f0": 1271,
+      "f1": 1295,
+      "texto": "Só esqueceu um",
+      "text": "Só esqueceu um"
+    },
+    {
+      "t0": 43.155,
+      "t1": 43.72,
+      "f0": 1295,
+      "f1": 1312,
+      "texto": "detalhe.",
+      "text": "detalhe."
+    },
+    {
+      "t0": 43.72,
+      "t1": 44.3867,
+      "f0": 1312,
+      "f1": 1332,
+      "texto": "Um gato pesa",
+      "text": "Um gato pesa"
+    },
+    {
+      "t0": 44.3867,
+      "t1": 45.0533,
+      "f0": 1332,
+      "f1": 1352,
+      "texto": "pouco e cai",
+      "text": "pouco e cai"
+    },
+    {
+      "t0": 45.0533,
+      "t1": 46.08,
+      "f0": 1352,
+      "f1": 1382,
+      "texto": "bem mais devagar.",
+      "text": "bem mais devagar."
+    },
+    {
+      "t0": 46.08,
+      "t1": 46.7775,
+      "f0": 1382,
+      "f1": 1403,
+      "texto": "Já o Zeca",
+      "text": "Já o Zeca"
+    },
+    {
+      "t0": 46.7775,
+      "t1": 47.475,
+      "f0": 1403,
+      "f1": 1424,
+      "texto": "passa de cento",
+      "text": "passa de cento"
+    },
+    {
+      "t0": 47.475,
+      "t1": 48.1725,
+      "f0": 1424,
+      "f1": 1445,
+      "texto": "e quarenta por",
+      "text": "e quarenta por"
+    },
+    {
+      "t0": 48.1725,
+      "t1": 48.87,
+      "f0": 1445,
+      "f1": 1466,
+      "texto": "hora, sem altura",
+      "text": "hora, sem altura"
+    },
+    {
+      "t0": 48.87,
+      "t1": 49.5675,
+      "f0": 1466,
+      "f1": 1487,
+      "texto": "pra frear quase",
+      "text": "pra frear quase"
+    },
+    {
+      "t0": 49.5675,
+      "t1": 50.18,
+      "f0": 1487,
+      "f1": 1505,
+      "texto": "nada.",
+      "text": "nada."
+    },
+    {
+      "t0": 50.18,
+      "t1": 50.84,
+      "f0": 1505,
+      "f1": 1525,
+      "texto": "Falta menos de",
+      "text": "Falta menos de"
+    },
+    {
+      "t0": 50.84,
+      "t1": 51.64,
+      "f0": 1525,
+      "f1": 1549,
+      "texto": "um segundo.",
+      "text": "um segundo."
+    },
+    {
+      "t0": 51.64,
+      "t1": 52.324,
+      "f0": 1549,
+      "f1": 1570,
+      "texto": "Parar de cento",
+      "text": "Parar de cento"
+    },
+    {
+      "t0": 52.324,
+      "t1": 53.008,
+      "f0": 1570,
+      "f1": 1590,
+      "texto": "e quarenta e",
+      "text": "e quarenta e"
+    },
+    {
+      "t0": 53.008,
+      "t1": 53.692,
+      "f0": 1590,
+      "f1": 1611,
+      "texto": "cinco pra zero",
+      "text": "cinco pra zero"
+    },
+    {
+      "t0": 53.692,
+      "t1": 54.376,
+      "f0": 1611,
+      "f1": 1631,
+      "texto": "de uma vez",
+      "text": "de uma vez"
+    },
+    {
+      "t0": 54.376,
+      "t1": 55.06,
+      "f0": 1631,
+      "f1": 1652,
+      "texto": "gera mais de",
+      "text": "gera mais de"
+    },
+    {
+      "t0": 55.06,
+      "t1": 55.744,
+      "f0": 1652,
+      "f1": 1672,
+      "texto": "cem vezes a",
+      "text": "cem vezes a"
+    },
+    {
+      "t0": 55.744,
+      "t1": 56.2,
+      "f0": 1672,
+      "f1": 1686,
+      "texto": "força G.",
+      "text": "força G."
+    },
+    {
+      "t0": 56.2,
+      "t1": 57.1171,
+      "f0": 1686,
+      "f1": 1714,
+      "texto": "A energia desse",
+      "text": "A energia desse"
+    },
+    {
+      "t0": 57.1171,
+      "t1": 58.0343,
+      "f0": 1714,
+      "f1": 1741,
+      "texto": "impacto seco equivale",
+      "text": "impacto seco equivale"
+    },
+    {
+      "t0": 58.0343,
+      "t1": 58.9514,
+      "f0": 1741,
+      "f1": 1769,
+      "texto": "a um carro",
+      "text": "a um carro"
+    },
+    {
+      "t0": 58.9514,
+      "t1": 59.8686,
+      "f0": 1769,
+      "f1": 1796,
+      "texto": "batendo num muro",
+      "text": "batendo num muro"
+    },
+    {
+      "t0": 59.8686,
+      "t1": 60.86,
+      "f0": 1796,
+      "f1": 1826,
+      "texto": "na rodovia.",
+      "text": "na rodovia."
+    },
+    {
+      "t0": 60.86,
+      "t1": 61.625,
+      "f0": 1826,
+      "f1": 1849,
+      "texto": "Nenhum osso do",
+      "text": "Nenhum osso do"
+    },
+    {
+      "t0": 61.625,
+      "t1": 62.39,
+      "f0": 1849,
+      "f1": 1872,
+      "texto": "corpo aguenta esse",
+      "text": "corpo aguenta esse"
+    },
+    {
+      "t0": 62.39,
+      "t1": 63.22,
+      "f0": 1872,
+      "f1": 1897,
+      "texto": "tranco sozinho.",
+      "text": "tranco sozinho."
+    },
+    {
+      "t0": 63.22,
+      "t1": 63.77,
+      "f0": 1897,
+      "f1": 1913,
+      "texto": "Lá embaixo,",
+      "text": "Lá embaixo,"
+    },
+    {
+      "t0": 63.77,
+      "t1": 64.595,
+      "f0": 1913,
+      "f1": 1938,
+      "texto": "o Seu Antônio",
+      "text": "o Seu Antônio"
+    },
+    {
+      "t0": 64.595,
+      "t1": 65.42,
+      "f0": 1938,
+      "f1": 1963,
+      "texto": "toma café na",
+      "text": "toma café na"
+    },
+    {
+      "t0": 65.42,
+      "t1": 66.245,
+      "f0": 1963,
+      "f1": 1987,
+      "texto": "calçada, olha pra",
+      "text": "calçada, olha pra"
+    },
+    {
+      "t0": 66.245,
+      "t1": 67.07,
+      "f0": 1987,
+      "f1": 2012,
+      "texto": "cima e vê",
+      "text": "cima e vê"
+    },
+    {
+      "t0": 67.07,
+      "t1": 67.895,
+      "f0": 2012,
+      "f1": 2037,
+      "texto": "o Zeca descendo",
+      "text": "o Zeca descendo"
+    },
+    {
+      "t0": 67.895,
+      "t1": 68.72,
+      "f0": 2037,
+      "f1": 2062,
+      "texto": "feito meteoro direto",
+      "text": "feito meteoro direto"
+    },
+    {
+      "t0": 68.72,
+      "t1": 69.545,
+      "f0": 2062,
+      "f1": 2086,
+      "texto": "pro toldo da",
+      "text": "pro toldo da"
+    },
+    {
+      "t0": 69.545,
+      "t1": 70.28,
+      "f0": 2086,
+      "f1": 2108,
+      "texto": "padaria.",
+      "text": "padaria."
+    },
+    {
+      "t0": 70.28,
+      "t1": 71.1129,
+      "f0": 2108,
+      "f1": 2133,
+      "texto": "A cinco metros",
+      "text": "A cinco metros"
+    },
+    {
+      "t0": 71.1129,
+      "t1": 71.6682,
+      "f0": 2133,
+      "f1": 2150,
+      "texto": "do chão,",
+      "text": "do chão,"
+    },
+    {
+      "t0": 71.6682,
+      "t1": 72.5012,
+      "f0": 2150,
+      "f1": 2175,
+      "texto": "o Zeca abre",
+      "text": "o Zeca abre"
+    },
+    {
+      "t0": 72.5012,
+      "t1": 73.0565,
+      "f0": 2175,
+      "f1": 2192,
+      "texto": "a mochila,",
+      "text": "a mochila,"
+    },
+    {
+      "t0": 73.0565,
+      "t1": 73.8894,
+      "f0": 2192,
+      "f1": 2217,
+      "texto": "dispara um colchão",
+      "text": "dispara um colchão"
+    },
+    {
+      "t0": 73.8894,
+      "t1": 74.7224,
+      "f0": 2217,
+      "f1": 2242,
+      "texto": "inflável gigante e",
+      "text": "inflável gigante e"
+    },
+    {
+      "t0": 74.7224,
+      "t1": 75.28,
+      "f0": 2242,
+      "f1": 2258,
+      "texto": "sorri.",
+      "text": "sorri."
+    },
+    {
+      "t0": 75.28,
+      "t1": 75.83,
+      "f0": 2258,
+      "f1": 2275,
+      "texto": "Será que salva",
+      "text": "Será que salva"
+    },
+    {
+      "t0": 75.83,
+      "t1": 76.5529,
+      "f0": 2275,
+      "f1": 2297,
+      "texto": "na parte dois?",
+      "text": "na parte dois?"
+    }
+  ],
+  "viradas": {
+    "v01_gancho_douglas": 0.0,
+    "v02_ele_pulou": 3.82,
+    "v03_30_andares_90m": 7.6,
+    "v04_guarda_chuva": 14.48,
+    "v04b_estouro_avesso": 20.65,
+    "v05_piscina_condominio": 21.78,
+    "v06_inercia_concreto": 28.52,
+    "v07_tres_segundos_gato": 36.38,
+    "v08_gato_vs_zeca_140": 43.72,
+    "v09_menos_1s_forca_g": 50.18,
+    "v10_carro_muro_ossos": 56.2,
+    "v11_seu_antonio_cafe": 63.22,
+    "v12_mochila_colchao": 70.28,
+    "v13_cliffhanger_parte2": 75.28
+  }
+}

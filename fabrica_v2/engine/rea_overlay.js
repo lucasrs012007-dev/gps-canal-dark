@@ -810,6 +810,14 @@ export function drawImpactFrame(ctx, cue, W, H) {
   }
   ctx.restore();
 
+  // Para estilos claros (pb/ouro), mantem faixa limpa #060501 na zona morta 65%..79% para leitura maxima da legenda
+  if (estilo === 'pb' || estilo === 'ouro' || estilo === 'gold') {
+    ctx.save();
+    ctx.fillStyle = '#060501';
+    ctx.fillRect(0, H * 0.65, W, H * 0.14);
+    ctx.restore();
+  }
+
   // Palavra de impacto opcional acima da zona da legenda (44% da altura)
   if (cue.texto) {
     const txt = String(cue.texto).trim();
