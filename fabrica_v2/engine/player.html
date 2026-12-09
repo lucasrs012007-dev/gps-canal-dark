@@ -2,27 +2,61 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Fabrica V2 Player</title>
+<title>Fabrica V2 Player (2D Legado + Three.js REA)</title>
 <style>
   @font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf") format("truetype"); font-display: block; }
   @font-face { font-family: "Luckiest Guy"; src: url("fonts/LuckiestGuy-Regular.ttf") format("truetype"); font-display: block; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: block; }
   html, body { margin: 0; padding: 0; background: #0B0F19; overflow: hidden; }
-  canvas { display: block; width: 1080px; height: 1920px; }
+  canvas#c { display: block; width: 1080px; height: 1920px; }
+  #stage3d { display: none; position: relative; overflow: hidden; }
+  #webgl, #overlay { position: absolute; left: 0; top: 0; display: block; }
   #status { position: fixed; left: -9999px; }
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor3d/three.module.min.js",
+    "three/addons/": "./vendor3d/"
+  }
+}
+</script>
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<div id="stage3d">
+  <canvas id="webgl"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
 <div id="status">carregando</div>
 <script src="character.js"></script>
 <script src="hud.js"></script>
 <script>
 /*
- * player.html : player deterministico v3. Contrato para captura headless:
- *   window.READY (Promise), window.__ready (bool), window.renderAt(t), window.getDuration(),
- *   window.getVisualEvents() (auditoria honesta de ritmo visual sem legendas),
- *   window.getSceneAt(t), window.FX (punchIn, impactFrame, smearTrail, freezeFrame).
- * Nada depende de relogio: cada quadro e funcao pura de t.
+ * player.html : player deterministico hibrido da Fabrica V2 (100% retrocompativel).
+ *
+ * Modos suportados:
+ *  1) Legado Canvas 2D (padrao para fabrica_v2/episodios/ep01..ep25):
+ *     Carrega <ep>/scenes.js + <ep>/timestamps.json. Expoe window.READY, window.__ready,
+ *     window.renderAt(t), window.getDuration(), window.getVisualEvents(), window.auditLayout().
+ *     Opcionalmente aceita `cues_rea` / `legenda_rea: true` em timestamps.json via rea_overlay.js.
+ *  2) Motor Three.js REA (?mode=3d ou timestamps.json com "engine": "threejs" / "modo": "3d"):
+ *     Carrega ./engine_3d.js + ../threejs_helpers_cc0.js (HDRI, PBR, GLB com fallback offline)
+ *     + ./rea_overlay.js no #overlay:
+ *       - Frame 0 poster imediato (zero fade-in preto no quadro 0)
+ *       - Legenda Lote 01 (1..3 palavras, zona fixa 66%..78%, baseline 71.6%, destaque #F4B732)
+ *       - Cues opcionais ref02/Vox em episodio.json ou timestamps.json:
+ *           * { tipo: "diagrama", t0, t1, tipo_grafico: "comparacao"|"medidor"|"esquema", titulo, valor, dados }
+ *           * { tipo: "termico",  t0, t1, intensidade, temp_min, temp_max }
+ *           * { tipo: "raiox",    t0, t1, intensidade, rotulo }
+ *           * { tipo: "impacto",  t0, frames: 2..4, estilo: "pb"|"vermelho"|"ouro", texto }
+ *           * { tipo: "speedlines", t0, t1, intensidade }
+ *     Expoe window.READY, window.__READY__, window.__ready, window.renderFrame(f),
+ *     window.captureFrame(f, q), window.renderAt(t), window.getTotalFrames(), window.getDuration(),
+ *     window.getFrameInfo(f) e window.__META__.
+ *
+ * Nada depende de relogio: cada quadro e funcao pura de f ou t.
  */
 (function () {
   'use strict';
@@ -36,6 +70,7 @@
   const F = 1 / 30;
   let TS = null, S = null, ORDER = [], RANGES = {}, KEYS = {}, CHUNKS = [], DUR = 40;
   let PAYOFF_SEG = 'twist_b', SUSPENSE_SEG = 'twist_a';
+  let REA_MOD = null, REA_BLOCKS = [], REA_CUES = [];
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const eOut = k => 1 - Math.pow(1 - k, 3);
@@ -218,7 +253,23 @@
     if (h.barTV) window.HUD.drawTopBarTV(targetCtx, Object.assign({ t }, h.barTV));
     if (h.alert) window.HUD.drawAlert(targetCtx, { t, t0: h.alert.t0, text: h.alert.text, y: h.alert.y });
     if (h.banner) window.HUD.drawBanner(targetCtx, Object.assign({ t }, h.banner));
-    window.HUD.drawCaptions(targetCtx, CHUNKS, t, { y: 1440, size: 92, maxW: 880 });
+    if (REA_MOD && REA_CUES.length > 0) {
+      const f = Math.max(0, Math.round(t / F));
+      const activeCues = REA_MOD.resolveActiveCues(REA_CUES, f, 30);
+      REA_MOD.applyCanvas2DSensorFallback(targetCtx, activeCues, W, H);
+      if (activeCues.speedlinesAlpha > 0.01) REA_MOD.drawSpeedlines(targetCtx, activeCues.speedlinesAlpha, f, W, H);
+      if (activeCues.impacto) {
+        REA_MOD.drawImpactFrame(targetCtx, activeCues.impacto, W, H);
+      } else {
+        REA_MOD.drawSensorOverlay2D(targetCtx, activeCues, f, W, H);
+        REA_MOD.drawMiniDiagram2D(targetCtx, activeCues.diagrama, W, H);
+      }
+    }
+    if (REA_MOD && TS && TS.legenda_rea === true && REA_BLOCKS.length > 0) {
+      REA_MOD.drawReaCaptions(targetCtx, REA_BLOCKS, t, W, H);
+    } else {
+      window.HUD.drawCaptions(targetCtx, CHUNKS, t, { y: 1440, size: 92, maxW: 880 });
+    }
   }
 
   function drawMotionBlurStreaks(targetCtx, horizontal, alpha) {
@@ -504,27 +555,6 @@
     });
   }
 
-  window.READY = (async () => {
-    const params = new URLSearchParams(window.location.search);
-    const epBase = (params.get('ep') || '/ep').replace(/\/+$/, '');
-    await loadScript(`${epBase}/scenes.js`);
-    const r = await fetch(`${epBase}/timestamps.json`, { cache: 'no-store' });
-    if (!r.ok) throw new Error(`HTTP ${r.status} ao carregar ${epBase}/timestamps.json`);
-    TS = await r.json();
-    if (TS.titulo) document.title = TS.titulo;
-    await Promise.all([
-      document.fonts.load('92px "Luckiest Guy"', 'VOCÊ ÁÉÍÓÚÃÕÇ?!'),
-      document.fonts.load('76px "Anton"', 'DIA 0123456789 VELOCIDADE ALTURA FÓRMULA ÊÇ')
-    ]);
-    await document.fonts.ready;
-    if (!document.fonts.check('92px "Luckiest Guy"') || !document.fonts.check('76px "Anton"')) throw new Error('Fontes nao carregaram');
-    buildContext(TS);
-    renderAt(0);
-    window.__ready = true;
-    document.getElementById('status').textContent = `pronto: ${ORDER.length} cenas, ${DUR.toFixed(2)}s`;
-    return true;
-  })().catch(e => { window.__erro = String(e && e.stack || e); document.getElementById('status').textContent = 'erro: ' + e; throw e; });
-
   window.renderAt = renderAt;
   window.getDuration = () => DUR;
   window.getVisualEvents = getVisualEvents;
@@ -532,6 +562,57 @@
   window.auditLayout = auditLayout;
   window.getSceneAt = sceneAt;
   window.getRanges = () => RANGES;
+
+  window.READY = (async () => {
+    const params = new URLSearchParams(window.location.search);
+    const epBase = (params.get('ep') || '/ep').replace(/\/+$/, '');
+    const modeParam = (params.get('mode') || '').toLowerCase();
+
+    const r = await fetch(`${epBase}/timestamps.json`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP ${r.status} ao carregar ${epBase}/timestamps.json`);
+    TS = await r.json();
+
+    const wants3D =
+      modeParam === '3d' ||
+      (modeParam !== '2d' &&
+        (TS.engine === 'threejs' || TS.modo === '3d' || TS.engine_3d === true));
+
+    if (wants3D) {
+      const reqW = parseInt(params.get('w') || '1080', 10);
+      const reqH = parseInt(params.get('h') || '1920', 10);
+      const { bootEngine3D } = await import('./engine_3d.js');
+      await bootEngine3D({
+        epBase,
+        width: reqW,
+        height: reqH,
+        timestampsData: TS,
+      });
+      return true;
+    }
+
+    // Modo legado Canvas 2D (100% retrocompativel com fabrica_v2/episodios/ep01..ep25)
+    await loadScript(`${epBase}/scenes.js`);
+    if (TS.titulo) document.title = TS.titulo;
+    const fontJobs = [
+      document.fonts.load('92px "Luckiest Guy"', 'VOCÊ ÁÉÍÓÚÃÕÇ?!'),
+      document.fonts.load('76px "Anton"', 'DIA 0123456789 VELOCIDADE ALTURA FÓRMULA ÊÇ')
+    ];
+    if (TS.legenda_rea === true || (Array.isArray(TS.cues_rea) && TS.cues_rea.length > 0)) {
+      fontJobs.push(document.fonts.load('800 72px Poppins', 'Você ÁÉÍÓÚÃÕÇ 0123456789'));
+      REA_MOD = await import('./rea_overlay.js');
+      REA_CUES = Array.isArray(TS.cues_rea) ? TS.cues_rea : [];
+      REA_BLOCKS = REA_MOD.buildReaCaptionBlocks(TS, { fps: TS.fps || 30 });
+    }
+    await Promise.all(fontJobs);
+    await document.fonts.ready;
+    if (!document.fonts.check('92px "Luckiest Guy"') || !document.fonts.check('76px "Anton"')) throw new Error('Fontes nao carregaram');
+    buildContext(TS);
+    renderAt(0);
+    window.__ready = true;
+    window.__READY__ = true;
+    document.getElementById('status').textContent = `pronto: ${ORDER.length} cenas, ${DUR.toFixed(2)}s`;
+    return true;
+  })().catch(e => { window.__erro = String(e && e.stack || e); document.getElementById('status').textContent = 'erro: ' + e; throw e; });
 })();
 </script>
 </body>
