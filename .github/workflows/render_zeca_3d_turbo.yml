@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       episodio_dir:
-        description: "Pasta isolada do episodio 3D (default: testes_threejs/mundo_zeca_ep02_ima)"
+        description: "Pasta isolada do episodio 3D (testes_threejs/<ep> ou fabrica_v2/episodios/<ep>; default: testes_threejs/mundo_zeca_ep02_ima)"
         required: true
         default: "testes_threejs/mundo_zeca_ep02_ima"
         type: string
@@ -42,8 +42,8 @@ jobs:
           from pathlib import Path
 
           ep_dir = (os.environ.get("EPISODIO_DIR") or "").strip().rstrip("/")
-          if not re.fullmatch(r"testes_threejs/[A-Za-z0-9._-]+", ep_dir):
-              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome>): {ep_dir!r}")
+          if not re.fullmatch(r"(?:testes_threejs|fabrica_v2/episodios)/[A-Za-z0-9._-]+", ep_dir):
+              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome> ou fabrica_v2/episodios/<nome>): {ep_dir!r}")
           p = Path(ep_dir)
           for req in ["render.py", "auditar_secao13.py", "player.html", "timestamps.json", "audio/mix_final.wav"]:
               if not (p / req).is_file():
@@ -134,8 +134,8 @@ jobs:
           from pathlib import Path
 
           ep_dir = (os.environ.get("EPISODIO_DIR") or "").strip().rstrip("/")
-          if not re.fullmatch(r"testes_threejs/[A-Za-z0-9._-]+", ep_dir):
-              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome>): {ep_dir!r}")
+          if not re.fullmatch(r"(?:testes_threejs|fabrica_v2/episodios)/[A-Za-z0-9._-]+", ep_dir):
+              raise SystemExit(f"ERRO: episodio_dir invalido (esperado testes_threejs/<nome> ou fabrica_v2/episodios/<nome>): {ep_dir!r}")
           p = Path(ep_dir)
           for req in ["render.py", "auditar_secao13.py", "player.html", "timestamps.json", "audio/mix_final.wav"]:
               if not (p / req).is_file():
@@ -198,7 +198,22 @@ jobs:
         env:
           EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
         run: |
+          # O merge usa audio/mix_final.wav ja commitado (sem ElevenLabs); o wrapper
+          # fabrica_v2 baixa os assets CC0 sob demanda no runner.
           python3 "$EPISODIO_DIR/render.py" --mode merge --shard-total 6
+
+      - name: Gerar folha de contato 1fps (se ausente)
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          if [ ! -f "$EPISODIO_DIR/out/folha_contato_1fps_1080.png" ]; then
+            # O renderizador testes_threejs ja gera a folha no merge; o engine
+            # fabrica_v2 nao gera, entao ela e montada aqui com ffmpeg.
+            ffmpeg -y -i "$EPISODIO_DIR/out/"*_1080x1920.mp4 \
+              -vf "fps=1,scale=270:480,tile=6x5" -frames:v 1 \
+              "$EPISODIO_DIR/out/folha_contato_1fps_1080.png"
+          fi
+          ls -lh "$EPISODIO_DIR/out/folha_contato_1fps_1080.png"
 
       - name: Rodar auditoria objetiva (Secao 13)
         env:
