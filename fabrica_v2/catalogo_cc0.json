@@ -1,0 +1,220 @@
+{
+  "versao_schema": "1.0",
+  "fonte_principal": "Poly Haven API (CC0 1.0 Universal)",
+  "api_base": "https://api.polyhaven.com",
+  "verificado_em": "2026-12-09",
+  "politica_cache": {
+    "diretorio_padrao": "~/.cache/gps_canal_dark_cc0",
+    "variavel_ambiente": "CC0_CACHE_DIR",
+    "resolucao_padrao": "1k",
+    "validar_md5": true,
+    "reutilizar_metadados_locais": true,
+    "suporta_offline_ok": true,
+    "nao_versionar_binarios": true,
+    "observacao": "Binarios baixados ficam fora do git; cada episodio copia ou linka sob demanda para <episodio_dir>/assets_cc0/ e gera CREDITOS.md automaticamente."
+  },
+  "hdris": [
+    {
+      "id": "dia_claro_puresky",
+      "tipo": "hdri",
+      "slug_polyhaven": "kloofendal_43d_clear_puresky",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "externo_dia",
+      "descricao_pt": "Ceu azul limpo de meio-dia ensolarado (Pure Sky) ideal para cenas urbanas externas com sombras nitidas.",
+      "autor": "Greg Zaal",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/kloofendal_43d_clear_puresky"
+    },
+    {
+      "id": "ceu_nublado_puresky",
+      "tipo": "hdri",
+      "slug_polyhaven": "overcast_soil_puresky",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "externo_nublado",
+      "descricao_pt": "Ceu nublado suave (Pure Sky) com iluminacao difusa de baixo contraste para ruas, parques e suspense leve.",
+      "autor": "Jarod Guest, Sergej Majboroda",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/overcast_soil_puresky"
+    },
+    {
+      "id": "por_do_sol_puresky",
+      "tipo": "hdri",
+      "slug_polyhaven": "kloppenheim_06_puresky",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "externo_por_do_sol",
+      "descricao_pt": "Ceu de fim de tarde e por do sol dourado (Pure Sky) com temperatura quente para encerramentos e cenas dramaticas.",
+      "autor": "Greg Zaal, Jarod Guest",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/kloppenheim_06_puresky"
+    },
+    {
+      "id": "noite_urbana",
+      "tipo": "hdri",
+      "slug_polyhaven": "shanghai_bund",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "externo_noite_urbana",
+      "descricao_pt": "Ambiente urbano noturno com reflexos de iluminacao artificial para ruas a noite e cenas de misterio.",
+      "autor": "Greg Zaal",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/shanghai_bund"
+    },
+    {
+      "id": "estudio_interior",
+      "tipo": "hdri",
+      "slug_polyhaven": "studio_small_09",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "interno_estudio",
+      "descricao_pt": "Iluminacao controlada de estudio interno para laboratorios, salas fechadas e demonstracoes de objetos.",
+      "autor": "Sergej Majboroda",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/studio_small_09"
+    }
+  ],
+  "texturas_pbr": [
+    {
+      "id": "asfalto_rua",
+      "tipo": "pbr",
+      "slug_polyhaven": "asphalt_02",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "rua_asfalto",
+      "descricao_pt": "Asfalto urbano fosco com granulado grosso e microfissuras discretas para vias e avenidas.",
+      "autor": "Rob Tuytel",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/asphalt_02"
+    },
+    {
+      "id": "concreto_calcada",
+      "tipo": "pbr",
+      "slug_polyhaven": "concrete_floor_02",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "calcada_concreto",
+      "descricao_pt": "Piso de concreto cinza com desgaste urbano natural para calcadas, patios e garagens.",
+      "autor": "Rob Tuytel",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/concrete_floor_02"
+    },
+    {
+      "id": "tijolo_fachada",
+      "tipo": "pbr",
+      "slug_polyhaven": "red_brick_03",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "fachada_tijolo",
+      "descricao_pt": "Parede de tijolo aparente vermelho limpo para fachadas de predios, muros e lojas de bairro.",
+      "autor": "Rob Tuytel",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/red_brick_03"
+    },
+    {
+      "id": "reboco_parede",
+      "tipo": "pbr",
+      "slug_polyhaven": "painted_plaster_wall",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "parede_reboco",
+      "descricao_pt": "Reboco pintado com textura sutil para fachadas residenciais, corredores e paredes internas.",
+      "autor": "Amal Kumar",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/painted_plaster_wall"
+    },
+    {
+      "id": "madeira_tabuas",
+      "tipo": "pbr",
+      "slug_polyhaven": "weathered_brown_planks",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "madeira_cenario",
+      "descricao_pt": "Tabuas de madeira marrom desgastada para bancos, caixotes, cercas e balcoes.",
+      "autor": "Dimitrios Savva, Rico Cilliers",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/weathered_brown_planks"
+    },
+    {
+      "id": "metal_industrial",
+      "tipo": "pbr",
+      "slug_polyhaven": "metal_plate",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "metal_laboratorio",
+      "descricao_pt": "Chapa metalica industrial com mapa de metalicidade e rugosidade para laboratorios, portoes e maquinas.",
+      "autor": "Rob Tuytel",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/metal_plate"
+    },
+    {
+      "id": "grama_parque",
+      "tipo": "pbr",
+      "slug_polyhaven": "leafy_grass",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "parque_natureza",
+      "descricao_pt": "Grama externa com folhas espalhadas para pracas, canteiros, quintais e parques urbanos.",
+      "autor": "Charlotte Baglioni",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/leafy_grass"
+    },
+    {
+      "id": "pedra_calcamento",
+      "tipo": "pbr",
+      "slug_polyhaven": "stone_tiles_02",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "praca_pedra",
+      "descricao_pt": "Lajotas de pedra natural para calcamentos de praca, entradas de predio e muros externos.",
+      "autor": "Charlotte Baglioni",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/stone_tiles_02"
+    }
+  ],
+  "modelos_glb": [
+    {
+      "id": "placa_piso_molhado",
+      "tipo": "glb",
+      "slug_polyhaven": "WetFloorSign_01",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "prop_urbano",
+      "descricao_pt": "Cavalete amarelo de piso molhado ultraleve (gltf 1k com texturas inclusas) para cenas de comercio e corredor.",
+      "autor": "Fran Calvente",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/WetFloorSign_01"
+    },
+    {
+      "id": "cadeira_plastico",
+      "tipo": "glb",
+      "slug_polyhaven": "plastic_monobloc_chair_01",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "prop_cotidiano",
+      "descricao_pt": "Cadeira plastica monobloco classica de calcada e boteco em gltf 1k para composicao cotidiana brasileira.",
+      "autor": "Kuutti Siitonen",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/plastic_monobloc_chair_01"
+    },
+    {
+      "id": "poste_rua",
+      "tipo": "glb",
+      "slug_polyhaven": "street_lamp_01",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "prop_urbano",
+      "descricao_pt": "Poste de iluminacao urbana em gltf 1k para composicao de rua, calcada e cenas noturnas.",
+      "autor": "Josh Dean",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/street_lamp_01"
+    },
+    {
+      "id": "vaso_planta",
+      "tipo": "glb",
+      "slug_polyhaven": "potted_plant_02",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "prop_cotidiano",
+      "descricao_pt": "Vaso com planta ornamental em gltf 1k para sacadas, recepcoes de predio e interiores.",
+      "autor": "Rico Cilliers",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/potted_plant_02"
+    },
+    {
+      "id": "lixeira_metalica",
+      "tipo": "glb",
+      "slug_polyhaven": "metal_trash_can",
+      "resolucao_padrao": "1k",
+      "categoria_cena": "prop_urbano",
+      "descricao_pt": "Lixeira metalica urbana em gltf 1k para calcadas, becos e gags fisicas de rua.",
+      "autor": "GurJas Studios",
+      "licenca": "CC0 1.0 Universal",
+      "url_origem": "https://polyhaven.com/a/metal_trash_can"
+    }
+  ]
+}

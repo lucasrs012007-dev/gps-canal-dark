@@ -1,153 +1,136 @@
 ---
 name: estilo-01-palito-3d
-description: Produz videos curtos verticais (Shorts/Reels 9:16 em 1080x1920 @ 30 fps) no estilo boneco palito 2D em cenario 3D (inspirado em Ricks Clips), 100% em codigo deterministico (Three.js + Canvas 2D + Edge TTS + Playwright headless + FFmpeg). Use sempre que for criar, adaptar ou revisar um episodio ou prototipo nesse estilo, desde demos de 10s (300 quadros) ate Shorts completos de 60s (1.800 quadros).
+description: Produz episodios completos prontos para postar (Shorts/Reels/TikTok 9:16 em 1080x1920 @ 30 fps) no estilo boneco palito 2D em cenario 3D (molde campeao ref01 + camada cientifica cirurgica ref02/Vox + ancora Ricks Clips), 100% em codigo deterministico (Three.js + assets CC0 + Canvas 2D + Gemini 3.8 Flash TTS Orus / fallback Yuri + Playwright headless + FFmpeg + Turbo 6 shards). Regra fixa SEM DEMO DESCARTAVEL. Use sempre que for criar, adaptar ou revisar um episodio nesse estilo.
 ---
 
 # Skill: Estilo 01 - Boneco Palito 2D em Cenario 3D
 
-> **Versao: 1.0 (base validada em demo 10s, pronta para evolucao iterativa)**
-
-Esta skill consolida a arquitetura, o fluxo de producao, as referencias visuais reais e as licoes anti-bug validadas na construcao da v2 do prototipo `testes_threejs/demo_01_palito_3d/`. Todo episodio novo neste estilo deve partir desta ancora fixa para manter consistencia visual de nivel producao sem degradacao entre geracoes.
+> **Versao 2.0** (apos REA de video e audio do Lote 01 e upgrade do motor em `fabrica_v2/`). Fonte unica de verdade: `refs/GUIA.md`. Em caso de conflito, `refs/GUIA.md` vence esta skill.
 
 ---
 
-## 1. Arquivos-Ancora Obrigatorios (Ler Antes de Gerar Codigo)
+## 0. Regra Fixa Inviolavel: SEM DEMO DESCARTAVEL
 
-Antes de desenhar qualquer cena ou escrever roteiro, consulte diretamente as fontes fixas no repositorio:
-
-1. **Guia de estilo mestre (regras de proporcao, camera, cortes, legenda e checklist da Secao 13):**
-   - `guias-estilos/01-guia-palito-3d.md`
-2. **12 quadros reais de referencia visual (canal Ricks Clips, ancora anti-degradacao):**
-   - Pasta: `testes_threejs/demo_01_palito_3d/refs/`
-   - Quadros permanentes no Git (`.png`):
-     - `ref_01_v1_medio_acao.png` (plano medio em acao, corpo inclinado, legenda limpa abaixo dos pes)
-     - `ref_02_v1_plano_aberto_canyon.png` (plano aberto com profundidade atmosferica)
-     - `ref_03_v1_profundidade_ponte.png` (estrutura 3D sobre cenario amplo e ceu com nuvens)
-     - `ref_04_v1_chicote_velocidade.png` (transicao rapida com borrao direcional/radial)
-     - `ref_05_v1_placa_personagem.png` (placa forte em destaque + personagem + profundidade de campo)
-     - `ref_06_v1_close_rosto.png` (close no rosto com chapeu, sombreamento 2D sutil, inclinacao e legenda limpa)
-     - `ref_07_v2_medio_externo.png` (ceu diurno natural claro, bone trucker 2 tons, atuacao inclinada, grama 3D)
-     - `ref_08_v2_aberto_estrada.png` (plano aberto de estrada diurna, arvore frondosa, carro ao fundo)
-     - `ref_09_v2_estrada_horizonte.png` (estrada com faixa dupla amarela, sombra longa no asfalto, horizonte suave)
-     - `ref_10_v2_detalhe_placa_dof.png` (detalhe de placa esmaltada em postes metalicos + bokeh de fundo)
-     - `ref_11_v2_carro_acao.png` (carro 3D esculpido com arcos de roda, janelas e impacto de acao)
-     - `ref_12_v2_gestos_letreiro.png` (dois bonecos em poses assimetricas ao lado de estrutura/letreiro heroi 3D)
-   - Nota de repositorio leve: `refs/.gitignore` bloqueia `*.mp4`. Nunca commite videos brutos de referencia; extraia apenas quadros `.png` via skill `watch` + `ffmpeg`.
-3. **Modulos validados do motor v2 (copiar/estender em pasta isolada por episodio):**
-   - `testes_threejs/demo_01_palito_3d/textures.js` (texturas PBR pintadas cor + `bumpMap`, 100% deterministicas via `mulberry32`)
-   - `testes_threejs/demo_01_palito_3d/characters.js` (`StickCharacter` em `PlaneGeometry` com billboard Y, sombra real via `customDepthMaterial`, sombreamento 2D sutil e poses assimetricas)
-   - `testes_threejs/demo_01_palito_3d/scene3d.js` (geometria esculpida `LatheGeometry`/`ExtrudeGeometry`/`CatmullRomCurve3`, arvores com galhos, grama 3D instanciada e iluminacao diurna)
-   - `testes_threejs/demo_01_palito_3d/player.html` (engine WebGL deterministica `window.renderFrame(f)`, pos-processamento GLSL com DoF 12-tap Vogel, chicote, zoom radial, fusao 5q e overlay de legenda)
-   - `testes_threejs/demo_01_palito_3d/gerar_audio.py` (Edge TTS com mapa fonetico separado da legenda, `WordBoundary`, EQ suave anti-metalico, cama musical + ambiente > -38 dB e SFX sincronizados)
-   - `testes_threejs/demo_01_palito_3d/render.py` (render headless Playwright + Chromium SwiftShader com `--mode compare`, `sheet`, `draft` e `final`, mais suporte a lotes retomaveis `--resume --max-frames N --keep-frames`)
-   - `testes_threejs/demo_01_palito_3d/auditar_secao13.py` (gate objetivo automatizado de audio, roteiro, legenda, planos e `ffprobe`)
+- Todo projeto novo ja nasce como **episodio completo pronto para postar**: `24..35 s` fechado com loop invisivel, ou `45..75 s` completo/seriado no molde `ref01`.
+- A unica validacao intermediaria permitida e a previa `540x960` + `fabrica_v2/auditor_visual_rea.py` + revisao do Agente Critico Visual, antes do render final `1080x1920` no workflow Turbo (`.github/workflows/render_zeca_3d_turbo.yml`, 6 shards).
+- Proibido gastar ciclos em demos curtas descartaveis de 10 a 15 s.
 
 ---
 
-## 2. Fluxo Obrigatorio de Producao (Shorts de 60s / 1.800 Quadros)
+## 1. Arquivos-Ancora Obrigatorios (ler antes de gerar codigo)
 
-Siga rigorosamente esta ordem. Nunca pule para o render final 1080p antes da aprovacao visual na folha comparativa 540x960.
+1. **Guia mestre:** `refs/GUIA.md` (Secoes 1 a 15 + `## Lote 01 - Engenharia REA`, subsecoes `a)` a `f)`).
+2. **Dados REA medidos:** `refs/dados/rea_audio_lote01.json`, `refs/dados/cortes_*.json`, `refs/dados/transcricao_*.json`, `refs/dados/indice_refs.json`.
+3. **Ancoras visuais:**
+   - `refs/quadros/ref01_rmhkaiser_tiranossauro_p5/` (12 quadros-chave do campeao, `446,1k` views).
+   - `refs/quadros/demo_01_palito_3d/` (12 quadros reais Ricks Clips: medio, aberto, chicote, placa, close, estrada, carro, letreiro).
+   - `refs/folhas/` (folhas de contato `2 fps` dos 5 videos do Lote 01).
+4. **Modulos oficiais reutilizaveis em `fabrica_v2/`:**
 
-### Etapa 1: Fato Real Conferido
-- Pesquise e valide um fato historico/cientifico/curioso real e verificavel.
-- Salve no minimo 2 a 4 fontes confiaveis em `FONTE_FATO.md` e no campo `fontes_conferidas` de `roteiro.json`.
-- Zero fatos inventados, datas chutadas ou exageros sem lastro.
+| Modulo | Funcao |
+|---|---|
+| `fabrica_v2/motor_audio_rea.py` | Voz titular Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, speaker `Orus`; `--lite` usa `gemini-3.8-flash-lite-tts`), fallback ElevenLabs `Yuri` (`WSBwiRQRmi2mEG7BfKwS`, so com `--allow-paid-fallback`), `timestamps.json` via `faster-whisper` local, masterizacao FFmpeg 2 passadas (`-14,2..-14,7 LUFS`, `LRA <= 3,2 LU`, `TP <= -1,0 dBTP`, dual-mono `S-M <= -42 dB`, room tone continuo), ducking sub-70Hz e camada SFX (`47..55` eventos/min). |
+| `fabrica_v2/assets_cc0.py` + `fabrica_v2/catalogo_cc0.json` | Download sob demanda de assets CC0 1K da Poly Haven API (5 HDRIs, 8 texturas PBR, 5 modelos GLTF) ou URL `.glb` direta, com MD5, cache idempotente (VM e GitHub Actions), modo `--offline-ok` e geracao automatica de `CREDITOS.md` + `assets_cc0/manifest_assets.json`. |
+| `fabrica_v2/threejs_helpers_cc0.js` | `loadHDRIEnvironment`, `loadPBRMaterial`, `loadNormalizedGLB`, `preloadEpisodeCC0Assets`, todos com fallback offline limpo (`RoomEnvironment`/`HemisphereLight`, cor solida, `THREE.Group` com `userData.cc0Fallback = true`). |
+| `fabrica_v2/auditor_visual_rea.py` | Folha `folha_comparativa_ref01.jpg` lado a lado com `ref01`, 6 checks tecnicos (`auditoria_visual_rea.json`), `CHECKLIST_CRITICO.md` com 4 blocos criticos e gate `--verificar-aprovacao` (exit `0` libera o Turbo, exit `2` bloqueia). |
 
-### Etapa 2: Roteiro em 4 Atos
-- Estruture o roteiro em portugues natural (pt-BR), direto ao ponto, sem introducao generica:
-  1. **Ato 1 (0s a 6s, Gancho de acao estranha):** comece direto na acao concreta e incomum do personagem, seguida por uma pergunta curta de retencao ("Sabe por que?" / "Mas por que ele fez isso?").
-  2. **Ato 2 (6s a 18s, Lugar, ano e contexto):** apresente cidade, ano e situacao real com placa ou marco visual no cenario 3D.
-  3. **Ato 3 (18s a 40s, Escalada do problema):** mostre o conflito visual crescendo (tentativas falhas, perigo, prejuizo ou absurdo concreto) com cortes rapidos a cada 0.7s a 1.7s e reacoes expressivas dos personagens.
-  4. **Ato 4 (40s a 60s, Solucao engenhosa e legado):** revele o objeto heroi 3D em detalhe e giro suave, feche com a consequencia real ou legado atual sem encerramento abrupto.
-- Metas de volume:
-  - Demo curta 10s (300 quadros): 25 a 30 palavras.
-  - Short completo 60s (1.800 quadros): 145 a 175 palavras (media ~2.5 a 2.9 palavras/s em ritmo natural).
-
-### Etapa 3: Audio TTS com Mapa Fonetico + Timestamps por Palavra
-- Em `roteiro.json` e `gerar_audio.py`, separe sempre:
-  - `texto`: grafia correta exibida nas legendas e em `timestamps.json` (ex.: `"Longview,"`, `"Tacoma,"`, `"Washington,"`).
-  - `texto_tts` / lista `FRASES`: adaptacao fonetica enviada **somente** ao Edge TTS (ex.: `"Lôngviu,"`, `"Tacôma,"`, `"Uóshington,"`) mantendo exatamente o mesmo numero de tokens para mapeamento 1-para-1 com `WordBoundary`.
-- Voz e processamento validados:
-  - Voz base: `pt-BR-AntonioNeural` em ritmo natural (`+12%` a `+15%`, evitando `+22%` acelerado/metalico).
-  - Evitar compressao `atempo` agressiva (manter `<= 1.05`).
-  - Aplicar EQ suave anti-metalico via FFmpeg (`highpass=f=85`, leve corpo em `210 Hz`, atenuacao de estridencia em `3.8 kHz` e `6.2 kHz`).
-  - Cama musical + ambiente continuo do quadro `0` ao ultimo quadro (piso minimo 250ms sempre acima de `-38 dB`), SFX sincronizados nos cortes/acoes, masterizacao em `RMS ~ -17 dB` e `pico <= -2.5 dB`.
-- Legendas em `timestamps.json`:
-  - Blocos de 1 a 3 palavras, texto normal com pontuacao (sem caixa alta), bloco 0 iniciando em `t0 = 0.0` (`f0 = 0`).
-
-### Etapa 4: Cena 3D, Personagens 2D e Direcao de Camera
-- Construa o episodio em pasta isolada sem alterar o motor validado de `demo_01_palito_3d/`.
-- Regras de higiene obrigatorias em todos os arquivos:
-  - Zero `Math.random()` e zero `Date.now()` (use `mulberry32(seed)` e funcoes puras do tempo `t = f / 30`).
-  - Zero emojis e zero travessoes longos (`U+2014` ou `U+2013`) em codigo, textos em tela, comentarios e commits.
-- Direcao de camera:
-  - Alternar pelo menos 3 tipos de transicao ao longo do video: corte seco, chicote borrado (3 a 12 quadros, ideal 8q), zoom seco (6q + speedlines brancas por 15q) e fusao curta (5q).
-  - No gancho e na escalada, manter mudanca visual a cada 0.7s a 1.7s; na revelacao/explicacao do objeto heroi 3D, usar giro orbital suave com DoF ativo.
-
-### Etapa 5: Previa Rapida 540x960 Comparada Lado a Lado com `refs/`
-- **Antes de renderizar qualquer MP4 1080p**, execute a captura rapida de 8 a 12 quadros-chave em `540x960`:
-  ```bash
-  python3 render.py --mode compare --workers 2
-  ```
-- Isso gera `out/folha_comparativa_refs_vs_v2.png` (pares `REF real` a esquerda vs. `Episodio novo` a direita) em cerca de 30 a 40 segundos.
-- Em Shorts de 60s, selecione de 12 a 16 quadros cobrindo todos os 4 atos (gancho, detalhe heroi 3D, chicote, plano aberto, 2 bonecos, close no rosto, veiculo/prop principal e giro final).
-
-### Etapa 6: Revisao Rigorosa de Agente Critico
-- Inspecione visualmente cada quadro da folha comparativa (nunca confie apenas em logs ou exit code 0).
-- Verifique contra a Secao 13 de `guias-estilos/01-guia-palito-3d.md` e contra `refs/`:
-  - Iluminacao, ceu, contraste do asfalto/chao e profundidade de campo batem com `refs/`?
-  - Algum boneco esta cortado nas laterais ou com a legenda encostando no queixo/pescoco?
-  - Algum prop (marreta, placa, carro, arvore) cruza o rosto ou recorta um canto do quadro?
-  - As poses sao assimetricas, expressivas e com sombra real no chao 3D?
-- Corrija, re-renderize `--mode compare` e valide novamente ate zerar defeitos visuais.
-
-### Etapa 7: Render Final 1080x1920 em Lotes Retomaveis
-- Renderize em lotes seguros para evitar timeout no SwiftShader headless (CPU):
-  ```bash
-  # Lote inicial (ex.: 60 quadros por vez em 2 vCPUs; 150-300 por lote em runner maior)
-  python3 render.py --mode final --workers 2 --max-frames 60 --keep-frames
-
-  # Lotes seguintes retomando de onde parou (repetir ate completar 100% dos quadros)
-  python3 render.py --mode final --workers 2 --resume --max-frames 60 --keep-frames
-  ```
-- No ultimo lote completo, `render.py` monta automaticamente `folha_contato_2fps_1080.png`, `folha_contato_cortes_1080.png` e o MP4 final (`libx264`, `yuv420p`, `30 fps`, `aac 192k 48 kHz`, `-movflags +faststart`).
-- Para episodios completos de 60s (1.800 quadros), execute preferencialmente em GitHub Actions (`ubuntu-latest` com mais vCPUs) ou em lotes retomaveis com checkpoint dos frames em disco, salvando a folha de contato completa antes do upload final.
-- Rode a auditoria automatizada e confira `ALL PASS`:
-  ```bash
-  python3 auditar_secao13.py
-  ```
-- Inspecione `folha_contato_2fps_1080.png` e `folha_contato_cortes_1080.png` visualmente antes de declarar pronto.
+5. **Motor 3D de referencia (copiar/estender em pasta isolada por episodio, nunca editar o original):** `testes_threejs/mundo_zeca_ep02_ima/` e `testes_threejs/demo_01_palito_3d/` (`textures.js`, `characters.js`, `scene3d.js`, `player.html`, `render.py`, `auditar_secao13.py`).
 
 ---
 
-## 3. Licoes Aprendidas e Regras Anti-Bug da v2 (Inviolaveis)
+## 2. Molde Campeao: `ref01` + Camada Cientifica Cirurgica `ref02`/Vox
 
-1. **Zero primitivas cruas para heroi 3D, veiculos ou animais:**
-   - Proibido montar animal colando esferas lisas ou carro juntando 2 caixas.
-   - Use `LatheGeometry` (corpos organicos), `ExtrudeGeometry` com `bevelEnabled: true` (carros com arcos de roda cavados e teto bicolor), malhas tubulares de raio variavel ao longo de `CatmullRomCurve3` (caudas, cabos, galhos) e `CanvasTexture` pintada + `bumpMap` em toda superficie principal.
-2. **Placa com face unica (nunca duplicar placa atras):**
-   - Nunca coloque uma segunda caixa `plaqueBack` em `z = -0.26` atras da placa frontal (`z = +0.26`): em giros obliquos da camera as duas placas aparecem simultaneamente duplicando o texto.
-   - Use sempre **uma unica chapa** com array de 6 materiais (`[metal, metal, metal, metal, faceEsmaltada, versoMetalico]`).
-3. **Ceu diurno natural (sem azul neon estourado) e asfalto legivel:**
-   - Calibre o `SkyDome` em horizonte luminoso suave (`#e2ebf3 -> #b5d2ec`) subindo para azul diurno natural (`#447bbd`) com nuvens cumulus em 3 camadas (base fria, meio neutro, topo marfim).
-   - Mantenha asfalto em cinza medio diurno (`#686e78`, nunca preto `#1a1d22`), grama ensolarada (`#75a337` + tufos 3D instanciados) e vinheta leve (`<= 0.08`).
-4. **Poses assimetricas com `bodyLean` e acabamento 2D integrado:**
-   - Todo boneco deve ter sombreamento 2D sutil dentro do contorno escuro (`#141317`), joelhos curvados com transferencia de peso e bracos assimetricos (ex.: uma mao na cintura ou no queixo enquanto a outra gesticula ou projeta uma ferramenta para fora, longe do rosto).
-   - Evite bracos espelhados ou bonecos verticais rigidos.
-5. **Legenda limpa abaixo dos pes no gancho e em planos medios:**
-   - Enquadre a camera (`look.y` mais baixo) para que o personagem ocupe a faixa vertical de `30% a 68%`, deixando a legenda fixa (`71.6%` a `72.2%`) limpa sobre a calcada ou asfalto abaixo dos pes (e sobre o casaco abaixo do queixo em closes extremos).
-6. **Coreografia de veiculos e props por plano:**
-   - Defina explicitamente o intervalo de posicao de carros e props moveis por plano (nunca modulo `%` cego ao longo do tempo), impedindo que uma quina de teto ou para-choque invada a borda durante giros de encerramento (`t=9.5s`).
-7. **Trava anti-degradacao (ancora visual fixa):**
-   - Sempre compare a previa `540x960` de cada novo episodio diretamente contra os 12 quadros reais de `testes_threejs/demo_01_palito_3d/refs/` e `guias-estilos/01-guia-palito-3d.md`.
-   - **Nunca** use apenas o ultimo video gerado por IA como referencia unica do proximo episodio; isso acumula deriva de cor, contraste e proporcao a cada geracao.
+Numeros medidos no Lote 01 (detalhe em `refs/GUIA.md`, subsecoes `a)` a `e)`):
+
+1. **Frame 0 poster de choque:** zero fade-in preto, zero vinheta; placa, personagem e gancho 100% visiveis.
+2. **Regra universal em `<= 2..3 s`:** `~10..11` palavras nos `0..3 s` (`3,0..3,7 pal/s`), inteligivel para publico frio.
+3. **Promessa entregue cedo:** antes de `17%..25%` da duracao (no `ref01`, aos `13,0 s`).
+4. **1 micro-virada a cada `6..9 s`** (no `ref01`, 1 a cada `~6,9 s`), nunca mais de `12 s` no mesmo ambiente.
+5. **Cadencia visual real de `1,75..2,41 s` por plano** (alvo `1,7..2,0 s`), 4 tipos de transicao alternados: corte seco, chicote `6..8 q`, zoom seco `6 q` + speedlines `15 q`, fusao `5 q`.
+6. **Camada `ref02`/Vox (cirurgica, 1 por episodio):** mini-diagrama cientifico 2D de `2..4 s` no `#overlay` com numeros grandes no terco superior (`12%..56%`), opcional shader termico/raio-X e impact frame de `2..4` quadros na virada.
+7. **Legenda:** `1..3` palavras por bloco, base fixa em `71,6%`, zona morta `66%..78%`, Poppins Bold/ExtraBold `74..76 px`, texto normal pt-BR (zero ALL CAPS), 1 palavra-chave por bloco em amarelo-ouro `#F4B732`.
+8. **Fechamento:** cliffhanger seco no apice (seriado `45..75 s`, selo `PARTE N+1`) ou loop invisivel pixel a pixel (`24..35 s`). Zero explicacao depois do pico (erro do `ref05`).
 
 ---
 
-## 4. Checklist de Saida Antes do Commit
+## 3. Fluxo Obrigatorio Ponta a Ponta
 
-- [ ] `auditar_secao13.py` retornou `ALL PASS`.
-- [ ] Varredura de higiene retornou 0 erros (zero emojis, zero travessoes longos, zero `Math.random()`, zero `Date.now()`).
-- [ ] `folha_comparativa_refs_vs_v2.png` e folhas finais 1080p conferidas visualmente.
-- [ ] Nenhum `.mp4` bruto de referencia rastreado pelo Git (`refs/.gitignore` ativo).
-- [ ] `ffprobe` confirmou `1080x1920`, `30/1 fps`, duracao exata e faixa de audio AAC 48 kHz sincronizada.
+### Etapa 1: Premissa e fato real conferido
+- Premissa "E se...?" ou acao absurda no universo do Zeca, com ciencia real + analogia popular brasileira.
+- Fatos reais com 2 a 4 fontes em `FONTE_FATO.md` e `roteiro.json` (`fontes_conferidas`).
+
+### Etapa 2: Roteiro completo em 4 atos (nunca demo)
+1. Gancho poster + regra universal.
+2. Entrega da promessa + ciencia real visual (mini-diagrama 2D).
+3. Escalada com micro-viradas + camada `ref02`/Vox.
+4. Climax ascendente + cliffhanger ou loop invisivel.
+- Volume de fala: `175..205 ppm` no modo `ref01`; `24..35 s` = `70..115` palavras; `45..75 s` = `140..250` palavras.
+
+### Etapa 3: Audio oficial com `fabrica_v2/motor_audio_rea.py`
+```bash
+# Validacao sem gasto (payloads Gemini Orus + Yuri)
+python3 fabrica_v2/motor_audio_rea.py --roteiro-json <ep>/roteiro.json --out-dir <ep>/audio --dry-run
+# Producao (Gemini Orus titular; fallback Yuri so com autorizacao explicita)
+python3 fabrica_v2/motor_audio_rea.py --roteiro-json <ep>/roteiro.json --out-dir <ep>/audio --provider auto --speaker Orus --estilo ref01 --cama-wav <cama.wav> --sfx-json <sfx.json>
+```
+- Exige `GEMINI_API_KEY` no `.env` (lida so em memoria). Sem a chave, o titular nao roda; o fallback `Yuri` so roda com `--allow-paid-fallback`.
+- Metas: `-14,2..-14,7 LUFS`, `LRA <= 3,2 LU`, `TP <= -1,0 dBTP`, dual-mono `S-M <= -42 dB`, pausas internas `<= 180 ms`, silencio digital zero `< 0,5%`, `47..55` SFX/min, `timestamps.json` com blocos de 1 a 3 palavras e bloco 0 em `t0 = 0.0`.
+- Nunca misturar dois provedores de voz no mesmo episodio. `Nikolas` fica reservado a episodios cartoon juvenis corrigidos (ver `refs/GUIA.md` 11.2 e `### e)`).
+
+### Etapa 4: Assets CC0 + cena 3D + personagens 2D
+```bash
+python3 fabrica_v2/assets_cc0.py --listar
+python3 fabrica_v2/assets_cc0.py --episodio-dir <ep> --hdri dia_claro_puresky --pbr asfalto_rua tijolo_fachada --glb poste_rua --offline-ok
+```
+- Nao modelar nem texturizar tudo do zero em codigo: ceu/iluminacao por HDRI, chao e fachadas por PBR, props leves por GLTF/GLB, carregados com `fabrica_v2/threejs_helpers_cc0.js`.
+- `CREDITOS.md` e `assets_cc0/manifest_assets.json` sao obrigatorios na pasta do episodio quando houver assets CC0.
+- Episodio em pasta isolada (`testes_threejs/<novo_ep>/` ou `fabrica_v2/episodios/<novo_ep>/`), sem editar episodios antigos.
+
+### Etapa 5: Previa `540x960` + auditor tecnico
+```bash
+python3 render.py --mode compare --workers 2
+python3 fabrica_v2/auditor_visual_rea.py --episodio-dir <ep> --frames-dir <ep>/out/frames_compare --audio <ep>/audio/mix_final.wav --mostrar-zona-legenda
+```
+- Gera `folha_comparativa_ref01.jpg`, `auditoria_visual_rea.json` e `CHECKLIST_CRITICO.md` em `<ep>/out/`.
+- Checks: resolucao `540x960`/`1080x1920`, Frame 0 sem fade-in (`luma >= 28`, `std >= 14`), legenda na zona `66%..78%`, destaque `#F4B732`, `ebur128` Lote 01, `CREDITOS.md`.
+
+### Etapa 6: Agente Critico Visual (segundo agente obrigatorio)
+- Usa as skills `watch`, `shot-director` e `webapp-testing` sobre a folha e os quadros.
+- Inspeciona os 4 blocos de `CHECKLIST_CRITICO.md`: movimento vivo (zero boneco rigido), colisao e fisica 3D limpa, clareza do mini-diagrama 2D + `#F4B732`, corte no apice vs `ref01`.
+- Corrige, re-renderiza a previa e repete ate zerar falhas criticas. Liberacao:
+```bash
+python3 fabrica_v2/auditor_visual_rea.py --episodio-dir <ep> --verificar-aprovacao   # exit 0 obrigatorio
+```
+
+### Etapa 7: Render final `1080x1920`
+- Padrao: GitHub Actions Turbo (`.github/workflows/render_zeca_3d_turbo.yml`, 6 shards).
+- Plano B local retomavel: `python3 render.py --mode final --workers 2 --resume --max-frames 60 --keep-frames`.
+- Fechar com `python3 auditar_secao13.py` em `ALL PASS` e inspecao das folhas finais.
+
+---
+
+## 4. Licoes Aprendidas e Regras Anti-Bug v2 (inviolaveis)
+
+1. **Zero primitivas cruas para heroi 3D, veiculos ou animais:** use `LatheGeometry`, `ExtrudeGeometry` com `bevelEnabled: true`, tubos de raio variavel em `CatmullRomCurve3`, GLTF CC0 normalizado e textura PBR/pintada em toda superficie principal.
+2. **Placa com face unica:** uma unica chapa com 6 materiais (`[metal, metal, metal, metal, faceEsmaltada, versoMetalico]`), nunca `plaqueBack` duplicada; postes atras da tabua.
+3. **Ceu diurno natural e asfalto legivel:** HDRI CC0 ou `SkyDome` `#e2ebf3 -> #b5d2ec -> #447bbd`, asfalto `#686e78` (nunca `#1a1d22`), vinheta `<= 0.08`.
+4. **Poses assimetricas com `bodyLean`:** joelhos com transferencia de peso, bracos assimetricos longe do rosto, sombreamento 2D sutil, troca de pose/expressao a cada `0,3..0,6 s`, piscada de `4..5 q`.
+5. **Zona morta `66%..78%`:** pes acima de `63%` em planos medios, objeto heroi em `24%..52%` no detalhe, HUD/diagramas em `12%..56%`, placas em `10%..26%`.
+6. **Coreografia explicita de veiculos e props por plano:** nunca modulo `%` cego no tempo.
+7. **Efeitos 2D ancorados via `mesh.localToWorld(...)`** apos `faceCamera(camera)`; zero tubos/cones translucidos ao redor de objetos.
+8. **Determinismo:** zero `Math.random()` sem semente (use `mulberry32`), zero `Date.now()`, estado de cada quadro e funcao pura de `t = f / 30`.
+9. **Clamp de curvas:** toda chamada `getPointAt(u)`/`getPoint(u)` com `u` limitado a `[0, 1]` e protecao contra `NaN`.
+10. **Trava anti-degradacao:** compare sempre contra `refs/quadros/` e `refs/folhas/`, nunca apenas contra o ultimo render gerado por IA.
+11. **Identidade oficial do Zeca:** moletom `#E8322A`, capuz `#B01E19`, cordoes `#F5F2EA`, cabelo 7 pontas `#3A2416`, tenis brancos com faixa vermelha.
+
+---
+
+## 5. Checklist de Saida Antes do Commit
+
+- [ ] Episodio completo pronto para postar (zero demo descartavel).
+- [ ] Audio gerado por `fabrica_v2/motor_audio_rea.py` dentro das metas Lote 01 e `timestamps.json` valido.
+- [ ] `CREDITOS.md` + `assets_cc0/manifest_assets.json` presentes quando houver assets CC0.
+- [ ] `fabrica_v2/auditor_visual_rea.py --verificar-aprovacao` retornou exit `0` (6 checks PASS + 4/4 blocos criticos `[x]`).
+- [ ] `auditar_secao13.py` em `ALL PASS` e `ffprobe` confirmando `1080x1920`, `30/1 fps`, duracao exata, AAC 48 kHz.
+- [ ] Higiene: zero emojis, zero travessoes longos, zero `Math.random()`, zero `Date.now()`.
+- [ ] Zero chaves de API, zero `.env`, zero `.mp4` de `refs/videos/` e zero binarios pesados de cache CC0 no Git.

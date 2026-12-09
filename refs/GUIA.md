@@ -613,3 +613,35 @@ Os numeros isolam 5 diferenciais acusticos objetivos entre os dois campeoes (med
 | ElevenLabs `eleven_flash_v2_5` (Voice Library `rate=2x`) | `2x` sobre `eleven_flash_v2_5` | **`US$ 0,120`** | **`US$ 3,60`** | Economia do Gemini chega a `5x..10x` contra `rate=2x` ou Starter subutilizado |
 
 
+### f) Motor Oficial de Producao (Audio Orus/Yuri + Assets CC0 + Agente Critico Visual)
+
+Base reutilizavel da fabrica para todo episodio completo pronto para postar (regra **SEM DEMO DESCARTAVEL**). Os modulos ficam em `fabrica_v2/` e nunca editam episodios antigos.
+
+| Modulo | Responsabilidade | Saidas no episodio |
+|---|---|---|
+| `fabrica_v2/motor_audio_rea.py` | Voz titular Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, speaker `Orus`, prompt `style` `ref01` lido de `refs/dados/rea_audio_lote01.json`; `--lite` = `gemini-3.8-flash-lite-tts`), fallback ElevenLabs `Yuri` (`WSBwiRQRmi2mEG7BfKwS`, `eleven_flash_v2_5`, `stability 0.50`, `similarity_boost 0.80`, `style 0.12`, `speed 1.12`, somente com `--allow-paid-fallback`), `faster-whisper` local e masterizacao FFmpeg 2 passadas | `audio/*.wav` 48 kHz dual-mono (`-14,2..-14,7 LUFS`, `LRA <= 3,2 LU`, `TP <= -1,0 dBTP`, `S-M <= -42 dB`, room tone continuo, ducking sub-70Hz, `47..55` SFX/min) + `timestamps.json` |
+| `fabrica_v2/assets_cc0.py` + `fabrica_v2/catalogo_cc0.json` | Download sob demanda de assets CC0 1K (Poly Haven API: 5 HDRIs, 8 PBRs, 5 GLTFs; URL `.glb` direta), MD5, cache idempotente (`CC0_CACHE_DIR`), `--offline-ok` | `assets_cc0/` + `assets_cc0/manifest_assets.json` + `CREDITOS.md` |
+| `fabrica_v2/threejs_helpers_cc0.js` | `loadHDRIEnvironment`, `loadPBRMaterial`, `loadNormalizedGLB`, `preloadEpisodeCC0Assets` com fallback offline limpo | Ambiente HDRI, materiais PBR e props normalizados com sombra |
+| `fabrica_v2/auditor_visual_rea.py` | Folha lado a lado com `refs/quadros/ref01_rmhkaiser_tiranossauro_p5/`, 6 checks tecnicos (resolucao, Frame 0 sem fade-in, zona `66%..78%`, destaque `#F4B732`, `ebur128` Lote 01, `CREDITOS.md`) e gate final | `out/folha_comparativa_ref01.jpg`, `out/auditoria_visual_rea.json`, `out/CHECKLIST_CRITICO.md` |
+
+Comandos de referencia:
+
+```bash
+# 1) Assets CC0 + CREDITOS.md
+python3 fabrica_v2/assets_cc0.py --episodio-dir <ep> --hdri dia_claro_puresky --pbr asfalto_rua tijolo_fachada --glb poste_rua --offline-ok
+
+# 2) Audio REA (dry-run sem gasto, depois producao com Orus)
+python3 fabrica_v2/motor_audio_rea.py --roteiro-json <ep>/roteiro.json --out-dir <ep>/audio --dry-run
+python3 fabrica_v2/motor_audio_rea.py --roteiro-json <ep>/roteiro.json --out-dir <ep>/audio --provider auto --speaker Orus --estilo ref01 --cama-wav <cama.wav> --sfx-json <sfx.json>
+
+# 3) Previa 540x960 + auditor tecnico
+python3 render.py --mode compare --workers 2
+python3 fabrica_v2/auditor_visual_rea.py --episodio-dir <ep> --frames-dir <ep>/out/frames_compare --audio <ep>/audio/mix_final.wav --mostrar-zona-legenda
+
+# 4) Gate final apos revisao do Agente Critico Visual (exit 0 libera o Turbo, exit 2 bloqueia)
+python3 fabrica_v2/auditor_visual_rea.py --episodio-dir <ep> --verificar-aprovacao
+```
+
+Fluxo fechado antes do Turbo `1080x1920`: `assets_cc0.py` (`CREDITOS.md`) -> `motor_audio_rea.py` (`timestamps.json` + mix Lote 01) -> `render.py --mode compare` (`540x960`) -> `auditor_visual_rea.py` -> Agente Critico Visual (skills `watch`, `shot-director`, `webapp-testing`) marca os 4 blocos de `CHECKLIST_CRITICO.md` -> `auditor_visual_rea.py --verificar-aprovacao` (exit `0`) -> `.github/workflows/render_zeca_3d_turbo.yml` (6 shards) -> `auditar_secao13.py` (`ALL PASS`).
+
+Nota operacional: o titular Gemini exige `GEMINI_API_KEY` no `.env` (lida apenas em memoria). Sem ela, o motor so roda `--dry-run` e o pipeline offline de masterizacao; o fallback `Yuri` nunca gasta creditos sem `--allow-paid-fallback`.

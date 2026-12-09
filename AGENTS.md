@@ -7,6 +7,8 @@ Regras operacionais permanentes deste passo:
 2. Motor automatico REA: ao adicionar qualquer `.mp4` em `refs/videos/`, execute `python3 refs/processar_refs.py` para atualizar folhas 2 fps (`refs/folhas/`), quadros-chave (`refs/quadros/<slug>/`) e JSONs tecnicos (`refs/dados/cortes_<slug>.json`, `refs/dados/transcricao_<slug>.json`, `refs/dados/indice_refs.json`).
 3. Engenharia reversa com diferenciacao: aplique o protocolo `MODO REA - ENGENHARIA REVERSA DE REFERENCIAS` descrito em `refs/GUIA.md` (Watch + REA Video + Shot Director), clonando apenas a estrutura tecnica (ritmo, camera, luz, legenda, loop) e transformando personagem, historia e gag em diferencial original no Three.js.
 4. Higiene de repositorio: zero emoji, zero em-dash e zero en-dash em codigo, JSON, legendas e documentacao; nunca versionar `.mp4` de `refs/videos/` nem `.env`.
+5. SEM DEMO DESCARTAVEL: todo projeto nasce como episodio completo pronto para postar, validado apenas pela previa `540x960` + folha comparativa + Agente Critico Visual antes do render final `1080x1920` no Turbo (`.github/workflows/render_zeca_3d_turbo.yml`).
+6. Motor oficial de producao em `fabrica_v2/` (mapa em `refs/GUIA.md`, subsecao `### f)`, e na skill `.agents/skills/estilo-01-palito-3d/SKILL.md`): audio com `fabrica_v2/motor_audio_rea.py` (Gemini 3.8 Flash TTS `Orus` titular, fallback ElevenLabs `Yuri` so com `--allow-paid-fallback`, `-14,2..-14,7 LUFS`, `LRA <= 3,2 LU`); assets CC0 com `fabrica_v2/assets_cc0.py` + `fabrica_v2/catalogo_cc0.json` + `fabrica_v2/threejs_helpers_cc0.js` (gerando `CREDITOS.md`); e gate visual com `fabrica_v2/auditor_visual_rea.py` (`folha_comparativa_ref01.jpg` + `CHECKLIST_CRITICO.md` + `--verificar-aprovacao` com exit 0 antes do Turbo).
 
 ---
 
