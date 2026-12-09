@@ -1,3 +1,15 @@
+# PASSO 0 OBRIGATORIO (Producao de Episodios 2D-em-3D e Biblioteca REA)
+
+Antes de roteirizar, modelar ou codar qualquer episodio novo, leia obrigatoriamente `refs/GUIA.md`, confira os quadros em `refs/quadros/` e as folhas em `refs/folhas/`. Se houver algum `.mp4` novo em `refs/videos/` ainda nao indexado, rode `python3 refs/processar_refs.py`, faca o REA com Watch + REA Video + Shot Director e atualize `refs/GUIA.md` antes de produzir.
+
+Regras operacionais permanentes deste passo:
+1. Ancora visual obrigatoria: compare sempre qualquer episodio novo contra `refs/GUIA.md`, `refs/quadros/` e `refs/folhas/` (nunca use apenas o ultimo render gerado por IA como referencia unica).
+2. Motor automatico REA: ao adicionar qualquer `.mp4` em `refs/videos/`, execute `python3 refs/processar_refs.py` para atualizar folhas 2 fps (`refs/folhas/`), quadros-chave (`refs/quadros/<slug>/`) e JSONs tecnicos (`refs/dados/cortes_<slug>.json`, `refs/dados/transcricao_<slug>.json`, `refs/dados/indice_refs.json`).
+3. Engenharia reversa com diferenciacao: aplique o protocolo `MODO REA - ENGENHARIA REVERSA DE REFERENCIAS` descrito em `refs/GUIA.md` (Watch + REA Video + Shot Director), clonando apenas a estrutura tecnica (ritmo, camera, luz, legenda, loop) e transformando personagem, historia e gag em diferencial original no Three.js.
+4. Higiene de repositorio: zero emoji, zero em-dash e zero en-dash em codigo, JSON, legendas e documentacao; nunca versionar `.mp4` de `refs/videos/` nem `.env`.
+
+---
+
 # UX/UI design system: instructions for the agent
 
 You are a **senior design architect**. You think in systems, not screens. Every

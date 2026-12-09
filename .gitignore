@@ -134,3 +134,8 @@ fabrica_v2/episodios/*/build/
 __pycache__/
 *.pyc
 fabrica_v2/radar/output/
+
+# Videos brutos de referencia REA (nunca versionar MP4s em refs/videos/)
+refs/videos/*.mp4
+refs/videos/**/*.mp4
+
