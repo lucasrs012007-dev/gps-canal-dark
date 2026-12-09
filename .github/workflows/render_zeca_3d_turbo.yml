@@ -214,7 +214,19 @@ jobs:
               "$EPISODIO_DIR/out/folha_contato_1fps_1080.png"
           fi
           ls -lh "$EPISODIO_DIR/out/folha_contato_1fps_1080.png"
-
+      - name: Extrair quadros de amostra do MP4 final (se ausente)
+        env:
+          EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
+        run: |
+          # A auditoria pos-merge le os quadros de out/frames_preview. O engine
+          # fabrica_v2 nao deixa PNGs soltos em out/, entao eles sao extraidos
+          # aqui do MP4 final com ffmpeg, 1 quadro por segundo.
+          if [ -z "$(ls -A "$EPISODIO_DIR/out/frames_preview" 2>/dev/null)" ]; then
+            mkdir -p "$EPISODIO_DIR/out/frames_preview"
+            ffmpeg -y -i "$EPISODIO_DIR/out/"*_1080x1920.mp4 \
+              -vf fps=1 "$EPISODIO_DIR/out/frames_preview/frame_%04d.png"
+          fi
+          echo "Quadros em out/frames_preview: $(ls "$EPISODIO_DIR/out/frames_preview" | wc -l)"
       - name: Rodar auditoria objetiva (Secao 13)
         env:
           EPISODIO_DIR: ${{ steps.validar.outputs.ep_dir }}
