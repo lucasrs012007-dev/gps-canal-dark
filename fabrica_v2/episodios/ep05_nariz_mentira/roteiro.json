@@ -1,0 +1,148 @@
+{
+  "atos": [
+    {
+      "alvo_s": [
+        0.0,
+        6.6
+      ],
+      "ato": 1,
+      "fala": "Eu nunca menti na vida. Tá, essa foi a primeira. E se cada mentira fizesse seu nariz crescer dez centímetros na hora?",
+      "marco": "gancho_nariz",
+      "nome": "Gancho: nariz cresce antes da regra + regra nomeada",
+      "placar_cm": [
+        0,
+        10
+      ],
+      "palavras": 22
+    },
+    {
+      "alvo_s": [
+        6.6,
+        12.6
+      ],
+      "ato": 2,
+      "fala": "No fim do dia, tinha político em debate com três metros de nariz enrolado no microfone. Mas vamos do começo.",
+      "marco": "flashforward_politico",
+      "nome": "Flashforward: politico nariz 3m no debate",
+      "placar_cm": [
+        300,
+        0
+      ],
+      "palavras": 20
+    },
+    {
+      "alvo_s": [
+        12.6,
+        23.4
+      ],
+      "ato": 3,
+      "fala": "De manhã, você fala: já acordei. Dez centímetros. Depois: tô saindo de casa, sem nem escovar os dentes. Vinte. Sua mãe pergunta do bolo. Você nega, barriga cheia. Trinta, e o nariz já encosta na porta.",
+      "marco": "casa_manha",
+      "nome": "Mentiras domesticas pequenas",
+      "placar_cm": [
+        10,
+        30
+      ],
+      "palavras": 36
+    },
+    {
+      "alvo_s": [
+        23.4,
+        32.1
+      ],
+      "ato": 4,
+      "fala": "No trabalho, você diz: o relatório tá quase pronto. Quarenta. O chefe pergunta se entendeu a reunião. Você acena sem entender nada. Cinquenta, e entra de lado no elevador.",
+      "marco": "trabalho",
+      "nome": "Trabalho: relatorio e reuniao",
+      "placar_cm": [
+        40,
+        50
+      ],
+      "palavras": 29
+    },
+    {
+      "alvo_s": [
+        32.1,
+        36.0
+      ],
+      "ato": 5,
+      "fala": "Você tenta máscara, cachecol, só verdade. Aí solta: seu corte ficou ótimo. Sessenta.",
+      "marco": "solucoes_falham",
+      "nome": "Solucoes que falham + mentira social",
+      "placar_cm": [
+        50,
+        60
+      ],
+      "palavras": 13
+    },
+    {
+      "alvo_s": [
+        36.0,
+        42.0
+      ],
+      "ato": 6,
+      "fala": "Na rua, narizes atravessam a calçada. Um vendedor grita: promoção imperdível! E o nariz dele derruba a placa da loja.",
+      "marco": "rua_vendedor",
+      "nome": "Cidade: vendedor derruba placa",
+      "placar_cm": [
+        60,
+        60
+      ],
+      "palavras": 20
+    },
+    {
+      "alvo_s": [
+        42.0,
+        49.2
+      ],
+      "ato": 7,
+      "fala": "À noite, no debate, o político promete: eu nunca desviei um centavo. O nariz atravessa o palco, enrola no microfone e aponta pra câmera.",
+      "marco": "debate_payoff",
+      "nome": "Payoff flashforward: debate politico 3m",
+      "placar_cm": [
+        300,
+        300
+      ],
+      "palavras": 24
+    },
+    {
+      "alvo_s": [
+        49.2,
+        60.0
+      ],
+      "ato": 8,
+      "fala": "Você chega em casa, exausto, e sussurra: tô de boa. O nariz cresce, empurra você pra trás e fura o teto. Comenta 1 se você sobreviveria sem mentir ou 2 se seu nariz furava o teto.",
+      "marco": "cta_binario",
+      "nome": "Fechamento comico + CTA binario",
+      "placar_cm": [
+        70,
+        70
+      ],
+      "palavras": 36
+    }
+  ],
+  "destaques": [],
+  "duracao_alvo_s": 60,
+  "episodio_id": "ep05_nariz_mentira",
+  "fontes_conferidas": [
+    "~/workspace/research_notes/rea-lote03-20261211/report.md (tema nariz/mentira, gancho escola 2+3, placar permanente, CTA binario)",
+    "~/workspace/research_notes/rea-concorrentes-20261211/report.md (fala 0,0s, cortes 1,5-2,0s, escalada numero 8-12s, 190-210ppm)",
+    "~/workspace/research_notes/ep05-prontidao-20261211.md (padrao EP04, bloqueios, slug ep05_nariz_mentira)"
+  ],
+  "fps": 30,
+  "molde": "EP04: personagem 2D contorno preto grosso 45-70% da tela sobre cenario 3D diurno claro saturado, historia fechada ~60s, 8 atos, premissa <=5s, placar diegetico permanente, legenda branca bold contorno preto a 16,5% da base (y_baseline_ratio 0.848), voz Orus, zero ElevenLabs",
+  "nota_atos_8": "Ato 8 concentra fechamento+CTA; na narracao real os tempos vem do alinhamento (marcos_cena), nao destes alvos.",
+  "texto": "Eu nunca menti na vida. Tá, essa foi a primeira. E se cada mentira fizesse seu nariz crescer dez centímetros na hora? No fim do dia, tinha político em debate com três metros de nariz enrolado no microfone. Mas vamos do começo. De manhã, você fala: já acordei. Dez centímetros. Depois: tô saindo de casa, sem nem escovar os dentes. Vinte. Sua mãe pergunta do bolo. Você nega, barriga cheia. Trinta, e o nariz já encosta na porta. No trabalho, você diz: o relatório tá quase pronto. Quarenta. O chefe pergunta se entendeu a reunião. Você acena sem entender nada. Cinquenta, e entra de lado no elevador. Você tenta máscara, cachecol, só verdade. Aí solta: seu corte ficou ótimo. Sessenta. Na rua, narizes atravessam a calçada. Um vendedor grita: promoção imperdível! E o nariz dele derruba a placa da loja. À noite, no debate, o político promete: eu nunca desviei um centavo. O nariz atravessa o palco, enrola no microfone e aponta pra câmera. Você chega em casa, exausto, e sussurra: tô de boa. O nariz cresce, empurra você pra trás e fura o teto. Comenta 1 se você sobreviveria sem mentir ou 2 se seu nariz furava o teto.",
+  "titulo": "E se seu nariz crescesse 10 cm a cada mentira?",
+  "total_frames": 1800,
+  "tts": {
+    "allow_paid_fallback": false,
+    "estilo": "ref01",
+    "loudness_alvo_lufs": -14.4,
+    "model": "gemini-3.8-flash-tts",
+    "provider": "gemini",
+    "speaker": "Orus"
+  },
+  "palavras_total": 200,
+  "ppm_alvo": 200
+}
