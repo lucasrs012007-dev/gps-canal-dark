@@ -34,7 +34,7 @@ LUFS_ALVO = -14.4
 DIRECAO = (
     "Narre em portugues brasileiro, voz masculina energetica e comica, "
     "ritmo rapido de video curto (cerca de 200 palavras por minuto), "
-    "enfase nas contagens e no CTA final. Texto: "
+    "enfase nas contagens e no CTA final."
 )
 
 
@@ -48,20 +48,32 @@ def gerar_narracao(texto: str, destino: pathlib.Path) -> None:
     except ImportError:
         sys.exit("Instale o SDK: pip install google-genai")
 
-    client = genai.Client()  # le GEMINI_API_KEY do ambiente
+    # Estrutura EXATA do motor_audio_rea.py (EP04, 200 OK): sem
+    # http_options v1beta a API v1 rejeita speechConfig (400
+    # INVALID_ARGUMENT, run #1 do EP05).
+    part = types.Part(
+        text=texto,
+        speech_metadata=types.SpeechMetadata(
+            speaker="Narrador",
+            style=DIRECAO,
+        ),
+    )
+    contents = types.Content(role="user", parts=[part])
+    config = types.GenerateContentConfig(
+        response_modalities=["AUDIO"],
+        speech_config=types.SpeechConfig(
+            voice_config=types.VoiceConfig(voice=SPEAKER),
+            language_code="pt-BR",
+        ),
+    )
+    client = genai.Client(
+        api_key=os.environ["GEMINI_API_KEY"],
+        http_options={"api_version": "v1beta"},
+    )
     resposta = client.models.generate_content(
         model=MODELO,
-        contents=DIRECAO + texto,
-        config=types.GenerateContentConfig(
-            response_modalities=["AUDIO"],
-            speech_config=types.SpeechConfig(
-                voice_config=types.VoiceConfig(
-                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                        voice_name=SPEAKER
-                    )
-                )
-            ),
-        ),
+        contents=contents,
+        config=config,
     )
     parte = resposta.candidates[0].content.parts[0]
     dados = parte.inline_data.data
