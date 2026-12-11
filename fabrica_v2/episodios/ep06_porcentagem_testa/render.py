@@ -75,6 +75,46 @@ def merge(out_dir, audio, saida, fps=FPS):
         sys.exit("ERRO ffmpeg merge:\n" + r.stderr[-1500:])
     print(f"merge: {len(unicos)} quadros -> {saida}")
 
+def codificar_chunk(frames_dir, inicio, qtd, out, shard_index):
+    """Codifica os JPGs do shard em out/chunks/chunk_XX.mp4 (contrato do Turbo)."""
+    chunk = out / "chunks" / f"chunk_{shard_index:02d}.mp4"
+    chunk.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS),
+           "-start_number", str(inicio), "-i", str(frames_dir / "frame_%04d.jpg"),
+           "-frames:v", str(qtd), "-c:v", "libx264", "-preset", "medium",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+           "-video_track_timescale", "15360", "-g", str(FPS), "-an", str(chunk)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0 or not chunk.exists():
+        sys.exit("ERRO ffmpeg chunk:\n" + r.stderr[-1500:])
+    print(f"[OK SHARD {shard_index:02d}] {qtd} quadros -> {chunk}")
+    return chunk
+
+def merge_chunks(out, audio, saida, shard_total):
+    """Merge do Turbo: concatena chunk_XX.mp4 (copy) + muxa o audio."""
+    chunks = [out / "chunks" / f"chunk_{i:02d}.mp4" for i in range(shard_total)]
+    faltando = [str(c) for c in chunks if not c.exists()]
+    if faltando:
+        sys.exit("ERRO merge: chunks ausentes: " + ", ".join(faltando))
+    lista = out / "chunks" / "chunks.txt"
+    lista.write_text("".join(f"file '{c.resolve()}'\n" for c in chunks), encoding="utf-8")
+    exact = int(round((TOTAL / FPS) * 48000))
+    cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lista)]
+    if audio and Path(audio).exists():
+        cmd += ["-i", str(audio), "-map", "0:v:0", "-map", "1:a:0",
+                "-af", f"aresample=48000,apad,atrim=start_sample=0:end_sample={exact}",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+    cmd += ["-c:v", "copy", "-movflags", "+faststart", str(saida)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("ERRO ffmpeg merge chunks:\n" + r.stderr[-1500:])
+    folha_mp4 = out / "folha_contato_1fps_1080.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida),
+                    "-vf", "fps=1,scale=270:480,tile=10x6", "-frames:v", "1",
+                    str(folha_mp4)], check=False)
+    print(f"[OK MERGE] {saida} + {folha_mp4}")
+
+
 def _playwright_ok():
     try:
         import playwright  # noqa
@@ -111,9 +151,12 @@ def _via_node(args, raiz, out):
     if args.mode == "shard":
         por = (TOTAL + args.shard_total - 1) // args.shard_total
         ini = args.shard_index * por
-        node("--mode", "frames", "--inicio", str(ini), "--fim", str(min(TOTAL, ini + por)),
+        fim = min(TOTAL, ini + por)
+        node("--mode", "frames", "--inicio", str(ini), "--fim", str(fim),
              "--passo", "1", "--largura", str(args.largura), "--altura", str(args.altura),
              "--destino", f"out/chunks/shard{args.shard_index}")
+        codificar_chunk(out / "chunks" / f"shard{args.shard_index}", ini, fim - ini,
+                        out, args.shard_index)
         return
     if args.mode == "final":
         node("--mode", "frames", "--inicio", "0", "--fim", str(TOTAL), "--passo", "1",
@@ -142,8 +185,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if args.mode == "merge":
         audio = args.audio or str(raiz / "audio" / "mix_final.wav")
-        merge(out / "chunks" if (out / "chunks").exists() else out, audio,
-              Path(args.saida) if args.saida else out / "ep06_porcentagem_testa_1080x1920.mp4")
+        saida = Path(args.saida) if args.saida else out / "ep06_porcentagem_testa_1080x1920.mp4"
+        if list((out / "chunks").glob("chunk_*.mp4")):
+            merge_chunks(out, audio, saida, args.shard_total)
+        else:
+            merge(out / "chunks" if (out / "chunks").exists() else out, audio, saida)
         return
     # Fallback local sem Chromium: Node + @napi-rs/canvas (render_node.mjs)
     if os.environ.get("EP06_RENDER_NODE") == "1" or args.mode in ("preflight", "preview", "shard", "final") and not _playwright_ok():
@@ -178,6 +224,8 @@ def main():
                 capturar(page, frames, args.largura, args.altura, destino, args.qualidade_jpeg)
                 browser.close()
                 print(f"{args.mode}: quadros em {destino}")
+                if args.mode == "shard":
+                    codificar_chunk(destino, ini, len(list(frames)), out, args.shard_index)
                 if args.mode == "final":
                     merge(destino, args.audio or str(raiz / "audio" / "mix_final.wav"),
                           Path(args.saida) if args.saida else out / "ep06_porcentagem_testa_1080x1920.mp4")
