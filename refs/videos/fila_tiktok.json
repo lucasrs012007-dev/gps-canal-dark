@@ -1,1 +1,173 @@
-{"colecao_url":"https://www.tiktok.com/@cautelosso7/collection/investimento-7480296680601012997","data":"2026-12-09","lote":"lote_01","origem":"Coleção 'investimento' do TikTok (@cautelosso7)","videos":[{"arquivo":"ref01_rmhkaiser_tiranossauro_p5.mp4","criador":"@rmhkaiser","duracao_seg":76,"titulo":"E se tu pudesse virar o bicho que tu comesse, e escolhesse um tiranossauro? Parte 5","url":"https://www.tiktok.com/@rmhkaiser/video/7712134656438684929","views_aprox":446100},{"arquivo":"ref02_toonscartoons00_nivel_um_p1.mp4","criador":"@toonscartoons00","duracao_seg":109,"titulo":"E se tu acordasse nível um no jogo que já zerou quatrocentas vezes? Parte 1","url":"https://www.tiktok.com/@toonscartoons00/video/7704362529790627093","views_aprox":257100},{"arquivo":"ref03_mano_wolf_ether2050_ep52.mp4","criador":"@mano_wolf","duracao_seg":133,"titulo":"Ether 2050 Ep 52","url":"https://www.tiktok.com/@mano_wolf/video/7715458842879954183","views_aprox":120900},{"arquivo":"ref04_mano_wolf_ether2050_ep40.mp4","criador":"@mano_wolf","duracao_seg":138,"titulo":"Ether 2050 Ep 40","url":"https://www.tiktok.com/@mano_wolf/video/7712953508164668693","views_aprox":109000},{"arquivo":"ref05_rmhkaiser_eden_ep2.mp4","criador":"@rmhkaiser","duracao_seg":139,"titulo":"Ele convenceu a pedra a não explodir. Aí o cobrador bateu na porta. Quem ganha: o Eco ou o grito? ÉDEN, EP 2","url":"https://www.tiktok.com/@rmhkaiser/video/7716399568790818055","views_aprox":59400}]}
+{
+  "colecao_url": "https://www.tiktok.com/@cautelosso7/collection/investimento-7480296680601012997",
+  "data": "2026-12-10",
+  "lote": "lote_01+lote_02",
+  "origem": "Lote 01: Colecao 'investimento' do TikTok (@cautelosso7). Lote 02: Instagram @relatando__historias (concorrente direto do StudioStick IA)",
+  "videos": [
+    {
+      "arquivo": "ref01_rmhkaiser_tiranossauro_p5.mp4",
+      "criador": "@rmhkaiser",
+      "duracao_seg": 76,
+      "titulo": "E se tu pudesse virar o bicho que tu comesse, e escolhesse um tiranossauro? Parte 5",
+      "url": "https://www.tiktok.com/@rmhkaiser/video/7712134656438684929",
+      "views_aprox": 446100,
+      "lote": "lote_01"
+    },
+    {
+      "arquivo": "ref02_toonscartoons00_nivel_um_p1.mp4",
+      "criador": "@toonscartoons00",
+      "duracao_seg": 109,
+      "titulo": "E se tu acordasse nível um no jogo que já zerou quatrocentas vezes? Parte 1",
+      "url": "https://www.tiktok.com/@toonscartoons00/video/7704362529790627093",
+      "views_aprox": 257100,
+      "lote": "lote_01"
+    },
+    {
+      "arquivo": "ref03_mano_wolf_ether2050_ep52.mp4",
+      "criador": "@mano_wolf",
+      "duracao_seg": 133,
+      "titulo": "Ether 2050 Ep 52",
+      "url": "https://www.tiktok.com/@mano_wolf/video/7715458842879954183",
+      "views_aprox": 120900,
+      "lote": "lote_01"
+    },
+    {
+      "arquivo": "ref04_mano_wolf_ether2050_ep40.mp4",
+      "criador": "@mano_wolf",
+      "duracao_seg": 138,
+      "titulo": "Ether 2050 Ep 40",
+      "url": "https://www.tiktok.com/@mano_wolf/video/7712953508164668693",
+      "views_aprox": 109000,
+      "lote": "lote_01"
+    },
+    {
+      "arquivo": "ref05_rmhkaiser_eden_ep2.mp4",
+      "criador": "@rmhkaiser",
+      "duracao_seg": 139,
+      "titulo": "Ele convenceu a pedra a não explodir. Aí o cobrador bateu na porta. Quem ganha: o Eco ou o grito? ÉDEN, EP 2",
+      "url": "https://www.tiktok.com/@rmhkaiser/video/7716399568790818055",
+      "views_aprox": 59400,
+      "lote": "lote_01"
+    },
+    {
+      "arquivo": "ref_rh01_relatando_espada_rapieira.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 98,
+      "titulo": "ESPADA OU RAPIEIRA?",
+      "url": "https://www.instagram.com/reel/DgqgMozt0v9/",
+      "likes": 135,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh02_relatando_confia_silveira.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 61,
+      "titulo": "Confia no silveira",
+      "url": "https://www.instagram.com/reel/Dgk10NoxKha/",
+      "likes": 48,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh03_relatando_aprenda_animar_ia_claude.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 35,
+      "titulo": "Aprenda a animar com IA e Claude code",
+      "url": "https://www.instagram.com/reel/DgYtDz-tMQN/",
+      "likes": 51,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh04_relatando_sem_legenda_29nov.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 70,
+      "titulo": "Sem legenda (29/11)",
+      "url": "https://www.instagram.com/reel/DgVzRWNtuEO/",
+      "likes": 131,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh05_relatando_sem_legenda_28nov.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 64,
+      "titulo": "Sem legenda (28/11)",
+      "url": "https://www.instagram.com/reel/DgTCUnBtnfq/",
+      "likes": 365,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh06_relatando_viral_3098_likes.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 64,
+      "titulo": "Sem legenda - maior engajamento do perfil (21/11)",
+      "url": "https://www.instagram.com/reel/DgAwKLGt_2I/",
+      "likes": 3098,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh07_relatando_sem_legenda_20nov.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 75,
+      "titulo": "Sem legenda (20/11)",
+      "url": "https://www.instagram.com/reel/Df-2w8gNzjv/",
+      "likes": 98,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh08_relatando_situacao_complicada_gta.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 82,
+      "titulo": "Situacao complicada #gta #gta6",
+      "url": "https://www.instagram.com/reel/Df5RmTUNrEA/",
+      "likes": 67,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh09_relatando_o_que_voce_faria.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 169,
+      "titulo": "OQUE VOCE FARIA?",
+      "url": "https://www.instagram.com/reel/Df2UZDktosj/",
+      "likes": 83,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh10_relatando_querem_parte2.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 153,
+      "titulo": "Querem parte 2",
+      "url": "https://www.instagram.com/reel/DfvMJ0bAb_c/",
+      "likes": 1711,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh11_relatando_lampada.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 171,
+      "titulo": "Oque tinha dentro da lampada?",
+      "url": "https://www.instagram.com/reel/DfiJUkAthQ-/",
+      "likes": 104,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_rh12_relatando_aceitaria_acordo.mp4",
+      "criador": "@relatando__historias",
+      "duracao_seg": 164,
+      "titulo": "Voce aceitaria esse acordo?",
+      "url": "https://www.instagram.com/reel/DfaV6UgNdLc/",
+      "likes": 154,
+      "lote": "lote_02",
+      "fonte": "instagram"
+    }
+  ]
+}
