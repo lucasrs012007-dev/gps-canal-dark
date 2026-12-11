@@ -2505,6 +2505,26 @@
       }
     }
 
+    // Destrava o audio DENTRO do gesto do usuario (clique em gerar/play).
+    // Sem isso, o AudioContext criado depois do fetch nasce 'suspended'
+    // no celular (iOS/Safari/Chrome) e a previa toca muda.
+    function unlockAudio() {
+      if (!ensureAudioGraph()) return false;
+      try {
+        if (audioMaster) audioMaster.gain.value = soundOn ? 1 : 0;
+        var buf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch (err) {}
+      if (audioCtx.state === 'suspended') {
+        var pr = audioCtx.resume();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      }
+      return true;
+    }
+
     function notifyNarrationUnavailable(reason) {
       if (narrationWarned) return;
       narrationWarned = true;
@@ -2573,10 +2593,19 @@
       return true;
     }
 
-    function scheduleAudioFrom(fromTime) {
+    function scheduleAudioFrom(fromTime, retried) {
       stopAudioSources();
       if (!audioReady || !audioBuffers || !compiled || !compiled.blocks) return;
       if (!ensureAudioGraph()) return;
+      if (audioCtx.state === 'suspended' && !retried) {
+        var pr2 = audioCtx.resume();
+        if (pr2 && typeof pr2.then === 'function') {
+          pr2.then(function () {
+            if (state.playing) scheduleAudioFrom(fromTime, true);
+          }).catch(function () {});
+          return;
+        }
+      }
       var base = audioCtx.currentTime + 0.05;
       for (var i = 0; i < compiled.blocks.length; i++) {
         var b = compiled.blocks[i];
@@ -2608,6 +2637,7 @@
 
     function setSound(on) {
       soundOn = Boolean(on);
+      if (soundOn) unlockAudio();
       if (audioMaster) {
         try { audioMaster.gain.value = soundOn ? 1 : 0; } catch (err) {}
       }
@@ -2893,6 +2923,7 @@
       setPreviewStatic: setPreviewStatic,
       getState: getState,
       setSound: setSound,
+      unlockAudio: unlockAudio,
       isSoundOn: function () {
         return soundOn;
       },
