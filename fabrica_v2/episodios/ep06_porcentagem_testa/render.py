@@ -18,25 +18,25 @@ def servidor(raiz):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
 
-def pagina(pw, porta, query="frame=0"):
+def pagina(pw, porta, query="frame=0", caminho="player.html"):
     exe = os.environ.get("CHROMIUM_PATH") or None  # padrao: chromium do playwright
-    browser = pw.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+    browser = pw.chromium.launch(executable_path=exe, args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     page = browser.new_page(viewport={"width": 540, "height": 960})
     erros = []
     page.on("pageerror", lambda e: erros.append(str(e)))
     page.on("console", lambda m: erros.append(m.text) if m.type == "error" else None)
-    page.goto(f"http://127.0.0.1:{porta}/player.html?{query}")
+    page.goto(f"http://127.0.0.1:{porta}/{caminho}?{query}")
     page.wait_for_function("window.__ready===true", timeout=30000)
     return browser, page, erros
 
 def capturar(page, frames, largura, altura, destino, qualidade):
     destino.mkdir(parents=True, exist_ok=True)
     page.set_viewport_size({"width": largura, "height": altura})
-    canvas = page.locator("#c")
     for f in frames:
         page.evaluate(f"window.__renderFrame({f},{largura},{altura})")
-        canvas.screenshot(path=str(destino / f"frame_{f:04d}.jpg"),
-                          type="jpeg", quality=qualidade)
+        page.screenshot(path=str(destino / f"frame_{f:04d}.jpg"),
+                        type="jpeg", quality=qualidade,
+                        clip={"x": 0, "y": 0, "width": largura, "height": altura})
 
 def folha(frames_dir, saida, passo=30):
     from PIL import Image
@@ -195,15 +195,17 @@ def main():
     if os.environ.get("EP06_RENDER_NODE") == "1" or args.mode in ("preflight", "preview", "shard", "final") and not _playwright_ok():
         return _via_node(args, raiz, out)
     from playwright.sync_api import sync_playwright
-    srv, porta = servidor(raiz)
+    repo = raiz.parents[2] if (raiz.parents[1] / "engine" / "vendor3d").exists() else raiz
+    caminho = str((raiz / "player.html").relative_to(repo)) if repo != raiz else "player.html"
+    srv, porta = servidor(repo)
     try:
         with sync_playwright() as pw:
             if args.mode == "preflight":
-                browser, page, erros = pagina(pw, porta, "preflight=1")
+                browser, page, erros = pagina(pw, porta, "preflight=1", caminho)
                 titulo = page.title(); browser.close()
                 print(titulo, ("erros JS: " + " | ".join(erros)) if erros else "sem erros JS")
                 sys.exit(0 if titulo.startswith("PREFLIGHT OK") and not erros else 1)
-            browser, page, erros = pagina(pw, porta)
+            browser, page, erros = pagina(pw, porta, caminho=caminho)
             if args.mode == "preview":
                 destino = out / "preview_frames"
                 capturar(page, range(0, TOTAL, 6), args.largura, args.altura,

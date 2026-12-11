@@ -1,32 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<title>ep06_porcentagem_testa: player proprio</title>
-<style>html,body{margin:0;background:#111;height:100%}canvas{display:block;margin:0 auto;height:100vh;aspect-ratio:9/16}</style>
-</head><body>
-<canvas id="c" width="1080" height="1920"></canvas>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ep06_porcentagem_testa - player proprio (remake padrao EP05)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../engine/vendor3d/three.module.min.js" } }
+</script>
+</head>
+<body>
 <script type="module">
-import {drawFrame} from './scene_ep06.js';
-const qs=new URLSearchParams(location.search);
-const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
-let ts=null;
-try{ts=await (await fetch('./timestamps.json')).json();}catch(e){ts={fps:30,total_frames:1800,blocos_legenda:[]};}
-const W=()=>canvas.width,H=()=>canvas.height;
-window.__renderFrame=(f,w,h)=>{if(w){canvas.width=w;canvas.height=h;}return drawFrame(ctx,f,W(),H(),ts);};
-window.__timestamps=ts;
-if(qs.has('preflight')){
-  let ok=0;const erros=[];
-  for(let f=0;f<1800;f++){try{drawFrame(ctx,f,540,960,ts);ok++;}catch(e){erros.push(f+':'+e.message);if(erros.length>5)break;}}
-  document.title='PREFLIGHT '+(erros.length?'FAIL':'OK')+' '+ok+'/1800';
-  document.body.dataset.preflight=ok+'/1800';document.body.dataset.erros=erros.join(' | ');
-}else if(qs.has('frame')||qs.has('t')){
-  const f=qs.has('frame')?parseInt(qs.get('frame')):Math.round(parseFloat(qs.get('t'))*30);
-  window.__renderFrame(f,parseInt(qs.get('w')||'1080'),parseInt(qs.get('h')||'1920'));
-}else{
-  const audio=new Audio('./audio/mix_final.wav');let inicio=null;
-  const passo=(agora)=>{if(inicio===null){inicio=agora;audio.play().catch(()=>{});}
-    const f=Math.min(1799,Math.floor((agora-inicio)/1000*30));
-    drawFrame(ctx,f,W(),H(),ts);if(f<1799)requestAnimationFrame(passo);};
-  requestAnimationFrame(passo);
+import { renderFrame, ajustarTamanho, definirTimestamps } from './scene_ep06.js';
+const qs = new URLSearchParams(location.search);
+try {
+  const ts = await (await fetch('./timestamps.json')).json();
+  definirTimestamps(ts);
+  window.__timestamps = ts;
+} catch (e) { /* legenda vazia se timestamps ausente */ }
+window.__renderFrame = (f, w, h) => {
+  if (w && h) ajustarTamanho(w, h);
+  renderFrame(f / 30);
+};
+window.renderFrame = renderFrame;
+if (qs.has('preflight')) {
+  let ok = 0; const erros = [];
+  ajustarTamanho(540, 960);
+  for (let f = 0; f < 1800; f++) {
+    try { renderFrame(f / 30); ok++; }
+    catch (e) { erros.push(f + ':' + e.message); if (erros.length > 5) break; }
+  }
+  document.title = 'PREFLIGHT ' + (erros.length ? 'FAIL' : 'OK') + ' ' + ok + '/1800';
+  document.body.dataset.preflight = ok + '/1800';
+  document.body.dataset.erros = erros.join(' | ');
+} else if (qs.has('frame') || qs.has('t')) {
+  const f = qs.has('frame') ? parseInt(qs.get('frame')) : Math.round(parseFloat(qs.get('t')) * 30);
+  window.__renderFrame(f, parseInt(qs.get('w') || '540'), parseInt(qs.get('h') || '960'));
+} else {
+  ajustarTamanho(540, 960);
+  renderFrame(0);
 }
-window.__ready=true;
-</script></body></html>
+window.__ready = true;
+window.__pronto = true;
+</script>
+</body>
+</html>
