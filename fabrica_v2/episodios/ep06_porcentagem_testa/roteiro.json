@@ -1,0 +1,64 @@
+{
+ "cetico": "melhor amigo (ri, diz que o dele é 97; o dele pro Zeca é 31%)",
+ "cta": "1 = sobrevivia a esse mundo | 2 = meu número me entregava no primeiro dia",
+ "duracao_alvo_s": 60,
+ "episodio": "ep06_porcentagem_testa",
+ "falas": [
+  {
+   "ato": 1,
+   "t_alvo": "0-3s",
+   "texto": "Acorda. Na testa da sua namorada tem um número: noventa e dois por cento."
+  },
+  {
+   "ato": 1,
+   "t_alvo": "3-8s",
+   "texto": "É o quanto ela gosta de você. E todo mundo tem um."
+  },
+  {
+   "ato": 2,
+   "t_alvo": "8-16s",
+   "texto": "No ônibus, um estranho: quatro por cento. O motorista: onze. Sua mãe: cem. Mãe não conta, né?"
+  },
+  {
+   "ato": 2,
+   "t_alvo": "16-22s",
+   "texto": "Seu melhor amigo ri da sua cara: o meu é noventa e sete, relaxa. O dele pra você: trinta e um."
+  },
+  {
+   "ato": 3,
+   "t_alvo": "22-30s",
+   "texto": "No trabalho, seu chefe aparece: vinte e três por cento. Ontem era quarenta. Você fez o quê?"
+  },
+  {
+   "ato": 4,
+   "t_alvo": "30-38s",
+   "texto": "Aí sua namorada manda mensagem: a gente precisa conversar. Você corre pra casa. O número dela: sessenta e um. Caindo. Cinquenta e oito. Cinquenta e cinco."
+  },
+  {
+   "ato": 4,
+   "t_alvo": "38-44s",
+   "texto": "O que você fez? Esqueceu o aniversário? De novo? Flores, chocolate, desculpa por tudo."
+  },
+  {
+   "ato": 5,
+   "t_alvo": "44-50s",
+   "texto": "Sobe: setenta. Setenta e oito. Oitenta e cinco. Ufa. Na rua, casais se olhando, números que nem bolsa de valores."
+  },
+  {
+   "ato": 6,
+   "t_alvo": "50-56s",
+   "texto": "Aí ela olha pra sua testa e congela. Porque o seu número pra ela... é doze por cento. Você passou o dia cuidando do número dela. E esqueceu que ela também via o seu."
+  },
+  {
+   "ato": 7,
+   "t_alvo": "56-60s",
+   "texto": "E se todo mundo visse o quanto você gosta? Comenta um se você sobrevivia. Comenta dois se seu número te entregava no primeiro dia."
+  }
+ ],
+ "palavras_alvo": "190-200 (~195 ppm)",
+ "pergunta_reabertura_25s": "O que você fez? Esqueceu o aniversário? De novo?",
+ "placar_diegetico": "% na testa de cada personagem + placar grande no canto acompanhando a namorada (92 -> 55 -> 85 -> revelação 12% dele)",
+ "regra": "Na testa de cada pessoa aparece a % do quanto ela gosta de você. O número muda em tempo real.",
+ "titulo": "E se todo mundo visse o quanto gosta de você?",
+ "voz": "gemini-3.8-flash-tts speaker Orus (grátis)"
+}
