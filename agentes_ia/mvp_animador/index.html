@@ -54,6 +54,40 @@
     .v3-anchor{font-size:1rem}
     .v3-anchor s{opacity:.75}
     .v3-save{font-weight:800}
+    /* Landing v4: hero profissional + trava previa (11/12/2026) */
+    html{scroll-behavior:smooth}
+    #gerador,#temaInput{scroll-margin-top:96px}
+    .studio-intro{position:relative;overflow:hidden;border:1px solid rgba(245,197,24,.38);border-radius:24px;padding:1.35rem 1.15rem 1.2rem;background:radial-gradient(520px 300px at 88% -8%,rgba(245,197,24,.24),transparent 62%),radial-gradient(420px 260px at -12% 108%,rgba(74,222,128,.13),transparent 60%),linear-gradient(155deg,#1a2030 0%,#111623 58%,#0d111b 100%);box-shadow:0 24px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07)}
+    .studio-intro::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#f5c518,#ff8a3d,#4ade80)}
+    .studio-eyebrow{display:inline-flex;align-items:center;gap:.45rem;width:fit-content;max-width:100%;margin:0;padding:.38rem .68rem;border:1px solid rgba(245,197,24,.45);border-radius:999px;background:rgba(245,197,24,.1);color:#ffd33d;font-size:.78rem;font-weight:800;letter-spacing:.055em;text-transform:uppercase;line-height:1.3}
+    .studio-eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.16);flex:0 0 auto}
+    .studio-title{margin:.15rem 0 0;font-size:clamp(2rem,8.4vw,3.55rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+    .studio-title .hero-accent{color:#ffd33d}
+    .studio-subtitle{margin:.15rem 0 0;font-size:clamp(1rem,3.8vw,1.13rem);line-height:1.62;color:#c6cfdd}
+    .studio-subtitle strong{color:#f4f1ea}
+    .hero-cta-row{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:.45rem}
+    .hero-cta-row .btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:1rem;border-radius:14px;padding:.85rem 1rem}
+    .hero-cta-row .btn-primary{box-shadow:0 12px 28px rgba(245,197,24,.22)}
+    .hero-cta-row .btn-secondary{background:rgba(255,255,255,.055);border-color:rgba(244,241,234,.32)}
+    .hero-microcopy{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin:0;color:#aeb9ca;font-size:.88rem;line-height:1.45}
+    .hero-microcopy span::before{content:"✓ ";color:#4ade80;font-weight:900}
+    .v3-proof-strip{margin-top:.55rem}
+    .v3-proof-item{background:rgba(7,10,16,.42);border-color:rgba(244,241,234,.16);backdrop-filter:blur(6px)}
+    .v3-proof-item strong{color:#fff;font-size:clamp(1.25rem,5vw,1.65rem)}
+    .v3-proof-item span{color:#b7c1d1}
+    .v3-seals{margin-top:.15rem}
+    .v3-seals li{background:rgba(255,255,255,.045);border-color:rgba(244,241,234,.18);color:#e8ecf3}
+    .v3-seals li::before{content:"✓ ";color:#4ade80;font-weight:900}
+    .fact-pills{display:none}
+    .duration-lock-note{font-size:.82rem;font-weight:800;opacity:.82}
+    .chip-btn.is-locked{opacity:.78;border-style:dashed}
+    .chip-btn.is-locked::after{content:" 🔒";font-size:.82em}
+    #btnDownloadMp4{border-style:dashed}
+    .video-grid{grid-template-columns:1fr}
+    @media(min-width:1100px){.video-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:640px){.hero-cta-row{grid-template-columns:1.25fr 1fr}.studio-intro{padding:2rem}}
+    @media(max-width:380px){.studio-intro{padding:1.15rem .95rem 1rem;border-radius:20px}.v3-proof-strip{gap:.5rem}.v3-proof-item{padding:.65rem .5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -91,16 +125,16 @@
       <div class="workbench-grid">
         <div class="controls-column">
           <section class="studio-intro" aria-labelledby="studioTitle">
-            <p class="studio-eyebrow">StudioStick IA · Animação vertical 9:16</p>
-            <h1 id="studioTitle" class="studio-title">Sua ideia "E se..." vira vídeo animado pronto pra postar — direto no navegador.</h1>
+            <p class="studio-eyebrow">Prévia grátis de 10s · sem cadastro</p>
+            <h1 id="studioTitle" class="studio-title">Sua ideia <span class="hero-accent">"E se..."</span> vira vídeo animado pronto pra postar.</h1>
             <p class="studio-subtitle">
-              Escreve a ideia, escolhe o estilo visual e exporta o vídeo 9:16 limpo. Sem instalar nada, sem código, sem terminal, sem mensalidade.
+              Escreve a ideia, escolhe o estilo e vê a prévia nascer no celular ou no PC. <strong>Sem instalar nada, sem código e sem aparecer na câmera.</strong> Nos planos, você libera vídeos de 30s/60s e o download limpo.
             </p>
-            <div class="v2-cta-row">
-              <a class="btn btn-primary" href="#temaInput">Testar grátis a prévia de 10 segundos</a>
-              <a class="btn btn-secondary" href="#prova-visual">Ver vídeos do nosso canal</a>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#gerador">▶ Testar grátis a prévia de 10s</a>
+              <a class="btn btn-secondary" href="https://youtube.com/shorts/koo6XpGMlFU" target="_blank" rel="noopener noreferrer">Ver o EP04 no nosso canal ↗</a>
             </div>
-            <p class="v2-microcopy">Funciona no celular e no PC. Pagamento único, sem assinatura.</p>
+            <p class="hero-microcopy"><span>Sem cadastro</span><span>Funciona no celular e no PC</span><span>Pagamento único, sem assinatura</span></p>
             <ul class="fact-pills" aria-label="Características principais do StudioStick IA">
               <li class="fact-pill">100% no navegador</li>
               <li class="fact-pill">Zero código, zero terminal</li>
@@ -121,7 +155,7 @@
             </ul>
           </section>
 
-          <section class="panel" aria-label="Controles de geração da animação">
+          <section id="gerador" class="panel" aria-label="Controles de geração da animação">
             <div class="panel-section">
               <div class="section-header-row">
                 <label for="temaInput" class="field-label">Qual é a sua ideia "E se..."?</label>
@@ -186,7 +220,7 @@
             <div class="panel-section">
               <div class="section-header-row">
                 <h2 id="estiloHeading" class="field-label">Estilo da animação</h2>
-                <span class="field-meta">1 grátis / 2 Pro</span>
+                <span class="field-meta">1 grátis / 2 nos planos</span>
               </div>
 
               <div id="styleGroup" class="style-grid" role="group" aria-labelledby="estiloHeading">
@@ -269,7 +303,7 @@
             <div class="panel-section">
               <div class="section-header-row">
                 <h2 id="duracaoHeading" class="field-label">Duração da prévia</h2>
-                <span class="field-meta">narração em pt-BR incluída</span>
+                <span class="field-meta">10s grátis · 30s/60s nos planos</span>
               </div>
 
               <div id="durationGroup" class="chips-list" role="group" aria-labelledby="duracaoHeading">
@@ -283,22 +317,30 @@
                 </button>
                 <button
                   type="button"
-                  class="chip-btn"
+                  class="chip-btn is-locked"
                   data-duracao="30"
+                  data-locked-duration="true"
                   aria-pressed="false"
+                  aria-haspopup="dialog"
+                  aria-controls="upgradeModalDialog"
+                  aria-label="30 segundos, recurso dos planos pagos"
                 >
                   30s
                 </button>
                 <button
                   type="button"
-                  class="chip-btn"
+                  class="chip-btn is-locked"
                   data-duracao="60"
+                  data-locked-duration="true"
                   aria-pressed="false"
+                  aria-haspopup="dialog"
+                  aria-controls="upgradeModalDialog"
+                  aria-label="60 segundos, recurso dos planos pagos"
                 >
                   60s
                 </button>
               </div>
-              <p class="generate-hint">Prévias mais longas levam mais tempo para gerar: a de 60s pode levar até ~40s.</p>
+              <p class="generate-hint">A prévia grátis é de <strong>10 segundos</strong>. Vídeos de 30s e 60s e o download limpo ficam liberados nos planos Básico e Pro.</p>
             </div>
 
             <hr class="panel-divider">
@@ -326,7 +368,7 @@
                 </svg>
                 <span id="generateErrorText"></span>
               </div>
-              <p id="generateHint" class="generate-hint">Prévia de 10s criada por IA sobre a sua ideia, com narração em pt-BR.</p>
+              <p id="generateHint" class="generate-hint">Prévia grátis de 10s criada por IA sobre a sua ideia, com narração em pt-BR. Download liberado nos planos.</p>
             </div>
           </section>
 
@@ -523,13 +565,16 @@
                 type="button"
                 id="btnDownloadMp4"
                 class="btn btn-secondary transport-download"
+                aria-haspopup="dialog"
+                aria-controls="upgradeModalDialog"
+                aria-label="Baixar vídeo, recurso dos planos pagos"
               >
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v11"/>
                   <path d="M8 10l4 4 4-4"/>
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
-                <span id="btnDownloadLabel">Baixar vídeo</span>
+                <span id="btnDownloadLabel">Baixar vídeo · planos 🔒</span>
               </button>
             </div>
 
@@ -552,7 +597,7 @@
               <h3>O que sai do StudioStick</h3>
               <p>O StudioStick gera o vídeo 9:16 direto no navegador: boneco expressivo animado quadro a quadro, painel HUD dinâmico e legendas verticais, nos 3 estilos (Escala Viral 2D, Onda de Choque, Suspense Noir).</p>
               <p>A prova é a prévia grátis de 10 segundos aqui no topo: você digita a ideia e vê o resultado na hora, antes de pagar qualquer coisa. Nada de mockup: o que você vê na prévia é o que o gerador entrega.</p>
-              <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Testar grátis a prévia de 10 segundos</a></div>
+              <div class="v2-cta-row"><a class="btn btn-primary" href="#gerador">Testar grátis a prévia de 10 segundos</a></div>
             </article>
             <article class="proof-card">
               <span class="proof-tag">Bloco B · Nosso canal</span>
@@ -579,7 +624,7 @@
             </article>
           </div>
           <p class="v2-closing">O formato já provou que prende. O gerador te deixa produzir no mesmo formato, no navegador, em minutos. A prévia de 10 segundos é grátis.</p>
-          <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Testar grátis a prévia de 10 segundos</a><a class="btn btn-secondary" href="#planos-comparativo">Ver planos R$ 37 / R$ 67</a></div>
+          <div class="v2-cta-row"><a class="btn btn-primary" href="#gerador">Testar grátis a prévia de 10 segundos</a><a class="btn btn-secondary" href="#planos-comparativo">Ver planos R$ 37 / R$ 67</a></div>
         </section>
 
         <section id="dores" class="landing-section" aria-labelledby="doresHeading">
@@ -590,13 +635,13 @@
           </div>
           <ul class="pain-grid">
             <li><strong>Falta de ideia para o próximo vídeo</strong>20 roteiros virais "E se..." prontos para copiar e testar na prévia.</li>
-            <li><strong>Horas editando um vídeo de um minuto</strong>O motor anima, legenda e exporta o 9:16 limpo em minutos.</li>
+            <li><strong>Horas editando um vídeo de um minuto</strong>Você testa a prévia em minutos e, nos planos, exporta o 9:16 limpo.</li>
             <li><strong>Vergonha de aparecer na câmera</strong>Canal sem rosto: o boneco aparece, você não.</li>
             <li><strong>Perfil parado há semanas</strong>Prévia grátis agora, vídeo novo hoje, sem instalar nada.</li>
             <li><strong>Roteiro que fica só no papel</strong>Digite a frase e veja a cena ganhar forma no monitor.</li>
-            <li><strong>Pouco tempo depois do trabalho</strong>Funciona no celular: gera, baixa e posta de onde estiver.</li>
+            <li><strong>Pouco tempo depois do trabalho</strong>Funciona no celular: testa a prévia grátis e, nos planos, baixa e posta de onde estiver.</li>
           </ul>
-          <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Gerar minha prévia grátis agora</a></div>
+          <div class="v2-cta-row"><a class="btn btn-primary" href="#gerador">Gerar minha prévia grátis agora</a></div>
         </section>
 
         <section id="sem-codigo" class="landing-section" aria-labelledby="semCodigoHeading">
@@ -639,7 +684,7 @@
             </table>
           </div>
           <p class="v2-closing">Quantidade repetida não constrói canal. Vídeo original, todo dia, constrói.</p>
-          <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Testar grátis a prévia de 10 segundos</a><a class="btn btn-secondary" href="#planos-comparativo">Ver planos</a></div>
+          <div class="v2-cta-row"><a class="btn btn-primary" href="#gerador">Testar grátis a prévia de 10 segundos</a><a class="btn btn-secondary" href="#planos-comparativo">Ver planos</a></div>
         </section>
 
         <!-- Secao 1: Como funciona, na ordem (Timeline 1 a 4) -->
@@ -736,6 +781,13 @@
                     </span>
                     <span class="sr-only">Incluso</span>
                   </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Vídeos completos de 30s e 60s</th>
+                  <td class="compare-col-plan"><span class="compare-note">Só prévia 10s</span></td>
+                  <td class="compare-col-plan"><span class="compare-icon compare-icon-yes" aria-hidden="true"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="sr-only">Incluso</span></td>
+                  <td class="compare-col-plan compare-col-pro"><span class="compare-icon compare-icon-yes" aria-hidden="true"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span class="sr-only">Incluso</span></td>
                 </tr>
 
                 <tr>
@@ -1432,7 +1484,7 @@
     <footer class="studio-footer">
       <div class="studio-footer-inner">
         <span>StudioStick IA: ilha local de animação 2D vertical.</span>
-        <span>Modo prévia gratuito (10s, 30s ou 60s em 540x960) com narração gerada por IA.</span>
+        <span>Prévia gratuita de 10s em 540x960 com narração gerada por IA. Vídeos de 30s/60s e download nos planos.</span>
       </div>
     </footer>
   </div>
@@ -1870,6 +1922,7 @@
 
       async function triggerGeneration() {
         if (isGenerating) return;
+        selectedDuration = 10;
 
         var tema = temaInput.value.trim();
         if (!tema) {
@@ -2103,7 +2156,16 @@
       durationButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var dur = parseInt(btn.getAttribute('data-duracao'), 10);
-          if (dur !== 10 && dur !== 30 && dur !== 60) dur = 10;
+          if (btn.getAttribute('data-locked-duration') === 'true' || dur === 30 || dur === 60) {
+            openUpgradeModal({
+              badge: 'Vídeo completo',
+              title: 'Desbloqueie vídeos de ' + dur + ' segundos',
+              subtitle: 'A prévia grátis é de 10 segundos. Nos planos Básico (R$ 37) e Pro (R$ 67), você libera vídeos de 30s e 60s, download limpo e o estúdio sem marca d\'água, com pagamento único.'
+            });
+            announce('Vídeos de ' + dur + ' segundos estão disponíveis nos planos pagos.');
+            return;
+          }
+          if (dur !== 10) dur = 10;
           selectedDuration = dur;
           durationButtons.forEach(function (b) {
             b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
@@ -2113,7 +2175,7 @@
           hasStartedOnce = false;
           if (generateHint) {
             generateHint.textContent =
-              'Prévia de ' + dur + 's criada por IA sobre a sua ideia, com narração em pt-BR.';
+              'Prévia grátis de 10s criada por IA sobre a sua ideia, com narração em pt-BR. Download liberado nos planos.';
           }
           refreshStaticPreviewIfIdle();
           updateTimeline(0, dur);
@@ -2166,6 +2228,13 @@
       });
 
       btnDownloadMp4.addEventListener('click', async function () {
+        openUpgradeModal({
+          badge: 'Download do vídeo',
+          title: 'Desbloqueie o download limpo',
+          subtitle: 'Você pode testar a prévia grátis de 10 segundos aqui. Para baixar o vídeo limpo, gerar 30s/60s e publicar sem marca d\'água, escolha o Plano Básico (R$ 37) ou o Plano Pro (R$ 67), com pagamento único e garantia de 7 dias.'
+        });
+        announce('O download do vídeo está disponível nos planos pagos.');
+        return;
         if (isRecording) return;
         if (isGenerating) {
           showGenerateError('Aguarde a geração terminar antes de baixar o vídeo.');
