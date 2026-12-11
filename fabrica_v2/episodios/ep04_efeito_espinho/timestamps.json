@@ -1,0 +1,38 @@
+{
+  "titulo": "Efeito Espinho - Demo 12s (EP 04)",
+  "episodio_id": "ep04_efeito_espinho",
+  "engine": "threejs",
+  "modo": "3d",
+  "fps": 30,
+  "duracao_s": 12.0,
+  "total_frames": 360,
+  "tts_planejado": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "speaker": "Orus",
+    "status": "aguardando_gemini_api_key"
+  },
+  "destaques": [],
+  "blocos": [
+    { "texto": "E se todo", "t0": 0.00, "t1": 0.45 },
+    { "texto": "volante de carro", "t0": 0.45, "t1": 1.00 },
+    { "texto": "tivesse um", "t0": 1.00, "t1": 1.48 },
+    { "texto": "espinho de aço", "t0": 1.48, "t1": 2.15 },
+    { "texto": "apontado pro", "t0": 2.15, "t1": 2.65 },
+    { "texto": "seu peito?", "t0": 2.65, "t1": 3.10 },
+    { "texto": "Os acidentes", "t0": 3.10, "t1": 3.55 },
+    { "texto": "iam despencar.", "t0": 3.55, "t1": 4.00 },
+    { "texto": "Imagina a cidade", "t0": 4.00, "t1": 4.65 },
+    { "texto": "com os piores", "t0": 4.65, "t1": 5.20 },
+    { "texto": "motoristas do Brasil.", "t0": 5.20, "t1": 5.85 },
+    { "texto": "O chefe", "t0": 5.85, "t1": 6.35 },
+    { "texto": "de trânsito", "t0": 6.35, "t1": 6.90 },
+    { "texto": "já tinha tentado", "t0": 6.90, "t1": 7.45 },
+    { "texto": "de tudo.", "t0": 7.45, "t1": 8.00 },
+    { "texto": "Obrigou todo mundo", "t0": 8.00, "t1": 8.70 },
+    { "texto": "a usar cinto...", "t0": 8.70, "t1": 9.45 },
+    { "texto": "e as batidas", "t0": 9.45, "t1": 10.30 },
+    { "texto": "continuaram", "t0": 10.30, "t1": 11.15 },
+    { "texto": "iguais.", "t0": 11.15, "t1": 12.00 }
+  ]
+}

@@ -1,0 +1,9 @@
+# Temporarios locais de render e binarios pesados
+assets_cc0/
+out/frames_demo/
+out/frames_preview/
+out/preview_meta.json
+out/chunks/
+audio/voz_bruta.wav
+audio/voz_master.wav
+audio/sfx_bed_demo.wav

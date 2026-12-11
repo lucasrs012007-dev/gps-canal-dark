@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ep04_efeito_espinho - Redirecionando para Engine Fabrica V2</title>
+<script>
+  const qs = new URLSearchParams(window.location.search);
+  if (!qs.has('ep')) qs.set('ep', '.');
+  if (!qs.has('mode')) qs.set('mode', '3d');
+  window.location.replace('../../engine/player.html?' + qs.toString());
+</script>
+</head>
+<body>Redirecionando para o player oficial da Fabrica V2...</body>
+</html>

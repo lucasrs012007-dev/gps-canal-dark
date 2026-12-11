@@ -1,0 +1,39 @@
+{
+  "titulo": "Efeito Espinho - Demo 12s (EP 04)",
+  "episodio_id": "ep04_efeito_espinho",
+  "molde": "ricks_clips_3d_99pct_demo12s",
+  "duracao_alvo_s": 12.0,
+  "tts": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "speaker": "Orus",
+    "estilo": "ref01",
+    "allow_paid_fallback": false
+  },
+  "texto": "E se todo volante de carro tivesse um espinho de aço apontado pro seu peito? Os acidentes iam despencar. <short pause> Imagina a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo. <short pause> Obrigou todo mundo a usar cinto... e as batidas continuaram iguais.",
+  "cenas_demo": [
+    {
+      "cena": 1,
+      "t0": 0.0,
+      "t1": 4.0,
+      "fala": "E se todo volante de carro tivesse um espinho de aço apontado pro seu peito? Os acidentes iam despencar."
+    },
+    {
+      "cena": 2,
+      "t0": 4.0,
+      "t1": 8.0,
+      "fala": "Imagina a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo."
+    },
+    {
+      "cena": 3,
+      "t0": 8.0,
+      "t1": 12.0,
+      "fala": "Obrigou todo mundo a usar cinto... e as batidas continuaram iguais."
+    }
+  ],
+  "destaques": [],
+  "fontes_conferidas": [
+    "Efeito Peltzman (Sam Peltzman, Journal of Political Economy, 1975): compensacao de risco em normas obrigatorias de seguranca automotiva.",
+    "Analogia do espinho no volante (Gordon Tullock, 1975): ilustracao classica de incentivos comportamentais e percepcao imediata de risco ao dirigir."
+  ]
+}
