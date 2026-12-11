@@ -1,64 +1,151 @@
 {
- "cetico": "melhor amigo (ri, diz que o dele é 97; o dele pro Zeca é 31%)",
- "cta": "1 = sobrevivia a esse mundo | 2 = meu número me entregava no primeiro dia",
- "duracao_alvo_s": 60,
- "episodio": "ep06_porcentagem_testa",
- "falas": [
-  {
-   "ato": 1,
-   "t_alvo": "0-3s",
-   "texto": "Acorda. Na testa da sua namorada tem um número: noventa e dois por cento."
+  "episodio_id": "ep06_porcentagem_testa",
+  "titulo": "E se todo mundo visse o quanto gosta de você?",
+  "duracao_alvo_s": 60,
+  "fps": 30,
+  "total_frames": 1800,
+  "palavras_total": 214,
+  "ppm_alvo": 214,
+  "molde": "EP04/EP05: personagem 2D contorno preto grosso 45-70% da tela sobre cenario claro saturado, historia fechada 60s, 8 atos, premissa <=5s, placar diegetico permanente, legenda branca bold contorno preto a 16,5% da base (y_baseline_ratio 0.848), voz Orus gratuita, zero voz paga",
+  "regra": "Na testa de cada pessoa aparece a % do quanto ela gosta de voce. O numero muda em tempo real.",
+  "ajustes_gemini_2026_12_11": {
+    "a_regra_2s": "Logo apos o 92% (palavra 12 de 214, ~3,1s a 214ppm), a frase seguinte diz a regra: 'E o quanto ela gosta de voce de verdade', comecando em menos de 2s apos o numero e terminando ~5,6s.",
+    "b_virada_12_inequivoca": "Ato 7: ela para e olha direto pra testa dele (seta de olhar + close). Ato 8: espelho atras dela reflete o Zeca com 12% gigante na testa e rotulo 'VOCE PRA ELA: 12%', narracao repete 'E o quanto voce gosta dela'.",
+    "c_ritmo": "214 palavras em 60s = 214 ppm (faixa pedida 210-220; mix fecha em 60,0s, atempo limita a 0,92-1,18 no script de audio)."
   },
-  {
-   "ato": 1,
-   "t_alvo": "3-8s",
-   "texto": "É o quanto ela gosta de você. E todo mundo tem um."
+  "cetico": "melhor amigo (ri, diz que o dele e 97; o dele pro Zeca e 31%)",
+  "cta": "1 = sobrevivia a esse mundo | 2 = meu numero me entregava no primeiro dia",
+  "pergunta_reabertura": "O que voce fez? Esqueceu o aniversario? De novo? (ato 6)",
+  "placar_diegetico": "% na testa de cada personagem + placar grande no canto acompanhando a namorada (92 -> 55 -> 85); na virada o placar troca pra 'VOCE PRA ELA: 12%'",
+  "tts": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "speaker": "Orus",
+    "estilo": "ref01",
+    "loudness_alvo_lufs": -14.4,
+    "allow_paid_fallback": false
   },
-  {
-   "ato": 2,
-   "t_alvo": "8-16s",
-   "texto": "No ônibus, um estranho: quatro por cento. O motorista: onze. Sua mãe: cem. Mãe não conta, né?"
-  },
-  {
-   "ato": 2,
-   "t_alvo": "16-22s",
-   "texto": "Seu melhor amigo ri da sua cara: o meu é noventa e sete, relaxa. O dele pra você: trinta e um."
-  },
-  {
-   "ato": 3,
-   "t_alvo": "22-30s",
-   "texto": "No trabalho, seu chefe aparece: vinte e três por cento. Ontem era quarenta. Você fez o quê?"
-  },
-  {
-   "ato": 4,
-   "t_alvo": "30-38s",
-   "texto": "Aí sua namorada manda mensagem: a gente precisa conversar. Você corre pra casa. O número dela: sessenta e um. Caindo. Cinquenta e oito. Cinquenta e cinco."
-  },
-  {
-   "ato": 4,
-   "t_alvo": "38-44s",
-   "texto": "O que você fez? Esqueceu o aniversário? De novo? Flores, chocolate, desculpa por tudo."
-  },
-  {
-   "ato": 5,
-   "t_alvo": "44-50s",
-   "texto": "Sobe: setenta. Setenta e oito. Oitenta e cinco. Ufa. Na rua, casais se olhando, números que nem bolsa de valores."
-  },
-  {
-   "ato": 6,
-   "t_alvo": "50-56s",
-   "texto": "Aí ela olha pra sua testa e congela. Porque o seu número pra ela... é doze por cento. Você passou o dia cuidando do número dela. E esqueceu que ela também via o seu."
-  },
-  {
-   "ato": 7,
-   "t_alvo": "56-60s",
-   "texto": "E se todo mundo visse o quanto você gosta? Comenta um se você sobrevivia. Comenta dois se seu número te entregava no primeiro dia."
-  }
- ],
- "palavras_alvo": "190-200 (~195 ppm)",
- "pergunta_reabertura_25s": "O que você fez? Esqueceu o aniversário? De novo?",
- "placar_diegetico": "% na testa de cada personagem + placar grande no canto acompanhando a namorada (92 -> 55 -> 85 -> revelação 12% dele)",
- "regra": "Na testa de cada pessoa aparece a % do quanto ela gosta de você. O número muda em tempo real.",
- "titulo": "E se todo mundo visse o quanto gosta de você?",
- "voz": "gemini-3.8-flash-tts speaker Orus (grátis)"
+  "atos": [
+    {
+      "ato": 1,
+      "marco": "gancho_92",
+      "nome": "Gancho: 92% na testa dela + regra explicita nos 2s seguintes",
+      "fala": "Acorda. Na testa da sua namorada, brilhando: noventa e dois por cento. É o quanto ela gosta de você de verdade. E todo mundo tem um número assim.",
+      "palavras": 28,
+      "alvo_s": [
+        0.0,
+        7.85
+      ],
+      "placar_pct": [
+        92,
+        92
+      ]
+    },
+    {
+      "ato": 2,
+      "marco": "onibus",
+      "nome": "Onibus: estranho 4, motorista 11, mae 100",
+      "fala": "No ônibus, um estranho: quatro por cento. O motorista: onze. Sua mãe liga: cem. Mãe não conta, né?",
+      "palavras": 18,
+      "alvo_s": [
+        7.85,
+        12.9
+      ],
+      "placar_pct": [
+        92,
+        92
+      ]
+    },
+    {
+      "ato": 3,
+      "marco": "amigo_cetico",
+      "nome": "Cetico: diz 97, o dele pra voce e 31",
+      "fala": "Seu melhor amigo ri: relaxa, o meu é noventa e sete. Aí você olha a testa dele: trinta e um pra você.",
+      "palavras": 22,
+      "alvo_s": [
+        12.9,
+        19.07
+      ],
+      "placar_pct": [
+        92,
+        92
+      ]
+    },
+    {
+      "ato": 4,
+      "marco": "chefe",
+      "nome": "Trabalho: chefe 23, ontem era 40",
+      "fala": "No trabalho, seu chefe aparece: vinte e três por cento. Ontem era quarenta. Você fez o quê pra cair tanto assim?",
+      "palavras": 21,
+      "alvo_s": [
+        19.07,
+        24.95
+      ],
+      "placar_pct": [
+        92,
+        92
+      ]
+    },
+    {
+      "ato": 5,
+      "marco": "mensagem_corrida",
+      "nome": "Mensagem e corrida: placar dela 61 caindo ate 55",
+      "fala": "Aí sua namorada manda mensagem: a gente precisa conversar. Você corre pra casa. O número dela: sessenta e um. Caindo. Cinquenta e oito. Cinquenta e cinco.",
+      "palavras": 26,
+      "alvo_s": [
+        24.95,
+        32.24
+      ],
+      "placar_pct": [
+        61,
+        55
+      ]
+    },
+    {
+      "ato": 6,
+      "marco": "flores_sobe",
+      "nome": "Flores/chocolate: placar sobe 70-78-85",
+      "fala": "O que você fez? Esqueceu o aniversário? De novo? Flores, chocolate, desculpa por tudo. Sobe: setenta. Setenta e oito. Oitenta e cinco. Ufa.",
+      "palavras": 23,
+      "alvo_s": [
+        32.24,
+        38.69
+      ],
+      "placar_pct": [
+        55,
+        85
+      ]
+    },
+    {
+      "ato": 7,
+      "marco": "rua_bolsa_congela",
+      "nome": "Rua bolsa de valores + ela congela olhando a testa dele",
+      "fala": "Na rua, casais se olhando, números subindo e caindo que nem bolsa de valores. Aí, de repente, ela para, olha direto pra sua testa, e congela.",
+      "palavras": 26,
+      "alvo_s": [
+        38.69,
+        45.98
+      ],
+      "placar_pct": [
+        85,
+        85
+      ]
+    },
+    {
+      "ato": 8,
+      "marco": "virada_12_cta",
+      "nome": "Virada espelho: 12% e o quanto ELE gosta dela + CTA 1 vs 2",
+      "fala": "No espelho atrás dela, você vê o seu número: doze por cento. Doze. É o quanto você gosta dela. Você cuidou do número dela o dia todo. E esqueceu que ela também via o seu. Comenta um se você sobrevivia. Comenta dois se seu número te entregava no primeiro dia.",
+      "palavras": 50,
+      "alvo_s": [
+        45.98,
+        60.0
+      ],
+      "placar_pct": [
+        12,
+        12
+      ]
+    }
+  ],
+  "texto": "Acorda. Na testa da sua namorada, brilhando: noventa e dois por cento. É o quanto ela gosta de você de verdade. E todo mundo tem um número assim. No ônibus, um estranho: quatro por cento. O motorista: onze. Sua mãe liga: cem. Mãe não conta, né? Seu melhor amigo ri: relaxa, o meu é noventa e sete. Aí você olha a testa dele: trinta e um pra você. No trabalho, seu chefe aparece: vinte e três por cento. Ontem era quarenta. Você fez o quê pra cair tanto assim? Aí sua namorada manda mensagem: a gente precisa conversar. Você corre pra casa. O número dela: sessenta e um. Caindo. Cinquenta e oito. Cinquenta e cinco. O que você fez? Esqueceu o aniversário? De novo? Flores, chocolate, desculpa por tudo. Sobe: setenta. Setenta e oito. Oitenta e cinco. Ufa. Na rua, casais se olhando, números subindo e caindo que nem bolsa de valores. Aí, de repente, ela para, olha direto pra sua testa, e congela. No espelho atrás dela, você vê o seu número: doze por cento. Doze. É o quanto você gosta dela. Você cuidou do número dela o dia todo. E esqueceu que ela também via o seu. Comenta um se você sobrevivia. Comenta dois se seu número te entregava no primeiro dia."
 }

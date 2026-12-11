@@ -1,0 +1,88 @@
+name: EP06 audio Orus
+
+# Narracao Orus (Gemini TTS gratuito) do EP06 + alinhamento + mix 60s.
+# Modelo: ep05_audio.yml. Copiar este arquivo para .github/workflows/ep06_audio.yml
+# pelo navegador (o conector retorna 403 em .github/workflows/) e disparar
+# manualmente em Actions > EP06 audio Orus > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/ep06_audio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ep06-audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EP_DIR: fabrica_v2/episodios/ep06_porcentagem_testa
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg e dependencias Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet google-genai "faster-whisper==1.2.1" "av==12.3.0"
+
+      - name: Decodificar cama sonora sincronizada (60s)
+        run: |
+          base64 -d "$EP_DIR/audio/cama_sonora_60s.ogg.b64" > /tmp/cama.ogg
+          ffmpeg -y -v error -i /tmp/cama.ogg -ar 48000 -ac 2 /tmp/cama_sonora_60s.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/cama_sonora_60s.wav
+
+      - name: Gerar narracao Orus + alinhar + mixar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Secret GEMINI_API_KEY ausente no repositorio." >&2
+            exit 1
+          fi
+          python3 "$EP_DIR/produzir_audio_ep06.py" \
+            --cama /tmp/cama_sonora_60s.wav \
+            --saida-dir "$EP_DIR/audio"
+
+      - name: Conferir mix final (duracao e loudness)
+        run: |
+          echo "Duracao mix_final.wav:"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$EP_DIR/audio/mix_final.wav"
+          ffmpeg -i "$EP_DIR/audio/mix_final.wav" -af loudnorm=print_format=json -f null - 2>&1 | tail -14
+
+      - name: Completar arquivos do padrao Turbo (template)
+        run: |
+          for f in render.py auditar_secao13.py; do
+            if [ ! -f "$EP_DIR/$f" ]; then
+              cp "fabrica_v2/template_episodio/$f" "$EP_DIR/$f"
+              echo "copiado do template: $f"
+            fi
+          done
+          ls -la "$EP_DIR" "$EP_DIR/audio"
+
+      - name: Commitar audio e timestamps na main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$EP_DIR/audio/mix_final.wav" \
+                  "$EP_DIR/audio/narracao_orus.wav" \
+                  "$EP_DIR/timestamps.json" \
+                  "$EP_DIR/render.py" \
+                  "$EP_DIR/auditar_secao13.py"
+          git add -f "$EP_DIR/audio/narracao_orus_ajustada.wav" 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nada novo para commitar."
+            exit 0
+          fi
+          git commit -m "feat(ep06): narracao Orus + mix_final 60s + timestamps alinhados (Actions)"
+          git push

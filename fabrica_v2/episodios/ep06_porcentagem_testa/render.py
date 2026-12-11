@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Render EP06: preflight/preview/shard/merge/final via Playwright + Chromium.
+Deterministico: cada quadro e drawFrame(frame) puro. Audio so entra no merge.
+Ex.: python3 render.py --mode preflight
+     python3 render.py --mode preview --largura 540 --altura 960
+     python3 render.py --mode shard --shard-index 0 --shard-total 6
+     python3 render.py --mode merge --audio audio/mix_final.wav
+"""
+import argparse, functools, http.server, os, subprocess, sys, threading
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+TOTAL, FPS = 1800, 30
+
+def servidor(raiz):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(raiz))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, srv.server_address[1]
+
+def pagina(pw, porta, query="frame=0"):
+    exe = os.environ.get("CHROMIUM_PATH") or None  # padrao: chromium do playwright
+    browser = pw.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+    page = browser.new_page(viewport={"width": 540, "height": 960})
+    erros = []
+    page.on("pageerror", lambda e: erros.append(str(e)))
+    page.on("console", lambda m: erros.append(m.text) if m.type == "error" else None)
+    page.goto(f"http://127.0.0.1:{porta}/player.html?{query}")
+    page.wait_for_function("window.__ready===true", timeout=30000)
+    return browser, page, erros
+
+def capturar(page, frames, largura, altura, destino, qualidade):
+    destino.mkdir(parents=True, exist_ok=True)
+    page.set_viewport_size({"width": largura, "height": altura})
+    canvas = page.locator("#c")
+    for f in frames:
+        page.evaluate(f"window.__renderFrame({f},{largura},{altura})")
+        canvas.screenshot(path=str(destino / f"frame_{f:04d}.jpg"),
+                          type="jpeg", quality=qualidade)
+
+def folha(frames_dir, saida, passo=30):
+    from PIL import Image
+    arquivos = [frames_dir / f"frame_{f:04d}.jpg" for f in range(0, TOTAL, passo)]
+    arquivos = [a for a in arquivos if a.exists()]
+    if not arquivos:
+        return None
+    tw, th, cols = 216, 384, 6
+    rows = (len(arquivos) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw, rows * th), "white")
+    for i, a in enumerate(arquivos):
+        im = Image.open(a).convert("RGB"); im.thumbnail((tw, th))
+        sheet.paste(im, ((i % cols) * tw, (i // cols) * th))
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(saida)
+    return saida
+
+def merge(out_dir, audio, saida, fps=FPS):
+    frames = sorted(out_dir.rglob("frame_*.jpg"))
+    # dedupe por numero do quadro, mantendo o primeiro
+    vistos, unicos = set(), []
+    for f in frames:
+        if f.name not in vistos:
+            vistos.add(f.name); unicos.append(f)
+    if not unicos:
+        sys.exit("ERRO merge: nenhum frame_*.jpg em " + str(out_dir))
+    lista = out_dir / "concat.txt"
+    lista.write_text("".join(f"file '{f.resolve()}'\nduration {1/fps:.6f}\n" for f in unicos)
+                     + f"file '{unicos[-1].resolve()}'\n", encoding="utf-8")
+    cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lista)]
+    if audio and Path(audio).exists():
+        cmd += ["-i", str(audio), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest"]
+    cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(fps), str(saida)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("ERRO ffmpeg merge:\n" + r.stderr[-1500:])
+    print(f"merge: {len(unicos)} quadros -> {saida}")
+
+def _playwright_ok():
+    try:
+        import playwright  # noqa
+    except ImportError:
+        return False
+    # Chromium do sistema pode estar bloqueado; so confia se houver browser do playwright
+    cache = Path.home() / ".cache" / "ms-playwright"
+    return cache.exists() and any(
+        f.is_file() and os.access(f, os.X_OK) and f.name in ("chrome", "headless_shell")
+        for f in cache.rglob("*"))
+
+def _via_node(args, raiz, out):
+    env = dict(os.environ)
+    for cand in [os.environ.get("NAPI_CANVAS_PATH"),
+                 str(Path.home() / "workspace/ep05_nariz_work/node_modules/@napi-rs/canvas/index.js"),
+                 str(raiz / "node_modules/@napi-rs/canvas/index.js")]:
+        if cand and Path(cand).exists():
+            env["NAPI_CANVAS_PATH"] = cand; break
+    def node(*a):
+        r = subprocess.run(["node", str(raiz / "render_node.mjs"), *a], env=env, text=True)
+        if r.returncode != 0:
+            sys.exit(r.returncode)
+    if args.mode == "preflight":
+        node("--mode", "preflight"); return
+    if args.mode == "preview":
+        destino = out / "preview_frames"
+        node("--mode", "frames", "--inicio", "0", "--fim", str(TOTAL), "--passo", "6",
+             "--largura", str(args.largura), "--altura", str(args.altura),
+             "--destino", str(destino.relative_to(raiz)) if destino.is_relative_to(raiz) else str(destino))
+        folha(destino, out / "folha_contato_preview.png", passo=30)
+        merge(destino, args.audio or str(raiz / "audio" / "placeholder_silencio.wav"),
+              Path(args.saida) if args.saida else out / "preview_540x960.mp4", fps=5)
+        return
+    if args.mode == "shard":
+        por = (TOTAL + args.shard_total - 1) // args.shard_total
+        ini = args.shard_index * por
+        node("--mode", "frames", "--inicio", str(ini), "--fim", str(min(TOTAL, ini + por)),
+             "--passo", "1", "--largura", str(args.largura), "--altura", str(args.altura),
+             "--destino", f"out/chunks/shard{args.shard_index}")
+        return
+    if args.mode == "final":
+        node("--mode", "frames", "--inicio", "0", "--fim", str(TOTAL), "--passo", "1",
+             "--largura", str(args.largura), "--altura", str(args.altura), "--destino", "out/frames")
+        folha(out / "frames", out / "folha_contato_1fps_1080.png", passo=30)
+        merge(out / "frames", args.audio or str(raiz / "audio" / "mix_final.wav"),
+              Path(args.saida) if args.saida else out / "ep06_porcentagem_testa_1080x1920.mp4")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", required=True,
+                    choices=["preflight", "preview", "shard", "merge", "final"])
+    ap.add_argument("--ep", default=None, help="pasta do episodio (compat engine)")
+    ap.add_argument("--shard-index", type=int, default=0)
+    ap.add_argument("--shard-total", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=3, help="aceito por compat; captura sequencial")
+    ap.add_argument("--largura", type=int, default=1080)
+    ap.add_argument("--altura", type=int, default=1920)
+    ap.add_argument("--qualidade-jpeg", type=int, default=90)
+    ap.add_argument("--audio", default=None)
+    ap.add_argument("--saida", default=None)
+    ap.add_argument("--out-dir", default=None)
+    args = ap.parse_args()
+    raiz = Path(args.ep).resolve() if args.ep else AQUI
+    out = Path(args.out_dir).resolve() if args.out_dir else raiz / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    if args.mode == "merge":
+        audio = args.audio or str(raiz / "audio" / "mix_final.wav")
+        merge(out / "chunks" if (out / "chunks").exists() else out, audio,
+              Path(args.saida) if args.saida else out / "ep06_porcentagem_testa_1080x1920.mp4")
+        return
+    # Fallback local sem Chromium: Node + @napi-rs/canvas (render_node.mjs)
+    if os.environ.get("EP06_RENDER_NODE") == "1" or args.mode in ("preflight", "preview", "shard", "final") and not _playwright_ok():
+        return _via_node(args, raiz, out)
+    from playwright.sync_api import sync_playwright
+    srv, porta = servidor(raiz)
+    try:
+        with sync_playwright() as pw:
+            if args.mode == "preflight":
+                browser, page, erros = pagina(pw, porta, "preflight=1")
+                titulo = page.title(); browser.close()
+                print(titulo, ("erros JS: " + " | ".join(erros)) if erros else "sem erros JS")
+                sys.exit(0 if titulo.startswith("PREFLIGHT OK") and not erros else 1)
+            browser, page, erros = pagina(pw, porta)
+            if args.mode == "preview":
+                destino = out / "preview_frames"
+                capturar(page, range(0, TOTAL, 6), args.largura, args.altura,
+                         destino, args.qualidade_jpeg)
+                browser.close()
+                folha(destino, out / "folha_contato_preview.png", passo=30)
+                audio = args.audio or str(raiz / "audio" / "placeholder_silencio.wav")
+                merge(destino, audio, Path(args.saida) if args.saida
+                      else out / "preview_540x960.mp4", fps=5)
+            elif args.mode in ("shard", "final"):
+                if args.mode == "final":
+                    frames, destino = range(TOTAL), out / "frames"
+                else:
+                    por = (TOTAL + args.shard_total - 1) // args.shard_total
+                    ini = args.shard_index * por
+                    frames = range(ini, min(TOTAL, ini + por))
+                    destino = out / "chunks" / f"shard{args.shard_index}"
+                capturar(page, frames, args.largura, args.altura, destino, args.qualidade_jpeg)
+                browser.close()
+                print(f"{args.mode}: quadros em {destino}")
+                if args.mode == "final":
+                    merge(destino, args.audio or str(raiz / "audio" / "mix_final.wav"),
+                          Path(args.saida) if args.saida else out / "ep06_porcentagem_testa_1080x1920.mp4")
+                    folha(destino, out / "folha_contato_1fps_1080.png", passo=30)
+            if erros:
+                sys.exit("ERROS JS: " + " | ".join(erros))
+    finally:
+        srv.shutdown()
+
+if __name__ == "__main__":
+    main()
