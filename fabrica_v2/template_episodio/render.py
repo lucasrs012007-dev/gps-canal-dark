@@ -94,7 +94,25 @@ def aplicar_legendas_fixas(frames_dir, frame_indices, ts_path):
         aplicados += 1
     return aplicados
 
+def _exigir_scene_module():
+    """Falha alto se o episodio nao declarar scene_module (licao EP05 11/12/2026).
+
+    Sem scene_module exportando buildScene(ctx) no episodio.json, o player
+    da engine renderiza a cena padrao generica silenciosamente. Episodio
+    com cena standalone precisa de render.py proprio, nao deste template.
+    """
+    cfg_path = EP_DIR / "episodio.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+    if not cfg.get("scene_module"):
+        raise SystemExit(
+            "episodio.json sem scene_module: o player da engine renderizaria a "
+            "cena padrao generica. Declare scene_module (buildScene) ou use um "
+            "render.py proprio do episodio (cena standalone). Ver template README."
+        )
+
+
 def executar_shard(args, total_frames, fps, out_dir):
+    _exigir_scene_module()
     if args.shard_index is None or args.shard_total is None:
         raise SystemExit("--mode shard exige --shard-index e --shard-total.")
     w, h = int(args.largura or 1080), int(args.altura or 1920)

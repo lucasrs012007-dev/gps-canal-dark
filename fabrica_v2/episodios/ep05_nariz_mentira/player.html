@@ -8,10 +8,16 @@
   canvas { display: block; }
 </style>
 <script type="importmap">
-{ "imports": { "three": "../tools/node_modules/three/build/three.module.js" } }
+{ "imports": { "three": "../../engine/vendor3d/three.module.min.js" } }
 </script>
 </head>
 <body>
+<!-- Player standalone do EP05: carrega a cena aprovada scene_ep05.js.
+     Quem dirige este player no Turbo e o render.py DESTE episodio
+     (modos shard/merge/preflight), servindo a raiz do repo via HTTP.
+     Nao usar o player da engine: sem scene_module no episodio.json ele
+     renderiza a cena padrao generica (licao do Turbo de 11/12/2026).
+     Resolucao via query: ?w=1080&h=1920 (padrao 540x960). -->
 <script type="module" src="./scene_ep05.js"></script>
 </body>
 </html>

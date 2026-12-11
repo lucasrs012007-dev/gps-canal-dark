@@ -92,5 +92,11 @@
       "contador coerente ate o fim (card mantem 70cm) e braco do close inicial dentro do quadro"
     ],
     "status": "preview 60s renderizado; NAO publicado; Turbo 1080p nao disparado"
-  }
+  },
+  "fps": 30,
+  "duracao_s": 60.0,
+  "total_frames": 1800,
+  "player": "standalone",
+  "cena": "./scene_ep05.js",
+  "aviso_turbo": "Cena standalone: quem renderiza e o render.py deste episodio dirigindo player.html. NAO usar o player da engine (sem scene_module buildScene ele cai na cena padrao generica, licao Turbo 11/12/2026)."
 }

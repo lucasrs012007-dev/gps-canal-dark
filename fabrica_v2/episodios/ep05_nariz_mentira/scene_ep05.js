@@ -5,8 +5,12 @@
 import * as THREE from 'three';
 import { criarCanvasPersonagem, desenharPersonagem } from './characters_ep05.js';
 
-const LARG = 540;
-const ALT = 960;
+// Resolucao via query (?w=1080&h=1920 no Turbo; padrao 540x960 preview).
+// O HUD e desenhado em coordenadas-base 540x960 e escalado por ESCALA.
+const _params = new URLSearchParams(window.location.search);
+const LARG = Math.max(180, parseInt(_params.get('w') || '540', 10) || 540);
+const ALT = Math.max(320, parseInt(_params.get('h') || '960', 10) || 960);
+const ESCALA = LARG / 540;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(LARG, ALT);
@@ -19,7 +23,7 @@ document.body.appendChild(renderer.domElement);
 const hud = document.createElement('canvas');
 hud.width = LARG;
 hud.height = ALT;
-hud.style.cssText = 'position:absolute;left:0;top:0;';
+hud.style.cssText = `position:absolute;left:0;top:0;width:${LARG}px;height:${ALT}px;`;
 document.body.appendChild(hud);
 const hudCtx = hud.getContext('2d');
 
@@ -884,7 +888,8 @@ function cenaNoite() {
 // ---------- HUD: placar + legenda + card final ----------
 function desenharHUD(t, estado) {
   const x = hudCtx;
-  x.clearRect(0, 0, LARG, ALT);
+  x.setTransform(ESCALA, 0, 0, ESCALA, 0, 0);
+  x.clearRect(0, 0, 540, 960);
 
   // Placar em area segura superior central, longe de baloes e rostos
   if (estado.placar !== null && estado.placar !== undefined) {
@@ -892,12 +897,12 @@ function desenharHUD(t, estado) {
     x.font = '900 34px "Noto Sans", sans-serif';
     const tw = x.measureText(texto).width;
     const pw = tw + 44, ph = 58;
-    const px = (LARG - pw) / 2, py = 34;
+    const px = (540 - pw) / 2, py = 34;
     const pulso = estado.placarPulso ? 1 + 0.10 * Math.max(0, 1 - estado.placarPulso * 3.2) : 1;
     x.save();
-    x.translate(LARG / 2, py + ph / 2);
+    x.translate(540 / 2, py + ph / 2);
     x.scale(pulso, pulso);
-    x.translate(-LARG / 2, -(py + ph / 2));
+    x.translate(-540 / 2, -(py + ph / 2));
     x.fillStyle = '#141414';
     x.strokeStyle = '#FFFFFF';
     x.lineWidth = 5;
@@ -908,7 +913,7 @@ function desenharHUD(t, estado) {
     x.fillStyle = '#F2C929';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
-    x.fillText(texto, LARG / 2, py + ph / 2 + 2);
+    x.fillText(texto, 540 / 2, py + ph / 2 + 2);
     x.restore();
   }
 
@@ -918,15 +923,15 @@ function desenharHUD(t, estado) {
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     const linhas = estado.legenda.split('\n');
-    const baseY = ALT * (1 - 0.165) - (linhas.length - 1) * 26;
+    const baseY = 960 * (1 - 0.165) - (linhas.length - 1) * 26;
     linhas.forEach((linha, i) => {
       const y = baseY + i * 52;
       x.lineJoin = 'round';
       x.strokeStyle = '#060501';
       x.lineWidth = 11;
-      x.strokeText(linha, LARG / 2, y);
+      x.strokeText(linha, 540 / 2, y);
       x.fillStyle = '#FFFFFF';
-      x.fillText(linha, LARG / 2, y);
+      x.fillText(linha, 540 / 2, y);
     });
   }
 
@@ -941,17 +946,17 @@ function desenharHUD(t, estado) {
     x.lineJoin = 'round';
     x.strokeStyle = '#060501';
     x.lineWidth = 10;
-    x.strokeText('Comenta 1 ou 2:', LARG / 2, ALT * 0.198);
+    x.strokeText('Comenta 1 ou 2:', 540 / 2, 960 * 0.198);
     x.fillStyle = '#FFFFFF';
-    x.fillText('Comenta 1 ou 2:', LARG / 2, ALT * 0.198);
+    x.fillText('Comenta 1 ou 2:', 540 / 2, 960 * 0.198);
     const caixas = [
-      { n: '1', texto: 'sobrevivia\nsem mentir', cor: '#1D9B74', cx: LARG * 0.265 },
-      { n: '2', texto: 'o nariz furava\no teto', cor: '#E8452C', cx: LARG * 0.735 },
+      { n: '1', texto: 'sobrevivia\nsem mentir', cor: '#1D9B74', cx: 540 * 0.265 },
+      { n: '2', texto: 'o nariz furava\no teto', cor: '#E8452C', cx: 540 * 0.735 },
     ];
     for (const c of caixas) {
       const w = 228, h = 196;
       const bx = c.cx - w / 2;
-      const by = ALT * 0.228 + (1 - ease) * 46;
+      const by = 960 * 0.228 + (1 - ease) * 46;
       x.fillStyle = c.cor;
       x.strokeStyle = '#FFFFFF';
       x.lineWidth = 6;
@@ -1451,4 +1456,5 @@ window.renderFrame = function (t) {
 };
 
 window.__pronto = true;
+window.__READY__ = true;
 window.__duracao = 60;
