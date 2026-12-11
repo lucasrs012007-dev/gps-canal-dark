@@ -73,13 +73,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$EP_DIR/audio/mix_final.wav" \
+          git add -f "$EP_DIR/audio/mix_final.wav" \
                   "$EP_DIR/audio/narracao_orus.wav" \
                   "$EP_DIR/timestamps.json" \
                   "$EP_DIR/render.py" \
                   "$EP_DIR/auditar_secao13.py"
           # narracao ajustada so existe se houve atempo
-          git add "$EP_DIR/audio/narracao_orus_ajustada.wav" 2>/dev/null || true
+          git add -f "$EP_DIR/audio/narracao_orus_ajustada.wav" 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Nada novo para commitar."
             exit 0
