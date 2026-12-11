@@ -1,8 +1,8 @@
 {
   "colecao_url": "https://www.tiktok.com/@cautelosso7/collection/investimento-7480296680601012997",
   "data": "2026-12-10",
-  "lote": "lote_01+lote_02",
-  "origem": "Lote 01: Colecao 'investimento' do TikTok (@cautelosso7). Lote 02: Instagram @relatando__historias (concorrente direto do StudioStick IA)",
+  "lote": "lote_01+lote_02+ref_ep04",
+  "origem": "Lote 01: Colecao 'investimento' do TikTok (@cautelosso7). Lote 02: Instagram @relatando__historias (concorrente direto do StudioStick IA). ref_ep04: YouTube Ricks Clips - The Spike Effect (referencia visual do EP04)",
   "videos": [
     {
       "arquivo": "ref01_rmhkaiser_tiranossauro_p5.mp4",
@@ -168,6 +168,16 @@
       "likes": 154,
       "lote": "lote_02",
       "fonte": "instagram"
+    },
+    {
+      "arquivo": "ref_ricks_spike.mp4",
+      "criador": "Ricks Clips",
+      "duracao_seg": 60,
+      "titulo": "The Spike Effect",
+      "url": "https://www.youtube.com/watch?v=fRiuArwaa5E",
+      "views_aprox": 1006546,
+      "lote": "ref_ep04",
+      "fonte": "youtube"
     }
   ]
 }
