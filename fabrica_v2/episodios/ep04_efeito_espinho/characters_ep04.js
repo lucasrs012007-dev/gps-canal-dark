@@ -327,19 +327,19 @@ export class RicksCharacter2D {
 
     this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, 1);
 
-    // Cabelo castanho repartido de lado (estilo Ricks Clips com contorno grosso)
+    // Cabelo castanho repartido de lado (cobrindo 100% da calota superior sem risquinho creme)
     ctx.save();
     ctx.fillStyle = '#624732';
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 11;
+    ctx.lineWidth = 11.5;
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(-headRX * 0.96, -24);
-    ctx.bezierCurveTo(-headRX * 0.92, -headRY * 1.12, headRX * 0.88, -headRY * 1.12, headRX * 0.97, -14);
-    ctx.quadraticCurveTo(headRX * 0.82, 16, headRX * 0.62, 6);
+    ctx.moveTo(-headRX * 0.99, -20);
+    ctx.bezierCurveTo(-headRX * 1.08, -headRY * 1.46, headRX * 1.06, -headRY * 1.46, headRX * 1.00, -14);
+    ctx.quadraticCurveTo(headRX * 0.84, 16, headRX * 0.62, 6);
     ctx.quadraticCurveTo(headRX * 0.48, -64, 18, -76);
     ctx.quadraticCurveTo(-8, -96, -24, -70);
-    ctx.quadraticCurveTo(-headRX * 0.56, -54, -headRX * 0.96, -24);
+    ctx.quadraticCurveTo(-headRX * 0.56, -54, -headRX * 0.99, -20);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
@@ -834,17 +834,17 @@ export class RicksCharacter2D {
     ctx.moveTo(cx + 46, ty + 20); ctx.quadraticCurveTo(cx + 48, ty + 74, cx + 44, ty + 106);
     ctx.stroke();
 
-    // CINTO DE SEGURANCA DIAGONAL animado (puxando do ombro esquerdo ate o quadril direito!)
+    // CINTO DE SEGURANCA DIAGONAL animado (ancorado limpo dentro do tronco, zero vazamento branco na fivela!)
     if (beltProgress > 0.02) {
       const bp = easeOutCubic(beltProgress);
-      const bx0 = tx + 26;
+      const bx0 = tx + 24;
       const by0 = ty + 8;
-      const bx1 = lerp(bx0 + 36, tx + torsoW - 14, bp);
-      const by1 = lerp(by0 + 48, ty + torsoH - 54, bp);
+      const bx1 = lerp(bx0 + 36, tx + torsoW - 56, bp);
+      const by1 = lerp(by0 + 48, ty + torsoH - 76, bp);
 
-      // Faixa do cinto preto/carvao grosso com borda cinza
+      // Faixa do cinto preto/carvao grosso com borda cinza sutil
       ctx.strokeStyle = '#191C22';
-      ctx.lineWidth = 36;
+      ctx.lineWidth = 34;
       ctx.lineCap = 'butt';
       ctx.beginPath();
       ctx.moveTo(bx0, by0);
@@ -858,27 +858,30 @@ export class RicksCharacter2D {
       ctx.lineTo(bx1, by1);
       ctx.stroke();
 
-      // Cinto abdominal horizontal quando travado (>0.82)
+      // Cinto abdominal horizontal limpo quando travado (>0.82)
       if (bp > 0.82) {
         const lapK = smoothstep(0.82, 1.0, bp);
         ctx.strokeStyle = '#191C22';
-        ctx.lineWidth = 30;
+        ctx.lineWidth = 28;
         ctx.beginPath();
-        ctx.moveTo(tx, ty + torsoH - 58);
-        ctx.lineTo(lerp(tx, tx + torsoW, lapK), ty + torsoH - 58);
+        ctx.moveTo(tx, ty + torsoH - 76);
+        ctx.lineTo(lerp(tx, tx + torsoW, lapK), ty + torsoH - 76);
         ctx.stroke();
       }
 
-      // Fivela metalica prateada na ponta do cinto
-      ctx.fillStyle = '#D6DCE6';
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 5;
+      // Fivela grafite metalica escura com botao vermelho central (totalmente dentro do recorte, zero triangulo branco!)
       ctx.save();
       ctx.translate(bx1, by1);
-      ctx.rotate(0.75);
-      rr(ctx, -18, -14, 36, 28, 6);
+      ctx.rotate(0.68);
+      ctx.fillStyle = '#3B4352';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 5;
+      rr(ctx, -16, -12, 32, 24, 6);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = '#C93038';
+      rr(ctx, -6, -5, 12, 10, 3);
+      ctx.fill();
       ctx.restore();
     }
     ctx.restore();
@@ -889,12 +892,12 @@ export class RicksCharacter2D {
     ctx.stroke();
     ctx.restore();
 
-    // Braco da frente: puxando o cinto ate t=1.1s, depois solto confiante no volante / joinha!
+    // Braco da frente: puxando o cinto ate t=1.1s, depois solto confiante no volante!
     const pulling = beltProgress < 0.99;
     if (pulling) {
       const bp = easeOutCubic(beltProgress);
-      const hx = lerp(cx - 86, cx + 92, bp);
-      const hy = lerp(ty + 64, ty + torsoH - 60, bp);
+      const hx = lerp(cx - 86, cx + 68, bp);
+      const hy = lerp(ty + 64, ty + torsoH - 76, bp);
       drawLimb(ctx, cx - 86, shY + 18, cx - 120, shY + 132, hx, hy, 20);
       ctx.fillStyle = INK;
       ctx.beginPath();
@@ -903,41 +906,13 @@ export class RicksCharacter2D {
     } else {
       // Apos travar o cinto: braco esquerdo relaxado apoiado / gesto convencido
       const relaxK = easeOutCubic(clamp((localT - 1.1) / 0.35, 0, 1));
-      const hx = lerp(cx + 92, cx + 195, relaxK);
-      const hy = lerp(ty + torsoH - 60, shY + 148 + wheelBob, relaxK);
+      const hx = lerp(cx + 68, cx + 195, relaxK);
+      const hy = lerp(ty + torsoH - 76, shY + 148 + wheelBob, relaxK);
       drawLimb(ctx, cx - 86, shY + 18, cx - 32, shY + 186, hx, hy, 20);
       ctx.fillStyle = INK;
       ctx.beginPath();
       ctx.arc(hx, hy, 16, 0, Math.PI * 2);
       ctx.fill();
-    }
-
-    // Brilho estelar "CLICK!" no travamento do cinto (localT 1.00..1.38s)
-    if (localT >= 0.98 && localT <= 1.38) {
-      const ck = 1.0 - Math.abs((localT - 1.14) / 0.24);
-      if (ck > 0) {
-        const sx = tx + torsoW - 18;
-        const sy = ty + torsoH - 56;
-        ctx.save();
-        ctx.translate(sx, sy);
-        ctx.scale(0.5 + ck * 0.9, 0.5 + ck * 0.9);
-        ctx.fillStyle = '#FFF5B8';
-        ctx.strokeStyle = INK;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          const ang = (i * Math.PI) / 4;
-          const rrRad = i % 2 === 0 ? 38 : 12;
-          const px = Math.cos(ang) * rrRad;
-          const py = Math.sin(ang) * rrRad;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-      }
     }
 
     // Cabeca grande creme #F4EFE6 + bone azul virado para tras

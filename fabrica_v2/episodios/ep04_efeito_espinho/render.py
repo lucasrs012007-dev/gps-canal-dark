@@ -11,6 +11,7 @@ Gera:
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import subprocess
 import sys
@@ -29,6 +30,12 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
 
+CAPTION_FONT_CANDIDATES = [
+    str(REPO_ROOT / "fabrica_v2" / "engine" / "fonts" / "Poppins-ExtraBold.ttf"),
+    str(REPO_ROOT / "fabrica_v2" / "engine" / "fonts" / "Poppins-Bold.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+
 # 6 quadros-chave cobrindo todos os 6 planos das 3 cenas (12s @ 30 fps)
 SIX_KEYFRAMES: list[tuple[int, str]] = [
     (12, "Q1 | 0.40s | Cena 1A: Avenida ensolarada"),
@@ -40,11 +47,103 @@ SIX_KEYFRAMES: list[tuple[int, str]] = [
 ]
 
 
-def _load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    for p in FONT_CANDIDATES:
+def _load_font(size: int, candidates: list[str] | None = None) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    for p in (candidates or FONT_CANDIDATES):
         if pathlib.Path(p).is_file():
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
+
+
+def _carregar_blocos_legenda(ts_path: pathlib.Path) -> tuple[list[dict], float, float]:
+    """Le blocos de legenda e baseline vertical travada (15% a 18% da base) de timestamps.json."""
+    data = json.loads(ts_path.read_text(encoding="utf-8"))
+    blocos = data.get("blocos_legenda") or data.get("blocos") or []
+    cfg = data.get("legenda_config") or {}
+    y_baseline_ratio = float(cfg.get("y_baseline_ratio", 0.848))
+    fps = float(data.get("fps", 30.0))
+    return blocos, y_baseline_ratio, fps
+
+
+def _texto_ativo(blocos: list[dict], t: float) -> str:
+    for i, b in enumerate(blocos):
+        t0 = float(b.get("t0", 0.0))
+        t1 = float(b.get("t1", 0.0))
+        is_last = i == len(blocos) - 1
+        if (t >= t0 and t < t1) or (is_last and t >= t0 and t <= t1 + 0.05):
+            return str(b.get("texto", "")).strip()
+    return ""
+
+
+def aplicar_legendas_fixas(frames_dir: pathlib.Path, frame_indices: list[int], ts_path: pathlib.Path) -> int:
+    """Queima legenda branca bold com contorno preto em linha unica fixa (16.5% da base) nos quadros."""
+    blocos, y_baseline_ratio, fps = _carregar_blocos_legenda(ts_path)
+    if not blocos:
+        return 0
+
+    font_cache: dict[int, ImageFont.FreeTypeFont | ImageFont.ImageFont] = {}
+
+    def get_cap_font(sz: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+        if sz not in font_cache:
+            font_cache[sz] = _load_font(sz, CAPTION_FONT_CANDIDATES)
+        return font_cache[sz]
+
+    aplicados = 0
+    for fidx in frame_indices:
+        fp = frames_dir / f"f_{fidx:04d}.jpg"
+        if not fp.is_file():
+            continue
+        texto = _texto_ativo(blocos, fidx / fps)
+        if not texto:
+            continue
+
+        im = Image.open(fp).convert("RGBA")
+        w, h = im.size
+        scale = w / 540.0
+        base_size = max(24, int(round(36 * scale)))
+        stroke_w = max(4, int(round(6.5 * scale)))
+        max_text_w = int(w * 0.86)
+
+        # Mantem sempre em linha unica fixa sem subir ou descer entre cenas
+        font_sz = base_size
+        font = get_cap_font(font_sz)
+        probe = ImageDraw.Draw(im)
+        while font_sz > int(round(24 * scale)):
+            bbox = probe.textbbox((0, 0), texto, font=font, stroke_width=stroke_w)
+            if (bbox[2] - bbox[0]) <= max_text_w:
+                break
+            font_sz -= 2
+            font = get_cap_font(font_sz)
+
+        x_center = w // 2
+        y_baseline = int(round(h * y_baseline_ratio))
+        shadow_dy = max(2, int(round(3.5 * scale)))
+
+        overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        odraw = ImageDraw.Draw(overlay)
+        # Sombra projetada sutil + contorno preto grosso + preenchimento branco puro
+        odraw.text(
+            (x_center, y_baseline + shadow_dy),
+            texto,
+            font=font,
+            fill=(0, 0, 0, 165),
+            stroke_width=stroke_w + 1,
+            stroke_fill=(0, 0, 0, 165),
+            anchor="ms",
+        )
+        odraw.text(
+            (x_center, y_baseline),
+            texto,
+            font=font,
+            fill=(255, 255, 255, 255),
+            stroke_width=stroke_w,
+            stroke_fill=(6, 5, 1, 255),
+            anchor="ms",
+        )
+
+        out_rgb = Image.alpha_composite(im, overlay).convert("RGB")
+        out_rgb.save(fp, format="JPEG", quality=94, subsampling=0)
+        aplicados += 1
+    return aplicados
 
 
 def gerar_folha_6_quadros(frames_dir: pathlib.Path, out_png: pathlib.Path) -> pathlib.Path:
@@ -71,7 +170,7 @@ def gerar_folha_6_quadros(frames_dir: pathlib.Path, out_png: pathlib.Path) -> pa
     label_font = _load_font(18)
     draw.text(
         (pad, 14),
-        "EP04 EFEITO ESPINHO - DEMO VALIDACAO 12s (540x960, 99% RICKS CLIPS THREE.JS)",
+        "EP04 EFEITO ESPINHO - DEMO VALIDACAO 12s V2 (540x960, 99% RICKS CLIPS THREE.JS)",
         fill=(248, 248, 245),
         font=title_font,
     )
@@ -128,6 +227,10 @@ def main(argv: list[str] | None = None) -> int:
         print("[EP04][ERRO] Render falhou:", res.get("erros"), file=sys.stderr)
         return 1
     print(f"[EP04] Quadros 540x960 renderizados: {res['frames_renderizados']} em {res['duracao_render_s']}s")
+
+    # 2.5. Queima legendas brancas bold com contorno preto em linha unica travada (16.5% da base)
+    n_caps = aplicar_legendas_fixas(frames_dir, frames_to_render, EP_DIR / "timestamps.json")
+    print(f"[EP04] Legendas fixas aplicadas em {n_caps} quadros (linha unica a 16.5% da base)")
 
     # 3. Gera contact_sheet_demo.png na pasta do episodio
     sheet_path = gerar_folha_6_quadros(frames_dir, EP_DIR / "contact_sheet_demo.png")

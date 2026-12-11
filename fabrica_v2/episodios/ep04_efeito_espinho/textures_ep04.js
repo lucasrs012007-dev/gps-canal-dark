@@ -417,104 +417,180 @@ export function createBarricadeTexture() {
   return toTex(c, 1, 1, true);
 }
 
-/** Painel digital do interior do carro (velocimetro + alerta + mapa). */
-export function createDashboardScreenTexture(speedLabel = '78', accent = '#3CE5FF', modeLabel = 'CIDADE') {
+/** Painel digital do interior do carro (mostradores acesos, velocimetro e GPS brilhante). */
+export function createDashboardScreenTexture(speedLabel = '78', accent = '#42EEFF', modeLabel = 'CIDADE') {
   const [c, ctx] = makeCanvas(512, 256);
-  ctx.fillStyle = '#0B1320';
+  // Fundo azul-ardosia iluminado (nunca preto chapado)
+  const bg = ctx.createLinearGradient(0, 0, 512, 256);
+  bg.addColorStop(0.0, '#16263D');
+  bg.addColorStop(1.0, '#101C2E');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 256);
 
-  // Borda interna sutil
-  ctx.strokeStyle = '#2A405E';
-  ctx.lineWidth = 8;
+  // Moldura prateada iluminada
+  ctx.strokeStyle = '#6A8CB5';
+  ctx.lineWidth = 10;
   ctx.strokeRect(6, 6, 500, 244);
 
-  // Arco do conta-giros
-  ctx.strokeStyle = '#1E3148';
-  ctx.lineWidth = 14;
+  // Halo luminoso suave sob o velocimetro
+  const glow = ctx.createRadialGradient(134, 142, 10, 134, 142, 102);
+  glow.addColorStop(0.0, 'rgba(66, 238, 255, 0.24)');
+  glow.addColorStop(1.0, 'rgba(66, 238, 255, 0.0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(20, 20, 228, 220);
+
+  // Arco do conta-giros + marcacoes acesas
+  ctx.strokeStyle = '#2B4666';
+  ctx.lineWidth = 16;
   ctx.beginPath();
   ctx.arc(134, 146, 78, Math.PI * 0.80, Math.PI * 2.20);
   ctx.stroke();
 
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 14;
+  ctx.lineWidth = 16;
   ctx.beginPath();
-  ctx.arc(134, 146, 78, Math.PI * 0.80, Math.PI * 1.72);
+  ctx.arc(134, 146, 78, Math.PI * 0.80, Math.PI * 1.82);
   ctx.stroke();
 
-  // Velocidade grande
+  // Tracos luminosos do mostrador
+  ctx.strokeStyle = '#E8F6FF';
+  ctx.lineWidth = 4;
+  for (let i = 0; i <= 8; i++) {
+    const ang = Math.PI * (0.80 + (i / 8) * 1.40);
+    ctx.beginPath();
+    ctx.moveTo(134 + Math.cos(ang) * 62, 146 + Math.sin(ang) * 62);
+    ctx.lineTo(134 + Math.cos(ang) * 72, 146 + Math.sin(ang) * 72);
+    ctx.stroke();
+  }
+
+  // Velocidade grande de alto contraste
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 66px Poppins, "DejaVu Sans", sans-serif';
+  ctx.font = '800 68px Poppins, "DejaVu Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(speedLabel, 134, 142);
-  ctx.fillStyle = '#8FA8C8';
+  ctx.fillText(speedLabel, 134, 138);
+  ctx.fillStyle = '#B8D4F0';
   ctx.font = '700 22px Poppins, "DejaVu Sans", sans-serif';
-  ctx.fillText('km/h', 134, 190);
+  ctx.fillText('km/h', 134, 186);
 
-  // Mini mapa GPS a direita
-  ctx.fillStyle = '#122236';
-  ctx.fillRect(252, 28, 232, 200);
-  ctx.strokeStyle = '#2A476B';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(252, 28, 232, 200);
+  // Indicador de marcha D + barra de combustivel acesa
+  ctx.fillStyle = '#22D68A';
+  ctx.font = '800 26px Poppins, "DejaVu Sans", sans-serif';
+  ctx.fillText('D', 52, 54);
+  ctx.fillStyle = '#F7CA24';
+  ctx.fillRect(178, 42, 46, 14);
+  ctx.strokeStyle = '#DCE9F8';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(178, 42, 56, 14);
 
-  ctx.strokeStyle = '#335980';
+  // Mini mapa GPS luminoso a direita
+  ctx.fillStyle = '#19314D';
+  ctx.fillRect(252, 26, 234, 204);
+  ctx.strokeStyle = '#4B74A0';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(252, 26, 234, 204);
+
+  ctx.strokeStyle = '#4674A3';
   ctx.lineWidth = 10;
   ctx.beginPath();
-  ctx.moveTo(270, 170); ctx.lineTo(465, 170);
-  ctx.moveTo(356, 36); ctx.lineTo(356, 220);
+  ctx.moveTo(268, 172); ctx.lineTo(470, 172);
+  ctx.moveTo(356, 34); ctx.lineTo(356, 222);
   ctx.stroke();
 
-  // Rota ativa azul-ciano
+  // Rota ativa brilhante
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 7;
+  ctx.lineWidth = 8;
   ctx.beginPath();
-  ctx.moveTo(356, 212); ctx.lineTo(356, 98); ctx.lineTo(440, 98);
+  ctx.moveTo(356, 214); ctx.lineTo(356, 98); ctx.lineTo(446, 98);
   ctx.stroke();
 
   // Seta do carro no GPS
-  ctx.fillStyle = '#F4B732';
+  ctx.fillStyle = '#FFD53D';
   ctx.beginPath();
-  ctx.moveTo(356, 128);
-  ctx.lineTo(370, 158);
+  ctx.moveTo(356, 126);
+  ctx.lineTo(372, 158);
   ctx.lineTo(356, 150);
-  ctx.lineTo(342, 158);
+  ctx.lineTo(340, 158);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#DCE9F8';
-  ctx.font = '700 22px Poppins, "DejaVu Sans", sans-serif';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 22px Poppins, "DejaVu Sans", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(modeLabel, 266, 54);
 
   return toTex(c, 1, 1, true);
 }
 
-/** Textura de brilho estelar 4 pontas para a ponta do espinho de aco. */
+/** Faixa de mostradores secundarios iluminados no console (ar-condicionado, botoes e alerta). */
+export function createConsoleControlsTexture(accent = '#42EEFF') {
+  const [c, ctx] = makeCanvas(512, 128);
+  ctx.fillStyle = '#2B3545';
+  ctx.fillRect(0, 0, 512, 128);
+  ctx.strokeStyle = '#7E90A8';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(4, 4, 504, 120);
+
+  // 2 mostradores giratorios de temperatura acesos
+  for (const [cx, lbl] of [[92, '21C'], [420, 'AUTO']]) {
+    ctx.fillStyle = '#182230';
+    ctx.beginPath(); ctx.arc(cx, 64, 40, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(cx, 64, 40, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 24px Poppins, "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lbl, cx, 66);
+  }
+
+  // Botoes retroiluminados no centro + triangulo de alerta
+  const btnColors = ['#42EEFF', '#52F29B', '#F7CA24', '#FF5544'];
+  for (let i = 0; i < btnColors.length; i++) {
+    const bx = 166 + i * 48;
+    ctx.fillStyle = '#182230';
+    ctx.fillRect(bx, 38, 36, 52);
+    ctx.strokeStyle = btnColors[i];
+    ctx.lineWidth = 4;
+    ctx.strokeRect(bx, 38, 36, 52);
+    ctx.fillStyle = btnColors[i];
+    ctx.fillRect(bx + 8, 58, 20, 12);
+  }
+
+  return toTex(c, 1, 1, true);
+}
+
+/** Textura de brilho estelar 4 pontas de alto impacto para a ponta do espinho de aco. */
 export function createGlintTexture() {
   const [c, ctx] = makeCanvas(256, 256);
   ctx.clearRect(0, 0, 256, 256);
 
-  const g = ctx.createRadialGradient(128, 128, 2, 128, 128, 92);
+  const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 114);
   g.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
-  g.addColorStop(0.25, 'rgba(210, 240, 255, 0.85)');
-  g.addColorStop(0.55, 'rgba(130, 205, 255, 0.25)');
-  g.addColorStop(1.0, 'rgba(130, 205, 255, 0.0)');
+  g.addColorStop(0.28, 'rgba(225, 246, 255, 0.94)');
+  g.addColorStop(0.58, 'rgba(135, 212, 255, 0.36)');
+  g.addColorStop(1.0, 'rgba(135, 212, 255, 0.0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
 
-  // Raios estelares 4 pontas nitidos
+  // Raios estelares principais (4 pontas longas) + diagonais curtas para brilho metalico nitido
   ctx.fillStyle = '#FFFFFF';
-  for (const rot of [0, Math.PI * 0.5]) {
+  for (const [rot, len, wid] of [
+    [0, 124, 13],
+    [Math.PI * 0.5, 124, 13],
+    [Math.PI * 0.25, 68, 7],
+    [-Math.PI * 0.25, 68, 7],
+  ]) {
     ctx.save();
     ctx.translate(128, 128);
     ctx.rotate(rot);
     ctx.beginPath();
-    ctx.moveTo(0, -118);
-    ctx.quadraticCurveTo(10, -10, 118, 0);
-    ctx.quadraticCurveTo(10, 10, 0, 118);
-    ctx.quadraticCurveTo(-10, 10, -118, 0);
-    ctx.quadraticCurveTo(-10, -10, 0, -118);
+    ctx.moveTo(0, -len);
+    ctx.quadraticCurveTo(wid, -wid, len, 0);
+    ctx.quadraticCurveTo(wid, wid, 0, len);
+    ctx.quadraticCurveTo(-wid, wid, -len, 0);
+    ctx.quadraticCurveTo(-wid, -wid, 0, -len);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -536,3 +612,105 @@ export function createAwningTexture(stripeA = '#198766', stripeB = '#F6F4EE') {
   ctx.fillRect(0, 224, 512, 32);
   return toTex(c, 1, 1, true);
 }
+
+/**
+ * Textura de aco metalico usinado de alto contraste para o espinho do volante (Q2):
+ * cinza-aco escuro na sombra, corpo metalico medio, faixa nitida de brilho especular branco
+ * ao longo da aresta superior e aneis sutis de torneamento na base conica.
+ */
+export function createSteelSpikeTexture() {
+  const [c, ctx] = makeCanvas(512, 512);
+
+  // Gradiente circunferencial (U) de alto contraste: sombra grafite + aco medio + brilho branco nitido
+  const grad = ctx.createLinearGradient(0, 0, 512, 0);
+  grad.addColorStop(0.00, '#3D4858');
+  grad.addColorStop(0.14, '#6A7A90');
+  grad.addColorStop(0.24, '#B8C8DC');
+  grad.addColorStop(0.31, '#FFFFFF');
+  grad.addColorStop(0.36, '#E4EFFB');
+  grad.addColorStop(0.45, '#68788E');
+  grad.addColorStop(0.58, '#2D3644');
+  grad.addColorStop(0.74, '#4F5D70');
+  grad.addColorStop(0.84, '#A8BAD0');
+  grad.addColorStop(0.90, '#6B7B90');
+  grad.addColorStop(1.00, '#3D4858');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Gradiente longitudinal (V): base mais escura/pesada afinando para ponta polida afiada
+  const vGrad = ctx.createLinearGradient(0, 512, 0, 0);
+  vGrad.addColorStop(0.00, 'rgba(18, 24, 34, 0.42)');
+  vGrad.addColorStop(0.22, 'rgba(26, 34, 46, 0.14)');
+  vGrad.addColorStop(0.75, 'rgba(255, 255, 255, 0.04)');
+  vGrad.addColorStop(1.00, 'rgba(240, 248, 255, 0.28)');
+  ctx.fillStyle = vGrad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Sulcos sutis de usinagem na base conica do espinho
+  for (let y = 350; y < 500; y += 16) {
+    ctx.fillStyle = 'rgba(16, 22, 30, 0.24)';
+    ctx.fillRect(0, y, 512, 3);
+    ctx.fillStyle = 'rgba(235, 244, 255, 0.20)';
+    ctx.fillRect(0, y + 3, 512, 2);
+  }
+
+  // Risco especular super nitido ao longo de toda a lamina
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.fillRect(150, 0, 14, 512);
+
+  const tex = toTex(c, 1, 1, true);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  return tex;
+}
+
+/** Sombra de contato escura bem marcada colada embaixo de cada carro 3D no asfalto. */
+export function createCarShadowTexture() {
+  const [c, ctx] = makeCanvas(256, 512);
+  ctx.clearRect(0, 0, 256, 512);
+
+  // Penumbra externa suave
+  ctx.save();
+  ctx.translate(128, 256);
+  ctx.scale(1.0, 2.05);
+  const outer = ctx.createRadialGradient(0, 0, 44, 0, 0, 118);
+  outer.addColorStop(0.0, 'rgba(8, 12, 20, 0.80)');
+  outer.addColorStop(0.62, 'rgba(8, 12, 20, 0.56)');
+  outer.addColorStop(0.84, 'rgba(8, 12, 20, 0.18)');
+  outer.addColorStop(1.0, 'rgba(8, 12, 20, 0.0)');
+  ctx.fillStyle = outer;
+  ctx.beginPath();
+  ctx.arc(0, 0, 118, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Nucleo denso de oclusao de chassi sob as 4 rodas
+  ctx.fillStyle = 'rgba(6, 9, 16, 0.52)';
+  ctx.beginPath();
+  ctx.roundRect(42, 46, 172, 420, 44);
+  ctx.fill();
+
+  return toTex(c, 1, 1, true);
+}
+
+/** Marcas duplas de freada no asfalto (Cena 2A - trafego caotico sem colisao acidental). */
+export function createSkidMarkTexture() {
+  const [c, ctx] = makeCanvas(256, 512);
+  ctx.clearRect(0, 0, 256, 512);
+  for (const x of [76, 180]) {
+    const g = ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0.0, 'rgba(22, 24, 28, 0.0)');
+    g.addColorStop(0.25, 'rgba(22, 24, 28, 0.42)');
+    g.addColorStop(0.82, 'rgba(22, 24, 28, 0.50)');
+    g.addColorStop(1.0, 'rgba(22, 24, 28, 0.0)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 14, 24);
+    ctx.quadraticCurveTo(x + 12, 260, x, 488);
+    ctx.stroke();
+  }
+  return toTex(c, 1, 1, true);
+}
+

@@ -21,12 +21,16 @@ import {
   createAwningTexture,
   createBarricadeTexture,
   createBuildingFacadeTexture,
+  createCarShadowTexture,
   createCityAsphaltTextures,
+  createConsoleControlsTexture,
   createDashboardScreenTexture,
   createDaylightSkyTexture,
   createGlintTexture,
   createPareSignTexture,
   createSidewalkTextures,
+  createSkidMarkTexture,
+  createSteelSpikeTexture,
   createWarningSubSignTexture,
   mulberry32,
 } from './textures_ep04.js';
@@ -262,6 +266,24 @@ function buildStylizedCar(bodyColor = 0xa81e35, options = {}) {
     car.add(mini);
   }
 
+  // Sombra de contato bem marcada colada no asfalto sob o chassi (ancoragem 3D em Q1, Q3, Q4 e Q6)
+  if (options.shadowTex) {
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.34, 4.78),
+      new THREE.MeshBasicMaterial({
+        map: options.shadowTex,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      })
+    );
+    contactShadow.rotation.x = -Math.PI * 0.5;
+    contactShadow.position.set(0, 0.028, 0);
+    car.add(contactShadow);
+  }
+
   car.userData.wheels = wheels;
   return car;
 }
@@ -489,167 +511,259 @@ function buildCarCabin(sideSign = -1, options = {}) {
   const g = new THREE.Group();
   const hasSpike = Boolean(options.hasSpike);
   const dashTex = options.dashTex;
+  const consoleTex = options.consoleTex;
   const glintTex = options.glintTex;
+  const spikeTex = options.spikeTex;
 
-  const dashMat = new THREE.MeshStandardMaterial({ color: 0x252a33, roughness: 0.68, metalness: 0.18 });
-  const trimDarkMat = new THREE.MeshStandardMaterial({ color: 0x161920, roughness: 0.62, metalness: 0.24 });
-  const seatMat = new THREE.MeshStandardMaterial({ color: 0x2d323c, roughness: 0.84, metalness: 0.06 });
-  const headlinerMat = new THREE.MeshStandardMaterial({ color: 0xd0c0aa, roughness: 0.86, metalness: 0.02 });
-  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe6edf6, roughness: 0.20, metalness: 0.82 });
+  // Paleta interna em grafite/cinza medio equilibrado (separacao clara entre volante, painel, coluna e banco)
+  const dashMat = new THREE.MeshStandardMaterial({ color: 0x556072, roughness: 0.58, metalness: 0.14 });
+  const dashTopMat = new THREE.MeshStandardMaterial({ color: 0x707d92, roughness: 0.52, metalness: 0.12 });
+  const trimDarkMat = new THREE.MeshStandardMaterial({ color: 0x262e3a, roughness: 0.46, metalness: 0.24 });
+  const spokeMat = new THREE.MeshStandardMaterial({ color: 0x79869b, roughness: 0.34, metalness: 0.44 });
+  const columnMat = new THREE.MeshStandardMaterial({ color: 0x626d82, roughness: 0.48, metalness: 0.28 });
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x505a6b, roughness: 0.78, metalness: 0.05 });
+  const seatTrimMat = new THREE.MeshStandardMaterial({ color: 0x6d798f, roughness: 0.70, metalness: 0.08 });
+  const doorMat = new THREE.MeshStandardMaterial({ color: 0x454f60, roughness: 0.60, metalness: 0.15 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x38404f, roughness: 0.82, metalness: 0.05 });
+  const headlinerMat = new THREE.MeshStandardMaterial({ color: 0xc2b29a, roughness: 0.92, metalness: 0.0 });
+  const chromeMat = new THREE.MeshStandardMaterial({
+    color: 0xdce6f2,
+    emissive: 0x2a3648,
+    emissiveIntensity: 0.16,
+    roughness: 0.20,
+    metalness: 0.78,
+  });
+  const spikeFlangeMat = new THREE.MeshStandardMaterial({
+    color: 0x4c586b,
+    emissive: 0x161d28,
+    emissiveIntensity: 0.15,
+    roughness: 0.28,
+    metalness: 0.72,
+  });
   const spikeSteelMat = new THREE.MeshStandardMaterial({
+    map: spikeTex || null,
     color: 0xffffff,
-    emissive: 0x6b88a8,
-    emissiveIntensity: 0.45,
-    roughness: 0.14,
-    metalness: 0.68,
+    emissive: 0x182230,
+    emissiveIntensity: 0.16,
+    roughness: 0.24,
+    metalness: 0.54,
+  });
+  const spikeOutlineMat = new THREE.MeshBasicMaterial({
+    color: 0x141922,
+    side: THREE.BackSide,
   });
 
-  // 0. Assoalho interno + painel inferior da porta traseira (fecha 100% contra vazamento de ceu!)
-  const floorPan = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.24, 2.4), trimDarkMat);
-  floorPan.position.set(0, -0.94, 0.0);
+  // 0. Assoalho + porta traseira inferior em cinza-grafite (zero bloco preto, zero vazamento de ceu)
+  const floorPan = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.24, 2.4), floorMat);
+  floorPan.position.set(0, -0.92, 0.0);
   g.add(floorPan);
 
   const lowerBackDoor = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.62, 0.14), dashMat);
-  lowerBackDoor.position.set(0, -0.58, -0.62);
+  lowerBackDoor.position.set(0, -0.56, -0.62);
   g.add(lowerBackDoor);
 
-  const windowBelt = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.075, 0.18), trimDarkMat);
-  windowBelt.position.set(0, -0.25, -0.60);
+  const windowBelt = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 0.18), trimDarkMat);
+  windowBelt.position.set(0, -0.23, -0.60);
   g.add(windowBelt);
 
-  // 1. Painel frontal curvo em carvao visivel na lateral da tela 9:16
-  const dash = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.72, 1.35), dashMat);
-  dash.position.set(sideSign * 0.78, -0.36, 0.15);
-  dash.rotation.y = sideSign * -0.22;
+  const windowBeltTrim = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.022, 0.195), chromeMat);
+  windowBeltTrim.position.set(0, -0.19, -0.60);
+  g.add(windowBeltTrim);
+
+  // 1. Painel frontal recuado atras do volante (volante 3D, raios e coluna 100% visiveis!)
+  const dash = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.58, 0.72), dashMat);
+  dash.position.set(sideSign * 0.78, -0.34, -0.14);
+  dash.rotation.y = sideSign * -0.16;
   g.add(dash);
 
-  const dashHood = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.66), trimDarkMat);
-  dashHood.position.set(sideSign * 0.62, 0.08, 0.12);
-  dashHood.rotation.z = sideSign * 0.12;
+  const dashTop = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.08, 0.74), dashTopMat);
+  dashTop.position.set(sideSign * 0.75, -0.02, -0.14);
+  dashTop.rotation.y = sideSign * -0.16;
+  dashTop.rotation.z = sideSign * 0.08;
+  g.add(dashTop);
+
+  const dashSilverStrip = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 0.72), chromeMat);
+  dashSilverStrip.position.set(sideSign * 0.50, -0.08, -0.14);
+  dashSilverStrip.rotation.y = sideSign * -0.16;
+  g.add(dashSilverStrip);
+
+  const dashHood = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.12, 0.44), trimDarkMat);
+  dashHood.position.set(sideSign * 0.64, 0.06, -0.08);
+  dashHood.rotation.z = sideSign * 0.10;
   g.add(dashHood);
 
-  // 2. Painel digital iluminado (velocimetro + GPS 100% legivel ao lado do volante!)
+  // 2. Painel digital iluminado (velocimetro + GPS) 100% dentro da margem da tela em Q2, Q5 e Q6
+  const screenX = sideSign * (hasSpike ? 0.41 : 0.48);
   const screenMat = new THREE.MeshBasicMaterial({ map: dashTex });
-  const screenBack = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.22, 0.03), trimDarkMat);
-  screenBack.position.set(sideSign * 0.46, 0.19, 0.14);
-  screenBack.rotation.y = sideSign * -0.44;
+  const screenBack = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.23, 0.032), chromeMat);
+  screenBack.position.set(screenX, 0.23, -0.02);
+  screenBack.rotation.y = sideSign * -0.32;
   g.add(screenBack);
 
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.18), screenMat);
-  screen.position.set(sideSign * 0.445, 0.19, 0.16);
-  screen.rotation.y = sideSign * -0.44;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.41, 0.19), screenMat);
+  screen.position.set(screenX - sideSign * 0.015, 0.23, 0.004);
+  screen.rotation.y = sideSign * -0.32;
   g.add(screen);
 
-  // 3. Volante 3D completo em angulo 3/4 bem enquadrado dentro da tela vertical!
-  const wheelGroup = new THREE.Group();
-  wheelGroup.position.set(sideSign * 0.36, -0.15, 0.34);
-  wheelGroup.lookAt(-sideSign * 0.12, -0.14, 0.16);
+  if (consoleTex) {
+    const consoleMat = new THREE.MeshBasicMaterial({ map: consoleTex });
+    const consolePanel = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.095), consoleMat);
+    consolePanel.position.set(sideSign * 0.62, -0.22, 0.23);
+    consolePanel.rotation.y = sideSign * -0.22;
+    g.add(consolePanel);
+  }
 
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.032, 14, 32), trimDarkMat);
+  // 3. Volante 3D completo em angulo 3/4 com aro escuro, raios cinza-prata e coluna visivel!
+  const wheelGroup = new THREE.Group();
+  wheelGroup.position.set(sideSign * (hasSpike ? 0.45 : 0.40), hasSpike ? -0.06 : -0.10, 0.34);
+  wheelGroup.lookAt(-sideSign * (hasSpike ? 0.22 : 0.16), hasSpike ? -0.04 : -0.09, hasSpike ? -0.04 : 0.12);
+
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.265, 0.036, 16, 36), trimDarkMat);
   wheelGroup.add(rim);
-  const rimAccent = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.011, 8, 28), chromeMat);
+  const rimAccent = new THREE.Mesh(new THREE.TorusGeometry(0.232, 0.012, 8, 32), spokeMat);
   wheelGroup.add(rimAccent);
 
   const spokeAngles = [Math.PI * 0.08, Math.PI * 0.92, -Math.PI * 0.5];
   for (let i = 0; i < spokeAngles.length; i++) {
-    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.048, 0.026), i === 2 ? chromeMat : dashMat);
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.050, 0.028), i === 2 ? chromeMat : spokeMat);
     const ang = spokeAngles[i];
-    sp.position.set(Math.cos(ang) * 0.115, Math.sin(ang) * 0.115, 0);
+    sp.position.set(Math.cos(ang) * 0.12, Math.sin(ang) * 0.12, 0);
     sp.rotation.z = ang;
     wheelGroup.add(sp);
   }
 
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.075, 18), dashMat);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.118, 0.085, 20), trimDarkMat);
   hub.rotation.x = Math.PI * 0.5;
   wheelGroup.add(hub);
 
-  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.064, 0.44, 12), trimDarkMat);
+  const hubRing = new THREE.Mesh(new THREE.TorusGeometry(0.106, 0.012, 10, 24), chromeMat);
+  hubRing.position.z = 0.042;
+  wheelGroup.add(hubRing);
+
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.072, 0.52, 14), columnMat);
   col.rotation.x = Math.PI * 0.5;
-  col.position.z = -0.22;
+  col.position.z = -0.25;
   wheelGroup.add(col);
 
-  // 4. ESPINHO DE ACO CONICO BRILHANTE (LatheGeometry + brilho estelar na ponta!)
+  // 4. ESPINHO DE ACO METALICO DE ALTO CONTRASTE (longo 0.62m, base conica grossa, contorno sutil + brilho na ponta)
   let glintSprite = null;
   if (hasSpike) {
+    // Base flange conica grossa aparafusada no miolo do volante
+    const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.130, 0.054, 24), spikeFlangeMat);
+    flange.rotation.x = Math.PI * 0.5;
+    flange.position.z = 0.048;
+    wheelGroup.add(flange);
+
+    const flangeRim = new THREE.Mesh(new THREE.TorusGeometry(0.122, 0.010, 10, 24), trimDarkMat);
+    flangeRim.position.z = 0.072;
+    wheelGroup.add(flangeRim);
+
+    // 6 parafusos sextavados metalicos ao redor da base
+    for (let i = 0; i < 6; i++) {
+      const ba = (i / 6) * Math.PI * 2;
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.024, 6), chromeMat);
+      bolt.rotation.x = Math.PI * 0.5;
+      bolt.position.set(Math.cos(ba) * 0.095, Math.sin(ba) * 0.095, 0.078);
+      wheelGroup.add(bolt);
+    }
+
+    // Cone de aco usinado longo e grosso na base com sombreamento metalico de alto contraste
     const spikePts = [
       new THREE.Vector2(0.001, 0.00),
-      new THREE.Vector2(0.076, 0.00),
-      new THREE.Vector2(0.076, 0.028),
-      new THREE.Vector2(0.052, 0.046),
-      new THREE.Vector2(0.028, 0.18),
-      new THREE.Vector2(0.011, 0.32),
-      new THREE.Vector2(0.002, 0.41),
-      new THREE.Vector2(0.000, 0.43),
+      new THREE.Vector2(0.098, 0.00),
+      new THREE.Vector2(0.092, 0.060),
+      new THREE.Vector2(0.072, 0.160),
+      new THREE.Vector2(0.048, 0.300),
+      new THREE.Vector2(0.026, 0.460),
+      new THREE.Vector2(0.008, 0.570),
+      new THREE.Vector2(0.000, 0.620),
     ];
-    const spikeGeo = new THREE.LatheGeometry(spikePts, 24);
+    const spikeGeo = new THREE.LatheGeometry(spikePts, 32);
     spikeGeo.rotateX(Math.PI * 0.5);
     const spikeMesh = new THREE.Mesh(spikeGeo, spikeSteelMat);
-    spikeMesh.position.z = 0.02;
+    spikeMesh.position.z = 0.056;
+    spikeMesh.rotation.z = -0.35;
     wheelGroup.add(spikeMesh);
 
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.060, 0.012, 10, 20), chromeMat);
-    collar.position.z = 0.04;
+    // Contorno metalico sutil em BackSide (garante leitura instantanea contra a camisa azul-clara e gravata!)
+    const spikeOutline = new THREE.Mesh(spikeGeo, spikeOutlineMat);
+    spikeOutline.position.z = 0.054;
+    spikeOutline.scale.set(1.075, 1.075, 1.012);
+    wheelGroup.add(spikeOutline);
+
+    // Anel chanfrado de aco na base do cone
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.013, 10, 24), spikeFlangeMat);
+    collar.position.z = 0.088;
     wheelGroup.add(collar);
 
+    // Pequeno brilho estelar nitido na ponta do espinho (Sprite sempre de frente pra camera, sem estourar o cone!)
     if (glintTex) {
-      glintSprite = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.25, 0.25),
-        new THREE.MeshBasicMaterial({
+      glintSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
           map: glintTex,
           transparent: true,
           depthWrite: false,
+          depthTest: false,
           blending: THREE.AdditiveBlending,
-          side: THREE.DoubleSide,
         })
       );
-      glintSprite.position.set(0, 0, 0.41);
+      glintSprite.renderOrder = 10;
+      glintSprite.scale.set(0.16, 0.16, 1);
+      glintSprite.position.set(0, 0, 0.675);
       wheelGroup.add(glintSprite);
     }
   }
   g.add(wheelGroup);
 
-  // 5. Banco do motorista com encosto e apoio de cabeca
-  const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.86, 0.16), seatMat);
-  seatBack.position.set(-sideSign * 0.24, -0.20, -0.22);
+  // 5. Banco do motorista em cinza grafite/medio com laterais mais claras
+  const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.90, 0.16), seatMat);
+  seatBack.position.set(-sideSign * 0.24, -0.14, -0.22);
   seatBack.rotation.z = -sideSign * 0.06;
   g.add(seatBack);
 
-  const headRest = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.23, 0.14), seatMat);
-  headRest.position.set(-sideSign * 0.27, 0.34, -0.28);
+  for (const bx of [-0.30, 0.30]) {
+    const bolster = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.86, 0.19), seatTrimMat);
+    bolster.position.set(-sideSign * 0.24 + bx, -0.14, -0.20);
+    bolster.rotation.z = -sideSign * 0.06;
+    g.add(bolster);
+  }
+
+  const headRest = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.14), seatTrimMat);
+  headRest.position.set(-sideSign * 0.27, 0.40, -0.28);
   g.add(headRest);
 
-  const seatBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.24, 0.64), seatMat);
-  seatBase.position.set(-sideSign * 0.16, -0.60, 0.06);
+  const seatBase = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.22, 0.66), seatMat);
+  seatBase.position.set(-sideSign * 0.16, -0.56, 0.06);
   g.add(seatBase);
 
-  // 6. Teto creme continuo e limpo + borracha preta da janela + coluna A na borda!
+  // 6. Teto bege-creme fosco (nunca estourado) + borracha da janela + coluna A
   const roof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.36, 1.9), headlinerMat);
-  roof.position.set(0, 1.06, -0.05);
-  roof.rotation.x = 0.14;
+  roof.position.set(0, 1.15, -0.05);
+  roof.rotation.x = 0.12;
   g.add(roof);
 
   const windowGasket = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.055, 0.12), trimDarkMat);
-  windowGasket.position.set(0, 0.86, -0.58);
+  windowGasket.position.set(0, 0.94, -0.58);
   g.add(windowGasket);
 
-  const pillarA = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.32, 0.14), headlinerMat);
-  pillarA.position.set(sideSign * 0.66, 0.56, 0.24);
-  pillarA.rotation.z = sideSign * 0.34;
+  const pillarA = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.38, 0.14), headlinerMat);
+  pillarA.position.set(sideSign * 0.68, 0.60, 0.24);
+  pillarA.rotation.z = sideSign * 0.32;
   g.add(pillarA);
 
   const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.05), trimDarkMat);
-  mirror.position.set(sideSign * 0.16, 0.86, 0.44);
+  mirror.position.set(sideSign * 0.16, 0.94, 0.44);
   g.add(mirror);
 
-  // 7. Apoio de braco da porta com costura diagonal no primeiro plano inferior
-  const doorSill = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.44, 0.24), trimDarkMat);
-  doorSill.position.set(-sideSign * 0.05, -0.82, 0.92);
-  doorSill.rotation.z = -sideSign * 0.22;
+  // 7. Apoio de braco da porta em cinza-grafite medio com friso claro diagonal
+  const doorSill = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.44, 0.24), doorMat);
+  doorSill.position.set(-sideSign * 0.05, -0.80, 0.92);
+  doorSill.rotation.z = -sideSign * 0.20;
   g.add(doorSill);
 
-  const stitchLine = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.016, 0.255), chromeMat);
-  stitchLine.position.set(-sideSign * 0.05, -0.62, 0.92);
-  stitchLine.rotation.z = -sideSign * 0.22;
+  const stitchLine = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.020, 0.255), chromeMat);
+  stitchLine.position.set(-sideSign * 0.05, -0.59, 0.92);
+  stitchLine.rotation.z = -sideSign * 0.20;
   g.add(stitchLine);
 
   g.userData = { wheelGroup, glintSprite };
@@ -702,9 +816,14 @@ export async function buildScene({ THREE: T, scene }) {
   const barTex = createBarricadeTexture();
   const awningGreenTex = createAwningTexture('#198766', '#F6F4EE');
   const awningRedTex = createAwningTexture('#D13038', '#F6F4EE');
-  const dash1Tex = createDashboardScreenTexture('78', '#3CE5FF', 'ALERTA');
+  const dash1Tex = createDashboardScreenTexture('78', '#42EEFF', 'ALERTA');
   const dash3Tex = createDashboardScreenTexture('118', '#52F29B', 'CINTO OK');
+  const console1Tex = createConsoleControlsTexture('#42EEFF');
+  const console3Tex = createConsoleControlsTexture('#52F29B');
   const glintTex = createGlintTexture();
+  const spikeTex = createSteelSpikeTexture();
+  const carShadowTex = createCarShadowTexture();
+  const skidTex = createSkidMarkTexture();
 
   // =========================================================================
   // SET 1: AVENIDA ENSOLARADA COLORIDA + CALCADA + PLACAS PARE (Planos 1A, 2A, 2B)
@@ -739,6 +858,16 @@ export async function buildScene({ THREE: T, scene }) {
   crossRoad.position.set(0, 0.005, -7.5);
   crossRoad.receiveShadow = true;
   cityGroup.add(crossRoad);
+
+  // Marcas de freada no cruzamento da Cena 2A (trafego caotico com respiro limpo entre carros)
+  const skidMarks = new T.Mesh(
+    new T.PlaneGeometry(2.1, 5.4),
+    new T.MeshBasicMaterial({ map: skidTex, transparent: true, depthWrite: false })
+  );
+  skidMarks.rotation.x = -Math.PI * 0.5;
+  skidMarks.rotation.z = 0.28;
+  skidMarks.position.set(-2.55, 0.024, -3.2);
+  cityGroup.add(skidMarks);
 
   for (const sx of [-11.5, 11.5]) {
     const sw = new T.Mesh(new T.BoxGeometry(7.0, 0.18, 150.0), walkMat);
@@ -834,16 +963,18 @@ export async function buildScene({ THREE: T, scene }) {
     cityGroup.add(sk);
   }
 
-  // Grupo exclusivo de props da Cena 2 (oculto na Cena 1A!)
+  // Grupo exclusivo de props da Cena 2B (oculto na Cena 1A e 2A)
   const scene2Props = new T.Group();
   cityGroup.add(scene2Props);
 
+  // 3 placas PARE posicionadas para ficar 100% inteiras dentro da margem esquerda no plano medio do Chefe!
   const stackedPare = buildStackedPareSigns(pareTex, subSignTex);
-  stackedPare.position.set(-9.95, 0.18, 0.40);
-  stackedPare.rotation.y = 0.24;
+  stackedPare.position.set(-9.86, 0.18, -1.95);
+  stackedPare.scale.setScalar(0.76);
+  stackedPare.rotation.y = 0.22;
   scene2Props.add(stackedPare);
 
-  const conePositions = [[-8.05, 0.18, 3.0], [-8.05, 0.18, 0.75], [-8.05, 0.18, -1.55]];
+  const conePositions = [[-7.75, 0.18, -1.25], [-7.75, 0.18, -3.10]];
   for (const [cx, cy, cz] of conePositions) {
     const cone = buildTrafficCone();
     cone.position.set(cx, cy, cz);
@@ -856,24 +987,25 @@ export async function buildScene({ THREE: T, scene }) {
     new T.BoxGeometry(2.3, 1.15, 0.12),
     [barBack, barBack, barBack, barBack, barMat, barBack]
   );
-  barricade.position.set(-5.8, 0.78, -6.2);
+  barricade.position.set(-5.8, 0.78, -7.2);
   barricade.rotation.y = 0.15;
   barricade.castShadow = true;
   scene2Props.add(barricade);
 
-  // Carros 3D estilizados na avenida
-  const carRedHero = buildStylizedCar(0xa81e35, { roofColor: 0x8f172b, miniDriver: true });
-  const carTealHero = buildStylizedCar(0x169e8e, { roofColor: 0x128679 });
-  const carTaxi = buildStylizedCar(0xf4ca24, { roofColor: 0xf4ca24, taxi: true });
-  const carEmerald = buildStylizedCar(0x218050, { roofColor: 0x1c6c43 });
-  const carBlue = buildStylizedCar(0x2d64b5, { roofColor: 0x245399 });
+  // Carros 3D estilizados na avenida (todos com sombra de contato marcada no asfalto!)
+  const carRedHero = buildStylizedCar(0xa81e35, { roofColor: 0x8f172b, miniDriver: true, shadowTex: carShadowTex });
+  const carTealHero = buildStylizedCar(0x169e8e, { roofColor: 0x128679, shadowTex: carShadowTex });
+  const carTaxi = buildStylizedCar(0xf4ca24, { roofColor: 0xf4ca24, taxi: true, shadowTex: carShadowTex });
+  const carEmerald = buildStylizedCar(0x218050, { roofColor: 0x1c6c43, shadowTex: carShadowTex });
+  const carBlue = buildStylizedCar(0x2d64b5, { roofColor: 0x245399, shadowTex: carShadowTex });
   cityGroup.add(carRedHero, carTealHero, carTaxi, carEmerald, carBlue);
 
-  const crashFxCity = buildCrashFX(1, 0.85);
+  const crashFxCity = buildCrashFX(1, 0.88);
   cityGroup.add(crashFxCity);
 
-  const trafficChief = new RicksCharacter2D('traffic_chief', 2.42, { seated: false });
-  trafficChief.mesh.position.set(-8.88, 0.18, 1.45);
+  // Chefe de transito em plano medio (coxa/joelho pra cima, ocupando 50%..60% da altura da tela!)
+  const trafficChief = new RicksCharacter2D('traffic_chief', 2.66, { seated: false });
+  trafficChief.mesh.position.set(-8.96, 0.18, 1.65);
   cityGroup.add(trafficChief.mesh);
 
   // =========================================================================
@@ -883,18 +1015,43 @@ export async function buildScene({ THREE: T, scene }) {
   interiorWorld.position.set(120, 0, 0);
   scene.add(interiorWorld);
 
-  // Cabine 1B (volante + espinho de aco a esquerda, motorista suando 100% dentro do quadro!)
-  const cabin1 = buildCarCabin(-1, { hasSpike: true, dashTex: dash1Tex, glintTex });
+  // Luz diurna equilibrada entrando pela janela/para-brisa (separa grafite do volante, painel, coluna e banco sem estourar teto!)
+  const cabinSunKey = new T.PointLight(0xfff7e8, 2.3, 8.2, 1.55);
+  cabinSunKey.position.set(0.05, 0.30, 1.58);
+  interiorWorld.add(cabinSunKey);
+
+  const cabinSkyFill = new T.PointLight(0xdcecff, 1.55, 8.0, 1.55);
+  cabinSkyFill.position.set(-0.24, 0.08, 1.88);
+  interiorWorld.add(cabinSkyFill);
+
+  const cabinLowFill = new T.PointLight(0xf0f4fa, 1.45, 6.2, 1.55);
+  cabinLowFill.position.set(0.0, -0.46, 1.42);
+  interiorWorld.add(cabinLowFill);
+
+  // Cabine 1B (volante + espinho de aco metalico alto contraste a esquerda, motorista suando 100% no quadro)
+  const cabin1 = buildCarCabin(-1, {
+    hasSpike: true,
+    dashTex: dash1Tex,
+    consoleTex: console1Tex,
+    glintTex,
+    spikeTex,
+  });
   interiorWorld.add(cabin1);
-  const driverNervous = new RicksCharacter2D('driver_nervous', 1.38, { seated: true });
-  driverNervous.mesh.position.set(0.20, 0.08, -0.04);
+  const driverNervous = new RicksCharacter2D('driver_nervous', 1.36, { seated: true });
+  driverNervous.mesh.position.set(0.24, 0.15, -0.04);
   cabin1.add(driverNervous.mesh);
 
-  // Cabine 3A/3B (angulo invertido: motorista convencido a esquerda 100% dentro, volante a direita)
-  const cabin3 = buildCarCabin(1, { hasSpike: false, dashTex: dash3Tex, glintTex: null });
+  // Cabine 3A/3B (angulo invertido equilibrado: motorista convencido a esquerda, volante e painel grafite a direita)
+  const cabin3 = buildCarCabin(1, {
+    hasSpike: false,
+    dashTex: dash3Tex,
+    consoleTex: console3Tex,
+    glintTex: null,
+    spikeTex: null,
+  });
   interiorWorld.add(cabin3);
-  const driverSmug = new RicksCharacter2D('driver_smug', 1.38, { seated: true });
-  driverSmug.mesh.position.set(-0.15, 0.08, -0.04);
+  const driverSmug = new RicksCharacter2D('driver_smug', 1.36, { seated: true });
+  driverSmug.mesh.position.set(-0.16, 0.15, -0.04);
   cabin3.add(driverSmug.mesh);
 
   // Cidade ensolarada vista pela janela (afastada em z = -12 para escala arquitetonica real!)
@@ -932,15 +1089,15 @@ export async function buildScene({ THREE: T, scene }) {
     outsideCity.add(sk);
   }
 
-  // Dois carros estilizados batendo no fundo pela janela ensolarada durante a Cena 3B!
+  // Batida verde + amarelo centralizada na janela aberta entre a cabeca do motorista e o painel 118 (Q6!)
   const bgCrashGroup = new T.Group();
-  bgCrashGroup.position.set(0.65, 0.92, 2.5);
-  bgCrashGroup.scale.setScalar(0.74);
+  bgCrashGroup.position.set(0.32, 1.32, 2.8);
+  bgCrashGroup.scale.setScalar(0.76);
   outsideCity.add(bgCrashGroup);
-  const bgCarTeal = buildStylizedCar(0x169e8e, { roofColor: 0x128679 });
-  const bgCarTaxi = buildStylizedCar(0xf4ca24, { roofColor: 0xf4ca24, taxi: true });
+  const bgCarTeal = buildStylizedCar(0x169e8e, { roofColor: 0x128679, shadowTex: carShadowTex });
+  const bgCarTaxi = buildStylizedCar(0xf4ca24, { roofColor: 0xf4ca24, taxi: true, shadowTex: carShadowTex });
   bgCrashGroup.add(bgCarTeal, bgCarTaxi);
-  const crashFxBg = buildCrashFX(2, 0.76);
+  const crashFxBg = buildCrashFX(2, 0.85);
   bgCrashGroup.add(crashFxBg);
 
   // =========================================================================
@@ -959,9 +1116,10 @@ export async function buildScene({ THREE: T, scene }) {
       cabin1.visible = inCabin1;
       cabin3.visible = inCabin3;
       scene2Props.visible = t >= 5.80 && t < 8.00;
+      skidMarks.visible = t >= 4.00 && t < 5.80;
 
       if (t < 1.80) {
-        // PLANO 1A (0.00..1.80s): Carros estilizados cortando rapido EM DIRECAO a camera (frente/para-brisa visiveis!)
+        // PLANO 1A (0.00..1.80s): Carros estilizados cortando rapido com sombras de contato bem marcadas
         const k = clamp(t / 1.80, 0, 1);
         carRedHero.visible = true;
         carRedHero.position.set(lerp(1.4, 2.2, easeInOutCubic(k)), 0, lerp(-5.5, 4.2, k));
@@ -983,7 +1141,7 @@ export async function buildScene({ THREE: T, scene }) {
         crashFxCity.visible = false;
         trafficChief.mesh.visible = false;
       } else if (inCabin1) {
-        // PLANO 1B (1.80..4.00s): Close interno no espinho de aco + motorista suando
+        // PLANO 1B (1.80..4.00s): Close interno no espinho de aco metalico + motorista suando
         const lt = t - 1.80;
         const expr = lt < 0.85 ? 'anxious_stare' : lt < 1.55 ? 'gulp_terror' : 'frozen_grip';
         driverNervous.draw({ t, localT: lt, expr });
@@ -991,41 +1149,40 @@ export async function buildScene({ THREE: T, scene }) {
         scrollBuildings.position.x = -((lt * 5.8) % 22.0) + 6.0;
         cabin1.userData.wheelGroup.rotation.z = Math.sin(t * 7.5) * 0.06;
         if (cabin1.userData.glintSprite) {
-          const pulse = 0.82 + 0.34 * Math.sin(t * 11.0);
-          cabin1.userData.glintSprite.scale.setScalar(pulse);
-          cabin1.userData.glintSprite.rotation.z = t * 1.4;
+          const pulse = 0.145 + 0.032 * Math.sin(t * 11.0);
+          cabin1.userData.glintSprite.scale.set(pulse, pulse, 1);
+          cabin1.userData.glintSprite.material.rotation = t * 1.1;
         }
         bgCrashGroup.visible = false;
       } else if (t >= 4.00 && t < 5.80) {
-        // PLANO 2A (4.00..5.80s): Cidade colorida ensolarada com os piores motoristas do Brasil
+        // PLANO 2A (4.00..5.80s): Cidade colorida com trafego caotico e respiro limpo entre carro azul e amarelo
         const lt = t - 4.00;
         const k = clamp(lt / 1.80, 0, 1);
 
         carTaxi.visible = true;
-        carTaxi.position.set(lerp(-3.5, 2.2, easeInOutCubic(k)), 0, lerp(1.5, -8.5, k));
-        carTaxi.rotation.set(0, Math.PI - 0.45 * Math.sin(k * Math.PI), 0);
+        carTaxi.position.set(lerp(-3.9, -1.2, easeInOutCubic(k)), 0, lerp(-3.0, -8.8, k));
+        carTaxi.rotation.set(0, Math.PI - 0.34 * Math.sin(k * Math.PI), 0);
 
         carBlue.visible = true;
-        carBlue.position.set(lerp(4.2, -1.6, k), 0, lerp(-6.5, -7.8, k));
-        carBlue.rotation.set(0, -Math.PI * 0.46, 0);
+        carBlue.position.set(lerp(5.8, 1.5, k), 0, lerp(-7.2, -8.3, k));
+        carBlue.rotation.set(0, -Math.PI * 0.48, 0);
 
         carRedHero.visible = true;
-        carRedHero.position.set(2.8, 0, lerp(10.5, 1.8, k));
+        carRedHero.position.set(4.1, 0, lerp(-11.5, -19.5, k));
         carRedHero.rotation.set(0, Math.PI, 0);
 
         carTealHero.visible = true;
-        carTealHero.position.set(lerp(-5.4, -2.4, k), 0, lerp(-14.5, -19.5, k));
-        carTealHero.rotation.set(0, Math.PI + 0.25, 0);
+        carTealHero.position.set(lerp(-5.2, -2.6, k), 0, lerp(-14.5, -20.5, k));
+        carTealHero.rotation.set(0, Math.PI + 0.22, 0);
 
         carEmerald.visible = true;
-        carEmerald.position.set(lerp(1.4, -3.5, k), 0, lerp(-18.0, -10.2, k));
-        carEmerald.rotation.set(0, 0.35, 0);
+        carEmerald.position.set(lerp(0.6, -3.2, k), 0, lerp(-17.5, -11.5, k));
+        carEmerald.rotation.set(0, 0.30, 0);
 
         crashFxCity.visible = false;
-        trafficChief.mesh.visible = true;
-        trafficChief.draw({ t, localT: 0.0, expr: 'exasperated_talk' });
+        trafficChief.mesh.visible = false;
       } else if (t >= 5.80 && t < 8.00) {
-        // PLANO 2B (5.80..8.00s): Chefe de transito na calcada + 3 placas PARE + 2 carros batendo atras!
+        // PLANO 2B (5.80..8.00s): Chefe em plano medio (coxa/joelho pra cima, 50%..60%) + PARE esquerda + batida direita!
         const lt = t - 5.80;
         const expr = lt < 0.85 ? 'exasperated_talk' : lt < 1.55 ? 'shock_crash' : 'defeated_sigh';
         trafficChief.mesh.visible = true;
@@ -1040,26 +1197,26 @@ export async function buildScene({ THREE: T, scene }) {
 
         if (lt < crashT) {
           const p = clamp(lt / crashT, 0, 1);
-          carTaxi.position.set(lerp(-4.2, -6.2, p), 0, lerp(-2.2, -4.4, p));
-          carTaxi.rotation.set(0, -2.15, 0);
-          carEmerald.position.set(lerp(-7.8, -7.2, p), 0, lerp(-10.2, -6.0, p));
-          carEmerald.rotation.set(0, 0.28, 0);
+          carTaxi.position.set(lerp(-4.6, -6.55, p), 0, lerp(-2.6, -4.45, p));
+          carTaxi.rotation.set(0, -2.25, 0);
+          carEmerald.position.set(lerp(-8.1, -7.55, p), 0, lerp(-10.2, -6.05, p));
+          carEmerald.rotation.set(0, 0.36, 0);
           crashFxCity.visible = false;
         } else {
           const dt = lt - crashT;
           const recoil = easeOutBack(clamp(dt / 0.32, 0, 1));
           const bounce = Math.exp(-dt * 4.5) * Math.sin(dt * 18.0);
-          carTaxi.position.set(-6.2 + recoil * 0.35, Math.abs(bounce) * 0.24, -4.4 + recoil * 0.22);
-          carTaxi.rotation.set(bounce * 0.16, -2.15 - recoil * 0.30, bounce * 0.18);
+          carTaxi.position.set(-6.55 + recoil * 0.28, Math.abs(bounce) * 0.24, -4.45 + recoil * 0.18);
+          carTaxi.rotation.set(bounce * 0.16, -2.25 - recoil * 0.26, bounce * 0.18);
 
-          carEmerald.position.set(-7.2 - recoil * 0.18, Math.abs(bounce) * 0.28, -6.0 - recoil * 0.18);
-          carEmerald.rotation.set(-bounce * 0.20, 0.28 + recoil * 0.38, -bounce * 0.14);
+          carEmerald.position.set(-7.55 - recoil * 0.16, Math.abs(bounce) * 0.26, -6.05 - recoil * 0.16);
+          carEmerald.rotation.set(-bounce * 0.20, 0.36 + recoil * 0.32, -bounce * 0.14);
 
-          crashFxCity.position.set(-6.75, 0.95, -5.20);
+          crashFxCity.position.set(-7.05, 1.08, -5.25);
           updateCrashFX(crashFxCity, dt);
         }
       } else {
-        // PLANOS 3A e 3B (8.00..12.00s): Motorista convencido colocando cinto + batida nitida pela janela!
+        // PLANOS 3A e 3B (8.00..12.00s): Motorista convencido colocando cinto + batida centralizada na janela (Q6)!
         const lt = t - 8.00;
         const beltProgress = clamp((lt - 0.10) / 0.95, 0, 1);
         const expr = lt < 1.05 ? 'smug_cool' : lt < 2.10 ? 'smug_grin' : 'laugh_accel';
@@ -1074,21 +1231,21 @@ export async function buildScene({ THREE: T, scene }) {
           const cdt = lt - 2.15;
           if (cdt < 0) {
             const appr = clamp((lt - 1.50) / 0.65, 0, 1);
-            bgCarTeal.position.set(lerp(-3.4, -0.75, appr), 0, 0.2);
-            bgCarTeal.rotation.set(0, Math.PI * 0.5, 0);
-            bgCarTaxi.position.set(lerp(4.2, 1.15, appr), 0, -0.1);
-            bgCarTaxi.rotation.set(0, -Math.PI * 0.46, 0);
+            bgCarTeal.position.set(lerp(-2.6, -0.15, appr), 0, 0.55);
+            bgCarTeal.rotation.set(0, Math.PI * 0.34, 0);
+            bgCarTaxi.position.set(lerp(3.4, 1.15, appr), 0, -0.25);
+            bgCarTaxi.rotation.set(0, -Math.PI * 0.58, 0);
             crashFxBg.visible = false;
           } else {
             const rec = easeOutBack(clamp(cdt / 0.30, 0, 1));
             const bnc = Math.exp(-cdt * 4.2) * Math.sin(cdt * 19.0);
-            bgCarTeal.position.set(-0.75 - rec * 0.35, Math.abs(bnc) * 0.28, 0.2 + rec * 0.18);
-            bgCarTeal.rotation.set(bnc * 0.18, Math.PI * 0.5 - rec * 0.42, bnc * 0.20);
+            bgCarTeal.position.set(-0.15 - rec * 0.12, Math.abs(bnc) * 0.28, 0.55 + rec * 0.16);
+            bgCarTeal.rotation.set(bnc * 0.18, Math.PI * 0.34 - rec * 0.22, bnc * 0.20);
 
-            bgCarTaxi.position.set(1.15 + rec * 0.32, Math.abs(bnc) * 0.32, -0.1 - rec * 0.20);
-            bgCarTaxi.rotation.set(-bnc * 0.20, -Math.PI * 0.46 + rec * 0.38, -bnc * 0.16);
+            bgCarTaxi.position.set(1.15 + rec * 0.16, Math.abs(bnc) * 0.30, -0.25 - rec * 0.16);
+            bgCarTaxi.rotation.set(-bnc * 0.20, -Math.PI * 0.58 + rec * 0.26, -bnc * 0.16);
 
-            crashFxBg.position.set(0.20, 0.95, 0.05);
+            crashFxBg.position.set(0.45, 1.05, 0.15);
             updateCrashFX(crashFxBg, cdt);
           }
         }
@@ -1113,51 +1270,51 @@ export async function buildScene({ THREE: T, scene }) {
       let radialBlur = 0.0;
 
       if (t < 1.80) {
-        // PLANO 1A: Aereo inclinado 3/4 da avenida ensolarada com carros vindo em velocidade (Frame 0 poster!)
+        // PLANO 1A: Aereo inclinado 3/4 da avenida ensolarada com carros e sombras de contato (Frame 0 poster!)
         const k = easeOutCubic(clamp(t / 1.80, 0, 1));
         fov = 48;
         pos.set(lerp(8.2, 6.8, k), lerp(7.2, 6.2, k), lerp(8.8, 12.2, k));
         look.set(lerp(-0.4, 0.2, k), 1.0, lerp(-4.5, -1.0, k));
       } else if (t < 4.00) {
-        // PLANO 1B: Close interno do carro (motorista 100% inteiro + volante 3D + painel digital + espinho brilhando!)
+        // PLANO 1B: Close interno elevado (menos espaco morto embaixo, volante+espinho aco alto contraste + motorista!)
         const lt = t - 1.80;
         const k = easeOutCubic(clamp(lt / 2.20, 0, 1));
-        const vibY = Math.sin(t * 24.0) * 0.007;
-        const vibX = Math.cos(t * 17.0) * 0.005;
-        fov = lerp(49, 46, k);
-        pos.set(120 + lerp(-0.10, -0.05, k) + vibX, 0.08 + vibY, lerp(2.74, 2.52, k));
-        look.set(120 - 0.06, 0.04, 0.0);
+        const vibY = Math.sin(t * 24.0) * 0.006;
+        const vibX = Math.cos(t * 17.0) * 0.004;
+        fov = lerp(46.0, 44.0, k);
+        pos.set(120 + lerp(-0.07, -0.03, k) + vibX, 0.20 + vibY, lerp(2.54, 2.38, k));
+        look.set(120 - 0.04, 0.14, 0.0);
       } else if (t < 5.80) {
-        // PLANO 2A: Plano aberto elevado da cidade colorida (turquesa, terracota, arvores e horizonte cheio!)
+        // PLANO 2A: Plano aberto elevado da cidade colorida (carros bem espacados + asfalto livre pra legenda embaixo)
         const lt = t - 4.00;
         const k = easeOutCubic(clamp(lt / 1.80, 0, 1));
         fov = 48;
-        pos.set(lerp(-4.6, -1.8, k), lerp(10.6, 7.6, k), lerp(17.5, 11.2, k));
-        look.set(lerp(0.0, -0.8, k), 2.0, lerp(-11.0, -15.0, k));
+        pos.set(lerp(-4.4, -1.8, k), lerp(10.6, 7.8, k), lerp(17.2, 11.4, k));
+        look.set(lerp(-0.2, -0.8, k), 2.1, lerp(-11.0, -15.0, k));
       } else if (t < 8.00) {
-        // PLANO 2B: Plano medio claro na calcada (Chefe ~54% altura + 3 placas PARE inteiras + 2 carros batendo atras!)
+        // PLANO 2B: Plano medio aproximado (coxa/joelho pra cima, Chefe 55%..60%, 3 PARE esquerda + batida direita)
         const lt = t - 5.80;
         const settle = easeOutCubic(clamp(lt / 0.25, 0, 1));
         const crashShake = lt >= 0.85 && lt < 1.15 ? Math.sin(lt * 55.0) * 0.055 * (1 - (lt - 0.85) / 0.30) : 0;
         fov = 44;
-        pos.set(-9.18 + crashShake, 1.56, lerp(7.25, 6.95, settle));
-        look.set(-8.62 + crashShake * 0.5, 1.50, -2.5);
+        pos.set(-9.12 + crashShake, 2.02, lerp(5.82, 5.62, settle));
+        look.set(-8.44 + crashShake * 0.5, 2.00, -2.5);
       } else if (t < 10.10) {
-        // PLANO 3A: Close interno (angulo invertido vs 1B) - motorista 100% inteiro colocando cinto + volante a direita!
+        // PLANO 3A: Close interno iluminado grafite (enquadramento elevado, motorista colocando cinto + painel 118)
         const lt = t - 8.00;
         const k = easeOutCubic(clamp(lt / 2.10, 0, 1));
-        const vibY = Math.sin(t * 21.0) * 0.006;
-        fov = lerp(49, 47, k);
-        pos.set(120 + lerp(0.08, 0.05, k), 0.08 + vibY, lerp(2.74, 2.58, k));
-        look.set(120 + 0.06, 0.05, 0.0);
+        const vibY = Math.sin(t * 21.0) * 0.005;
+        fov = lerp(46.0, 44.5, k);
+        pos.set(120 + lerp(0.07, 0.04, k), 0.20 + vibY, lerp(2.54, 2.42, k));
+        look.set(120 + 0.05, 0.14, 0.0);
       } else {
-        // PLANO 3B: Punch-in dinamico acelerando rindo (motorista 100% inteiro + batida nitida pela janela!)
+        // PLANO 3B: Punch-in acelerando rindo (batida verde+amarelo centralizada na janela entre cabeca e 118!)
         const lt = t - 10.10;
         const k = easeOutCubic(clamp(lt / 1.90, 0, 1));
         const crashShake = lt >= 0.05 && lt < 0.42 ? Math.sin(lt * 60.0) * 0.025 * (1 - (lt - 0.05) / 0.37) : 0;
-        fov = lerp(48.5, 46.0, k);
-        pos.set(120 + lerp(0.02, -0.04, k) + crashShake, 0.12 + crashShake * 0.5, lerp(2.74, 2.54, k));
-        look.set(120 + lerp(0.06, 0.09, k), 0.08, -0.30);
+        fov = lerp(45.5, 43.8, k);
+        pos.set(120 + lerp(0.03, -0.02, k) + crashShake, 0.22 + crashShake * 0.5, lerp(2.54, 2.38, k));
+        look.set(120 + lerp(0.06, 0.08, k), 0.16, -0.30);
         radialBlur = lt > 0.04 && lt < 0.20 ? 0.014 : 0.0;
       }
 

@@ -178,7 +178,7 @@ def _construir_blocos_de_palavras(palavras: list[dict[str, Any]], dur_s: float) 
     """Mapeia os blocos oficiais de 1..3 palavras sobre os timestamps reais do Whisper."""
     if not palavras:
         ts_atual = json.loads(TS_PATH.read_text(encoding="utf-8"))
-        return ts_atual.get("blocos", [])
+        return ts_atual.get("blocos_legenda") or ts_atual.get("blocos", [])
 
     contagens = [len(b.split()) for b in BLOCOS_OFICIAIS]
     total_esperado = sum(contagens)
@@ -241,26 +241,46 @@ def main(argv: list[str] | None = None) -> int:
         repo_root=REPO_ROOT,
     )
     dur_raw = float(synth["duracao_s"])
+    print(f"[EP04] Gemini Orus sintetizado: dur_raw={dur_raw:.3f}s")
 
-    # Masteriza voz + ajusta levemente atempo se necessario para caber limpo em ~12.0s
-    voz_master = AUDIO_DIR / "voz_master.wav"
-    atempo = max(0.88, min(1.22, dur_raw / 11.65))
+    # Etapa 1: EQ vocal + limpeza de pausas longas (mantendo respiros naturais)
+    voz_limpa = AUDIO_DIR / "voz_limpa_tmp.wav"
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error", "-i", str(voz_bruta),
             "-af",
-            f"highpass=f=70,equalizer=f=125:t=q:w=1.1:g=1.8,equalizer=f=320:t=q:w=1.2:g=-1.2,"
-            f"equalizer=f=5500:t=q:w=1.4:g=-1.5,"
-            f"silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-36dB:window=0.02,"
-            f"acompressor=threshold=-20dB:ratio=3.0:attack=8:release=85:makeup=2.0,"
-            f"atempo={atempo:.4f},apad=whole_dur={DUR_ALVO_S:.3f},atrim=0:{DUR_ALVO_S:.3f},"
-            f"pan=mono|c0=0.5*c0+0.5*c1",
+            "highpass=f=70,equalizer=f=125:t=q:w=1.1:g=1.8,equalizer=f=320:t=q:w=1.2:g=-1.2,"
+            "equalizer=f=5500:t=q:w=1.4:g=-1.5,"
+            "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-40dB:"
+            "stop_periods=-1:stop_duration=0.16:stop_threshold=-36dB:window=0.02,"
+            "acompressor=threshold=-20dB:ratio=3.0:attack=8:release=85:makeup=2.0,"
+            "pan=mono|c0=0.5*c0+0.5*c1",
+            "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(voz_limpa),
+        ],
+        check=True,
+    )
+    dur_limpa = float(motor_audio_rea.ffprobe_info(voz_limpa)["duracao_ffprobe_s"])
+    atempo = max(0.86, min(1.28, dur_limpa / 11.70))
+    print(f"[EP04] Pos-silenceremove: dur_limpa={dur_limpa:.3f}s -> atempo={atempo:.4f}")
+
+    # Etapa 2: Ajusta ritmo suave para 12.00s exatos com fades suaves (sem corte seco)
+    voz_master = AUDIO_DIR / "voz_master.wav"
+    dur_pos_tempo = min(DUR_ALVO_S - 0.12, dur_limpa / atempo)
+    fade_out_st = max(0.2, dur_pos_tempo - 0.10)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error", "-i", str(voz_limpa),
+            "-af",
+            f"atempo={atempo:.4f},afade=t=in:st=0:d=0.055,"
+            f"afade=t=out:st={fade_out_st:.3f}:d=0.10,"
+            f"apad=whole_dur={DUR_ALVO_S:.3f},atrim=0:{DUR_ALVO_S:.3f}",
             "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(voz_master),
         ],
         check=True,
     )
+    voz_limpa.unlink(missing_ok=True)
 
-    # Mixa com cama+SFX via ducking sidechain + loudnorm Lote 01 (-14.2 LUFS, LRA 3.0)
+    # Mixa com cama+SFX via ducking sidechain leve + loudnorm Lote 01 (-14.2 LUFS, LRA 3.0) + fade final 200ms
     mix_final = AUDIO_DIR / "mix_final.wav"
     subprocess.run(
         [
@@ -268,11 +288,12 @@ def main(argv: list[str] | None = None) -> int:
             "-i", str(voz_master),
             "-i", str(bed_wav),
             "-filter_complex",
-            "[1:a]pan=mono|c0=0.5*c0+0.5*c1,volume=-12dB[bed];"
+            "[1:a]pan=mono|c0=0.5*c0+0.5*c1,volume=-13dB[bed];"
             "[0:a]asplit=2[v_mix][v_sc];"
-            "[bed][v_sc]sidechaincompress=threshold=0.03:ratio=4.0:attack=15:release=140[bed_duck];"
+            "[bed][v_sc]sidechaincompress=threshold=0.03:ratio=3.5:attack=15:release=140[bed_duck];"
             "[v_mix][bed_duck]amix=inputs=2:duration=first:normalize=0,"
-            "pan=stereo|c0=c0|c1=c0,loudnorm=I=-14.2:LRA=3.0:TP=-1.4",
+            "pan=stereo|c0=c0|c1=c0,loudnorm=I=-14.2:LRA=3.0:TP=-1.4,"
+            f"afade=t=in:st=0:d=0.04,afade=t=out:st={DUR_ALVO_S - 0.20:.3f}:d=0.20",
             "-t", f"{DUR_ALVO_S:.3f}",
             "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(mix_final),
         ],
@@ -299,7 +320,15 @@ def main(argv: list[str] | None = None) -> int:
             "creditos_elevenlabs": 0,
         },
         "destaques": [],
-        "blocos": blocos,
+        "legenda_config": {
+            "linha_unica": True,
+            "dist_base_pct": 16.5,
+            "y_baseline_ratio": 0.848,
+            "cor_texto": "#FFFFFF",
+            "cor_contorno": "#000000",
+        },
+        "blocos": [],
+        "blocos_legenda": blocos,
     }
     TS_PATH.write_text(json.dumps(ts_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[EP04] Audio Orus pronto: {mix_final} | blocos={len(blocos)}")
