@@ -26,12 +26,34 @@
     .vs-table{width:100%;border-collapse:collapse;min-width:560px}
     .vs-table th,.vs-table td{text-align:left;padding:.75rem .8rem;border-bottom:1px solid rgba(127,127,127,.3);line-height:1.45;vertical-align:top}
     .vs-table thead th{font-size:1rem}
+    /* Landing v3 esqueleto (11/12/2026) */
+    .v3-topbar{background:#111;color:#fff;text-align:center;padding:.55rem 1rem;font-size:.92rem;font-weight:700;line-height:1.4}
+    .v3-topbar span{opacity:.85;font-weight:600}
+    .v3-proof-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin:1.1rem 0 .25rem}
+    @media(min-width:760px){.v3-proof-strip{grid-template-columns:repeat(4,1fr)}}
+    .v3-proof-item{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:.75rem .8rem;text-align:center}
+    .v3-proof-item strong{display:block;font-size:1.25rem;line-height:1.15}
+    .v3-proof-item span{font-size:.82rem;opacity:.85;line-height:1.35;display:block;margin-top:.2rem}
+    .v3-seals{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0 0;padding:0;list-style:none}
+    .v3-seals li{font-size:.85rem;font-weight:700;border:1px solid rgba(127,127,127,.4);border-radius:999px;padding:.32rem .7rem}
+    .video-grid{display:grid;grid-template-columns:1fr;gap:.85rem;margin-top:1rem}
+    @media(min-width:640px){.video-grid{grid-template-columns:repeat(3,1fr)}}
+    .video-card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(127,127,127,.35);border-radius:16px;padding:1rem;line-height:1.5}
+    .video-card .play{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#111;color:#fff;font-size:1rem;margin-bottom:.6rem}
+    .video-card strong{display:block;line-height:1.4}
+    .video-card span{font-size:.92rem;opacity:.88}
+    .video-card.featured{border-width:2px}
+    .pain-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:1.25rem;padding:0;list-style:none}
+    @media(min-width:760px){.pain-grid{grid-template-columns:1fr 1fr}}
+    .pain-grid li{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:.95rem 1.05rem;line-height:1.55}
+    .pain-grid strong{display:block;margin-bottom:.2rem}
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Pular para o estúdio</a>
 
   <div id="appShell">
+    <div class="v3-topbar">Prévia grátis de 10 segundos, sem cadastro <span>· formato validado no nosso canal: 1,6 mil views no YouTube em ~3h (11/12)</span></div>
     <header class="studio-header">
       <div class="studio-header-inner">
         <div class="brand-group">
@@ -76,6 +98,19 @@
               <li class="fact-pill">100% no navegador</li>
               <li class="fact-pill">Zero código, zero terminal</li>
               <li class="fact-pill fact-pill-accent">Pagamento único na Cakto</li>
+            </ul>
+            <div class="v3-proof-strip" aria-label="Prova do formato no canal E Se Você em 11 de dezembro de 2026">
+              <div class="v3-proof-item"><strong>1,6 mil</strong><span>views no YouTube em ~3h (EP04, 11/12)</span></div>
+              <div class="v3-proof-item"><strong>2.254</strong><span>views no Instagram (EP04, 11/12)</span></div>
+              <div class="v3-proof-item"><strong>72,7%</strong><span>continuaram assistindo na 1ª hora</span></div>
+              <div class="v3-proof-item"><strong>10s</strong><span>de prévia grátis, sem cadastro</span></div>
+            </div>
+            <ul class="v3-seals" aria-label="Selos da oferta">
+              <li>Acesso imediato</li>
+              <li>Garantia de 7 dias</li>
+              <li>Pagamento único</li>
+              <li>Sem instalar nada</li>
+              <li>Vídeos originais, ilimitados</li>
             </ul>
           </section>
 
@@ -516,14 +551,45 @@
               <span class="proof-tag">Bloco B · Nosso canal</span>
               <h3>O que o formato "E se..." já fez no canal "E Se Você?"</h3>
               <p>Os exemplos abaixo são do nosso canal "E Se Você?" (Mundo do Zeca é uma série dentro dele). Eles foram produzidos na nossa Fábrica v2 em Three.js, <strong>não no gerador web</strong>. A gente mostra eles aqui como prova de que o formato funciona e prende atenção de verdade, não como saída do StudioStick.</p>
-              <ul class="proof-stats">
-                <li><strong>Episódio 03 — Zeca pula de um prédio de 30 andares (76s)</strong>654 views em 24h no Instagram, 100% de não-seguidores, média de 40s assistidos.</li>
-                <li><strong>EP 02 — Zeca ganha superpoderes do superímã (18s)</strong>1.645 views nas primeiras 6h no Instagram, 100% de não-seguidores.</li>
-                <li><strong>Episódio 01 — Mundo do Zeca (41s)</strong>1.387 views no Instagram, 1.324 no YouTube, 589 plays no TikTok.</li>
-              </ul>
+              <div class="video-grid">
+                <a class="video-card featured" href="https://youtube.com/shorts/koo6XpGMlFU" target="_blank" rel="noopener noreferrer">
+                  <span class="play" aria-hidden="true">▶</span>
+                  <strong>EP04 — E se todo volante tivesse um ESPINHO? (motor novo, 60s)</strong>
+                  <span>1,6 mil views no YouTube em ~3h e 2.254 no Instagram em 11/12. Toque para assistir.</span>
+                </a>
+                <a class="video-card" href="https://www.instagram.com/reel/Dgx66mcz581/" target="_blank" rel="noopener noreferrer">
+                  <span class="play" aria-hidden="true">▶</span>
+                  <strong>EP02 — Zeca ganha superpoderes do superímã (18s)</strong>
+                  <span>1.645 views nas primeiras 6h no Instagram, 100% de não-seguidores.</span>
+                </a>
+                <a class="video-card" href="https://www.instagram.com/reel/Dgsl_mdTHPv/" target="_blank" rel="noopener noreferrer">
+                  <span class="play" aria-hidden="true">▶</span>
+                  <strong>EP01 — Mundo do Zeca, o prédio (41s)</strong>
+                  <span>1.387 views no Instagram, 1.324 no YouTube, 589 plays no TikTok.</span>
+                </a>
+              </div>
+              <p>Também no Instagram: <a href="https://www.instagram.com/reel/Dgzo1iHzNPx/" target="_blank" rel="noopener noreferrer">EP04 no Reels</a>. Números reais do canal, medidos em 11/12/2026 — sem promessa de que o seu canal repita o resultado.</p>
             </article>
           </div>
           <p class="v2-closing">O formato já provou que prende. O gerador te deixa produzir no mesmo formato, no navegador, em minutos. A prévia de 10 segundos é grátis.</p>
+          <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Testar grátis a prévia de 10 segundos</a><a class="btn btn-secondary" href="#planos-comparativo">Ver planos R$ 37 / R$ 67</a></div>
+        </section>
+
+        <section id="dores" class="landing-section" aria-labelledby="doresHeading">
+          <div class="landing-heading-group">
+            <span class="badge badge-free">Postar todo dia, sem travar</span>
+            <h2 id="doresHeading" class="landing-title">Você se reconhece em alguma destas?</h2>
+            <p class="landing-lead">Com o gerador pronto no navegador, o seu trabalho passa a ser escrever a ideia e postar.</p>
+          </div>
+          <ul class="pain-grid">
+            <li><strong>Falta de ideia para o próximo vídeo</strong>20 roteiros virais "E se..." prontos para copiar e testar na prévia.</li>
+            <li><strong>Horas editando um vídeo de um minuto</strong>O motor anima, legenda e exporta o 9:16 limpo em minutos.</li>
+            <li><strong>Vergonha de aparecer na câmera</strong>Canal sem rosto: o boneco aparece, você não.</li>
+            <li><strong>Perfil parado há semanas</strong>Prévia grátis agora, vídeo novo hoje, sem instalar nada.</li>
+            <li><strong>Roteiro que fica só no papel</strong>Digite a frase e veja a cena ganhar forma no monitor.</li>
+            <li><strong>Pouco tempo depois do trabalho</strong>Funciona no celular: gera, baixa e posta de onde estiver.</li>
+          </ul>
+          <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Gerar minha prévia grátis agora</a></div>
         </section>
 
         <section id="sem-codigo" class="landing-section" aria-labelledby="semCodigoHeading">
@@ -545,6 +611,28 @@
             </table>
           </div>
           <p class="v2-closing">Se você quer aprender a configurar ferramentas, um curso faz sentido. Se você quer o vídeo pronto, o StudioStick já está aberto.</p>
+        </section>
+
+        <section id="original-vs-pack" class="landing-section" aria-labelledby="originalHeading">
+          <div class="landing-heading-group">
+            <span class="badge badge-free">Vídeo original seu</span>
+            <h2 id="originalHeading" class="landing-title">Gerador ilimitado vs. pack de vídeos prontos repetidos.</h2>
+            <p class="landing-lead">Pack pronto entrega o mesmo arquivo para todo comprador. O StudioStick gera o seu vídeo, da sua ideia, quantas vezes você quiser.</p>
+          </div>
+          <div class="vs-wrap" role="region" aria-label="Comparativo gerador original versus pack de vídeos prontos" tabindex="0">
+            <table class="vs-table">
+              <thead><tr><th scope="col"></th><th scope="col">StudioStick IA</th><th scope="col">Pack de vídeos prontos</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Originalidade</th><td>Vídeo novo, gerado da sua ideia</td><td>Mesmo arquivo postado por todo mundo</td></tr>
+                <tr><th scope="row">Risco na plataforma</th><td>Conteúdo seu, feito para o seu canal</td><td>Risco de conteúdo reutilizado e desmonetização</td></tr>
+                <tr><th scope="row">Quantidade</th><td>Ilimitado: gere quantos quiser</td><td>Quantidade fechada, acaba o estoque</td></tr>
+                <tr><th scope="row">Sua marca e temas</th><td>Seus temas, seu estilo, sua série</td><td>Temas genéricos, sem a sua cara</td></tr>
+                <tr><th scope="row">Testar antes de pagar</th><td>Prévia grátis de 10s, sem cadastro</td><td>Você só vê o material depois de pagar</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="v2-closing">Quantidade repetida não constrói canal. Vídeo original, todo dia, constrói.</p>
+          <div class="v2-cta-row"><a class="btn btn-primary" href="#temaInput">Testar grátis a prévia de 10 segundos</a><a class="btn btn-secondary" href="#planos-comparativo">Ver planos</a></div>
         </section>
 
         <!-- Secao 1: Como funciona, na ordem (Timeline 1 a 4) -->
@@ -1228,6 +1316,42 @@
               </summary>
               <p class="faq-answer">
                 Um curso ensina você a configurar ferramentas no PC (instalar programas, configurar Claude Code ou Cursor, montar o fluxo). O StudioStick já é o gerador pronto: você abre no navegador e produz. São produtos diferentes para momentos diferentes.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <span class="faq-plus-box" aria-hidden="true">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+                <span>O vídeo gerado é original meu?</span>
+              </summary>
+              <p class="faq-answer">
+                Sim. Cada vídeo nasce da ideia que você digita, gerado na hora no seu navegador. Não é arquivo repetido de pack: ninguém mais posta o mesmo vídeo que você.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <span class="faq-plus-box" aria-hidden="true">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+                <span>Qual a diferença para um pack de vídeos prontos?</span>
+              </summary>
+              <p class="faq-answer">
+                Um pack entrega arquivos fechados, iguais para todos os compradores, com risco de conteúdo reutilizado nas plataformas. O StudioStick é um gerador: vídeos originais e ilimitados, nos seus temas, e você testa grátis antes de pagar.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <span class="faq-plus-box" aria-hidden="true">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+                <span>Serve para canal que quer monetizar?</span>
+              </summary>
+              <p class="faq-answer">
+                O vídeo é original e seu, o que evita o problema clássico de conteúdo reutilizado dos packs repetidos. A monetização em si depende das regras de cada plataforma e da constância do seu canal — nenhuma ferramenta pode prometer isso.
               </p>
             </details>
 
