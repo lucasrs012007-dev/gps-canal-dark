@@ -156,6 +156,14 @@ export class RicksCharacter2D {
       this._drawNervousDriver(ctx, t, state);
     } else if (this.role === 'driver_smug') {
       this._drawSmugDriver(ctx, t, state);
+    } else if (this.role === 'traffic_chief_stealth') {
+      this._drawTrafficChiefStealth(ctx, t, state);
+    } else if (this.role === 'traffic_chief_coffee') {
+      this._drawTrafficChiefCoffee(ctx, t, state);
+    } else if (this.role === 'protester') {
+      this._drawProtester(ctx, t, state);
+    } else if (this.role === 'driver_reclined') {
+      this._drawReclinedDriver(ctx, t, state);
     } else {
       this._drawTrafficChief(ctx, t, state);
     }
@@ -231,7 +239,7 @@ export class RicksCharacter2D {
     const headTilt = -0.05 + Math.sin(t * 4.2) * 0.025;
 
     const strokeW = 14.5;
-    const cx = CW * 0.52;
+    const cx = CW * 0.57;
     const hipY = 810;
     const torsoW = 248;
     const torsoH = 316;
@@ -245,19 +253,19 @@ export class RicksCharacter2D {
     ctx.rotate(lean);
     ctx.translate(-cx, -hipY);
 
-    // Braco traseiro (esquerdo na tela) segurando o volante a esquerda
+    // Braco traseiro (esquerdo na tela) agarrando firme o aro superior do volante (encostado, sem espaco flutuando!)
     const shY = torsoTopY + 62;
-    const armShake = Math.sin(t * 22.0) * 3.0;
+    const armShake = Math.sin(t * 22.0) * 2.5;
     drawLimb(
       ctx,
       cx - 88, shY + 12,
-      cx - 196, shY + 84 + armShake,
-      cx - 280, shY + 132 + armShake,
+      cx - 230, shY + 26 + armShake,
+      26, shY + 6 + armShake,
       20
     );
     ctx.fillStyle = INK;
     ctx.beginPath();
-    ctx.arc(cx - 282, shY + 133 + armShake, 16, 0, Math.PI * 2);
+    ctx.arc(24, shY + 6 + armShake, 18, 0, Math.PI * 2);
     ctx.fill();
 
     // Tronco: camisa social azul-clara + gravata vermelha vibrante (alvo visual pro espinho!)
@@ -306,18 +314,18 @@ export class RicksCharacter2D {
     ctx.stroke();
     ctx.restore();
 
-    // Braco da frente (direito na tela) segurando a lateral direita do volante
-    const gripShift = smoothstep(0.0, 1.5, localT) * 14;
+    // Braco da frente (direito na tela) cruzando e segurando firme o aro inferior do volante!
+    const gripShift = smoothstep(0.0, 1.5, localT) * 6;
     drawLimb(
       ctx,
       cx + 68, shY + 18,
-      cx + 38, shY + 174 + armShake * 0.6,
-      cx - 58 - gripShift, shY + 196 - armShake * 0.5,
+      cx - 82, shY + 198 + armShake * 0.5,
+      46 - gripShift, shY + 152 - armShake * 0.4,
       20
     );
     ctx.fillStyle = INK;
     ctx.beginPath();
-    ctx.arc(cx - 60 - gripShift, shY + 196 - armShake * 0.5, 16, 0, Math.PI * 2);
+    ctx.arc(44 - gripShift, shY + 152 - armShake * 0.4, 18, 0, Math.PI * 2);
     ctx.fill();
 
     // Cabeca grande creme #F4EFE6
@@ -777,7 +785,7 @@ export class RicksCharacter2D {
     const headRoll = 0.05 + Math.sin(t * 4.4) * 0.030 - accelLean * 0.5;
 
     const strokeW = 14.5;
-    const cx = CW * 0.48;
+    const cx = CW * 0.43;
     const hipY = 810;
     const torsoW = 248;
     const torsoH = 312;
@@ -793,18 +801,18 @@ export class RicksCharacter2D {
 
     const shY = torsoTopY + 62;
 
-    // Braco traseiro (direito na tela) segurando o volante a direita!
-    const wheelBob = Math.sin(t * 14.0) * 3.5;
+    // Braco traseiro (direito na tela) segurando diretamente no aro superior do volante!
+    const wheelBob = Math.sin(t * 14.0) * 3.0;
     drawLimb(
       ctx,
       cx + 88, shY + 14,
-      cx + 196, shY + 80 + wheelBob,
-      cx + 278, shY + 114 + wheelBob,
+      cx + 230, shY + 24 + wheelBob,
+      CW - 26, shY + 34 + wheelBob,
       20
     );
     ctx.fillStyle = INK;
     ctx.beginPath();
-    ctx.arc(cx + 280, shY + 114 + wheelBob, 16, 0, Math.PI * 2);
+    ctx.arc(CW - 24, shY + 34 + wheelBob, 18, 0, Math.PI * 2);
     ctx.fill();
 
     // Tronco: moletom vermelho vibrante (#E22D32)
@@ -892,7 +900,7 @@ export class RicksCharacter2D {
     ctx.stroke();
     ctx.restore();
 
-    // Braco da frente: puxando o cinto ate t=1.1s, depois solto confiante no volante!
+    // Braco da frente: puxando o cinto ate travar, depois segurando diretamente o aro inferior do volante!
     const pulling = beltProgress < 0.99;
     if (pulling) {
       const bp = easeOutCubic(beltProgress);
@@ -904,14 +912,14 @@ export class RicksCharacter2D {
       ctx.arc(hx, hy, 16, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Apos travar o cinto: braco esquerdo relaxado apoiado / gesto convencido
-      const relaxK = easeOutCubic(clamp((localT - 1.1) / 0.35, 0, 1));
-      const hx = lerp(cx + 68, cx + 195, relaxK);
-      const hy = lerp(ty + torsoH - 76, shY + 148 + wheelBob, relaxK);
-      drawLimb(ctx, cx - 86, shY + 18, cx - 32, shY + 186, hx, hy, 20);
+      // Apos travar o cinto: mao encosta firme no aro do volante a direita (sem espaco flutuando!)
+      const relaxK = easeOutCubic(clamp((localT - 0.95) / 0.35, 0, 1));
+      const hx = lerp(cx + 68, CW - 42, relaxK);
+      const hy = lerp(ty + torsoH - 76, shY + 162 + wheelBob * 0.6, relaxK);
+      drawLimb(ctx, cx - 86, shY + 18, cx + 52, shY + 206, hx, hy, 20);
       ctx.fillStyle = INK;
       ctx.beginPath();
-      ctx.arc(hx, hy, 16, 0, Math.PI * 2);
+      ctx.arc(hx, hy, 18, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -1047,4 +1055,564 @@ export class RicksCharacter2D {
     ctx.restore();
     ctx.restore();
   }
+
+  /**
+   * Helper: desenha o quepe oficial do chefe de transito no topo da cabeca.
+   */
+  _drawChiefCap(ctx, headRY) {
+    ctx.save();
+    ctx.translate(0, -headRY * 0.68);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 10;
+    ctx.lineJoin = 'round';
+
+    ctx.fillStyle = '#F7F5EF';
+    ctx.beginPath();
+    ctx.moveTo(-124, 8);
+    ctx.lineTo(-146, -54);
+    ctx.quadraticCurveTo(0, -90, 146, -54);
+    ctx.lineTo(124, 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#1B2538';
+    ctx.fillRect(-124, -14, 248, 28);
+    ctx.strokeRect(-124, -14, 248, 28);
+
+    ctx.fillStyle = '#11141A';
+    ctx.beginPath();
+    ctx.moveTo(-126, 12);
+    ctx.quadraticCurveTo(0, 42, 126, 12);
+    ctx.quadraticCurveTo(0, 22, -126, 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#F4B732';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(0, -48);
+    ctx.lineTo(18, -36);
+    ctx.lineTo(14, -14);
+    ctx.lineTo(0, -4);
+    ctx.lineTo(-14, -14);
+    ctx.lineTo(-18, -36);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /**
+   * Helper: desenha o colete amarelo-limao refletivo do chefe.
+   */
+  _drawChiefVest(ctx, cx, torsoTopY, torsoW, torsoH, strokeW) {
+    const tx = cx - torsoW * 0.5;
+    const ty = torsoTopY;
+    ctx.save();
+    rr(ctx, tx, ty, torsoW, torsoH, torsoW * 0.44);
+    ctx.fillStyle = '#DDF326';
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+
+    ctx.fillStyle = '#20314A';
+    ctx.beginPath();
+    ctx.moveTo(cx - 46, ty);
+    ctx.lineTo(cx, ty + 76);
+    ctx.lineTo(cx + 46, ty);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    ctx.fillStyle = '#F2F5F0';
+    ctx.strokeStyle = '#6A7678';
+    ctx.lineWidth = 4;
+    ctx.fillRect(tx, ty + torsoH * 0.48, torsoW, 24);
+    ctx.strokeRect(tx, ty + torsoH * 0.48, torsoW, 24);
+    ctx.fillRect(tx, ty + torsoH * 0.72, torsoW, 24);
+    ctx.strokeRect(tx, ty + torsoH * 0.72, torsoW, 24);
+    ctx.fillRect(cx - 58, ty + 8, 22, torsoH * 0.44);
+    ctx.strokeRect(cx - 58, ty + 8, 22, torsoH * 0.44);
+    ctx.fillRect(cx + 36, ty + 8, 22, torsoH * 0.44);
+    ctx.strokeRect(cx + 36, ty + 8, 22, torsoH * 0.44);
+
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(cx, ty + 74);
+    ctx.lineTo(cx, ty + torsoH);
+    ctx.stroke();
+    ctx.restore();
+
+    rr(ctx, tx, ty, torsoW, torsoH, torsoW * 0.44);
+    ctx.lineWidth = strokeW;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /**
+   * ATO 4A (VIRADA NOTURNA): Chefe andando sorrateiro na madrugada segurando parafusadeira amarela + espinho!
+   */
+  _drawTrafficChiefStealth(ctx, t) {
+    const stride = Math.sin(t * 7.5);
+    const bob = Math.abs(Math.cos(t * 7.5)) * 14;
+    const strokeW = 13.5;
+    const feetY = 918;
+    const cx = CW * 0.46;
+    const hipY = feetY - 260 - bob;
+    const torsoW = 192;
+    const torsoH = 252;
+    const torsoTopY = hipY - torsoH + 14;
+    const headRX = 140;
+    const headRY = 128;
+    const headY = torsoTopY - headRY + 26;
+
+    // Pernas em passo sorrateiro agachado
+    drawLimb(ctx, cx - 22, hipY, cx - 54 + stride * 42, hipY + 118, cx - 60 + stride * 74, feetY - 14, 18);
+    drawLimb(ctx, cx + 22, hipY, cx + 52 - stride * 42, hipY + 118, cx + 56 - stride * 74, feetY - 14, 18);
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.ellipse(cx - 48 + stride * 74, feetY - 10, 26, 11, -0.05, 0, Math.PI * 2);
+    ctx.ellipse(cx + 68 - stride * 74, feetY - 10, 26, 11, 0.05, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, hipY);
+    ctx.rotate(0.16);
+    ctx.translate(-cx, -hipY);
+
+    const shY = torsoTopY + 52;
+    // Braco esquerdo segurando saco/espinho de aco atras
+    drawLimb(ctx, cx - 72, shY + 12, cx - 148, shY + 64, cx - 178, shY + 14, 18);
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(cx - 178, shY + 14, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cone de aco prateado na mao esquerda
+    ctx.save();
+    ctx.translate(cx - 178, shY + 14);
+    ctx.rotate(-0.65);
+    ctx.fillStyle = '#B8C8DC';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(-24, 14);
+    ctx.lineTo(24, 14);
+    ctx.lineTo(0, -108);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    this._drawChiefVest(ctx, cx, torsoTopY, torsoW, torsoH, strokeW);
+
+    // Braco direito segurando parafusadeira amarela/preta apontada pra frente!
+    const drillX = cx + 196;
+    const drillY = shY + 28 + Math.sin(t * 28.0) * 3;
+    drawLimb(ctx, cx + 70, shY + 14, cx + 136, shY + 66, drillX - 18, drillY + 14, 18);
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(drillX - 18, drillY + 14, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Parafusadeira 2D amarela/preta nitida na mao
+    ctx.save();
+    ctx.translate(drillX, drillY);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.fillStyle = '#242A36';
+    rr(ctx, -28, -4, 30, 56, 8);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#F5C418';
+    rr(ctx, -44, -34, 86, 40, 12);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7D8DA4';
+    ctx.fillRect(42, -22, 34, 16);
+    ctx.strokeRect(42, -22, 34, 16);
+    ctx.restore();
+
+    // Cabeca com olhar determinado/travesso na madrugada
+    ctx.save();
+    ctx.translate(cx + 8, headY);
+    ctx.rotate(-0.08);
+    this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, -1);
+
+    const fx = 24;
+    const ey = 6;
+    const eyeGap = 52;
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(fx - eyeGap * 0.5, ey + 2, 11, 0, Math.PI * 2);
+    ctx.arc(fx + eyeGap * 0.5, ey + 2, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sobrancelhas inclinadas determinadas
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(fx - eyeGap * 0.5 - 20, ey - 24);
+    ctx.lineTo(fx - eyeGap * 0.5 + 16, ey - 10);
+    ctx.moveTo(fx + eyeGap * 0.5 - 16, ey - 10);
+    ctx.lineTo(fx + eyeGap * 0.5 + 20, ey - 24);
+    ctx.stroke();
+
+    // Sorriso maroto de quem teve uma ideia genial
+    ctx.beginPath();
+    ctx.moveTo(fx - 20, ey + 48);
+    ctx.quadraticCurveTo(fx + 10, ey + 66, fx + 34, ey + 40);
+    ctx.stroke();
+
+    this._drawChiefCap(ctx, headRY);
+    ctx.restore();
+    ctx.restore();
+  }
+
+  /**
+   * ATO 5B (CLIMAX): Chefe tomando um gole calmo de cafe na prefeitura e dizendo "me da um mes".
+   */
+  _drawTrafficChiefCoffee(ctx, t, state) {
+    const localT = Number(state.localT || 0);
+    const sipPhase = smoothstep(0.0, 0.45, localT) * (1 - smoothstep(1.25, 1.75, localT));
+    const pointPhase = smoothstep(1.55, 2.05, localT);
+    const breath = Math.sin(t * 4.4);
+
+    const strokeW = 14.5;
+    const cx = CW * 0.50;
+    const hipY = 835;
+    const torsoW = 244;
+    const torsoH = 312;
+    const torsoTopY = hipY - torsoH + 18;
+    const headRX = 162;
+    const headRY = 148;
+    const headY = torsoTopY - headRY + 28 + breath * 4.0;
+    const shY = torsoTopY + 58;
+
+    this._drawChiefVest(ctx, cx, torsoTopY, torsoW, torsoH, strokeW);
+
+    // Cabeca serena e confiante
+    ctx.save();
+    ctx.translate(cx, headY);
+    ctx.rotate(-0.04 + sipPhase * -0.08);
+    this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, -1);
+
+    const ey = 8;
+    const eyeGap = 58;
+    // Olhos calmos semi-cerrados (totalmente tranquilo enquanto la fora gritam!)
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(-eyeGap * 0.5, ey + 6, 12, 0, Math.PI * 2);
+    ctx.arc(eyeGap * 0.5, ey + 6, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = HEAD_CREAM;
+    ctx.fillRect(-eyeGap * 0.5 - 20, ey - 18, 40, 20);
+    ctx.fillRect(eyeGap * 0.5 - 20, ey - 18, 40, 20);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-eyeGap * 0.5 - 20, ey + 2);
+    ctx.lineTo(-eyeGap * 0.5 + 20, ey + 2);
+    ctx.moveTo(eyeGap * 0.5 - 20, ey + 2);
+    ctx.lineTo(eyeGap * 0.5 + 20, ey + 2);
+    ctx.stroke();
+
+    // Sobrancelhas relaxadas
+    ctx.beginPath();
+    ctx.moveTo(-eyeGap * 0.5 - 20, ey - 22);
+    ctx.quadraticCurveTo(-eyeGap * 0.5, ey - 32, -eyeGap * 0.5 + 20, ey - 24);
+    ctx.moveTo(eyeGap * 0.5 - 20, ey - 24);
+    ctx.quadraticCurveTo(eyeGap * 0.5, ey - 32, eyeGap * 0.5 + 20, ey - 22);
+    ctx.stroke();
+
+    // Boca: sorrindo calmo ou falando "me da um mes"
+    const my = ey + 56;
+    if (pointPhase > 0.25) {
+      const talkH = 10 + Math.abs(Math.sin(t * 14.0)) * 10;
+      ctx.fillStyle = '#4B1218';
+      ctx.beginPath();
+      ctx.ellipse(0, my, 20, talkH, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(-24, my + 2);
+      ctx.quadraticCurveTo(0, my + 16, 28, my - 4);
+      ctx.stroke();
+    }
+
+    this._drawChiefCap(ctx, headRY);
+    ctx.restore();
+
+    // Braco esquerdo levantando caneca de cafe fumegante ate a boca!
+    const mugX = lerp(cx - 125, cx - 22, sipPhase);
+    const mugY = lerp(shY + 70, headY + 72, sipPhase);
+    drawLimb(ctx, cx - 96, shY + 18, cx - 182, shY + 128, mugX - 36, mugY + 8, 20);
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(mugX - 36, mugY + 8, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Caneca ceramica branca de CAFE + vapor subindo
+    ctx.save();
+    ctx.translate(mugX, mugY);
+    ctx.rotate(sipPhase * 0.28);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.arc(-34, 4, 18, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.stroke();
+    ctx.fillStyle = '#FAF8F2';
+    rr(ctx, -34, -36, 72, 78, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#4D2B16';
+    ctx.fillRect(-26, -30, 56, 14);
+    ctx.fillStyle = '#24354F';
+    ctx.font = '800 22px Poppins, "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CAFÉ', 2, 10);
+
+    // Vapor suave subindo da caneca
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    for (const sx of [-12, 12]) {
+      const sw = Math.sin(t * 5.0 + sx) * 8;
+      ctx.beginPath();
+      ctx.moveTo(sx, -44);
+      ctx.quadraticCurveTo(sx + sw, -68, sx - sw * 0.6, -92);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Braco direito: na cintura durante o gole, depois erguendo 1 dedo ("me da um mes!")
+    const rx = lerp(cx + 106, cx + 198, pointPhase);
+    const ry = lerp(hipY - 36, headY + 18, pointPhase);
+    drawLimb(ctx, cx + 96, shY + 18, cx + 188, shY + 96, rx, ry, 20);
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(rx, ry, 16, 0, Math.PI * 2);
+    ctx.fill();
+    if (pointPhase > 0.35) {
+      drawLimb(ctx, rx, ry - 4, rx + 2, ry - 32, rx + 4, ry - 52, 14);
+    }
+  }
+
+  /**
+   * ATO 5A: Manifestante animado na porta da Prefeitura gritando com cartaz!
+   */
+  _drawProtester(ctx, t, state) {
+    const shirt = state.shirt || '#E24034';
+    const phase = Number(state.phase || 0);
+    const bounce = Math.abs(Math.sin(t * 8.5 + phase)) * 22;
+    const strokeW = 14;
+    const cx = CW * 0.50;
+    const feetY = 918;
+    const hipY = feetY - 250 - bounce;
+    const torsoW = 190;
+    const torsoH = 240;
+    const torsoTopY = hipY - torsoH + 16;
+    const headRX = 136;
+    const headRY = 124;
+    const headY = torsoTopY - headRY + 22;
+    const shY = torsoTopY + 50;
+
+    drawLimb(ctx, cx - 28, hipY, cx - 44, hipY + 125, cx - 54, feetY - 12, 18);
+    drawLimb(ctx, cx + 28, hipY, cx + 44, hipY + 125, cx + 54, feetY - 12, 18);
+
+    const wave = Math.sin(t * 11.0 + phase) * 26;
+    drawLimb(ctx, cx - 70, shY + 10, cx - 155, shY - 30, cx - 180, shY - 135 + wave, 18);
+    drawLimb(ctx, cx + 70, shY + 10, cx + 155, shY - 30, cx + 178, shY - 140 - wave, 18);
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(cx - 180, shY - 135 + wave, 14, 0, Math.PI * 2);
+    ctx.arc(cx + 178, shY - 140 - wave, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    const tx = cx - torsoW * 0.5;
+    ctx.fillStyle = shirt;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = strokeW;
+    rr(ctx, tx, torsoTopY, torsoW, torsoH, torsoW * 0.44);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, headY);
+    this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, -1);
+
+    // Olhos furiosos + boca gritando aberta
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(-28, -4, 11, 0, Math.PI * 2);
+    ctx.arc(28, -4, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-48, -28); ctx.lineTo(-10, -14);
+    ctx.moveTo(48, -28); ctx.lineTo(10, -14);
+    ctx.stroke();
+
+    ctx.fillStyle = '#4B1218';
+    ctx.beginPath();
+    ctx.ellipse(0, 48, 28, 30 + Math.sin(t * 16.0 + phase) * 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /**
+   * ATO 8B e 8C (FECHAMENTO COMICO): Viciado no celular com o banco TODO PRA TRAS
+   * e AS DUAS MAOS TRAVADAS FIRME NO ARO DO VOLANTE (zero espaco flutuando!).
+   */
+  _drawReclinedDriver(ctx, t) {
+    const tremor = Math.sin(t * 28.0) * 2.0;
+    const strokeW = 14.0;
+    // Corpo recuado pra tras e reclinado (100% dentro do quadro 9:16, sem cortar ombro a direita!)
+    const cx = CW * 0.62;
+    const hipY = 824;
+    const torsoW = 204;
+    const torsoH = 278;
+    const torsoTopY = hipY - torsoH + 26;
+    const headRX = 140;
+    const headRY = 130;
+    const headY = torsoTopY - headRY + 32;
+    const shY = torsoTopY + 56;
+
+    // 1. Braco traseiro (esquerdo) ESTICADO AO MAXIMO ate o aro superior do volante (x=22)!
+    ctx.save();
+    drawLimb(
+      ctx,
+      cx - 28, shY - 12,
+      cx - 235, shY - 46 + tremor,
+      24, shY - 16 + tremor,
+      20
+    );
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(22, shY - 16 + tremor, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 2. Tronco e cabeca inclinados BEM PRA TRAS (banco todo reclinado fugindo do espinho!)
+    ctx.save();
+    ctx.translate(cx, hipY);
+    ctx.rotate(0.28);
+    ctx.translate(-cx, -hipY);
+
+    // Moletom verde-petroleo moderno do motorista que vivia no celular
+    const tx = cx - torsoW * 0.5;
+    const ty = torsoTopY;
+    ctx.save();
+    rr(ctx, tx, ty, torsoW, torsoH, torsoW * 0.44);
+    ctx.fillStyle = '#2B7A78';
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    const g = ctx.createLinearGradient(tx, ty, tx + torsoW, ty);
+    g.addColorStop(0.0, 'rgba(20, 44, 48, 0.25)');
+    g.addColorStop(1.0, 'rgba(255, 255, 255, 0.18)');
+    ctx.fillStyle = g;
+    ctx.fillRect(tx, ty, torsoW, torsoH);
+    // Faixa branca esportiva no peito
+    ctx.fillStyle = '#F4EFE6';
+    ctx.fillRect(tx, ty + 86, torsoW, 24);
+    ctx.restore();
+    rr(ctx, tx, ty, torsoW, torsoH, torsoW * 0.44);
+    ctx.lineWidth = strokeW;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    ctx.restore();
+
+    // Cabeca creme #F4EFE6 olhando arregalada pro espinho la na frente!
+    ctx.save();
+    ctx.translate(cx - 4 + tremor * 0.4, headY);
+    ctx.rotate(-0.24);
+    this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, 1);
+
+    // Cabelo escuro arrepiado cobrindo 100% do topo (zero risquinho branco!)
+    ctx.fillStyle = '#2A2522';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 11;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-headRX * 0.99, -18);
+    ctx.bezierCurveTo(-headRX * 1.10, -headRY * 1.48, headRX * 1.08, -headRY * 1.48, headRX * 1.00, -10);
+    ctx.quadraticCurveTo(headRX * 0.80, 12, headRX * 0.58, -14);
+    ctx.quadraticCurveTo(10, -76, -headRX * 0.62, -52);
+    ctx.quadraticCurveTo(-headRX * 0.86, -42, -headRX * 0.99, -18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Olhos enormes arregalados travados no espinho
+    const fx = -28;
+    const fy = 10;
+    const eyeGap = 54;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8.5;
+    ctx.beginPath();
+    ctx.arc(fx - eyeGap * 0.5, fy, 26, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(fx + eyeGap * 0.5, fy, 26, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(fx - eyeGap * 0.5 - 8, fy + 2, 7.5, 0, Math.PI * 2);
+    ctx.arc(fx + eyeGap * 0.5 - 8, fy + 2, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sobrancelhas tensas + dentes cerrados travados
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(fx - eyeGap * 0.5 - 20, fy - 34);
+    ctx.lineTo(fx - eyeGap * 0.5 + 14, fy - 46);
+    ctx.moveTo(fx + eyeGap * 0.5 - 14, fy - 46);
+    ctx.lineTo(fx + eyeGap * 0.5 + 20, fy - 34);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    rr(ctx, fx - 32, fy + 44, 64, 24, 9);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(fx - 26, fy + 56);
+    ctx.lineTo(fx + 26, fy + 56);
+    ctx.stroke();
+
+    // Duas gotas de suor azul-claro
+    const dropA = ((t * 0.85) % 1.0);
+    this._drawSweatDrop(ctx, -headRX * 0.68, -42 + easeOutCubic(dropA) * 26, 0.95);
+    this._drawSweatDrop(ctx, headRX * 0.54, -22 + easeOutCubic((dropA + 0.5) % 1.0) * 24, 0.78);
+    ctx.restore();
+    ctx.restore();
+
+    // 3. Braco da frente (direito) ESTICADO AO MAXIMO ate o aro inferior do volante (x=38)!
+    drawLimb(
+      ctx,
+      cx + 38, shY + 38,
+      cx - 190, shY + 132 - tremor,
+      38, shY + 114 - tremor,
+      20
+    );
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(36, shY + 114 - tremor, 19, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
+

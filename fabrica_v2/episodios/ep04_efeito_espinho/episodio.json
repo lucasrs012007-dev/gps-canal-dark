@@ -1,9 +1,9 @@
 {
-  "titulo": "Efeito Espinho - Demo 12s (EP 04)",
+  "titulo": "Efeito Espinho - Episodio Completo 60s (EP 04)",
   "episodio_id": "ep04_efeito_espinho",
   "fps": 30,
-  "duracao_s": 12.0,
-  "total_frames": 360,
+  "duracao_s": 60.0,
+  "total_frames": 1800,
   "frame0_poster": true,
   "exposure": 1.08,
   "fov": 44,

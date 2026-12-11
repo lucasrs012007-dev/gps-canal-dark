@@ -714,3 +714,331 @@ export function createSkidMarkTexture() {
   return toTex(c, 1, 1, true);
 }
 
+/** Ceu noturno azul profundo com brilho lunar frio e estrelas (Ato 4 - virada noturna). */
+export function createNightSkyTexture() {
+  const [c, ctx] = makeCanvas(2048, 1024);
+  const rand = mulberry32(40481);
+
+  const g = ctx.createLinearGradient(0, 0, 0, 1024);
+  g.addColorStop(0.00, '#050B1C');
+  g.addColorStop(0.26, '#0B1836');
+  g.addColorStop(0.50, '#132852');
+  g.addColorStop(0.62, '#1A3463');
+  g.addColorStop(1.00, '#0A1326');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 2048, 1024);
+
+  // Halo lunar azulado frio
+  const moon = ctx.createRadialGradient(1320, 210, 12, 1320, 210, 280);
+  moon.addColorStop(0.0, 'rgba(215, 236, 255, 0.90)');
+  moon.addColorStop(0.22, 'rgba(130, 185, 255, 0.36)');
+  moon.addColorStop(1.0, 'rgba(70, 130, 220, 0.0)');
+  ctx.fillStyle = moon;
+  ctx.fillRect(980, 0, 680, 520);
+
+  // Estrelas nitidas deterministicas
+  for (let i = 0; i < 240; i++) {
+    const sx = rand() * 2048;
+    const sy = rand() * 440;
+    const sr = 0.9 + rand() * 1.9;
+    ctx.fillStyle = `rgba(220, 238, 255, ${(0.35 + rand() * 0.65).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/** Fachada noturna azul-marinho com algumas janelas amarelas acesas (Ato 4). */
+export function createNightBuildingTexture(cols = 4, rows = 5, seed = 1) {
+  const [c, ctx] = makeCanvas(512, 512);
+  const rand = mulberry32(40485 + seed * 41);
+
+  ctx.fillStyle = seed % 2 === 0 ? '#18243A' : '#1E2A42';
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillStyle = '#2B3A58';
+  ctx.fillRect(0, 0, 512, 20);
+
+  const cw = 512 / cols;
+  const ch = (512 - 30) / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let col = 0; col < cols; col++) {
+      const wx = col * cw + cw * 0.2;
+      const wy = 30 + r * ch + ch * 0.18;
+      const ww = cw * 0.6;
+      const wh = ch * 0.62;
+      const lit = rand() > 0.70;
+      ctx.fillStyle = lit ? '#FFDA7A' : '#0E1729';
+      ctx.fillRect(wx, wy, ww, wh);
+      ctx.strokeStyle = '#334668';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(wx, wy, ww, wh);
+    }
+  }
+  return toTex(c, 1, 1, true);
+}
+
+/** Faixa esportiva lateral para os taxis com freio de corrida (Ato 3). */
+export function createRacingTaxiStripeTexture() {
+  const [c, ctx] = makeCanvas(512, 128);
+  ctx.fillStyle = '#F4CA24';
+  ctx.fillRect(0, 0, 512, 128);
+  // Quadriculado preto/branco + faixa vermelha turbo
+  ctx.fillStyle = '#D9222C';
+  ctx.fillRect(0, 14, 512, 28);
+  for (let x = 0; x < 512; x += 32) {
+    ctx.fillStyle = (x / 32) % 2 === 0 ? '#14161A' : '#FFFFFF';
+    ctx.fillRect(x, 46, 32, 22);
+    ctx.fillStyle = (x / 32) % 2 === 0 ? '#FFFFFF' : '#14161A';
+    ctx.fillRect(x, 68, 32, 22);
+  }
+  ctx.fillStyle = '#14161A';
+  ctx.font = '800 30px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('FREIO DE CORRIDA', 256, 110);
+  return toTex(c, 1, 1, true);
+}
+
+/** Fachada civica clara da PREFEITURA (Atos 5 e 6). */
+export function createCityHallFacadeTexture() {
+  const [c, ctx] = makeCanvas(1024, 512);
+  ctx.fillStyle = '#EAE2D2';
+  ctx.fillRect(0, 0, 1024, 512);
+
+  // Pedra clara com frisos horizontais arquitetonicos
+  ctx.fillStyle = '#D8CEBA';
+  for (let y = 0; y < 512; y += 64) {
+    ctx.fillRect(0, y, 1024, 5);
+  }
+
+  // Frontao e letreiro oficial PREFEITURA
+  ctx.fillStyle = '#24354F';
+  ctx.fillRect(190, 34, 644, 86);
+  ctx.strokeStyle = '#F4B732';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(198, 42, 628, 70);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 54px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('PREFEITURA', 512, 79);
+
+  // Fileiras de janelas civicas com vidro azul diurno
+  for (let row = 0; row < 2; row++) {
+    const wy = 158 + row * 165;
+    for (let col = 0; col < 6; col++) {
+      const wx = 72 + col * 150;
+      ctx.fillStyle = '#F7F4EC';
+      ctx.fillRect(wx - 8, wy - 8, 104, 126);
+      const wg = ctx.createLinearGradient(wx, wy, wx, wy + 110);
+      wg.addColorStop(0.0, '#4B7AA3');
+      wg.addColorStop(1.0, '#274666');
+      ctx.fillStyle = wg;
+      ctx.fillRect(wx, wy, 88, 110);
+      ctx.fillStyle = '#F7F4EC';
+      ctx.fillRect(wx, wy + 52, 88, 6);
+      ctx.fillRect(wx + 42, wy, 5, 110);
+    }
+  }
+  return toTex(c, 1, 1, true);
+}
+
+/** Cartaz de protesto cartoon da multidao na porta da Prefeitura (Ato 5A). */
+export function createProtestSignTexture(label = 'MALUCO!', bg = '#F8F4E8', accent = '#D9222C') {
+  const [c, ctx] = makeCanvas(512, 256);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 512, 256);
+  ctx.strokeStyle = '#12151C';
+  ctx.lineWidth = 18;
+  ctx.strokeRect(10, 10, 492, 236);
+  ctx.fillStyle = accent;
+  ctx.fillRect(18, 18, 476, 26);
+  ctx.fillRect(18, 212, 476, 26);
+  ctx.fillStyle = '#12151C';
+  ctx.font = '800 84px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, 256, 132);
+  return toTex(c, 1, 1, true);
+}
+
+/** Letreiro superior do placar mecanico gigante (Ato 6). */
+export function createScoreboardHeaderTexture() {
+  const [c, ctx] = makeCanvas(1024, 256);
+  ctx.fillStyle = '#1C2432';
+  ctx.fillRect(0, 0, 1024, 256);
+  ctx.strokeStyle = '#F4B732';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(12, 12, 1000, 232);
+
+  ctx.fillStyle = '#F4B732';
+  ctx.font = '800 66px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('DIAS SEM ACIDENTE', 512, 130);
+  return toTex(c, 1, 1, true);
+}
+
+/** Digito de placa mecanica split-flap (Ato 6: 0 -> 1 -> 2 -> 30). */
+export function createFlipDigitTexture(digit = '0', options = {}) {
+  const dusty = Boolean(options.dusty);
+  const victory = Boolean(options.victory);
+  const [c, ctx] = makeCanvas(512, 640);
+
+  // Fundo metalico escuro da placa basculante (split-flap)
+  const bg = ctx.createLinearGradient(0, 0, 0, 640);
+  if (victory) {
+    bg.addColorStop(0.0, '#133A29');
+    bg.addColorStop(0.49, '#1B4F38');
+    bg.addColorStop(0.51, '#0F3022');
+    bg.addColorStop(1.0, '#174430');
+  } else {
+    bg.addColorStop(0.0, '#222A36');
+    bg.addColorStop(0.49, '#2D3747');
+    bg.addColorStop(0.51, '#1A212B');
+    bg.addColorStop(1.0, '#262F3E');
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 512, 640);
+
+  // Moldura metalica com rebites
+  ctx.strokeStyle = victory ? '#52F29B' : '#7E8CA2';
+  ctx.lineWidth = 16;
+  ctx.strokeRect(12, 12, 488, 616);
+
+  // Digito gigante de alto contraste
+  ctx.fillStyle = victory ? '#68FFAE' : (dusty ? '#E3DED0' : '#FFFFFF');
+  ctx.font = '800 440px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(digit), 256, 336);
+
+  // Linha horizontal da dobradica mecanica no meio da placa
+  ctx.fillStyle = '#090C12';
+  ctx.fillRect(10, 312, 492, 16);
+  ctx.fillStyle = '#8A98AC';
+  ctx.fillRect(16, 294, 24, 52);
+  ctx.fillRect(472, 294, 24, 52);
+
+  // Po/teia sutil no canto para "Fazia 20 anos que so mostrava zero"
+  if (dusty) {
+    ctx.strokeStyle = 'rgba(225, 220, 208, 0.45)';
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(16, 16);
+      ctx.lineTo(16 + 150, 16 + i * 36);
+      ctx.stroke();
+    }
+    for (let r = 38; r <= 128; r += 30) {
+      ctx.beginPath();
+      ctx.arc(16, 16, r, 0, Math.PI * 0.5);
+      ctx.stroke();
+    }
+  }
+  return toTex(c, 1, 1, true);
+}
+
+/** Cartao grafico limpo de psicologia (Ato 7: Compensacao de Risco). */
+export function createRiskBannerTexture() {
+  const [c, ctx] = makeCanvas(1024, 340);
+  ctx.fillStyle = '#162235';
+  ctx.fillRect(0, 0, 1024, 340);
+  ctx.strokeStyle = '#F4B732';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(10, 10, 1004, 320);
+
+  ctx.fillStyle = '#F4B732';
+  ctx.font = '800 62px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('COMPENSAÇÃO DE RISCO', 512, 102);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 40px Poppins, "DejaVu Sans", sans-serif';
+  ctx.fillText('CARRO + SEGURO   ->   DIREÇÃO + ARRISCADA', 512, 224);
+
+  // Barra visual de progresso verde -> vermelho
+  const bar = ctx.createLinearGradient(112, 0, 912, 0);
+  bar.addColorStop(0.0, '#2FD684');
+  bar.addColorStop(0.5, '#F4B732');
+  bar.addColorStop(1.0, '#EE3636');
+  ctx.fillStyle = bar;
+  ctx.fillRect(112, 274, 800, 26);
+  return toTex(c, 1, 1, true);
+}
+
+/** Tela de smartphone ignorado no painel com mensagens piscando (Ato 8B). */
+export function createPhoneScreenTexture() {
+  const [c, ctx] = makeCanvas(256, 512);
+  ctx.fillStyle = '#121C2E';
+  ctx.fillRect(0, 0, 256, 512);
+  ctx.strokeStyle = '#6A7B96';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(6, 6, 244, 500);
+
+  ctx.fillStyle = '#25D366';
+  ctx.fillRect(24, 34, 208, 62);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 28px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('12 MENSAGENS', 128, 66);
+
+  for (let i = 0; i < 4; i++) {
+    const y = 126 + i * 86;
+    ctx.fillStyle = i % 2 === 0 ? '#243752' : '#1D4D42';
+    ctx.fillRect(26, y, 204, 66);
+    ctx.fillStyle = '#DCE8F8';
+    ctx.fillRect(42, y + 18, 128, 10);
+    ctx.fillStyle = '#8FA6C4';
+    ctx.fillRect(42, y + 38, 168, 10);
+  }
+  return toTex(c, 1, 1, true);
+}
+
+/** Cartao binario de CTA limpo (Ato 8C: 1 = DIRIGIRIA ASSIM | 2 = IRIA DE ONIBUS). */
+export function createCtaBoardTexture() {
+  const [c, ctx] = makeCanvas(1024, 240);
+  ctx.clearRect(0, 0, 1024, 240);
+
+  // Card 1 (esquerda, verde-turquesa)
+  ctx.fillStyle = '#17273D';
+  ctx.strokeStyle = '#42EEFF';
+  ctx.lineWidth = 10;
+  ctx.fillRect(16, 16, 476, 208);
+  ctx.strokeRect(16, 16, 476, 208);
+  ctx.fillStyle = '#42EEFF';
+  ctx.font = '800 84px Poppins, "DejaVu Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('1', 92, 122);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 42px Poppins, "DejaVu Sans", sans-serif';
+  ctx.fillText('DIRIGIRIA', 306, 94);
+  ctx.fillText('ASSIM', 306, 150);
+
+  // Card 2 (direita, amarelo-ouro)
+  ctx.fillStyle = '#17273D';
+  ctx.strokeStyle = '#F4B732';
+  ctx.lineWidth = 10;
+  ctx.fillRect(532, 16, 476, 208);
+  ctx.strokeRect(532, 16, 476, 208);
+  ctx.fillStyle = '#F4B732';
+  ctx.font = '800 84px Poppins, "DejaVu Sans", sans-serif';
+  ctx.fillText('2', 608, 122);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 42px Poppins, "DejaVu Sans", sans-serif';
+  ctx.fillText('IRIA DE', 822, 94);
+  ctx.fillText('ÔNIBUS', 822, 150);
+
+  return toTex(c, 1, 1, true);
+}
+
+

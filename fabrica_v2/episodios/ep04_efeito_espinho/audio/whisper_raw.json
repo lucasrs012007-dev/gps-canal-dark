@@ -1,0 +1,3191 @@
+{
+  "duracao_s": 60.0,
+  "duracao": 60.0,
+  "fps": 30,
+  "total_frames": 1800,
+  "total_quadros": 1800,
+  "idioma_detectado": "pt",
+  "palavras_totais": 244,
+  "wpm_medido": 244.0,
+  "palavras_por_seg": 4.067,
+  "texto": "E se todo volante de carro tivesse um espinho de aço apontado para o seu peito? Os acidentes iam despencar. Imagine a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo. Obrigou todo mundo a usar cinto e as batidas continuaram iguais. Aí ele colocou frio de corrida em todos os táxis da cidade. Resultado, continuaram batendo do mesmo jeito. Até que numa madrugrada, ele saiu de carro em carro e parafusou um espeto gigante de aço no meio de cada volante, apontando direto para o peito de quem dirige. No dia seguinte, tinha uma multidão na porta da prefeitura gritando que ele ficou maluco. Ele só tomou um gole de café e disse, me dá um mês. Em cima do prédio tinha um placar marcando os dias sem acidente. Fazia 20 anos que só mostrava zero. De repente, virou um, dois, trinta. Isso tem nome, compensação de risco. Quanto mais seguro o carro parece, pior você dirige. O cinto fez você acelerar mais. E o freio bom fez todo mundo frear em cima da hora. Mas com uma lança apontada para o seu peito, ninguém com a lá na traseira. Todo mundo freia no amarelo como se fosse vermelho. E o cara que dirige mexendo no celular há dez anos, agora anda com as duas mãos travadas do volante. E o banco todo para trás. Comenta 1 se você dirigiria assim ou 2 seria de ônibus.",
+  "palavras": [
+    {
+      "palavra": "E",
+      "text": "E",
+      "t0": 0.0,
+      "t1": 0.1,
+      "f0": 0,
+      "f1": 3,
+      "prob": 0.4023
+    },
+    {
+      "palavra": "se",
+      "text": "se",
+      "t0": 0.1,
+      "t1": 0.18,
+      "f0": 3,
+      "f1": 5,
+      "prob": 0.9468
+    },
+    {
+      "palavra": "todo",
+      "text": "todo",
+      "t0": 0.18,
+      "t1": 0.36,
+      "f0": 5,
+      "f1": 11,
+      "prob": 0.9888
+    },
+    {
+      "palavra": "volante",
+      "text": "volante",
+      "t0": 0.36,
+      "t1": 0.72,
+      "f0": 11,
+      "f1": 22,
+      "prob": 0.7443
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 0.72,
+      "t1": 0.88,
+      "f0": 22,
+      "f1": 26,
+      "prob": 0.9918
+    },
+    {
+      "palavra": "carro",
+      "text": "carro",
+      "t0": 0.88,
+      "t1": 1.12,
+      "f0": 26,
+      "f1": 34,
+      "prob": 0.9994
+    },
+    {
+      "palavra": "tivesse",
+      "text": "tivesse",
+      "t0": 1.12,
+      "t1": 1.42,
+      "f0": 34,
+      "f1": 43,
+      "prob": 0.9559
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 1.42,
+      "t1": 1.62,
+      "f0": 43,
+      "f1": 49,
+      "prob": 0.9882
+    },
+    {
+      "palavra": "espinho",
+      "text": "espinho",
+      "t0": 1.62,
+      "t1": 1.94,
+      "f0": 49,
+      "f1": 58,
+      "prob": 0.9797
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 1.94,
+      "t1": 2.1,
+      "f0": 58,
+      "f1": 63,
+      "prob": 0.9948
+    },
+    {
+      "palavra": "aço",
+      "text": "aço",
+      "t0": 2.1,
+      "t1": 2.32,
+      "f0": 63,
+      "f1": 70,
+      "prob": 0.9583
+    },
+    {
+      "palavra": "apontado",
+      "text": "apontado",
+      "t0": 2.32,
+      "t1": 2.74,
+      "f0": 70,
+      "f1": 82,
+      "prob": 0.9937
+    },
+    {
+      "palavra": "para",
+      "text": "para",
+      "t0": 2.74,
+      "t1": 2.88,
+      "f0": 82,
+      "f1": 86,
+      "prob": 0.5759
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 2.88,
+      "t1": 2.92,
+      "f0": 86,
+      "f1": 88,
+      "prob": 0.8582
+    },
+    {
+      "palavra": "seu",
+      "text": "seu",
+      "t0": 2.92,
+      "t1": 2.98,
+      "f0": 88,
+      "f1": 89,
+      "prob": 0.9947
+    },
+    {
+      "palavra": "peito?",
+      "text": "peito?",
+      "t0": 2.98,
+      "t1": 3.3,
+      "f0": 89,
+      "f1": 99,
+      "prob": 0.9972
+    },
+    {
+      "palavra": "Os",
+      "text": "Os",
+      "t0": 3.5,
+      "t1": 3.54,
+      "f0": 105,
+      "f1": 106,
+      "prob": 0.973
+    },
+    {
+      "palavra": "acidentes",
+      "text": "acidentes",
+      "t0": 3.54,
+      "t1": 3.98,
+      "f0": 106,
+      "f1": 119,
+      "prob": 0.9784
+    },
+    {
+      "palavra": "iam",
+      "text": "iam",
+      "t0": 3.98,
+      "t1": 4.08,
+      "f0": 119,
+      "f1": 122,
+      "prob": 0.9584
+    },
+    {
+      "palavra": "despencar.",
+      "text": "despencar.",
+      "t0": 4.08,
+      "t1": 4.5,
+      "f0": 122,
+      "f1": 135,
+      "prob": 0.8931
+    },
+    {
+      "palavra": "Imagine",
+      "text": "Imagine",
+      "t0": 4.7,
+      "t1": 4.92,
+      "f0": 141,
+      "f1": 148,
+      "prob": 0.702
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 4.92,
+      "t1": 5.12,
+      "f0": 148,
+      "f1": 154,
+      "prob": 0.9349
+    },
+    {
+      "palavra": "cidade",
+      "text": "cidade",
+      "t0": 5.12,
+      "t1": 5.36,
+      "f0": 154,
+      "f1": 161,
+      "prob": 0.9931
+    },
+    {
+      "palavra": "com",
+      "text": "com",
+      "t0": 5.36,
+      "t1": 5.52,
+      "f0": 161,
+      "f1": 166,
+      "prob": 0.9946
+    },
+    {
+      "palavra": "os",
+      "text": "os",
+      "t0": 5.52,
+      "t1": 5.66,
+      "f0": 166,
+      "f1": 170,
+      "prob": 0.9903
+    },
+    {
+      "palavra": "piores",
+      "text": "piores",
+      "t0": 5.66,
+      "t1": 5.98,
+      "f0": 170,
+      "f1": 179,
+      "prob": 0.9836
+    },
+    {
+      "palavra": "motoristas",
+      "text": "motoristas",
+      "t0": 5.98,
+      "t1": 6.46,
+      "f0": 179,
+      "f1": 194,
+      "prob": 0.9972
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 6.46,
+      "t1": 6.62,
+      "f0": 194,
+      "f1": 199,
+      "prob": 0.9823
+    },
+    {
+      "palavra": "Brasil.",
+      "text": "Brasil.",
+      "t0": 6.62,
+      "t1": 6.78,
+      "f0": 199,
+      "f1": 203,
+      "prob": 0.978
+    },
+    {
+      "palavra": "O",
+      "text": "O",
+      "t0": 7.06,
+      "t1": 7.12,
+      "f0": 212,
+      "f1": 214,
+      "prob": 0.9454
+    },
+    {
+      "palavra": "chefe",
+      "text": "chefe",
+      "t0": 7.12,
+      "t1": 7.3,
+      "f0": 214,
+      "f1": 219,
+      "prob": 0.968
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 7.3,
+      "t1": 7.44,
+      "f0": 219,
+      "f1": 223,
+      "prob": 0.9955
+    },
+    {
+      "palavra": "trânsito",
+      "text": "trânsito",
+      "t0": 7.44,
+      "t1": 7.66,
+      "f0": 223,
+      "f1": 230,
+      "prob": 0.8522
+    },
+    {
+      "palavra": "já",
+      "text": "já",
+      "t0": 7.66,
+      "t1": 7.84,
+      "f0": 230,
+      "f1": 235,
+      "prob": 0.9852
+    },
+    {
+      "palavra": "tinha",
+      "text": "tinha",
+      "t0": 7.84,
+      "t1": 7.96,
+      "f0": 235,
+      "f1": 239,
+      "prob": 0.9894
+    },
+    {
+      "palavra": "tentado",
+      "text": "tentado",
+      "t0": 7.96,
+      "t1": 8.28,
+      "f0": 239,
+      "f1": 248,
+      "prob": 0.9889
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 8.28,
+      "t1": 8.46,
+      "f0": 248,
+      "f1": 254,
+      "prob": 0.9933
+    },
+    {
+      "palavra": "tudo.",
+      "text": "tudo.",
+      "t0": 8.46,
+      "t1": 8.74,
+      "f0": 254,
+      "f1": 262,
+      "prob": 0.9882
+    },
+    {
+      "palavra": "Obrigou",
+      "text": "Obrigou",
+      "t0": 8.86,
+      "t1": 9.18,
+      "f0": 266,
+      "f1": 275,
+      "prob": 0.8866
+    },
+    {
+      "palavra": "todo",
+      "text": "todo",
+      "t0": 9.18,
+      "t1": 9.34,
+      "f0": 275,
+      "f1": 280,
+      "prob": 0.983
+    },
+    {
+      "palavra": "mundo",
+      "text": "mundo",
+      "t0": 9.34,
+      "t1": 9.52,
+      "f0": 280,
+      "f1": 286,
+      "prob": 0.9747
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 9.52,
+      "t1": 9.64,
+      "f0": 286,
+      "f1": 289,
+      "prob": 0.6216
+    },
+    {
+      "palavra": "usar",
+      "text": "usar",
+      "t0": 9.64,
+      "t1": 9.72,
+      "f0": 289,
+      "f1": 292,
+      "prob": 0.9914
+    },
+    {
+      "palavra": "cinto",
+      "text": "cinto",
+      "t0": 9.72,
+      "t1": 10.08,
+      "f0": 292,
+      "f1": 302,
+      "prob": 0.8809
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 10.08,
+      "t1": 10.28,
+      "f0": 302,
+      "f1": 308,
+      "prob": 0.4251
+    },
+    {
+      "palavra": "as",
+      "text": "as",
+      "t0": 10.28,
+      "t1": 10.38,
+      "f0": 308,
+      "f1": 311,
+      "prob": 0.9952
+    },
+    {
+      "palavra": "batidas",
+      "text": "batidas",
+      "t0": 10.38,
+      "t1": 10.68,
+      "f0": 311,
+      "f1": 320,
+      "prob": 0.9957
+    },
+    {
+      "palavra": "continuaram",
+      "text": "continuaram",
+      "t0": 10.68,
+      "t1": 11.2,
+      "f0": 320,
+      "f1": 336,
+      "prob": 0.9932
+    },
+    {
+      "palavra": "iguais.",
+      "text": "iguais.",
+      "t0": 11.2,
+      "t1": 11.72,
+      "f0": 336,
+      "f1": 352,
+      "prob": 0.9945
+    },
+    {
+      "palavra": "Aí",
+      "text": "Aí",
+      "t0": 12.02,
+      "t1": 12.16,
+      "f0": 361,
+      "f1": 365,
+      "prob": 0.9579
+    },
+    {
+      "palavra": "ele",
+      "text": "ele",
+      "t0": 12.16,
+      "t1": 12.26,
+      "f0": 365,
+      "f1": 368,
+      "prob": 0.8415
+    },
+    {
+      "palavra": "colocou",
+      "text": "colocou",
+      "t0": 12.26,
+      "t1": 12.6,
+      "f0": 368,
+      "f1": 378,
+      "prob": 0.996
+    },
+    {
+      "palavra": "frio",
+      "text": "frio",
+      "t0": 12.6,
+      "t1": 12.82,
+      "f0": 378,
+      "f1": 385,
+      "prob": 0.7035
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 12.82,
+      "t1": 12.92,
+      "f0": 385,
+      "f1": 388,
+      "prob": 0.9935
+    },
+    {
+      "palavra": "corrida",
+      "text": "corrida",
+      "t0": 12.92,
+      "t1": 13.24,
+      "f0": 388,
+      "f1": 397,
+      "prob": 0.9979
+    },
+    {
+      "palavra": "em",
+      "text": "em",
+      "t0": 13.24,
+      "t1": 13.42,
+      "f0": 397,
+      "f1": 403,
+      "prob": 0.9787
+    },
+    {
+      "palavra": "todos",
+      "text": "todos",
+      "t0": 13.42,
+      "t1": 13.66,
+      "f0": 403,
+      "f1": 410,
+      "prob": 0.9941
+    },
+    {
+      "palavra": "os",
+      "text": "os",
+      "t0": 13.66,
+      "t1": 13.9,
+      "f0": 410,
+      "f1": 417,
+      "prob": 0.9972
+    },
+    {
+      "palavra": "táxis",
+      "text": "táxis",
+      "t0": 13.9,
+      "t1": 14.12,
+      "f0": 417,
+      "f1": 424,
+      "prob": 0.5196
+    },
+    {
+      "palavra": "da",
+      "text": "da",
+      "t0": 14.12,
+      "t1": 14.3,
+      "f0": 424,
+      "f1": 429,
+      "prob": 0.9899
+    },
+    {
+      "palavra": "cidade.",
+      "text": "cidade.",
+      "t0": 14.3,
+      "t1": 14.56,
+      "f0": 429,
+      "f1": 437,
+      "prob": 0.9989
+    },
+    {
+      "palavra": "Resultado,",
+      "text": "Resultado,",
+      "t0": 14.74,
+      "t1": 15.1,
+      "f0": 442,
+      "f1": 453,
+      "prob": 0.963
+    },
+    {
+      "palavra": "continuaram",
+      "text": "continuaram",
+      "t0": 15.34,
+      "t1": 15.84,
+      "f0": 460,
+      "f1": 475,
+      "prob": 0.9942
+    },
+    {
+      "palavra": "batendo",
+      "text": "batendo",
+      "t0": 15.84,
+      "t1": 16.18,
+      "f0": 475,
+      "f1": 485,
+      "prob": 0.9953
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 16.18,
+      "t1": 16.34,
+      "f0": 485,
+      "f1": 490,
+      "prob": 0.9857
+    },
+    {
+      "palavra": "mesmo",
+      "text": "mesmo",
+      "t0": 16.34,
+      "t1": 16.5,
+      "f0": 490,
+      "f1": 495,
+      "prob": 0.9981
+    },
+    {
+      "palavra": "jeito.",
+      "text": "jeito.",
+      "t0": 16.5,
+      "t1": 16.76,
+      "f0": 495,
+      "f1": 503,
+      "prob": 0.9992
+    },
+    {
+      "palavra": "Até",
+      "text": "Até",
+      "t0": 16.88,
+      "t1": 17.06,
+      "f0": 506,
+      "f1": 512,
+      "prob": 0.9929
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 17.06,
+      "t1": 17.18,
+      "f0": 512,
+      "f1": 515,
+      "prob": 0.9926
+    },
+    {
+      "palavra": "numa",
+      "text": "numa",
+      "t0": 17.18,
+      "t1": 17.34,
+      "f0": 515,
+      "f1": 520,
+      "prob": 0.7787
+    },
+    {
+      "palavra": "madrugrada,",
+      "text": "madrugrada,",
+      "t0": 17.34,
+      "t1": 17.84,
+      "f0": 520,
+      "f1": 535,
+      "prob": 0.9056
+    },
+    {
+      "palavra": "ele",
+      "text": "ele",
+      "t0": 18.06,
+      "t1": 18.24,
+      "f0": 542,
+      "f1": 547,
+      "prob": 0.9763
+    },
+    {
+      "palavra": "saiu",
+      "text": "saiu",
+      "t0": 18.24,
+      "t1": 18.44,
+      "f0": 547,
+      "f1": 553,
+      "prob": 0.9864
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 18.44,
+      "t1": 18.56,
+      "f0": 553,
+      "f1": 557,
+      "prob": 0.9978
+    },
+    {
+      "palavra": "carro",
+      "text": "carro",
+      "t0": 18.56,
+      "t1": 18.78,
+      "f0": 557,
+      "f1": 563,
+      "prob": 0.9993
+    },
+    {
+      "palavra": "em",
+      "text": "em",
+      "t0": 18.78,
+      "t1": 18.9,
+      "f0": 563,
+      "f1": 567,
+      "prob": 0.9658
+    },
+    {
+      "palavra": "carro",
+      "text": "carro",
+      "t0": 18.9,
+      "t1": 19.12,
+      "f0": 567,
+      "f1": 574,
+      "prob": 0.9989
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 19.12,
+      "t1": 19.22,
+      "f0": 574,
+      "f1": 577,
+      "prob": 0.9445
+    },
+    {
+      "palavra": "parafusou",
+      "text": "parafusou",
+      "t0": 19.22,
+      "t1": 19.56,
+      "f0": 577,
+      "f1": 587,
+      "prob": 0.9004
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 19.56,
+      "t1": 19.66,
+      "f0": 587,
+      "f1": 590,
+      "prob": 0.9889
+    },
+    {
+      "palavra": "espeto",
+      "text": "espeto",
+      "t0": 19.66,
+      "t1": 19.9,
+      "f0": 590,
+      "f1": 597,
+      "prob": 0.8652
+    },
+    {
+      "palavra": "gigante",
+      "text": "gigante",
+      "t0": 19.9,
+      "t1": 20.44,
+      "f0": 597,
+      "f1": 613,
+      "prob": 0.9917
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 20.44,
+      "t1": 20.6,
+      "f0": 613,
+      "f1": 618,
+      "prob": 0.9884
+    },
+    {
+      "palavra": "aço",
+      "text": "aço",
+      "t0": 20.6,
+      "t1": 20.8,
+      "f0": 618,
+      "f1": 624,
+      "prob": 0.9878
+    },
+    {
+      "palavra": "no",
+      "text": "no",
+      "t0": 20.8,
+      "t1": 20.94,
+      "f0": 624,
+      "f1": 628,
+      "prob": 0.9722
+    },
+    {
+      "palavra": "meio",
+      "text": "meio",
+      "t0": 20.94,
+      "t1": 21.1,
+      "f0": 628,
+      "f1": 633,
+      "prob": 0.9994
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 21.1,
+      "t1": 21.26,
+      "f0": 633,
+      "f1": 638,
+      "prob": 0.9941
+    },
+    {
+      "palavra": "cada",
+      "text": "cada",
+      "t0": 21.26,
+      "t1": 21.46,
+      "f0": 638,
+      "f1": 644,
+      "prob": 0.9983
+    },
+    {
+      "palavra": "volante,",
+      "text": "volante,",
+      "t0": 21.46,
+      "t1": 21.88,
+      "f0": 644,
+      "f1": 656,
+      "prob": 0.9888
+    },
+    {
+      "palavra": "apontando",
+      "text": "apontando",
+      "t0": 22.02,
+      "t1": 22.52,
+      "f0": 661,
+      "f1": 676,
+      "prob": 0.997
+    },
+    {
+      "palavra": "direto",
+      "text": "direto",
+      "t0": 22.52,
+      "t1": 23.12,
+      "f0": 676,
+      "f1": 694,
+      "prob": 0.9834
+    },
+    {
+      "palavra": "para",
+      "text": "para",
+      "t0": 23.12,
+      "t1": 23.3,
+      "f0": 694,
+      "f1": 699,
+      "prob": 0.8197
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 23.3,
+      "t1": 23.36,
+      "f0": 699,
+      "f1": 701,
+      "prob": 0.9967
+    },
+    {
+      "palavra": "peito",
+      "text": "peito",
+      "t0": 23.36,
+      "t1": 23.58,
+      "f0": 701,
+      "f1": 707,
+      "prob": 0.9975
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 23.58,
+      "t1": 23.7,
+      "f0": 707,
+      "f1": 711,
+      "prob": 0.9798
+    },
+    {
+      "palavra": "quem",
+      "text": "quem",
+      "t0": 23.7,
+      "t1": 23.82,
+      "f0": 711,
+      "f1": 715,
+      "prob": 0.9612
+    },
+    {
+      "palavra": "dirige.",
+      "text": "dirige.",
+      "t0": 23.82,
+      "t1": 24.12,
+      "f0": 715,
+      "f1": 724,
+      "prob": 0.9763
+    },
+    {
+      "palavra": "No",
+      "text": "No",
+      "t0": 24.26,
+      "t1": 24.36,
+      "f0": 728,
+      "f1": 731,
+      "prob": 0.9704
+    },
+    {
+      "palavra": "dia",
+      "text": "dia",
+      "t0": 24.36,
+      "t1": 24.48,
+      "f0": 731,
+      "f1": 734,
+      "prob": 0.9993
+    },
+    {
+      "palavra": "seguinte,",
+      "text": "seguinte,",
+      "t0": 24.48,
+      "t1": 24.72,
+      "f0": 734,
+      "f1": 742,
+      "prob": 0.9978
+    },
+    {
+      "palavra": "tinha",
+      "text": "tinha",
+      "t0": 24.96,
+      "t1": 25.04,
+      "f0": 749,
+      "f1": 751,
+      "prob": 0.9631
+    },
+    {
+      "palavra": "uma",
+      "text": "uma",
+      "t0": 25.04,
+      "t1": 25.16,
+      "f0": 751,
+      "f1": 755,
+      "prob": 0.9957
+    },
+    {
+      "palavra": "multidão",
+      "text": "multidão",
+      "t0": 25.16,
+      "t1": 25.66,
+      "f0": 755,
+      "f1": 770,
+      "prob": 0.9872
+    },
+    {
+      "palavra": "na",
+      "text": "na",
+      "t0": 25.66,
+      "t1": 25.78,
+      "f0": 770,
+      "f1": 773,
+      "prob": 0.9824
+    },
+    {
+      "palavra": "porta",
+      "text": "porta",
+      "t0": 25.78,
+      "t1": 25.98,
+      "f0": 773,
+      "f1": 779,
+      "prob": 0.9923
+    },
+    {
+      "palavra": "da",
+      "text": "da",
+      "t0": 25.98,
+      "t1": 26.14,
+      "f0": 779,
+      "f1": 784,
+      "prob": 0.9376
+    },
+    {
+      "palavra": "prefeitura",
+      "text": "prefeitura",
+      "t0": 26.14,
+      "t1": 26.6,
+      "f0": 784,
+      "f1": 798,
+      "prob": 0.952
+    },
+    {
+      "palavra": "gritando",
+      "text": "gritando",
+      "t0": 26.6,
+      "t1": 27.02,
+      "f0": 798,
+      "f1": 811,
+      "prob": 0.9373
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 27.02,
+      "t1": 27.14,
+      "f0": 811,
+      "f1": 814,
+      "prob": 0.9979
+    },
+    {
+      "palavra": "ele",
+      "text": "ele",
+      "t0": 27.14,
+      "t1": 27.22,
+      "f0": 814,
+      "f1": 817,
+      "prob": 0.9225
+    },
+    {
+      "palavra": "ficou",
+      "text": "ficou",
+      "t0": 27.22,
+      "t1": 27.34,
+      "f0": 817,
+      "f1": 820,
+      "prob": 0.9859
+    },
+    {
+      "palavra": "maluco.",
+      "text": "maluco.",
+      "t0": 27.34,
+      "t1": 27.76,
+      "f0": 820,
+      "f1": 833,
+      "prob": 0.9864
+    },
+    {
+      "palavra": "Ele",
+      "text": "Ele",
+      "t0": 27.76,
+      "t1": 27.98,
+      "f0": 833,
+      "f1": 839,
+      "prob": 0.2606
+    },
+    {
+      "palavra": "só",
+      "text": "só",
+      "t0": 27.98,
+      "t1": 28.12,
+      "f0": 839,
+      "f1": 844,
+      "prob": 0.9852
+    },
+    {
+      "palavra": "tomou",
+      "text": "tomou",
+      "t0": 28.12,
+      "t1": 28.36,
+      "f0": 844,
+      "f1": 851,
+      "prob": 0.9678
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 28.36,
+      "t1": 28.42,
+      "f0": 851,
+      "f1": 853,
+      "prob": 0.9479
+    },
+    {
+      "palavra": "gole",
+      "text": "gole",
+      "t0": 28.42,
+      "t1": 28.64,
+      "f0": 853,
+      "f1": 859,
+      "prob": 0.8149
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 28.64,
+      "t1": 28.76,
+      "f0": 859,
+      "f1": 863,
+      "prob": 0.9945
+    },
+    {
+      "palavra": "café",
+      "text": "café",
+      "t0": 28.76,
+      "t1": 28.96,
+      "f0": 863,
+      "f1": 869,
+      "prob": 0.9861
+    },
+    {
+      "palavra": "e",
+      "text": "e",
+      "t0": 28.96,
+      "t1": 29.14,
+      "f0": 869,
+      "f1": 874,
+      "prob": 0.9605
+    },
+    {
+      "palavra": "disse,",
+      "text": "disse,",
+      "t0": 29.14,
+      "t1": 29.3,
+      "f0": 874,
+      "f1": 879,
+      "prob": 0.9593
+    },
+    {
+      "palavra": "me",
+      "text": "me",
+      "t0": 29.52,
+      "t1": 29.62,
+      "f0": 886,
+      "f1": 889,
+      "prob": 0.4467
+    },
+    {
+      "palavra": "dá",
+      "text": "dá",
+      "t0": 29.62,
+      "t1": 29.76,
+      "f0": 889,
+      "f1": 893,
+      "prob": 0.9609
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 29.76,
+      "t1": 30.04,
+      "f0": 893,
+      "f1": 901,
+      "prob": 0.7742
+    },
+    {
+      "palavra": "mês.",
+      "text": "mês.",
+      "t0": 30.04,
+      "t1": 30.24,
+      "f0": 901,
+      "f1": 907,
+      "prob": 0.9915
+    },
+    {
+      "palavra": "Em",
+      "text": "Em",
+      "t0": 30.52,
+      "t1": 30.64,
+      "f0": 916,
+      "f1": 919,
+      "prob": 0.9084
+    },
+    {
+      "palavra": "cima",
+      "text": "cima",
+      "t0": 30.64,
+      "t1": 30.76,
+      "f0": 919,
+      "f1": 923,
+      "prob": 0.9994
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 30.76,
+      "t1": 30.88,
+      "f0": 923,
+      "f1": 926,
+      "prob": 0.9963
+    },
+    {
+      "palavra": "prédio",
+      "text": "prédio",
+      "t0": 30.88,
+      "t1": 31.16,
+      "f0": 926,
+      "f1": 935,
+      "prob": 0.9978
+    },
+    {
+      "palavra": "tinha",
+      "text": "tinha",
+      "t0": 31.16,
+      "t1": 31.32,
+      "f0": 935,
+      "f1": 940,
+      "prob": 0.4449
+    },
+    {
+      "palavra": "um",
+      "text": "um",
+      "t0": 31.32,
+      "t1": 31.4,
+      "f0": 940,
+      "f1": 942,
+      "prob": 0.9873
+    },
+    {
+      "palavra": "placar",
+      "text": "placar",
+      "t0": 31.4,
+      "t1": 31.74,
+      "f0": 942,
+      "f1": 952,
+      "prob": 0.9729
+    },
+    {
+      "palavra": "marcando",
+      "text": "marcando",
+      "t0": 31.74,
+      "t1": 32.1,
+      "f0": 952,
+      "f1": 963,
+      "prob": 0.8713
+    },
+    {
+      "palavra": "os",
+      "text": "os",
+      "t0": 32.1,
+      "t1": 32.38,
+      "f0": 963,
+      "f1": 971,
+      "prob": 0.8726
+    },
+    {
+      "palavra": "dias",
+      "text": "dias",
+      "t0": 32.38,
+      "t1": 32.6,
+      "f0": 971,
+      "f1": 978,
+      "prob": 0.9582
+    },
+    {
+      "palavra": "sem",
+      "text": "sem",
+      "t0": 32.6,
+      "t1": 32.8,
+      "f0": 978,
+      "f1": 984,
+      "prob": 0.9919
+    },
+    {
+      "palavra": "acidente.",
+      "text": "acidente.",
+      "t0": 32.8,
+      "t1": 33.1,
+      "f0": 984,
+      "f1": 993,
+      "prob": 0.9727
+    },
+    {
+      "palavra": "Fazia",
+      "text": "Fazia",
+      "t0": 33.34,
+      "t1": 33.6,
+      "f0": 1000,
+      "f1": 1008,
+      "prob": 0.8216
+    },
+    {
+      "palavra": "20",
+      "text": "20",
+      "t0": 33.6,
+      "t1": 33.92,
+      "f0": 1008,
+      "f1": 1018,
+      "prob": 0.7917
+    },
+    {
+      "palavra": "anos",
+      "text": "anos",
+      "t0": 33.92,
+      "t1": 34.2,
+      "f0": 1018,
+      "f1": 1026,
+      "prob": 0.9993
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 34.2,
+      "t1": 34.34,
+      "f0": 1026,
+      "f1": 1030,
+      "prob": 0.7275
+    },
+    {
+      "palavra": "só",
+      "text": "só",
+      "t0": 34.34,
+      "t1": 34.44,
+      "f0": 1030,
+      "f1": 1033,
+      "prob": 0.9952
+    },
+    {
+      "palavra": "mostrava",
+      "text": "mostrava",
+      "t0": 34.44,
+      "t1": 34.8,
+      "f0": 1033,
+      "f1": 1044,
+      "prob": 0.9758
+    },
+    {
+      "palavra": "zero.",
+      "text": "zero.",
+      "t0": 34.8,
+      "t1": 35.12,
+      "f0": 1044,
+      "f1": 1054,
+      "prob": 0.4736
+    },
+    {
+      "palavra": "De",
+      "text": "De",
+      "t0": 35.3,
+      "t1": 35.38,
+      "f0": 1059,
+      "f1": 1061,
+      "prob": 0.915
+    },
+    {
+      "palavra": "repente,",
+      "text": "repente,",
+      "t0": 35.38,
+      "t1": 35.6,
+      "f0": 1061,
+      "f1": 1068,
+      "prob": 0.9994
+    },
+    {
+      "palavra": "virou",
+      "text": "virou",
+      "t0": 35.9,
+      "t1": 36.06,
+      "f0": 1077,
+      "f1": 1082,
+      "prob": 0.9927
+    },
+    {
+      "palavra": "um,",
+      "text": "um,",
+      "t0": 36.06,
+      "t1": 36.2,
+      "f0": 1082,
+      "f1": 1086,
+      "prob": 0.5643
+    },
+    {
+      "palavra": "dois,",
+      "text": "dois,",
+      "t0": 36.44,
+      "t1": 36.64,
+      "f0": 1093,
+      "f1": 1099,
+      "prob": 0.9953
+    },
+    {
+      "palavra": "trinta.",
+      "text": "trinta.",
+      "t0": 37.0,
+      "t1": 37.3,
+      "f0": 1110,
+      "f1": 1119,
+      "prob": 0.8832
+    },
+    {
+      "palavra": "Isso",
+      "text": "Isso",
+      "t0": 37.6,
+      "t1": 37.7,
+      "f0": 1128,
+      "f1": 1131,
+      "prob": 0.9807
+    },
+    {
+      "palavra": "tem",
+      "text": "tem",
+      "t0": 37.7,
+      "t1": 37.88,
+      "f0": 1131,
+      "f1": 1136,
+      "prob": 0.9906
+    },
+    {
+      "palavra": "nome,",
+      "text": "nome,",
+      "t0": 37.88,
+      "t1": 38.1,
+      "f0": 1136,
+      "f1": 1143,
+      "prob": 0.9978
+    },
+    {
+      "palavra": "compensação",
+      "text": "compensação",
+      "t0": 38.3,
+      "t1": 38.84,
+      "f0": 1149,
+      "f1": 1165,
+      "prob": 0.9934
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 38.84,
+      "t1": 39.04,
+      "f0": 1165,
+      "f1": 1171,
+      "prob": 0.9973
+    },
+    {
+      "palavra": "risco.",
+      "text": "risco.",
+      "t0": 39.04,
+      "t1": 39.36,
+      "f0": 1171,
+      "f1": 1181,
+      "prob": 0.9973
+    },
+    {
+      "palavra": "Quanto",
+      "text": "Quanto",
+      "t0": 39.48,
+      "t1": 39.6,
+      "f0": 1184,
+      "f1": 1188,
+      "prob": 0.9876
+    },
+    {
+      "palavra": "mais",
+      "text": "mais",
+      "t0": 39.6,
+      "t1": 39.9,
+      "f0": 1188,
+      "f1": 1197,
+      "prob": 0.9947
+    },
+    {
+      "palavra": "seguro",
+      "text": "seguro",
+      "t0": 39.9,
+      "t1": 40.18,
+      "f0": 1197,
+      "f1": 1205,
+      "prob": 0.9811
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 40.18,
+      "t1": 40.32,
+      "f0": 1205,
+      "f1": 1210,
+      "prob": 0.9906
+    },
+    {
+      "palavra": "carro",
+      "text": "carro",
+      "t0": 40.32,
+      "t1": 40.4,
+      "f0": 1210,
+      "f1": 1212,
+      "prob": 0.9997
+    },
+    {
+      "palavra": "parece,",
+      "text": "parece,",
+      "t0": 40.4,
+      "t1": 40.78,
+      "f0": 1212,
+      "f1": 1223,
+      "prob": 0.9715
+    },
+    {
+      "palavra": "pior",
+      "text": "pior",
+      "t0": 40.92,
+      "t1": 41.14,
+      "f0": 1228,
+      "f1": 1234,
+      "prob": 0.9962
+    },
+    {
+      "palavra": "você",
+      "text": "você",
+      "t0": 41.14,
+      "t1": 41.38,
+      "f0": 1234,
+      "f1": 1241,
+      "prob": 0.9867
+    },
+    {
+      "palavra": "dirige.",
+      "text": "dirige.",
+      "t0": 41.38,
+      "t1": 41.7,
+      "f0": 1241,
+      "f1": 1251,
+      "prob": 0.9565
+    },
+    {
+      "palavra": "O",
+      "text": "O",
+      "t0": 41.86,
+      "t1": 41.98,
+      "f0": 1256,
+      "f1": 1259,
+      "prob": 0.9244
+    },
+    {
+      "palavra": "cinto",
+      "text": "cinto",
+      "t0": 41.98,
+      "t1": 42.2,
+      "f0": 1259,
+      "f1": 1266,
+      "prob": 0.8903
+    },
+    {
+      "palavra": "fez",
+      "text": "fez",
+      "t0": 42.2,
+      "t1": 42.38,
+      "f0": 1266,
+      "f1": 1271,
+      "prob": 0.9832
+    },
+    {
+      "palavra": "você",
+      "text": "você",
+      "t0": 42.38,
+      "t1": 42.56,
+      "f0": 1271,
+      "f1": 1277,
+      "prob": 0.9976
+    },
+    {
+      "palavra": "acelerar",
+      "text": "acelerar",
+      "t0": 42.56,
+      "t1": 42.92,
+      "f0": 1277,
+      "f1": 1288,
+      "prob": 0.9887
+    },
+    {
+      "palavra": "mais.",
+      "text": "mais.",
+      "t0": 42.92,
+      "t1": 43.14,
+      "f0": 1288,
+      "f1": 1294,
+      "prob": 0.997
+    },
+    {
+      "palavra": "E",
+      "text": "E",
+      "t0": 43.38,
+      "t1": 43.44,
+      "f0": 1301,
+      "f1": 1303,
+      "prob": 0.9428
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 43.44,
+      "t1": 43.48,
+      "f0": 1303,
+      "f1": 1304,
+      "prob": 0.9936
+    },
+    {
+      "palavra": "freio",
+      "text": "freio",
+      "t0": 43.48,
+      "t1": 43.68,
+      "f0": 1304,
+      "f1": 1310,
+      "prob": 0.9655
+    },
+    {
+      "palavra": "bom",
+      "text": "bom",
+      "t0": 43.68,
+      "t1": 43.88,
+      "f0": 1310,
+      "f1": 1316,
+      "prob": 0.9818
+    },
+    {
+      "palavra": "fez",
+      "text": "fez",
+      "t0": 43.88,
+      "t1": 44.12,
+      "f0": 1316,
+      "f1": 1324,
+      "prob": 0.7783
+    },
+    {
+      "palavra": "todo",
+      "text": "todo",
+      "t0": 44.12,
+      "t1": 44.36,
+      "f0": 1324,
+      "f1": 1331,
+      "prob": 0.9974
+    },
+    {
+      "palavra": "mundo",
+      "text": "mundo",
+      "t0": 44.36,
+      "t1": 44.58,
+      "f0": 1331,
+      "f1": 1337,
+      "prob": 0.9145
+    },
+    {
+      "palavra": "frear",
+      "text": "frear",
+      "t0": 44.58,
+      "t1": 44.84,
+      "f0": 1337,
+      "f1": 1345,
+      "prob": 0.995
+    },
+    {
+      "palavra": "em",
+      "text": "em",
+      "t0": 44.84,
+      "t1": 44.94,
+      "f0": 1345,
+      "f1": 1348,
+      "prob": 0.982
+    },
+    {
+      "palavra": "cima",
+      "text": "cima",
+      "t0": 44.94,
+      "t1": 45.08,
+      "f0": 1348,
+      "f1": 1352,
+      "prob": 0.9963
+    },
+    {
+      "palavra": "da",
+      "text": "da",
+      "t0": 45.08,
+      "t1": 45.22,
+      "f0": 1352,
+      "f1": 1357,
+      "prob": 0.9961
+    },
+    {
+      "palavra": "hora.",
+      "text": "hora.",
+      "t0": 45.22,
+      "t1": 45.38,
+      "f0": 1357,
+      "f1": 1361,
+      "prob": 0.9894
+    },
+    {
+      "palavra": "Mas",
+      "text": "Mas",
+      "t0": 45.46,
+      "t1": 45.64,
+      "f0": 1364,
+      "f1": 1369,
+      "prob": 0.9808
+    },
+    {
+      "palavra": "com",
+      "text": "com",
+      "t0": 45.64,
+      "t1": 45.78,
+      "f0": 1369,
+      "f1": 1373,
+      "prob": 0.9613
+    },
+    {
+      "palavra": "uma",
+      "text": "uma",
+      "t0": 45.78,
+      "t1": 45.94,
+      "f0": 1373,
+      "f1": 1378,
+      "prob": 0.9835
+    },
+    {
+      "palavra": "lança",
+      "text": "lança",
+      "t0": 45.94,
+      "t1": 46.22,
+      "f0": 1378,
+      "f1": 1387,
+      "prob": 0.9879
+    },
+    {
+      "palavra": "apontada",
+      "text": "apontada",
+      "t0": 46.22,
+      "t1": 46.6,
+      "f0": 1387,
+      "f1": 1398,
+      "prob": 0.9725
+    },
+    {
+      "palavra": "para",
+      "text": "para",
+      "t0": 46.6,
+      "t1": 46.74,
+      "f0": 1398,
+      "f1": 1402,
+      "prob": 0.4501
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 46.74,
+      "t1": 46.82,
+      "f0": 1402,
+      "f1": 1405,
+      "prob": 0.9323
+    },
+    {
+      "palavra": "seu",
+      "text": "seu",
+      "t0": 46.82,
+      "t1": 46.9,
+      "f0": 1405,
+      "f1": 1407,
+      "prob": 0.9946
+    },
+    {
+      "palavra": "peito,",
+      "text": "peito,",
+      "t0": 46.9,
+      "t1": 47.24,
+      "f0": 1407,
+      "f1": 1417,
+      "prob": 0.9919
+    },
+    {
+      "palavra": "ninguém",
+      "text": "ninguém",
+      "t0": 47.42,
+      "t1": 47.62,
+      "f0": 1423,
+      "f1": 1429,
+      "prob": 0.9905
+    },
+    {
+      "palavra": "com",
+      "text": "com",
+      "t0": 47.62,
+      "t1": 47.8,
+      "f0": 1429,
+      "f1": 1434,
+      "prob": 0.3589
+    },
+    {
+      "palavra": "a",
+      "text": "a",
+      "t0": 47.8,
+      "t1": 47.84,
+      "f0": 1434,
+      "f1": 1435,
+      "prob": 0.5263
+    },
+    {
+      "palavra": "lá",
+      "text": "lá",
+      "t0": 47.84,
+      "t1": 47.94,
+      "f0": 1435,
+      "f1": 1438,
+      "prob": 0.564
+    },
+    {
+      "palavra": "na",
+      "text": "na",
+      "t0": 47.94,
+      "t1": 48.02,
+      "f0": 1438,
+      "f1": 1441,
+      "prob": 0.9936
+    },
+    {
+      "palavra": "traseira.",
+      "text": "traseira.",
+      "t0": 48.02,
+      "t1": 48.4,
+      "f0": 1441,
+      "f1": 1452,
+      "prob": 0.9952
+    },
+    {
+      "palavra": "Todo",
+      "text": "Todo",
+      "t0": 48.48,
+      "t1": 48.6,
+      "f0": 1454,
+      "f1": 1458,
+      "prob": 0.9953
+    },
+    {
+      "palavra": "mundo",
+      "text": "mundo",
+      "t0": 48.6,
+      "t1": 48.8,
+      "f0": 1458,
+      "f1": 1464,
+      "prob": 0.9994
+    },
+    {
+      "palavra": "freia",
+      "text": "freia",
+      "t0": 48.8,
+      "t1": 49.12,
+      "f0": 1464,
+      "f1": 1474,
+      "prob": 0.9938
+    },
+    {
+      "palavra": "no",
+      "text": "no",
+      "t0": 49.12,
+      "t1": 49.22,
+      "f0": 1474,
+      "f1": 1477,
+      "prob": 0.975
+    },
+    {
+      "palavra": "amarelo",
+      "text": "amarelo",
+      "t0": 49.22,
+      "t1": 49.56,
+      "f0": 1477,
+      "f1": 1487,
+      "prob": 0.997
+    },
+    {
+      "palavra": "como",
+      "text": "como",
+      "t0": 49.56,
+      "t1": 49.74,
+      "f0": 1487,
+      "f1": 1492,
+      "prob": 0.7612
+    },
+    {
+      "palavra": "se",
+      "text": "se",
+      "t0": 49.74,
+      "t1": 49.86,
+      "f0": 1492,
+      "f1": 1496,
+      "prob": 0.9993
+    },
+    {
+      "palavra": "fosse",
+      "text": "fosse",
+      "t0": 49.86,
+      "t1": 50.02,
+      "f0": 1496,
+      "f1": 1501,
+      "prob": 0.9988
+    },
+    {
+      "palavra": "vermelho.",
+      "text": "vermelho.",
+      "t0": 50.02,
+      "t1": 50.48,
+      "f0": 1501,
+      "f1": 1514,
+      "prob": 0.9949
+    },
+    {
+      "palavra": "E",
+      "text": "E",
+      "t0": 50.54,
+      "t1": 50.62,
+      "f0": 1516,
+      "f1": 1519,
+      "prob": 0.9882
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 50.62,
+      "t1": 50.7,
+      "f0": 1519,
+      "f1": 1521,
+      "prob": 0.9959
+    },
+    {
+      "palavra": "cara",
+      "text": "cara",
+      "t0": 50.7,
+      "t1": 50.84,
+      "f0": 1521,
+      "f1": 1525,
+      "prob": 0.9975
+    },
+    {
+      "palavra": "que",
+      "text": "que",
+      "t0": 50.84,
+      "t1": 50.96,
+      "f0": 1525,
+      "f1": 1529,
+      "prob": 0.988
+    },
+    {
+      "palavra": "dirige",
+      "text": "dirige",
+      "t0": 50.96,
+      "t1": 51.24,
+      "f0": 1529,
+      "f1": 1537,
+      "prob": 0.9665
+    },
+    {
+      "palavra": "mexendo",
+      "text": "mexendo",
+      "t0": 51.24,
+      "t1": 51.58,
+      "f0": 1537,
+      "f1": 1547,
+      "prob": 0.9542
+    },
+    {
+      "palavra": "no",
+      "text": "no",
+      "t0": 51.58,
+      "t1": 51.76,
+      "f0": 1547,
+      "f1": 1553,
+      "prob": 0.9885
+    },
+    {
+      "palavra": "celular",
+      "text": "celular",
+      "t0": 51.76,
+      "t1": 52.08,
+      "f0": 1553,
+      "f1": 1562,
+      "prob": 0.9958
+    },
+    {
+      "palavra": "há",
+      "text": "há",
+      "t0": 52.08,
+      "t1": 52.24,
+      "f0": 1562,
+      "f1": 1567,
+      "prob": 0.945
+    },
+    {
+      "palavra": "dez",
+      "text": "dez",
+      "t0": 52.24,
+      "t1": 52.48,
+      "f0": 1567,
+      "f1": 1574,
+      "prob": 0.3839
+    },
+    {
+      "palavra": "anos,",
+      "text": "anos,",
+      "t0": 52.48,
+      "t1": 52.8,
+      "f0": 1574,
+      "f1": 1584,
+      "prob": 0.9998
+    },
+    {
+      "palavra": "agora",
+      "text": "agora",
+      "t0": 52.96,
+      "t1": 53.24,
+      "f0": 1589,
+      "f1": 1597,
+      "prob": 0.984
+    },
+    {
+      "palavra": "anda",
+      "text": "anda",
+      "t0": 53.24,
+      "t1": 53.44,
+      "f0": 1597,
+      "f1": 1603,
+      "prob": 0.9757
+    },
+    {
+      "palavra": "com",
+      "text": "com",
+      "t0": 53.44,
+      "t1": 53.58,
+      "f0": 1603,
+      "f1": 1607,
+      "prob": 0.9984
+    },
+    {
+      "palavra": "as",
+      "text": "as",
+      "t0": 53.58,
+      "t1": 53.7,
+      "f0": 1607,
+      "f1": 1611,
+      "prob": 0.9954
+    },
+    {
+      "palavra": "duas",
+      "text": "duas",
+      "t0": 53.7,
+      "t1": 53.82,
+      "f0": 1611,
+      "f1": 1615,
+      "prob": 0.9955
+    },
+    {
+      "palavra": "mãos",
+      "text": "mãos",
+      "t0": 53.82,
+      "t1": 54.14,
+      "f0": 1615,
+      "f1": 1624,
+      "prob": 0.9488
+    },
+    {
+      "palavra": "travadas",
+      "text": "travadas",
+      "t0": 54.14,
+      "t1": 54.54,
+      "f0": 1624,
+      "f1": 1636,
+      "prob": 0.9703
+    },
+    {
+      "palavra": "do",
+      "text": "do",
+      "t0": 54.54,
+      "t1": 54.66,
+      "f0": 1636,
+      "f1": 1640,
+      "prob": 0.5727
+    },
+    {
+      "palavra": "volante.",
+      "text": "volante.",
+      "t0": 54.66,
+      "t1": 54.94,
+      "f0": 1640,
+      "f1": 1648,
+      "prob": 0.9781
+    },
+    {
+      "palavra": "E",
+      "text": "E",
+      "t0": 55.08,
+      "t1": 55.24,
+      "f0": 1652,
+      "f1": 1657,
+      "prob": 0.9807
+    },
+    {
+      "palavra": "o",
+      "text": "o",
+      "t0": 55.24,
+      "t1": 55.38,
+      "f0": 1657,
+      "f1": 1661,
+      "prob": 0.9874
+    },
+    {
+      "palavra": "banco",
+      "text": "banco",
+      "t0": 55.38,
+      "t1": 55.54,
+      "f0": 1661,
+      "f1": 1666,
+      "prob": 0.9955
+    },
+    {
+      "palavra": "todo",
+      "text": "todo",
+      "t0": 55.54,
+      "t1": 55.72,
+      "f0": 1666,
+      "f1": 1672,
+      "prob": 0.9945
+    },
+    {
+      "palavra": "para",
+      "text": "para",
+      "t0": 55.72,
+      "t1": 55.9,
+      "f0": 1672,
+      "f1": 1677,
+      "prob": 0.8595
+    },
+    {
+      "palavra": "trás.",
+      "text": "trás.",
+      "t0": 55.9,
+      "t1": 56.1,
+      "f0": 1677,
+      "f1": 1683,
+      "prob": 0.9912
+    },
+    {
+      "palavra": "Comenta",
+      "text": "Comenta",
+      "t0": 56.1,
+      "t1": 56.58,
+      "f0": 1683,
+      "f1": 1697,
+      "prob": 0.8751
+    },
+    {
+      "palavra": "1",
+      "text": "1",
+      "t0": 56.58,
+      "t1": 56.8,
+      "f0": 1697,
+      "f1": 1704,
+      "prob": 0.5902
+    },
+    {
+      "palavra": "se",
+      "text": "se",
+      "t0": 56.8,
+      "t1": 57.02,
+      "f0": 1704,
+      "f1": 1711,
+      "prob": 0.8672
+    },
+    {
+      "palavra": "você",
+      "text": "você",
+      "t0": 57.02,
+      "t1": 57.2,
+      "f0": 1711,
+      "f1": 1716,
+      "prob": 0.9169
+    },
+    {
+      "palavra": "dirigiria",
+      "text": "dirigiria",
+      "t0": 57.2,
+      "t1": 57.72,
+      "f0": 1716,
+      "f1": 1732,
+      "prob": 0.9807
+    },
+    {
+      "palavra": "assim",
+      "text": "assim",
+      "t0": 57.72,
+      "t1": 57.86,
+      "f0": 1732,
+      "f1": 1736,
+      "prob": 0.8723
+    },
+    {
+      "palavra": "ou",
+      "text": "ou",
+      "t0": 57.86,
+      "t1": 58.18,
+      "f0": 1736,
+      "f1": 1745,
+      "prob": 0.5969
+    },
+    {
+      "palavra": "2",
+      "text": "2",
+      "t0": 58.18,
+      "t1": 58.5,
+      "f0": 1745,
+      "f1": 1755,
+      "prob": 0.9607
+    },
+    {
+      "palavra": "seria",
+      "text": "seria",
+      "t0": 58.5,
+      "t1": 58.9,
+      "f0": 1755,
+      "f1": 1767,
+      "prob": 0.632
+    },
+    {
+      "palavra": "de",
+      "text": "de",
+      "t0": 58.9,
+      "t1": 59.12,
+      "f0": 1767,
+      "f1": 1774,
+      "prob": 0.6128
+    },
+    {
+      "palavra": "ônibus.",
+      "text": "ônibus.",
+      "t0": 59.12,
+      "t1": 59.46,
+      "f0": 1774,
+      "f1": 1784,
+      "prob": 0.9953
+    }
+  ],
+  "blocos": [
+    {
+      "t0": 0.0,
+      "t1": 0.36,
+      "f0": 0,
+      "f1": 11,
+      "texto": "E se todo",
+      "text": "E se todo"
+    },
+    {
+      "t0": 0.36,
+      "t1": 1.12,
+      "f0": 11,
+      "f1": 34,
+      "texto": "volante de carro",
+      "text": "volante de carro"
+    },
+    {
+      "t0": 1.12,
+      "t1": 1.94,
+      "f0": 34,
+      "f1": 58,
+      "texto": "tivesse um espinho",
+      "text": "tivesse um espinho"
+    },
+    {
+      "t0": 1.94,
+      "t1": 2.74,
+      "f0": 58,
+      "f1": 82,
+      "texto": "de aço apontado",
+      "text": "de aço apontado"
+    },
+    {
+      "t0": 2.74,
+      "t1": 2.98,
+      "f0": 82,
+      "f1": 89,
+      "texto": "para o seu",
+      "text": "para o seu"
+    },
+    {
+      "t0": 2.98,
+      "t1": 3.5,
+      "f0": 89,
+      "f1": 105,
+      "texto": "peito?",
+      "text": "peito?"
+    },
+    {
+      "t0": 3.5,
+      "t1": 4.08,
+      "f0": 105,
+      "f1": 122,
+      "texto": "Os acidentes iam",
+      "text": "Os acidentes iam"
+    },
+    {
+      "t0": 4.08,
+      "t1": 4.7,
+      "f0": 122,
+      "f1": 141,
+      "texto": "despencar.",
+      "text": "despencar."
+    },
+    {
+      "t0": 4.7,
+      "t1": 5.36,
+      "f0": 141,
+      "f1": 161,
+      "texto": "Imagine a cidade",
+      "text": "Imagine a cidade"
+    },
+    {
+      "t0": 5.36,
+      "t1": 5.98,
+      "f0": 161,
+      "f1": 179,
+      "texto": "com os piores",
+      "text": "com os piores"
+    },
+    {
+      "t0": 5.98,
+      "t1": 6.62,
+      "f0": 179,
+      "f1": 199,
+      "texto": "motoristas do",
+      "text": "motoristas do"
+    },
+    {
+      "t0": 6.62,
+      "t1": 7.06,
+      "f0": 199,
+      "f1": 212,
+      "texto": "Brasil.",
+      "text": "Brasil."
+    },
+    {
+      "t0": 7.06,
+      "t1": 7.44,
+      "f0": 212,
+      "f1": 223,
+      "texto": "O chefe de",
+      "text": "O chefe de"
+    },
+    {
+      "t0": 7.44,
+      "t1": 7.96,
+      "f0": 223,
+      "f1": 239,
+      "texto": "trânsito já tinha",
+      "text": "trânsito já tinha"
+    },
+    {
+      "t0": 7.96,
+      "t1": 8.86,
+      "f0": 239,
+      "f1": 266,
+      "texto": "tentado de tudo.",
+      "text": "tentado de tudo."
+    },
+    {
+      "t0": 8.86,
+      "t1": 9.52,
+      "f0": 266,
+      "f1": 286,
+      "texto": "Obrigou todo mundo",
+      "text": "Obrigou todo mundo"
+    },
+    {
+      "t0": 9.52,
+      "t1": 10.08,
+      "f0": 286,
+      "f1": 302,
+      "texto": "a usar cinto",
+      "text": "a usar cinto"
+    },
+    {
+      "t0": 10.08,
+      "t1": 10.68,
+      "f0": 302,
+      "f1": 320,
+      "texto": "e as batidas",
+      "text": "e as batidas"
+    },
+    {
+      "t0": 10.68,
+      "t1": 11.2,
+      "f0": 320,
+      "f1": 336,
+      "texto": "continuaram",
+      "text": "continuaram"
+    },
+    {
+      "t0": 11.2,
+      "t1": 12.02,
+      "f0": 336,
+      "f1": 361,
+      "texto": "iguais.",
+      "text": "iguais."
+    },
+    {
+      "t0": 12.02,
+      "t1": 12.6,
+      "f0": 361,
+      "f1": 378,
+      "texto": "Aí ele colocou",
+      "text": "Aí ele colocou"
+    },
+    {
+      "t0": 12.6,
+      "t1": 13.24,
+      "f0": 378,
+      "f1": 397,
+      "texto": "frio de corrida",
+      "text": "frio de corrida"
+    },
+    {
+      "t0": 13.24,
+      "t1": 13.9,
+      "f0": 397,
+      "f1": 417,
+      "texto": "em todos os",
+      "text": "em todos os"
+    },
+    {
+      "t0": 13.9,
+      "t1": 14.74,
+      "f0": 417,
+      "f1": 442,
+      "texto": "táxis da cidade.",
+      "text": "táxis da cidade."
+    },
+    {
+      "t0": 14.74,
+      "t1": 15.34,
+      "f0": 442,
+      "f1": 460,
+      "texto": "Resultado,",
+      "text": "Resultado,"
+    },
+    {
+      "t0": 15.34,
+      "t1": 15.84,
+      "f0": 460,
+      "f1": 475,
+      "texto": "continuaram",
+      "text": "continuaram"
+    },
+    {
+      "t0": 15.84,
+      "t1": 16.5,
+      "f0": 475,
+      "f1": 495,
+      "texto": "batendo do mesmo",
+      "text": "batendo do mesmo"
+    },
+    {
+      "t0": 16.5,
+      "t1": 16.88,
+      "f0": 495,
+      "f1": 506,
+      "texto": "jeito.",
+      "text": "jeito."
+    },
+    {
+      "t0": 16.88,
+      "t1": 17.34,
+      "f0": 506,
+      "f1": 520,
+      "texto": "Até que numa",
+      "text": "Até que numa"
+    },
+    {
+      "t0": 17.34,
+      "t1": 18.24,
+      "f0": 520,
+      "f1": 547,
+      "texto": "madrugrada, ele",
+      "text": "madrugrada, ele"
+    },
+    {
+      "t0": 18.24,
+      "t1": 18.78,
+      "f0": 547,
+      "f1": 563,
+      "texto": "saiu de carro",
+      "text": "saiu de carro"
+    },
+    {
+      "t0": 18.78,
+      "t1": 19.22,
+      "f0": 563,
+      "f1": 577,
+      "texto": "em carro e",
+      "text": "em carro e"
+    },
+    {
+      "t0": 19.22,
+      "t1": 19.66,
+      "f0": 577,
+      "f1": 590,
+      "texto": "parafusou um",
+      "text": "parafusou um"
+    },
+    {
+      "t0": 19.66,
+      "t1": 20.6,
+      "f0": 590,
+      "f1": 618,
+      "texto": "espeto gigante de",
+      "text": "espeto gigante de"
+    },
+    {
+      "t0": 20.6,
+      "t1": 21.1,
+      "f0": 618,
+      "f1": 633,
+      "texto": "aço no meio",
+      "text": "aço no meio"
+    },
+    {
+      "t0": 21.1,
+      "t1": 22.02,
+      "f0": 633,
+      "f1": 661,
+      "texto": "de cada volante,",
+      "text": "de cada volante,"
+    },
+    {
+      "t0": 22.02,
+      "t1": 23.12,
+      "f0": 661,
+      "f1": 694,
+      "texto": "apontando direto",
+      "text": "apontando direto"
+    },
+    {
+      "t0": 23.12,
+      "t1": 23.58,
+      "f0": 694,
+      "f1": 707,
+      "texto": "para o peito",
+      "text": "para o peito"
+    },
+    {
+      "t0": 23.58,
+      "t1": 24.26,
+      "f0": 707,
+      "f1": 728,
+      "texto": "de quem dirige.",
+      "text": "de quem dirige."
+    },
+    {
+      "t0": 24.26,
+      "t1": 24.96,
+      "f0": 728,
+      "f1": 749,
+      "texto": "No dia seguinte,",
+      "text": "No dia seguinte,"
+    },
+    {
+      "t0": 24.96,
+      "t1": 25.66,
+      "f0": 749,
+      "f1": 770,
+      "texto": "tinha uma multidão",
+      "text": "tinha uma multidão"
+    },
+    {
+      "t0": 25.66,
+      "t1": 26.14,
+      "f0": 770,
+      "f1": 784,
+      "texto": "na porta da",
+      "text": "na porta da"
+    },
+    {
+      "t0": 26.14,
+      "t1": 26.6,
+      "f0": 784,
+      "f1": 798,
+      "texto": "prefeitura",
+      "text": "prefeitura"
+    },
+    {
+      "t0": 26.6,
+      "t1": 27.22,
+      "f0": 798,
+      "f1": 817,
+      "texto": "gritando que ele",
+      "text": "gritando que ele"
+    },
+    {
+      "t0": 27.22,
+      "t1": 27.76,
+      "f0": 817,
+      "f1": 833,
+      "texto": "ficou maluco.",
+      "text": "ficou maluco."
+    },
+    {
+      "t0": 27.76,
+      "t1": 28.36,
+      "f0": 833,
+      "f1": 851,
+      "texto": "Ele só tomou",
+      "text": "Ele só tomou"
+    },
+    {
+      "t0": 28.36,
+      "t1": 28.76,
+      "f0": 851,
+      "f1": 863,
+      "texto": "um gole de",
+      "text": "um gole de"
+    },
+    {
+      "t0": 28.76,
+      "t1": 29.52,
+      "f0": 863,
+      "f1": 886,
+      "texto": "café e disse,",
+      "text": "café e disse,"
+    },
+    {
+      "t0": 29.52,
+      "t1": 30.04,
+      "f0": 886,
+      "f1": 901,
+      "texto": "me dá um",
+      "text": "me dá um"
+    },
+    {
+      "t0": 30.04,
+      "t1": 30.52,
+      "f0": 901,
+      "f1": 916,
+      "texto": "mês.",
+      "text": "mês."
+    },
+    {
+      "t0": 30.52,
+      "t1": 30.88,
+      "f0": 916,
+      "f1": 926,
+      "texto": "Em cima do",
+      "text": "Em cima do"
+    },
+    {
+      "t0": 30.88,
+      "t1": 31.4,
+      "f0": 926,
+      "f1": 942,
+      "texto": "prédio tinha um",
+      "text": "prédio tinha um"
+    },
+    {
+      "t0": 31.4,
+      "t1": 32.38,
+      "f0": 942,
+      "f1": 971,
+      "texto": "placar marcando os",
+      "text": "placar marcando os"
+    },
+    {
+      "t0": 32.38,
+      "t1": 33.34,
+      "f0": 971,
+      "f1": 1000,
+      "texto": "dias sem acidente.",
+      "text": "dias sem acidente."
+    },
+    {
+      "t0": 33.34,
+      "t1": 34.2,
+      "f0": 1000,
+      "f1": 1026,
+      "texto": "Fazia 20 anos",
+      "text": "Fazia 20 anos"
+    },
+    {
+      "t0": 34.2,
+      "t1": 34.8,
+      "f0": 1026,
+      "f1": 1044,
+      "texto": "que só mostrava",
+      "text": "que só mostrava"
+    },
+    {
+      "t0": 34.8,
+      "t1": 35.3,
+      "f0": 1044,
+      "f1": 1059,
+      "texto": "zero.",
+      "text": "zero."
+    },
+    {
+      "t0": 35.3,
+      "t1": 36.06,
+      "f0": 1059,
+      "f1": 1082,
+      "texto": "De repente, virou",
+      "text": "De repente, virou"
+    },
+    {
+      "t0": 36.06,
+      "t1": 37.6,
+      "f0": 1082,
+      "f1": 1128,
+      "texto": "um, dois, trinta.",
+      "text": "um, dois, trinta."
+    },
+    {
+      "t0": 37.6,
+      "t1": 38.3,
+      "f0": 1128,
+      "f1": 1149,
+      "texto": "Isso tem nome,",
+      "text": "Isso tem nome,"
+    },
+    {
+      "t0": 38.3,
+      "t1": 39.04,
+      "f0": 1149,
+      "f1": 1171,
+      "texto": "compensação de",
+      "text": "compensação de"
+    },
+    {
+      "t0": 39.04,
+      "t1": 39.48,
+      "f0": 1171,
+      "f1": 1184,
+      "texto": "risco.",
+      "text": "risco."
+    },
+    {
+      "t0": 39.48,
+      "t1": 40.18,
+      "f0": 1184,
+      "f1": 1205,
+      "texto": "Quanto mais seguro",
+      "text": "Quanto mais seguro"
+    },
+    {
+      "t0": 40.18,
+      "t1": 40.92,
+      "f0": 1205,
+      "f1": 1228,
+      "texto": "o carro parece,",
+      "text": "o carro parece,"
+    },
+    {
+      "t0": 40.92,
+      "t1": 41.86,
+      "f0": 1228,
+      "f1": 1256,
+      "texto": "pior você dirige.",
+      "text": "pior você dirige."
+    },
+    {
+      "t0": 41.86,
+      "t1": 42.38,
+      "f0": 1256,
+      "f1": 1271,
+      "texto": "O cinto fez",
+      "text": "O cinto fez"
+    },
+    {
+      "t0": 42.38,
+      "t1": 42.92,
+      "f0": 1271,
+      "f1": 1288,
+      "texto": "você acelerar",
+      "text": "você acelerar"
+    },
+    {
+      "t0": 42.92,
+      "t1": 43.38,
+      "f0": 1288,
+      "f1": 1301,
+      "texto": "mais.",
+      "text": "mais."
+    },
+    {
+      "t0": 43.38,
+      "t1": 43.68,
+      "f0": 1301,
+      "f1": 1310,
+      "texto": "E o freio",
+      "text": "E o freio"
+    },
+    {
+      "t0": 43.68,
+      "t1": 44.36,
+      "f0": 1310,
+      "f1": 1331,
+      "texto": "bom fez todo",
+      "text": "bom fez todo"
+    },
+    {
+      "t0": 44.36,
+      "t1": 44.94,
+      "f0": 1331,
+      "f1": 1348,
+      "texto": "mundo frear em",
+      "text": "mundo frear em"
+    },
+    {
+      "t0": 44.94,
+      "t1": 45.46,
+      "f0": 1348,
+      "f1": 1364,
+      "texto": "cima da hora.",
+      "text": "cima da hora."
+    },
+    {
+      "t0": 45.46,
+      "t1": 45.94,
+      "f0": 1364,
+      "f1": 1378,
+      "texto": "Mas com uma",
+      "text": "Mas com uma"
+    },
+    {
+      "t0": 45.94,
+      "t1": 46.6,
+      "f0": 1378,
+      "f1": 1398,
+      "texto": "lança apontada",
+      "text": "lança apontada"
+    },
+    {
+      "t0": 46.6,
+      "t1": 46.9,
+      "f0": 1398,
+      "f1": 1407,
+      "texto": "para o seu",
+      "text": "para o seu"
+    },
+    {
+      "t0": 46.9,
+      "t1": 47.8,
+      "f0": 1407,
+      "f1": 1434,
+      "texto": "peito, ninguém com",
+      "text": "peito, ninguém com"
+    },
+    {
+      "t0": 47.8,
+      "t1": 48.02,
+      "f0": 1434,
+      "f1": 1441,
+      "texto": "a lá na",
+      "text": "a lá na"
+    },
+    {
+      "t0": 48.02,
+      "t1": 48.48,
+      "f0": 1441,
+      "f1": 1454,
+      "texto": "traseira.",
+      "text": "traseira."
+    },
+    {
+      "t0": 48.48,
+      "t1": 49.12,
+      "f0": 1454,
+      "f1": 1474,
+      "texto": "Todo mundo freia",
+      "text": "Todo mundo freia"
+    },
+    {
+      "t0": 49.12,
+      "t1": 49.74,
+      "f0": 1474,
+      "f1": 1492,
+      "texto": "no amarelo como",
+      "text": "no amarelo como"
+    },
+    {
+      "t0": 49.74,
+      "t1": 50.54,
+      "f0": 1492,
+      "f1": 1516,
+      "texto": "se fosse vermelho.",
+      "text": "se fosse vermelho."
+    },
+    {
+      "t0": 50.54,
+      "t1": 50.84,
+      "f0": 1516,
+      "f1": 1525,
+      "texto": "E o cara",
+      "text": "E o cara"
+    },
+    {
+      "t0": 50.84,
+      "t1": 51.58,
+      "f0": 1525,
+      "f1": 1547,
+      "texto": "que dirige mexendo",
+      "text": "que dirige mexendo"
+    },
+    {
+      "t0": 51.58,
+      "t1": 52.24,
+      "f0": 1547,
+      "f1": 1567,
+      "texto": "no celular há",
+      "text": "no celular há"
+    },
+    {
+      "t0": 52.24,
+      "t1": 53.24,
+      "f0": 1567,
+      "f1": 1597,
+      "texto": "dez anos, agora",
+      "text": "dez anos, agora"
+    },
+    {
+      "t0": 53.24,
+      "t1": 53.7,
+      "f0": 1597,
+      "f1": 1611,
+      "texto": "anda com as",
+      "text": "anda com as"
+    },
+    {
+      "t0": 53.7,
+      "t1": 54.54,
+      "f0": 1611,
+      "f1": 1636,
+      "texto": "duas mãos travadas",
+      "text": "duas mãos travadas"
+    },
+    {
+      "t0": 54.54,
+      "t1": 55.08,
+      "f0": 1636,
+      "f1": 1652,
+      "texto": "do volante.",
+      "text": "do volante."
+    },
+    {
+      "t0": 55.08,
+      "t1": 55.54,
+      "f0": 1652,
+      "f1": 1666,
+      "texto": "E o banco",
+      "text": "E o banco"
+    },
+    {
+      "t0": 55.54,
+      "t1": 56.1,
+      "f0": 1666,
+      "f1": 1683,
+      "texto": "todo para trás.",
+      "text": "todo para trás."
+    },
+    {
+      "t0": 56.1,
+      "t1": 57.02,
+      "f0": 1683,
+      "f1": 1711,
+      "texto": "Comenta 1 se",
+      "text": "Comenta 1 se"
+    },
+    {
+      "t0": 57.02,
+      "t1": 57.72,
+      "f0": 1711,
+      "f1": 1732,
+      "texto": "você dirigiria",
+      "text": "você dirigiria"
+    },
+    {
+      "t0": 57.72,
+      "t1": 58.5,
+      "f0": 1732,
+      "f1": 1755,
+      "texto": "assim ou 2",
+      "text": "assim ou 2"
+    },
+    {
+      "t0": 58.5,
+      "t1": 60.0,
+      "f0": 1755,
+      "f1": 1800,
+      "texto": "seria de ônibus.",
+      "text": "seria de ônibus."
+    }
+  ],
+  "segmentos": [
+    {
+      "id": 1,
+      "t0": 0.0,
+      "t1": 3.3,
+      "f0": 0,
+      "f1": 99,
+      "texto": "E se todo volante de carro tivesse um espinho de aço apontado para o seu peito?",
+      "palavras_qtd": 16
+    },
+    {
+      "id": 2,
+      "t0": 3.5,
+      "t1": 4.5,
+      "f0": 105,
+      "f1": 135,
+      "texto": "Os acidentes iam despencar.",
+      "palavras_qtd": 4
+    },
+    {
+      "id": 3,
+      "t0": 4.7,
+      "t1": 6.78,
+      "f0": 141,
+      "f1": 203,
+      "texto": "Imagine a cidade com os piores motoristas do Brasil.",
+      "palavras_qtd": 9
+    },
+    {
+      "id": 4,
+      "t0": 7.06,
+      "t1": 8.74,
+      "f0": 212,
+      "f1": 262,
+      "texto": "O chefe de trânsito já tinha tentado de tudo.",
+      "palavras_qtd": 9
+    },
+    {
+      "id": 5,
+      "t0": 8.86,
+      "t1": 11.72,
+      "f0": 266,
+      "f1": 352,
+      "texto": "Obrigou todo mundo a usar cinto e as batidas continuaram iguais.",
+      "palavras_qtd": 11
+    },
+    {
+      "id": 6,
+      "t0": 12.02,
+      "t1": 14.56,
+      "f0": 361,
+      "f1": 437,
+      "texto": "Aí ele colocou frio de corrida em todos os táxis da cidade.",
+      "palavras_qtd": 12
+    },
+    {
+      "id": 7,
+      "t0": 14.74,
+      "t1": 16.76,
+      "f0": 442,
+      "f1": 503,
+      "texto": "Resultado, continuaram batendo do mesmo jeito.",
+      "palavras_qtd": 6
+    },
+    {
+      "id": 8,
+      "t0": 16.88,
+      "t1": 20.44,
+      "f0": 506,
+      "f1": 613,
+      "texto": "Até que numa madrugrada, ele saiu de carro em carro e parafusou um espeto gigante",
+      "palavras_qtd": 15
+    },
+    {
+      "id": 9,
+      "t0": 20.44,
+      "t1": 24.12,
+      "f0": 613,
+      "f1": 724,
+      "texto": "de aço no meio de cada volante, apontando direto para o peito de quem dirige.",
+      "palavras_qtd": 15
+    },
+    {
+      "id": 10,
+      "t0": 24.26,
+      "t1": 27.22,
+      "f0": 728,
+      "f1": 817,
+      "texto": "No dia seguinte, tinha uma multidão na porta da prefeitura gritando que ele",
+      "palavras_qtd": 13
+    },
+    {
+      "id": 11,
+      "t0": 27.22,
+      "t1": 27.76,
+      "f0": 817,
+      "f1": 833,
+      "texto": "ficou maluco.",
+      "palavras_qtd": 2
+    },
+    {
+      "id": 12,
+      "t0": 27.76,
+      "t1": 30.24,
+      "f0": 833,
+      "f1": 907,
+      "texto": "Ele só tomou um gole de café e disse, me dá um mês.",
+      "palavras_qtd": 13
+    },
+    {
+      "id": 13,
+      "t0": 30.52,
+      "t1": 33.1,
+      "f0": 916,
+      "f1": 993,
+      "texto": "Em cima do prédio tinha um placar marcando os dias sem acidente.",
+      "palavras_qtd": 12
+    },
+    {
+      "id": 14,
+      "t0": 33.34,
+      "t1": 35.12,
+      "f0": 1000,
+      "f1": 1054,
+      "texto": "Fazia 20 anos que só mostrava zero.",
+      "palavras_qtd": 7
+    },
+    {
+      "id": 15,
+      "t0": 35.3,
+      "t1": 37.3,
+      "f0": 1059,
+      "f1": 1119,
+      "texto": "De repente, virou um, dois, trinta.",
+      "palavras_qtd": 6
+    },
+    {
+      "id": 16,
+      "t0": 37.6,
+      "t1": 39.36,
+      "f0": 1128,
+      "f1": 1181,
+      "texto": "Isso tem nome, compensação de risco.",
+      "palavras_qtd": 6
+    },
+    {
+      "id": 17,
+      "t0": 39.48,
+      "t1": 41.7,
+      "f0": 1184,
+      "f1": 1251,
+      "texto": "Quanto mais seguro o carro parece, pior você dirige.",
+      "palavras_qtd": 9
+    },
+    {
+      "id": 18,
+      "t0": 41.86,
+      "t1": 43.14,
+      "f0": 1256,
+      "f1": 1294,
+      "texto": "O cinto fez você acelerar mais.",
+      "palavras_qtd": 6
+    },
+    {
+      "id": 19,
+      "t0": 43.38,
+      "t1": 45.38,
+      "f0": 1301,
+      "f1": 1361,
+      "texto": "E o freio bom fez todo mundo frear em cima da hora.",
+      "palavras_qtd": 12
+    },
+    {
+      "id": 20,
+      "t0": 45.46,
+      "t1": 48.4,
+      "f0": 1364,
+      "f1": 1452,
+      "texto": "Mas com uma lança apontada para o seu peito, ninguém com a lá na traseira.",
+      "palavras_qtd": 15
+    },
+    {
+      "id": 21,
+      "t0": 48.48,
+      "t1": 50.48,
+      "f0": 1454,
+      "f1": 1514,
+      "texto": "Todo mundo freia no amarelo como se fosse vermelho.",
+      "palavras_qtd": 9
+    },
+    {
+      "id": 22,
+      "t0": 50.54,
+      "t1": 52.8,
+      "f0": 1516,
+      "f1": 1584,
+      "texto": "E o cara que dirige mexendo no celular há dez anos,",
+      "palavras_qtd": 11
+    },
+    {
+      "id": 23,
+      "t0": 52.96,
+      "t1": 54.94,
+      "f0": 1589,
+      "f1": 1648,
+      "texto": "agora anda com as duas mãos travadas do volante.",
+      "palavras_qtd": 9
+    },
+    {
+      "id": 24,
+      "t0": 55.08,
+      "t1": 56.1,
+      "f0": 1652,
+      "f1": 1683,
+      "texto": "E o banco todo para trás.",
+      "palavras_qtd": 6
+    },
+    {
+      "id": 25,
+      "t0": 56.1,
+      "t1": 59.46,
+      "f0": 1683,
+      "f1": 1784,
+      "texto": "Comenta 1 se você dirigiria assim ou 2 seria de ônibus.",
+      "palavras_qtd": 11
+    }
+  ]
+}

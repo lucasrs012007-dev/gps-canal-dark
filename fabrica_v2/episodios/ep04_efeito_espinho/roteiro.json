@@ -1,8 +1,8 @@
 {
-  "titulo": "Efeito Espinho - Demo 12s (EP 04)",
+  "titulo": "Efeito Espinho - Episodio Completo 60s (EP 04)",
   "episodio_id": "ep04_efeito_espinho",
-  "molde": "ricks_clips_3d_99pct_demo12s",
-  "duracao_alvo_s": 12.0,
+  "molde": "ricks_clips_3d_99pct_60s",
+  "duracao_alvo_s": 60.0,
   "tts": {
     "provider": "gemini",
     "model": "gemini-3.8-flash-tts",
@@ -10,25 +10,55 @@
     "estilo": "ref01",
     "allow_paid_fallback": false
   },
-  "texto": "E se todo volante de carro tivesse um espinho de aço apontado pro seu peito? Os acidentes iam despencar. <short pause> Imagina a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo. <short pause> Obrigou todo mundo a usar cinto... e as batidas continuaram iguais.",
-  "cenas_demo": [
+  "texto": "E se todo volante de carro tivesse um espinho de aço apontado pro seu peito? Os acidentes iam despencar. <short pause> Imagina a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo: obrigou todo mundo a usar cinto... e as batidas continuaram iguais. <short pause> Aí ele colocou freio de corrida em todos os táxis da cidade. Resultado? Continuaram batendo do mesmo jeito. <short pause> Até que numa madrugada ele saiu de carro em carro e parafusou um espeto gigante de aço no meio de cada volante, apontando direto pro peito de quem dirige. <short pause> No dia seguinte tinha uma multidão na porta da prefeitura gritando que ele ficou maluco. Ele só tomou um gole de café e disse: me dá um mês. <short pause> Em cima do prédio tinha um placar marcando os dias sem acidente. Fazia 20 anos que só mostrava zero. De repente virou um... dois... trinta. <short pause> Isso tem nome: Compensação de Risco. Quanto mais seguro o carro parece, pior você dirige. O cinto fez você acelerar mais, e o freio bom fez todo mundo frear em cima da hora. <short pause> Mas com uma lança apontada pro seu peito? Ninguém cola na traseira, todo mundo freia no amarelo como se fosse vermelho, e o cara que dirige mexendo no celular há 10 anos agora anda com as duas mãos travadas no volante... e o banco todo pra trás. Comenta 1 se você dirigiria assim ou 2 se iria de ônibus.",
+  "atos": [
     {
-      "cena": 1,
-      "t0": 0.0,
-      "t1": 4.0,
+      "ato": 1,
+      "alvo_s": [0.0, 5.0],
+      "nome": "Gancho: avenida aerea + close espinho no volante",
       "fala": "E se todo volante de carro tivesse um espinho de aço apontado pro seu peito? Os acidentes iam despencar."
     },
     {
-      "cena": 2,
-      "t0": 4.0,
-      "t1": 8.0,
-      "fala": "Imagina a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo."
+      "ato": 2,
+      "alvo_s": [5.0, 12.0],
+      "nome": "Contexto: cidade + chefe na calcada + cinto a 118 km/h",
+      "fala": "Imagina a cidade com os piores motoristas do Brasil. O chefe de trânsito já tinha tentado de tudo: obrigou todo mundo a usar cinto... e as batidas continuaram iguais."
     },
     {
-      "cena": 3,
-      "t0": 8.0,
-      "t1": 12.0,
-      "fala": "Obrigou todo mundo a usar cinto... e as batidas continuaram iguais."
+      "ato": 3,
+      "alvo_s": [12.0, 18.0],
+      "nome": "Escada: freios de corrida nos taxis, tracking lateral",
+      "fala": "Aí ele colocou freio de corrida em todos os táxis da cidade. Resultado? Continuaram batendo do mesmo jeito."
+    },
+    {
+      "ato": 4,
+      "alvo_s": [18.0, 26.0],
+      "nome": "Virada noturna: luz azul de poste + close extremo da parafusadeira fixando o espinho",
+      "fala": "Até que numa madrugada ele saiu de carro em carro e parafusou um espeto gigante de aço no meio de cada volante, apontando direto pro peito de quem dirige."
+    },
+    {
+      "ato": 5,
+      "alvo_s": [26.0, 33.0],
+      "nome": "Climax: multidao na prefeitura pela persiana + chefe tomando cafe",
+      "fala": "No dia seguinte tinha uma multidão na porta da prefeitura gritando que ele ficou maluco. Ele só tomou um gole de café e disse: me dá um mês."
+    },
+    {
+      "ato": 6,
+      "alvo_s": [33.0, 40.0],
+      "nome": "Prova visual: contraplonge no placar mecanico gigante virando 0 -> 1 -> 2 -> 30",
+      "fala": "Em cima do prédio tinha um placar marcando os dias sem acidente. Fazia 20 anos que só mostrava zero. De repente virou um... dois... trinta."
+    },
+    {
+      "ato": 7,
+      "alvo_s": [40.0, 49.0],
+      "nome": "Psicologia: Compensacao de Risco em 2a pessoa",
+      "fala": "Isso tem nome: Compensação de Risco. Quanto mais seguro o carro parece, pior você dirige. O cinto fez você acelerar mais, e o freio bom fez todo mundo frear em cima da hora."
+    },
+    {
+      "ato": 8,
+      "alvo_s": [49.0, 60.0],
+      "nome": "Fechamento comico: freando no amarelo + duas maos travadas + banco pra tras + CTA 1/2",
+      "fala": "Mas com uma lança apontada pro seu peito? Ninguém cola na traseira, todo mundo freia no amarelo como se fosse vermelho, e o cara que dirige mexendo no celular há 10 anos agora anda com as duas mãos travadas no volante... e o banco todo pra trás. Comenta 1 se você dirigiria assim ou 2 se iria de ônibus."
     }
   ],
   "destaques": [],
