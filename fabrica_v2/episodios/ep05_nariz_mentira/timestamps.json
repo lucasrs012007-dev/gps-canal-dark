@@ -1,0 +1,1156 @@
+{
+  "episodio_id": "ep05_nariz_mentira",
+  "duracao_alvo_s": 60,
+  "fps": 30,
+  "total_frames": 1800,
+  "fonte": "estimado a partir dos tempos alvo do roteiro.json (200ppm); substituir pelo alinhamento faster-whisper da narracao Orus via produzir_audio_ep05.py",
+  "marcos_cena_s": {
+    "pop_nariz_10cm_gancho": 1.2,
+    "whoosh_flashforward": 6.6,
+    "rebobina_comeco": 11.3,
+    "pop_10cm_manha": 14.5,
+    "pop_20cm": 19.3,
+    "pop_30cm_porta": 22.0,
+    "pop_40cm_relatorio": 26.2,
+    "pop_50cm_elevador": 30.5,
+    "pop_60cm_corte": 35.4,
+    "pop_vendedor": 38.9,
+    "placa_cai": 40.0,
+    "debate_payoff_inicio": 42.0,
+    "pop_politico_300cm": 44.6,
+    "chega_em_casa": 49.2,
+    "pop_70cm_to_de_boa": 52.3,
+    "teto_fura": 55.1,
+    "card_final_1_vs_2": 56.4
+  },
+  "atos": [
+    {
+      "ato": 1,
+      "nome": "Gancho: nariz cresce antes da regra + regra nomeada",
+      "marco": "gancho_nariz",
+      "alvo_s": [
+        0.0,
+        6.6
+      ],
+      "placar_cm": [
+        0,
+        10
+      ],
+      "fala": "Eu nunca menti na vida. Tá, essa foi a primeira. E se cada mentira fizesse seu nariz crescer dez centímetros na hora?",
+      "palavras": [
+        {
+          "palavra": "Eu",
+          "inicio_s": 0.0,
+          "fim_s": 0.194
+        },
+        {
+          "palavra": "nunca",
+          "inicio_s": 0.194,
+          "fim_s": 0.534
+        },
+        {
+          "palavra": "menti",
+          "inicio_s": 0.534,
+          "fim_s": 0.874
+        },
+        {
+          "palavra": "na",
+          "inicio_s": 0.874,
+          "fim_s": 1.068
+        },
+        {
+          "palavra": "vida.",
+          "inicio_s": 1.068,
+          "fim_s": 1.359
+        },
+        {
+          "palavra": "Tá,",
+          "inicio_s": 1.359,
+          "fim_s": 1.553
+        },
+        {
+          "palavra": "essa",
+          "inicio_s": 1.553,
+          "fim_s": 1.844
+        },
+        {
+          "palavra": "foi",
+          "inicio_s": 1.844,
+          "fim_s": 2.087
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 2.087,
+          "fim_s": 2.232
+        },
+        {
+          "palavra": "primeira.",
+          "inicio_s": 2.232,
+          "fim_s": 2.718
+        },
+        {
+          "palavra": "E",
+          "inicio_s": 2.718,
+          "fim_s": 2.863
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 2.863,
+          "fim_s": 3.057
+        },
+        {
+          "palavra": "cada",
+          "inicio_s": 3.057,
+          "fim_s": 3.349
+        },
+        {
+          "palavra": "mentira",
+          "inicio_s": 3.349,
+          "fim_s": 3.785
+        },
+        {
+          "palavra": "fizesse",
+          "inicio_s": 3.785,
+          "fim_s": 4.222
+        },
+        {
+          "palavra": "seu",
+          "inicio_s": 4.222,
+          "fim_s": 4.465
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 4.465,
+          "fim_s": 4.804
+        },
+        {
+          "palavra": "crescer",
+          "inicio_s": 4.804,
+          "fim_s": 5.241
+        },
+        {
+          "palavra": "dez",
+          "inicio_s": 5.241,
+          "fim_s": 5.484
+        },
+        {
+          "palavra": "centímetros",
+          "inicio_s": 5.484,
+          "fim_s": 6.115
+        },
+        {
+          "palavra": "na",
+          "inicio_s": 6.115,
+          "fim_s": 6.309
+        },
+        {
+          "palavra": "hora?",
+          "inicio_s": 6.309,
+          "fim_s": 6.6
+        }
+      ]
+    },
+    {
+      "ato": 2,
+      "nome": "Flashforward: politico nariz 3m no debate",
+      "marco": "flashforward_politico",
+      "alvo_s": [
+        6.6,
+        12.6
+      ],
+      "placar_cm": [
+        300,
+        0
+      ],
+      "fala": "No fim do dia, tinha político em debate com três metros de nariz enrolado no microfone. Mas vamos do começo.",
+      "palavras": [
+        {
+          "palavra": "No",
+          "inicio_s": 6.6,
+          "fim_s": 6.79
+        },
+        {
+          "palavra": "fim",
+          "inicio_s": 6.79,
+          "fim_s": 7.029
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 7.029,
+          "fim_s": 7.219
+        },
+        {
+          "palavra": "dia,",
+          "inicio_s": 7.219,
+          "fim_s": 7.457
+        },
+        {
+          "palavra": "tinha",
+          "inicio_s": 7.457,
+          "fim_s": 7.79
+        },
+        {
+          "palavra": "político",
+          "inicio_s": 7.79,
+          "fim_s": 8.267
+        },
+        {
+          "palavra": "em",
+          "inicio_s": 8.267,
+          "fim_s": 8.457
+        },
+        {
+          "palavra": "debate",
+          "inicio_s": 8.457,
+          "fim_s": 8.838
+        },
+        {
+          "palavra": "com",
+          "inicio_s": 8.838,
+          "fim_s": 9.076
+        },
+        {
+          "palavra": "três",
+          "inicio_s": 9.076,
+          "fim_s": 9.362
+        },
+        {
+          "palavra": "metros",
+          "inicio_s": 9.362,
+          "fim_s": 9.743
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 9.743,
+          "fim_s": 9.933
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 9.933,
+          "fim_s": 10.267
+        },
+        {
+          "palavra": "enrolado",
+          "inicio_s": 10.267,
+          "fim_s": 10.743
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 10.743,
+          "fim_s": 10.933
+        },
+        {
+          "palavra": "microfone.",
+          "inicio_s": 10.933,
+          "fim_s": 11.457
+        },
+        {
+          "palavra": "Mas",
+          "inicio_s": 11.457,
+          "fim_s": 11.695
+        },
+        {
+          "palavra": "vamos",
+          "inicio_s": 11.695,
+          "fim_s": 12.029
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 12.029,
+          "fim_s": 12.219
+        },
+        {
+          "palavra": "começo.",
+          "inicio_s": 12.219,
+          "fim_s": 12.6
+        }
+      ]
+    },
+    {
+      "ato": 3,
+      "nome": "Mentiras domesticas pequenas",
+      "marco": "casa_manha",
+      "alvo_s": [
+        12.6,
+        23.4
+      ],
+      "placar_cm": [
+        10,
+        30
+      ],
+      "fala": "De manhã, você fala: já acordei. Dez centímetros. Depois: tô saindo de casa, sem nem escovar os dentes. Vinte. Sua mãe pergunta do bolo. Você nega, barriga cheia. Trinta, e o nariz já encosta na porta.",
+      "palavras": [
+        {
+          "palavra": "De",
+          "inicio_s": 12.6,
+          "fim_s": 12.792
+        },
+        {
+          "palavra": "manhã,",
+          "inicio_s": 12.792,
+          "fim_s": 13.128
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 13.128,
+          "fim_s": 13.416
+        },
+        {
+          "palavra": "fala:",
+          "inicio_s": 13.416,
+          "fim_s": 13.704
+        },
+        {
+          "palavra": "já",
+          "inicio_s": 13.704,
+          "fim_s": 13.896
+        },
+        {
+          "palavra": "acordei.",
+          "inicio_s": 13.896,
+          "fim_s": 14.328
+        },
+        {
+          "palavra": "Dez",
+          "inicio_s": 14.328,
+          "fim_s": 14.568
+        },
+        {
+          "palavra": "centímetros.",
+          "inicio_s": 14.568,
+          "fim_s": 15.192
+        },
+        {
+          "palavra": "Depois:",
+          "inicio_s": 15.192,
+          "fim_s": 15.576
+        },
+        {
+          "palavra": "tô",
+          "inicio_s": 15.576,
+          "fim_s": 15.768
+        },
+        {
+          "palavra": "saindo",
+          "inicio_s": 15.768,
+          "fim_s": 16.152
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 16.152,
+          "fim_s": 16.344
+        },
+        {
+          "palavra": "casa,",
+          "inicio_s": 16.344,
+          "fim_s": 16.632
+        },
+        {
+          "palavra": "sem",
+          "inicio_s": 16.632,
+          "fim_s": 16.872
+        },
+        {
+          "palavra": "nem",
+          "inicio_s": 16.872,
+          "fim_s": 17.112
+        },
+        {
+          "palavra": "escovar",
+          "inicio_s": 17.112,
+          "fim_s": 17.544
+        },
+        {
+          "palavra": "os",
+          "inicio_s": 17.544,
+          "fim_s": 17.736
+        },
+        {
+          "palavra": "dentes.",
+          "inicio_s": 17.736,
+          "fim_s": 18.12
+        },
+        {
+          "palavra": "Vinte.",
+          "inicio_s": 18.12,
+          "fim_s": 18.456
+        },
+        {
+          "palavra": "Sua",
+          "inicio_s": 18.456,
+          "fim_s": 18.696
+        },
+        {
+          "palavra": "mãe",
+          "inicio_s": 18.696,
+          "fim_s": 18.936
+        },
+        {
+          "palavra": "pergunta",
+          "inicio_s": 18.936,
+          "fim_s": 19.416
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 19.416,
+          "fim_s": 19.608
+        },
+        {
+          "palavra": "bolo.",
+          "inicio_s": 19.608,
+          "fim_s": 19.896
+        },
+        {
+          "palavra": "Você",
+          "inicio_s": 19.896,
+          "fim_s": 20.184
+        },
+        {
+          "palavra": "nega,",
+          "inicio_s": 20.184,
+          "fim_s": 20.472
+        },
+        {
+          "palavra": "barriga",
+          "inicio_s": 20.472,
+          "fim_s": 20.904
+        },
+        {
+          "palavra": "cheia.",
+          "inicio_s": 20.904,
+          "fim_s": 21.24
+        },
+        {
+          "palavra": "Trinta,",
+          "inicio_s": 21.24,
+          "fim_s": 21.624
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 21.624,
+          "fim_s": 21.768
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 21.768,
+          "fim_s": 21.912
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 21.912,
+          "fim_s": 22.248
+        },
+        {
+          "palavra": "já",
+          "inicio_s": 22.248,
+          "fim_s": 22.44
+        },
+        {
+          "palavra": "encosta",
+          "inicio_s": 22.44,
+          "fim_s": 22.872
+        },
+        {
+          "palavra": "na",
+          "inicio_s": 22.872,
+          "fim_s": 23.064
+        },
+        {
+          "palavra": "porta.",
+          "inicio_s": 23.064,
+          "fim_s": 23.4
+        }
+      ]
+    },
+    {
+      "ato": 4,
+      "nome": "Trabalho: relatorio e reuniao",
+      "marco": "trabalho",
+      "alvo_s": [
+        23.4,
+        32.1
+      ],
+      "placar_cm": [
+        40,
+        50
+      ],
+      "fala": "No trabalho, você diz: o relatório tá quase pronto. Quarenta. O chefe pergunta se entendeu a reunião. Você acena sem entender nada. Cinquenta, e entra de lado no elevador.",
+      "palavras": [
+        {
+          "palavra": "No",
+          "inicio_s": 23.4,
+          "fim_s": 23.58
+        },
+        {
+          "palavra": "trabalho,",
+          "inicio_s": 23.58,
+          "fim_s": 24.031
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 24.031,
+          "fim_s": 24.302
+        },
+        {
+          "palavra": "diz:",
+          "inicio_s": 24.302,
+          "fim_s": 24.527
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 24.527,
+          "fim_s": 24.662
+        },
+        {
+          "palavra": "relatório",
+          "inicio_s": 24.662,
+          "fim_s": 25.158
+        },
+        {
+          "palavra": "tá",
+          "inicio_s": 25.158,
+          "fim_s": 25.338
+        },
+        {
+          "palavra": "quase",
+          "inicio_s": 25.338,
+          "fim_s": 25.654
+        },
+        {
+          "palavra": "pronto.",
+          "inicio_s": 25.654,
+          "fim_s": 26.015
+        },
+        {
+          "palavra": "Quarenta.",
+          "inicio_s": 26.015,
+          "fim_s": 26.465
+        },
+        {
+          "palavra": "O",
+          "inicio_s": 26.465,
+          "fim_s": 26.601
+        },
+        {
+          "palavra": "chefe",
+          "inicio_s": 26.601,
+          "fim_s": 26.916
+        },
+        {
+          "palavra": "pergunta",
+          "inicio_s": 26.916,
+          "fim_s": 27.367
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 27.367,
+          "fim_s": 27.547
+        },
+        {
+          "palavra": "entendeu",
+          "inicio_s": 27.547,
+          "fim_s": 27.998
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 27.998,
+          "fim_s": 28.133
+        },
+        {
+          "palavra": "reunião.",
+          "inicio_s": 28.133,
+          "fim_s": 28.539
+        },
+        {
+          "palavra": "Você",
+          "inicio_s": 28.539,
+          "fim_s": 28.809
+        },
+        {
+          "palavra": "acena",
+          "inicio_s": 28.809,
+          "fim_s": 29.125
+        },
+        {
+          "palavra": "sem",
+          "inicio_s": 29.125,
+          "fim_s": 29.35
+        },
+        {
+          "palavra": "entender",
+          "inicio_s": 29.35,
+          "fim_s": 29.801
+        },
+        {
+          "palavra": "nada.",
+          "inicio_s": 29.801,
+          "fim_s": 30.072
+        },
+        {
+          "palavra": "Cinquenta,",
+          "inicio_s": 30.072,
+          "fim_s": 30.567
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 30.567,
+          "fim_s": 30.703
+        },
+        {
+          "palavra": "entra",
+          "inicio_s": 30.703,
+          "fim_s": 31.018
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 31.018,
+          "fim_s": 31.198
+        },
+        {
+          "palavra": "lado",
+          "inicio_s": 31.198,
+          "fim_s": 31.469
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 31.469,
+          "fim_s": 31.649
+        },
+        {
+          "palavra": "elevador.",
+          "inicio_s": 31.649,
+          "fim_s": 32.1
+        }
+      ]
+    },
+    {
+      "ato": 5,
+      "nome": "Solucoes que falham + mentira social",
+      "marco": "solucoes_falham",
+      "alvo_s": [
+        32.1,
+        36.0
+      ],
+      "placar_cm": [
+        50,
+        60
+      ],
+      "fala": "Você tenta máscara, cachecol, só verdade. Aí solta: seu corte ficou ótimo. Sessenta.",
+      "palavras": [
+        {
+          "palavra": "Você",
+          "inicio_s": 32.1,
+          "fim_s": 32.354
+        },
+        {
+          "palavra": "tenta",
+          "inicio_s": 32.354,
+          "fim_s": 32.651
+        },
+        {
+          "palavra": "máscara,",
+          "inicio_s": 32.651,
+          "fim_s": 33.033
+        },
+        {
+          "palavra": "cachecol,",
+          "inicio_s": 33.033,
+          "fim_s": 33.457
+        },
+        {
+          "palavra": "só",
+          "inicio_s": 33.457,
+          "fim_s": 33.626
+        },
+        {
+          "palavra": "verdade.",
+          "inicio_s": 33.626,
+          "fim_s": 34.008
+        },
+        {
+          "palavra": "Aí",
+          "inicio_s": 34.008,
+          "fim_s": 34.177
+        },
+        {
+          "palavra": "solta:",
+          "inicio_s": 34.177,
+          "fim_s": 34.474
+        },
+        {
+          "palavra": "seu",
+          "inicio_s": 34.474,
+          "fim_s": 34.686
+        },
+        {
+          "palavra": "corte",
+          "inicio_s": 34.686,
+          "fim_s": 34.983
+        },
+        {
+          "palavra": "ficou",
+          "inicio_s": 34.983,
+          "fim_s": 35.279
+        },
+        {
+          "palavra": "ótimo.",
+          "inicio_s": 35.279,
+          "fim_s": 35.576
+        },
+        {
+          "palavra": "Sessenta.",
+          "inicio_s": 35.576,
+          "fim_s": 36.0
+        }
+      ]
+    },
+    {
+      "ato": 6,
+      "nome": "Cidade: vendedor derruba placa",
+      "marco": "rua_vendedor",
+      "alvo_s": [
+        36.0,
+        42.0
+      ],
+      "placar_cm": [
+        60,
+        60
+      ],
+      "fala": "Na rua, narizes atravessam a calçada. Um vendedor grita: promoção imperdível! E o nariz dele derruba a placa da loja.",
+      "palavras": [
+        {
+          "palavra": "Na",
+          "inicio_s": 36.0,
+          "fim_s": 36.18
+        },
+        {
+          "palavra": "rua,",
+          "inicio_s": 36.18,
+          "fim_s": 36.406
+        },
+        {
+          "palavra": "narizes",
+          "inicio_s": 36.406,
+          "fim_s": 36.812
+        },
+        {
+          "palavra": "atravessam",
+          "inicio_s": 36.812,
+          "fim_s": 37.353
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 37.353,
+          "fim_s": 37.489
+        },
+        {
+          "palavra": "calçada.",
+          "inicio_s": 37.489,
+          "fim_s": 37.895
+        },
+        {
+          "palavra": "Um",
+          "inicio_s": 37.895,
+          "fim_s": 38.075
+        },
+        {
+          "palavra": "vendedor",
+          "inicio_s": 38.075,
+          "fim_s": 38.526
+        },
+        {
+          "palavra": "grita:",
+          "inicio_s": 38.526,
+          "fim_s": 38.842
+        },
+        {
+          "palavra": "promoção",
+          "inicio_s": 38.842,
+          "fim_s": 39.293
+        },
+        {
+          "palavra": "imperdível!",
+          "inicio_s": 39.293,
+          "fim_s": 39.835
+        },
+        {
+          "palavra": "E",
+          "inicio_s": 39.835,
+          "fim_s": 39.97
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 39.97,
+          "fim_s": 40.105
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 40.105,
+          "fim_s": 40.421
+        },
+        {
+          "palavra": "dele",
+          "inicio_s": 40.421,
+          "fim_s": 40.692
+        },
+        {
+          "palavra": "derruba",
+          "inicio_s": 40.692,
+          "fim_s": 41.098
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 41.098,
+          "fim_s": 41.233
+        },
+        {
+          "palavra": "placa",
+          "inicio_s": 41.233,
+          "fim_s": 41.549
+        },
+        {
+          "palavra": "da",
+          "inicio_s": 41.549,
+          "fim_s": 41.729
+        },
+        {
+          "palavra": "loja.",
+          "inicio_s": 41.729,
+          "fim_s": 42.0
+        }
+      ]
+    },
+    {
+      "ato": 7,
+      "nome": "Payoff flashforward: debate politico 3m",
+      "marco": "debate_payoff",
+      "alvo_s": [
+        42.0,
+        49.2
+      ],
+      "placar_cm": [
+        300,
+        300
+      ],
+      "fala": "À noite, no debate, o político promete: eu nunca desviei um centavo. O nariz atravessa o palco, enrola no microfone e aponta pra câmera.",
+      "palavras": [
+        {
+          "palavra": "À",
+          "inicio_s": 42.0,
+          "fim_s": 42.139
+        },
+        {
+          "palavra": "noite,",
+          "inicio_s": 42.139,
+          "fim_s": 42.465
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 42.465,
+          "fim_s": 42.65
+        },
+        {
+          "palavra": "debate,",
+          "inicio_s": 42.65,
+          "fim_s": 43.022
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 43.022,
+          "fim_s": 43.161
+        },
+        {
+          "palavra": "político",
+          "inicio_s": 43.161,
+          "fim_s": 43.626
+        },
+        {
+          "palavra": "promete:",
+          "inicio_s": 43.626,
+          "fim_s": 44.044
+        },
+        {
+          "palavra": "eu",
+          "inicio_s": 44.044,
+          "fim_s": 44.23
+        },
+        {
+          "palavra": "nunca",
+          "inicio_s": 44.23,
+          "fim_s": 44.555
+        },
+        {
+          "palavra": "desviei",
+          "inicio_s": 44.555,
+          "fim_s": 44.973
+        },
+        {
+          "palavra": "um",
+          "inicio_s": 44.973,
+          "fim_s": 45.159
+        },
+        {
+          "palavra": "centavo.",
+          "inicio_s": 45.159,
+          "fim_s": 45.577
+        },
+        {
+          "palavra": "O",
+          "inicio_s": 45.577,
+          "fim_s": 45.716
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 45.716,
+          "fim_s": 46.041
+        },
+        {
+          "palavra": "atravessa",
+          "inicio_s": 46.041,
+          "fim_s": 46.552
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 46.552,
+          "fim_s": 46.692
+        },
+        {
+          "palavra": "palco,",
+          "inicio_s": 46.692,
+          "fim_s": 47.017
+        },
+        {
+          "palavra": "enrola",
+          "inicio_s": 47.017,
+          "fim_s": 47.388
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 47.388,
+          "fim_s": 47.574
+        },
+        {
+          "palavra": "microfone",
+          "inicio_s": 47.574,
+          "fim_s": 48.085
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 48.085,
+          "fim_s": 48.225
+        },
+        {
+          "palavra": "aponta",
+          "inicio_s": 48.225,
+          "fim_s": 48.596
+        },
+        {
+          "palavra": "pra",
+          "inicio_s": 48.596,
+          "fim_s": 48.828
+        },
+        {
+          "palavra": "câmera.",
+          "inicio_s": 48.828,
+          "fim_s": 49.2
+        }
+      ]
+    },
+    {
+      "ato": 8,
+      "nome": "Fechamento comico + CTA binario",
+      "marco": "cta_binario",
+      "alvo_s": [
+        49.2,
+        60.0
+      ],
+      "placar_cm": [
+        70,
+        70
+      ],
+      "fala": "Você chega em casa, exausto, e sussurra: tô de boa. O nariz cresce, empurra você pra trás e fura o teto. Comenta 1 se você sobreviveria sem mentir ou 2 se seu nariz furava o teto.",
+      "palavras": [
+        {
+          "palavra": "Você",
+          "inicio_s": 49.2,
+          "fim_s": 49.51
+        },
+        {
+          "palavra": "chega",
+          "inicio_s": 49.51,
+          "fim_s": 49.872
+        },
+        {
+          "palavra": "em",
+          "inicio_s": 49.872,
+          "fim_s": 50.078
+        },
+        {
+          "palavra": "casa,",
+          "inicio_s": 50.078,
+          "fim_s": 50.389
+        },
+        {
+          "palavra": "exausto,",
+          "inicio_s": 50.389,
+          "fim_s": 50.854
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 50.854,
+          "fim_s": 51.009
+        },
+        {
+          "palavra": "sussurra:",
+          "inicio_s": 51.009,
+          "fim_s": 51.525
+        },
+        {
+          "palavra": "tô",
+          "inicio_s": 51.525,
+          "fim_s": 51.732
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 51.732,
+          "fim_s": 51.939
+        },
+        {
+          "palavra": "boa.",
+          "inicio_s": 51.939,
+          "fim_s": 52.197
+        },
+        {
+          "palavra": "O",
+          "inicio_s": 52.197,
+          "fim_s": 52.352
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 52.352,
+          "fim_s": 52.714
+        },
+        {
+          "palavra": "cresce,",
+          "inicio_s": 52.714,
+          "fim_s": 53.127
+        },
+        {
+          "palavra": "empurra",
+          "inicio_s": 53.127,
+          "fim_s": 53.592
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 53.592,
+          "fim_s": 53.902
+        },
+        {
+          "palavra": "pra",
+          "inicio_s": 53.902,
+          "fim_s": 54.161
+        },
+        {
+          "palavra": "trás",
+          "inicio_s": 54.161,
+          "fim_s": 54.471
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 54.471,
+          "fim_s": 54.626
+        },
+        {
+          "palavra": "fura",
+          "inicio_s": 54.626,
+          "fim_s": 54.936
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 54.936,
+          "fim_s": 55.091
+        },
+        {
+          "palavra": "teto.",
+          "inicio_s": 55.091,
+          "fim_s": 55.401
+        },
+        {
+          "palavra": "Comenta",
+          "inicio_s": 55.401,
+          "fim_s": 55.866
+        },
+        {
+          "palavra": "1",
+          "inicio_s": 55.866,
+          "fim_s": 56.021
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 56.021,
+          "fim_s": 56.228
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 56.228,
+          "fim_s": 56.538
+        },
+        {
+          "palavra": "sobreviveria",
+          "inicio_s": 56.538,
+          "fim_s": 57.261
+        },
+        {
+          "palavra": "sem",
+          "inicio_s": 57.261,
+          "fim_s": 57.52
+        },
+        {
+          "palavra": "mentir",
+          "inicio_s": 57.52,
+          "fim_s": 57.933
+        },
+        {
+          "palavra": "ou",
+          "inicio_s": 57.933,
+          "fim_s": 58.14
+        },
+        {
+          "palavra": "2",
+          "inicio_s": 58.14,
+          "fim_s": 58.295
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 58.295,
+          "fim_s": 58.501
+        },
+        {
+          "palavra": "seu",
+          "inicio_s": 58.501,
+          "fim_s": 58.76
+        },
+        {
+          "palavra": "nariz",
+          "inicio_s": 58.76,
+          "fim_s": 59.122
+        },
+        {
+          "palavra": "furava",
+          "inicio_s": 59.122,
+          "fim_s": 59.535
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 59.535,
+          "fim_s": 59.69
+        },
+        {
+          "palavra": "teto.",
+          "inicio_s": 59.69,
+          "fim_s": 60.0
+        }
+      ]
+    }
+  ]
+}

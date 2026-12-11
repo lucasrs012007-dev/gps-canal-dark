@@ -1,1 +1,96 @@
-{"demo":{"duracao_s":12,"fps":30,"narracao":"nenhuma (cama sonora sintetica), demo de validacao visual","planos":[{"cena":"quarto_3d","descricao":"Close busto: Zeca confiante diz que nunca mentiu; o nariz cresce 0 para 10 cm antes da regra ser nomeada; placar sobe.","tempo_s":[0.0,2.0]},{"cena":"quarto_3d","descricao":"Angulo invertido: Zeca nervoso encara o nariz de 10 cm, gota de suor; legenda admite a primeira mentira.","tempo_s":[2.0,4.0]},{"cena":"quarto_3d","descricao":"Plano medio: regra nomeada (dez centimetros na hora) e segundo crescimento para 20 cm.","tempo_s":[4.0,6.2]},{"cena":"debate_tv_3d","descricao":"Flashforward: politico orgulhoso em estudio de debate com bancada, holofotes e plateia; nariz de 300 cm atravessa ate o microfone; placar 300 cm.","tempo_s":[6.2,8.2]},{"cena":"rua_comercial_3d","descricao":"Escalada: vendedor grita promocao imperdivel e o nariz derruba a placa da loja; Zeca assiste surpreso.","tempo_s":[8.2,10.0]},{"cena":"rua_comercial_3d","descricao":"Card final binario legivel: 1 sobrevivia sem mentir, 2 o nariz furava o teto; Zeca apontando.","tempo_s":[10.0,12.0]}],"quadros":360,"resolucao":"540x960"},"episodio_id":"ep05_nariz_mentira","formato":"2D contorno grosso sobre 3D claro Three.js (padrao EP04)","proxima_etapa_60s":"Apos aprovacao visual de Lucas e Gemini: expandir para 8 atos do roteiro.json, narracao Orus (gemini-3.8-flash-tts, gratuita), alinhamento palavra por palavra, mix -14,4 LUFS, Turbo 1080p.","regras_visuais":["Personagem 45 a 70 por cento da altura da tela, cabeca creme clara, contorno preto grosso","Nariz abaixo dos olhos, nunca tampando os olhos","Placar MENTIRA HOJE em area segura superior, sem colidir com baloes ou rostos","Legenda branca bold com contorno preto, centro a 16,5 por cento da base","Cenarios 3D claros com perspectiva, iluminacao e movimento de camera; zero fundo 2D chapado","Cortes de 1,8 a 2,2 segundos, sem repetir o mesmo angulo em seguida"],"titulo":"E se seu nariz crescesse 10 cm a cada mentira?"}
+{
+  "demo": {
+    "duracao_s": 12,
+    "fps": 30,
+    "narracao": "nenhuma (cama sonora sintetica), demo de validacao visual",
+    "planos": [
+      {
+        "cena": "quarto_3d",
+        "descricao": "Close busto: Zeca confiante diz que nunca mentiu; o nariz cresce 0 para 10 cm antes da regra ser nomeada; placar sobe.",
+        "tempo_s": [
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "cena": "quarto_3d",
+        "descricao": "Angulo invertido: Zeca nervoso encara o nariz de 10 cm, gota de suor; legenda admite a primeira mentira.",
+        "tempo_s": [
+          2.0,
+          4.0
+        ]
+      },
+      {
+        "cena": "quarto_3d",
+        "descricao": "Plano medio: regra nomeada (dez centimetros na hora) e segundo crescimento para 20 cm.",
+        "tempo_s": [
+          4.0,
+          6.2
+        ]
+      },
+      {
+        "cena": "debate_tv_3d",
+        "descricao": "Flashforward: politico orgulhoso em estudio de debate com bancada, holofotes e plateia; nariz de 300 cm atravessa ate o microfone; placar 300 cm.",
+        "tempo_s": [
+          6.2,
+          8.2
+        ]
+      },
+      {
+        "cena": "rua_comercial_3d",
+        "descricao": "Escalada: vendedor grita promocao imperdivel e o nariz derruba a placa da loja; Zeca assiste surpreso.",
+        "tempo_s": [
+          8.2,
+          10.0
+        ]
+      },
+      {
+        "cena": "rua_comercial_3d",
+        "descricao": "Card final binario legivel: 1 sobrevivia sem mentir, 2 o nariz furava o teto; Zeca apontando.",
+        "tempo_s": [
+          10.0,
+          12.0
+        ]
+      }
+    ],
+    "quadros": 360,
+    "resolucao": "540x960"
+  },
+  "episodio_id": "ep05_nariz_mentira",
+  "formato": "2D contorno grosso sobre 3D claro Three.js (padrao EP04)",
+  "proxima_etapa_60s": "Gerar narracao Orus onde houver GEMINI_API_KEY (produzir_audio_ep05.py), conferir alinhamento/marcos, aprovacao de Lucas+Gemini, so entao Turbo 1080p e publicacao.",
+  "regras_visuais": [
+    "Personagem 45 a 70 por cento da altura da tela, cabeca creme clara, contorno preto grosso",
+    "Nariz abaixo dos olhos, nunca tampando os olhos",
+    "Placar MENTIRA HOJE em area segura superior, sem colidir com baloes ou rostos",
+    "Legenda branca bold com contorno preto, centro a 16,5 por cento da base",
+    "Cenarios 3D claros com perspectiva, iluminacao e movimento de camera; zero fundo 2D chapado",
+    "Cortes de 1,8 a 2,2 segundos, sem repetir o mesmo angulo em seguida"
+  ],
+  "titulo": "E se seu nariz crescesse 10 cm a cada mentira?",
+  "episodio_60s": {
+    "duracao_s": 60,
+    "fps": 30,
+    "quadros": 1800,
+    "resolucao_preview": "540x960",
+    "atos": 8,
+    "planos": 35,
+    "cenas": [
+      "quarto_3d",
+      "debate_tv_3d",
+      "rua_comercial_3d",
+      "cozinha_porta_3d",
+      "escritorio_3d",
+      "elevador_3d",
+      "sala_noite_teto_3d"
+    ],
+    "placar_cm_trajetoria": "0->10 (gancho) | 300 (flashforward) | 0->10->20->30 (manha) | 40->50 (trabalho) | 60 (corte/rua) | 170->300 (debate) | 60->70 (casa, card mantem 70)",
+    "audio": "cama sonora sincronizada (pops/whoosh/placa/ding) -14,4 LUFS; narracao Orus pendente de ambiente com GEMINI_API_KEY via produzir_audio_ep05.py",
+    "ajustes_gemini": [
+      "letreiro DEBATE AO VIVO descido ~14% e nariz do politico no mesmo bege do Zeca",
+      "card final 1 vs 2 subido, nao cobre testa/olhos",
+      "contador coerente ate o fim (card mantem 70cm) e braco do close inicial dentro do quadro"
+    ],
+    "status": "preview 60s renderizado; NAO publicado; Turbo 1080p nao disparado"
+  }
+}

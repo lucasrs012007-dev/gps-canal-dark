@@ -144,6 +144,14 @@ export function desenharPersonagem(canvas, op) {
   } else if (op.expressao === 'surpreso') {
     braco(ombroE, [cx - ombroLarg * 1.7, ombroY + cabecaR * 0.5], [cx - ombroLarg * 1.9, ombroY - cabecaR * 0.55]);
     braco(ombroD, [cx + ombroLarg * 1.7, ombroY + cabecaR * 0.5], [cx + ombroLarg * 1.9, ombroY - cabecaR * 0.55]);
+  } else if (op.pose === 'acenando') {
+    const onda = Math.sin(fase * 9) * cabecaR * 0.22;
+    braco(ombroE, [cx - ombroLarg * 1.5, ombroY + cabecaR * 0.95], [cx - ombroLarg * 1.28, ombroY + cabecaR * 1.85 + balanco]);
+    braco(ombroD, [cx + ombroLarg * 1.65, ombroY - cabecaR * 0.55], [cx + ombroLarg * 1.85 + onda, ombroY - cabecaR * 1.45]);
+  } else if (busto) {
+    // maos visiveis e dentro do canvas: nada de pontinha cortada no canto
+    braco(ombroE, [cx - ombroLarg * 1.38, ombroY + cabecaR * 0.72], [cx - ombroLarg * 1.12, ombroY + cabecaR * 1.28 + balanco * 0.5]);
+    braco(ombroD, [cx + ombroLarg * 1.38, ombroY + cabecaR * 0.72], [cx + ombroLarg * 1.12, ombroY + cabecaR * 1.28 - balanco * 0.5]);
   } else {
     braco(ombroE, [cx - ombroLarg * 1.5, ombroY + cabecaR * 0.95], [cx - ombroLarg * 1.28, ombroY + cabecaR * 1.85 + balanco]);
     braco(ombroD, [cx + ombroLarg * 1.5, ombroY + cabecaR * 0.95], [cx + ombroLarg * 1.28, ombroY + cabecaR * 1.85 - balanco]);
@@ -183,6 +191,40 @@ export function desenharPersonagem(canvas, op) {
       ctx.quadraticCurveTo(cx + cabecaR * (dx + 0.10), cabecaY - cabecaR * 1.28, cx + cabecaR * (dx + 0.30), cabecaY - cabecaR * 1.22);
       ctx.stroke();
     }
+  } else if (op.cabelo === 'coque') {
+    ctx.fillStyle = '#6B4A2F';
+    ctx.strokeStyle = PRETO;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.ellipse(cx, cabecaY - cabecaR * 0.58, cabecaR * 0.98, cabecaR * 0.60, 0, Math.PI, Math.PI * 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx - cabecaR * 0.15, cabecaY - cabecaR * 1.18, cabecaR * 0.34, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  } else if (op.cabelo === 'corte') {
+    ctx.fillStyle = '#2B64B0';
+    ctx.strokeStyle = PRETO;
+    ctx.lineWidth = 8;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - cabecaR * 0.72, cabecaY - cabecaR * 0.62);
+    ctx.lineTo(cx - cabecaR * 0.45, cabecaY - cabecaR * 1.42);
+    ctx.lineTo(cx - cabecaR * 0.10, cabecaY - cabecaR * 0.95);
+    ctx.lineTo(cx + cabecaR * 0.22, cabecaY - cabecaR * 1.50);
+    ctx.lineTo(cx + cabecaR * 0.52, cabecaY - cabecaR * 0.92);
+    ctx.lineTo(cx + cabecaR * 0.78, cabecaY - cabecaR * 1.25);
+    ctx.lineTo(cx + cabecaR * 0.80, cabecaY - cabecaR * 0.55);
+    ctx.quadraticCurveTo(cx, cabecaY - cabecaR * 0.85, cx - cabecaR * 0.72, cabecaY - cabecaR * 0.62);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (op.cabelo === 'grisalho') {
+    ctx.fillStyle = '#C9CDD4';
+    ctx.strokeStyle = PRETO;
+    ctx.lineWidth = 7;
+    for (const lado of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + lado * cabecaR * 0.88, cabecaY - cabecaR * 0.30, cabecaR * 0.20, cabecaR * 0.48, lado * 0.25, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
   } else if (op.cabelo === 'bone') {
     ctx.fillStyle = '#2B64B0';
     ctx.strokeStyle = PRETO;
@@ -206,7 +248,7 @@ export function desenharPersonagem(canvas, op) {
   const olharY = (op.olharY || 0) * cabecaR * 0.08;
   for (const lado of [-1, 1]) {
     const ex = cx + lado * olhoDX;
-    if (piscando || op.expressao === 'orgulhoso') {
+    if (piscando || op.expressao === 'orgulhoso' || op.expressao === 'exausto' || op.expressao === 'sonolento') {
       ctx.strokeStyle = PRETO;
       ctx.lineWidth = 8;
       ctx.lineCap = 'round';
@@ -243,6 +285,9 @@ export function desenharPersonagem(canvas, op) {
     orgulhoso: [[-0.52, 0.06], [-0.16, 0.0], [0.16, 0.0], [0.52, 0.06]],
     gritando: [[-0.52, -0.14], [-0.16, -0.20], [0.16, -0.20], [0.52, -0.14]],
     pensando: [[-0.52, -0.14], [-0.16, -0.18], [0.16, 0.04], [0.52, 0.0]],
+    exausto: [[-0.52, 0.10], [-0.16, 0.04], [0.16, 0.04], [0.52, 0.10]],
+    sonolento: [[-0.52, 0.08], [-0.16, 0.02], [0.16, 0.02], [0.52, 0.08]],
+    serio: [[-0.52, -0.06], [-0.16, 0.10], [0.16, 0.10], [0.52, -0.06]],
   }[op.expressao || 'confiante'];
   ctx.beginPath();
   ctx.moveTo(cx + cabecaR * sob[0][0], sobY + cabecaR * sob[0][1]);
@@ -258,6 +303,10 @@ export function desenharPersonagem(canvas, op) {
     const comp = cabecaR * (0.55 + 2.55 * (Math.log10(1 + narizCm) / Math.log10(301)));
     const raizX = cx + cabecaR * 0.10;
     const raizY = cabecaY + cabecaR * 0.14;
+    ctx.save();
+    ctx.translate(raizX, raizY);
+    ctx.rotate(((op.narizAngulo || 0) * Math.PI) / 180);
+    ctx.translate(-raizX, -raizY);
     const pontaX = raizX + comp;
     const pontaY = raizY + comp * 0.10 + Math.sin(fase * 3.1) * 3;
     const espessura = cabecaR * 0.30;
@@ -298,6 +347,33 @@ export function desenharPersonagem(canvas, op) {
     ctx.beginPath();
     ctx.ellipse(pontaX - cabecaR * 0.16, pontaY - espessura * 0.16, cabecaR * 0.09, cabecaR * 0.04, -0.3, 0, Math.PI * 2);
     ctx.fill();
+    if (op.narizEnrolado) {
+      // ponta enrolada em espiral (no microfone): mesmo bege do nariz
+      const ex2 = pontaX + cabecaR * 0.42;
+      const ey2 = pontaY + cabecaR * 0.30;
+      ctx.strokeStyle = PRETO;
+      ctx.lineWidth = espessura * 1.55;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let a = 0; a <= Math.PI * 3.4; a += 0.18) {
+        const r = cabecaR * (0.52 - a * 0.045);
+        const px2 = ex2 + Math.cos(a + 2.6) * r;
+        const py2 = ey2 + Math.sin(a + 2.6) * r * 0.92;
+        if (a === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = PELE_NARIZ;
+      ctx.lineWidth = espessura * 1.05;
+      ctx.beginPath();
+      for (let a = 0; a <= Math.PI * 3.4; a += 0.18) {
+        const r = cabecaR * (0.52 - a * 0.045);
+        const px2 = ex2 + Math.cos(a + 2.6) * r;
+        const py2 = ey2 + Math.sin(a + 2.6) * r * 0.92;
+        if (a === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
   } else {
     // nariz normal pequeno
     ctx.strokeStyle = PRETO;
@@ -329,6 +405,11 @@ export function desenharPersonagem(canvas, op) {
     ctx.stroke();
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(bocaX - cabecaR * 0.20, bocaY - cabecaR * 0.19, cabecaR * 0.40, cabecaR * 0.10);
+  } else if (op.expressao === 'exausto' || op.expressao === 'serio' || op.expressao === 'sonolento') {
+    ctx.beginPath();
+    ctx.moveTo(bocaX - cabecaR * 0.22, bocaY + cabecaR * 0.04);
+    ctx.quadraticCurveTo(bocaX, bocaY - cabecaR * 0.03, bocaX + cabecaR * 0.22, bocaY + cabecaR * 0.04);
+    ctx.stroke();
   } else if (op.expressao === 'nervoso') {
     ctx.beginPath();
     for (let i = 0; i <= 4; i++) {
@@ -370,6 +451,63 @@ export function desenharPersonagem(canvas, op) {
     ctx.beginPath();
     ctx.arc(sx - 4, sy + 8, 4, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  if (op.oculos) {
+    ctx.strokeStyle = PRETO;
+    ctx.lineWidth = 7;
+    for (const lado of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(cx + lado * olhoDX, olhoY, cabecaR * 0.27, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - olhoDX + cabecaR * 0.27, olhoY);
+    ctx.lineTo(cx + olhoDX - cabecaR * 0.27, olhoY);
+    ctx.stroke();
+  }
+  if (op.mascara) {
+    // mascara cirurgica esticada: o nariz empurra o tecido para a direita
+    const mx = cx - cabecaR * 0.55;
+    const my = cabecaY + cabecaR * 0.10;
+    const mw = cabecaR * 1.55;
+    const mh = cabecaR * 0.78;
+    ctx.fillStyle = '#BFE3F2';
+    ctx.strokeStyle = PRETO;
+    ctx.lineWidth = 7;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
+    ctx.quadraticCurveTo(mx + mw * 0.72, my - mh * 0.18, mx + mw, my + mh * 0.42);
+    ctx.quadraticCurveTo(mx + mw * 0.70, my + mh * 1.02, mx, my + mh);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(43,100,176,0.55)';
+    ctx.lineWidth = 4;
+    for (const f of [0.3, 0.55, 0.8]) {
+      ctx.beginPath();
+      ctx.moveTo(mx + 8, my + mh * f);
+      ctx.quadraticCurveTo(mx + mw * 0.6, my + mh * (f - 0.08), mx + mw * 0.92, my + mh * (f + 0.12));
+      ctx.stroke();
+    }
+  }
+  if (op.cachecol) {
+    ctx.fillStyle = '#7A3FA0';
+    ctx.strokeStyle = PRETO;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.ellipse(cx, ombroY + cabecaR * 0.16, ombroLarg * 1.02, cabecaR * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillRect(cx - ombroLarg * 0.72, ombroY + cabecaR * 0.30, cabecaR * 0.42, cabecaR * 1.05);
+    ctx.strokeRect(cx - ombroLarg * 0.72, ombroY + cabecaR * 0.30, cabecaR * 0.42, cabecaR * 1.05);
+    ctx.strokeStyle = '#F2C929';
+    ctx.lineWidth = 6;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx - ombroLarg * 0.72, ombroY + cabecaR * (0.55 + i * 0.28));
+      ctx.lineTo(cx - ombroLarg * 0.72 + cabecaR * 0.42, ombroY + cabecaR * (0.55 + i * 0.28));
+      ctx.stroke();
+    }
   }
 
   ctx.restore();

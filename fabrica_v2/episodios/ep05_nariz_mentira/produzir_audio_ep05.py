@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Audio final do EP05: narracao Orus (Gemini TTS) + alinhamento + mix.
+
+Rodar onde GEMINI_API_KEY existir (ex.: Antigravity). A chave e lida apenas
+do ambiente e nunca impressa, salva ou logada. Sem a chave, o script para
+com erro claro - NAO usa voz paga/ElevenLabs (proibido no molde EP04/EP05).
+
+Fluxo:
+  1. Le roteiro.json (8 atos, texto completo) ao lado deste script.
+  2. Gera a narracao com gemini-3.8-flash-tts, speaker Orus (Free Tier).
+  3. Alinha palavra por palavra com faster-whisper -> timestamps.json
+     (substitui o estimado; conferir marcos_cena contra os pops da timeline).
+  4. Mixa narracao + cama_sonora_60s.wav (ducking leve) e normaliza
+     para -14,4 LUFS -> mix_final.wav.
+
+Requisitos no ambiente de execucao: pip install google-genai faster-whisper
+e ffmpeg no PATH. Uso: python3 produzir_audio_ep05.py [--cama caminho.wav]
+"""
+import argparse
+import base64
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import wave
+
+AQUI = pathlib.Path(__file__).resolve().parent
+MODELO = "gemini-3.8-flash-tts"
+SPEAKER = "Orus"
+LUFS_ALVO = -14.4
+# Direcao de interpretacao (estilo ref01 do roteiro): narracao energetica,
+# comica, ritmo ~200ppm, pausas curtas nas contagens (Dez. Vinte. Trinta...).
+DIRECAO = (
+    "Narre em portugues brasileiro, voz masculina energetica e comica, "
+    "ritmo rapido de video curto (cerca de 200 palavras por minuto), "
+    "enfase nas contagens e no CTA final. Texto: "
+)
+
+
+def gerar_narracao(texto: str, destino: pathlib.Path) -> None:
+    if not os.environ.get("GEMINI_API_KEY"):
+        sys.exit("GEMINI_API_KEY ausente neste ambiente: narracao Orus nao "
+                 "pode ser gerada aqui. Rode onde a chave existir.")
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError:
+        sys.exit("Instale o SDK: pip install google-genai")
+
+    client = genai.Client()  # le GEMINI_API_KEY do ambiente
+    resposta = client.models.generate_content(
+        model=MODELO,
+        contents=DIRECAO + texto,
+        config=types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                        voice_name=SPEAKER
+                    )
+                )
+            ),
+        ),
+    )
+    parte = resposta.candidates[0].content.parts[0]
+    dados = parte.inline_data.data
+    if isinstance(dados, str):
+        dados = base64.b64decode(dados)
+    # Gemini TTS devolve PCM 16-bit mono 24 kHz
+    with wave.open(str(destino), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(24000)
+        w.writeframes(dados)
+    print(f"narracao gerada: {destino} ({len(dados)} bytes PCM)")
+
+
+def alinhar(narracao: pathlib.Path, roteiro: dict, destino: pathlib.Path) -> dict:
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        sys.exit("Instale o alinhador: pip install faster-whisper")
+    modelo = WhisperModel("small", device="cpu", compute_type="int8")
+    segmentos, _ = modelo.transcribe(
+        str(narracao), language="pt", word_timestamps=True
+    )
+    palavras = [
+        {"palavra": w.word.strip(), "inicio_s": round(w.start, 3),
+         "fim_s": round(w.end, 3)}
+        for seg in segmentos for w in (seg.words or [])
+    ]
+    # Agrupa as palavras alinhadas nos 8 atos pela contagem do roteiro
+    atos, cursor = [], 0
+    for ato in roteiro["atos"]:
+        n = len(ato["fala"].split())
+        bloco = palavras[cursor:cursor + n]
+        cursor += n
+        atos.append({
+            "ato": ato["ato"], "nome": ato["nome"], "marco": ato["marco"],
+            "alvo_s": ato["alvo_s"], "placar_cm": ato["placar_cm"],
+            "fala": ato["fala"],
+            "inicio_real_s": bloco[0]["inicio_s"] if bloco else None,
+            "fim_real_s": bloco[-1]["fim_s"] if bloco else None,
+            "palavras": bloco,
+        })
+    saida = {
+        "episodio_id": "ep05_nariz_mentira", "duracao_alvo_s": 60,
+        "fps": 30, "total_frames": 1800,
+        "fonte": "alinhamento faster-whisper da narracao Orus "
+                 "(gemini-3.8-flash-tts)",
+        "atos": atos,
+    }
+    destino.write_text(json.dumps(saida, ensure_ascii=False, indent=2))
+    print(f"timestamps alinhados: {destino} ({len(palavras)} palavras)")
+    return saida
+
+
+def mixar(narracao: pathlib.Path, cama: pathlib.Path,
+          destino: pathlib.Path) -> None:
+    if not cama.exists():
+        sys.exit(f"cama sonora nao encontrada: {cama}")
+    # Narracao na frente; cama com ducking por sidechain; loudnorm -14,4 LUFS
+    filtro = (
+        "[0:a]aresample=48000,apad=whole_dur=60[voz];"
+        "[1:a]aresample=48000,atrim=0:60[cama];"
+        "[cama][voz]sidechaincompress=threshold=0.03:ratio=6:"
+        "attack=20:release=300[cama_duck];"
+        "[voz][cama_duck]amix=inputs=2:duration=first:normalize=0,"
+        f"loudnorm=I={LUFS_ALVO}:TP=-1.5:LRA=11,aresample=48000[out]"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(narracao), "-i", str(cama),
+         "-filter_complex", filtro, "-map", "[out]",
+         "-c:a", "pcm_s16le", str(destino)],
+        check=True,
+    )
+    print(f"mix final ({LUFS_ALVO} LUFS): {destino}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--cama", default=str(AQUI.parent / "out" / "cama_sonora_60s.wav"))
+    ap.add_argument("--saida-dir", default=str(AQUI.parent / "out"))
+    args = ap.parse_args()
+    saida = pathlib.Path(args.saida_dir)
+    saida.mkdir(parents=True, exist_ok=True)
+    roteiro = json.loads((AQUI / "roteiro.json").read_text(encoding="utf-8"))
+
+    narracao = saida / "narracao_orus.wav"
+    gerar_narracao(roteiro["texto"], narracao)
+    alinhar(narracao, roteiro, saida / "timestamps.json")
+    mixar(narracao, pathlib.Path(args.cama), saida / "mix_final.wav")
+    print("OK. Conferir marcos de crescimento contra timestamps.json e, "
+          "se a narracao fugir dos 60s, reajustar a timeline antes do Turbo.")
+
+
+if __name__ == "__main__":
+    main()
