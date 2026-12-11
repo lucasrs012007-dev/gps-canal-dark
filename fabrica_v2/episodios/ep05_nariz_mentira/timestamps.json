@@ -4,6 +4,310 @@
   "fps": 30,
   "total_frames": 1800,
   "fonte": "alinhamento faster-whisper da narracao Orus (gemini-3.8-flash-tts)",
+  "legenda_config": {
+    "linha_unica": true,
+    "dist_base_pct": 16.5,
+    "y_baseline_ratio": 0.848,
+    "cor_texto": "#FFFFFF",
+    "cor_contorno": "#000000"
+  },
+  "blocos_legenda": [
+    {
+      "texto": "Eu nunca menti na",
+      "t0": 0.0,
+      "t1": 1.08
+    },
+    {
+      "texto": "vida.",
+      "t0": 1.08,
+      "t1": 1.68
+    },
+    {
+      "texto": "Tá, essa foi a",
+      "t0": 1.68,
+      "t1": 2.52
+    },
+    {
+      "texto": "primeira.",
+      "t0": 2.52,
+      "t1": 3.24
+    },
+    {
+      "texto": "E se cada mentira",
+      "t0": 3.24,
+      "t1": 3.9
+    },
+    {
+      "texto": "fizesse seu nariz crescer",
+      "t0": 3.9,
+      "t1": 4.84
+    },
+    {
+      "texto": "10 cm na hora?",
+      "t0": 4.84,
+      "t1": 6.34
+    },
+    {
+      "texto": "No fim do dia,",
+      "t0": 6.34,
+      "t1": 6.98
+    },
+    {
+      "texto": "tinha político em debate",
+      "t0": 6.98,
+      "t1": 7.76
+    },
+    {
+      "texto": "com 3 metros de",
+      "t0": 7.76,
+      "t1": 8.9
+    },
+    {
+      "texto": "nariz enrolado no microfone.",
+      "t0": 8.9,
+      "t1": 10.62
+    },
+    {
+      "texto": "Mas vamos do começo.",
+      "t0": 10.62,
+      "t1": 11.7
+    },
+    {
+      "texto": "De manhã você fala,",
+      "t0": 11.7,
+      "t1": 12.56
+    },
+    {
+      "texto": "já acordei, 10 cm.",
+      "t0": 12.56,
+      "t1": 14.36
+    },
+    {
+      "texto": "Depois, estou saindo de",
+      "t0": 14.36,
+      "t1": 15.24
+    },
+    {
+      "texto": "casa sem nem escovar",
+      "t0": 15.24,
+      "t1": 16.26
+    },
+    {
+      "texto": "os dentes, 20.",
+      "t0": 16.26,
+      "t1": 17.58
+    },
+    {
+      "texto": "Só uma em pergunta",
+      "t0": 17.58,
+      "t1": 18.06
+    },
+    {
+      "texto": "do bolo, você nega,",
+      "t0": 18.06,
+      "t1": 19.18
+    },
+    {
+      "texto": "barriga cheia, 30, e",
+      "t0": 19.18,
+      "t1": 20.7
+    },
+    {
+      "texto": "o nariz já encosta",
+      "t0": 20.7,
+      "t1": 21.36
+    },
+    {
+      "texto": "na porta.",
+      "t0": 21.36,
+      "t1": 22.26
+    },
+    {
+      "texto": "No trabalho você diz,",
+      "t0": 22.26,
+      "t1": 23.26
+    },
+    {
+      "texto": "o relatório está quase",
+      "t0": 23.26,
+      "t1": 24.32
+    },
+    {
+      "texto": "pronto,",
+      "t0": 24.32,
+      "t1": 24.92
+    },
+    {
+      "texto": "40.",
+      "t0": 24.92,
+      "t1": 25.58
+    },
+    {
+      "texto": "O chefe pergunta se",
+      "t0": 25.58,
+      "t1": 26.3
+    },
+    {
+      "texto": "entendeu a reunião, você",
+      "t0": 26.3,
+      "t1": 27.22
+    },
+    {
+      "texto": "acena sem entender nada,",
+      "t0": 27.22,
+      "t1": 28.4
+    },
+    {
+      "texto": "50.",
+      "t0": 28.4,
+      "t1": 28.8
+    },
+    {
+      "texto": "E entra de lado",
+      "t0": 28.8,
+      "t1": 29.92
+    },
+    {
+      "texto": "no elevador.",
+      "t0": 29.92,
+      "t1": 30.86
+    },
+    {
+      "texto": "Você tenta máscara, cascol,",
+      "t0": 30.86,
+      "t1": 32.38
+    },
+    {
+      "texto": "só verdade.",
+      "t0": 32.38,
+      "t1": 33.2
+    },
+    {
+      "texto": "Aí solta, seu corte",
+      "t0": 33.2,
+      "t1": 34.16
+    },
+    {
+      "texto": "ficou ótimo, 60.",
+      "t0": 34.16,
+      "t1": 36.08
+    },
+    {
+      "texto": "Na rua, narizes atravessam",
+      "t0": 36.08,
+      "t1": 37.42
+    },
+    {
+      "texto": "a calçada.",
+      "t0": 37.42,
+      "t1": 38.08
+    },
+    {
+      "texto": "Um vendedor grita, promoção",
+      "t0": 38.08,
+      "t1": 39.08
+    },
+    {
+      "texto": "imperdível, e o nariz",
+      "t0": 39.08,
+      "t1": 40.08
+    },
+    {
+      "texto": "dele derruba a placa",
+      "t0": 40.08,
+      "t1": 40.94
+    },
+    {
+      "texto": "da loja.",
+      "t0": 40.94,
+      "t1": 41.78
+    },
+    {
+      "texto": "A noite no debate,",
+      "t0": 41.78,
+      "t1": 42.74
+    },
+    {
+      "texto": "o político promete, eu",
+      "t0": 42.74,
+      "t1": 43.76
+    },
+    {
+      "texto": "nunca desviei 1 centavo.",
+      "t0": 43.76,
+      "t1": 45.68
+    },
+    {
+      "texto": "O nariz atravessa o",
+      "t0": 45.68,
+      "t1": 46.48
+    },
+    {
+      "texto": "palco, enrola no microfone",
+      "t0": 46.48,
+      "t1": 47.78
+    },
+    {
+      "texto": "e aponta para a",
+      "t0": 47.78,
+      "t1": 48.44
+    },
+    {
+      "texto": "câmera.",
+      "t0": 48.44,
+      "t1": 49.26
+    },
+    {
+      "texto": "Você chega em casa,",
+      "t0": 49.26,
+      "t1": 50.16
+    },
+    {
+      "texto": "exausta, isso surra.",
+      "t0": 50.16,
+      "t1": 51.62
+    },
+    {
+      "texto": "Tô de boa.",
+      "t0": 51.62,
+      "t1": 52.54
+    },
+    {
+      "texto": "Um nariz cresce, empurra",
+      "t0": 52.54,
+      "t1": 53.72
+    },
+    {
+      "texto": "você para trás e",
+      "t0": 53.72,
+      "t1": 54.58
+    },
+    {
+      "texto": "fura o teto.",
+      "t0": 54.58,
+      "t1": 55.06
+    },
+    {
+      "texto": "Comenta 1 se você",
+      "t0": 55.06,
+      "t1": 56.38
+    },
+    {
+      "texto": "sobreviveria sem mentir,",
+      "t0": 56.38,
+      "t1": 57.94
+    },
+    {
+      "texto": "ou 2 se seu",
+      "t0": 57.94,
+      "t1": 58.76
+    },
+    {
+      "texto": "nariz furava o teto.",
+      "t0": 58.76,
+      "t1": 60.0
+    }
+  ],
   "atos": [
     {
       "ato": 1,

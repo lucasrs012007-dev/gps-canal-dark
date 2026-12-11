@@ -113,6 +113,35 @@ def ajustar_tempo(narracao: pathlib.Path) -> pathlib.Path:
     return ajustada
 
 
+def gerar_blocos_legenda(palavras: list, texto_roteiro: str = "") -> list:
+    """Blocos curtos de legenda no formato do EP04 (texto/t0/t1).
+
+    Agrupa 2-4 palavras alinhadas, quebrando em pontuacao final,
+    pausa longa ou bloco cheio. t1 contiguo ao proximo bloco.
+    """
+    blocos, atual = [], []
+    for i, p in enumerate(palavras):
+        atual.append(p)
+        texto = " ".join(x["palavra"] for x in atual)
+        prox = palavras[i + 1] if i + 1 < len(palavras) else None
+        pausa = (prox["inicio_s"] - p["fim_s"]) if prox else 0
+        if (len(atual) >= 4 or len(texto) >= 24
+                or p["palavra"].rstrip().endswith((".", "?", "!"))
+                or pausa > 0.35 or prox is None):
+            blocos.append({"texto": texto, "t0": atual[0]["inicio_s"],
+                           "t1": atual[-1]["fim_s"]})
+            atual = []
+    for i in range(len(blocos) - 1):
+        blocos[i]["t1"] = blocos[i + 1]["t0"]
+    if blocos:
+        blocos[-1]["t1"] = 60.0
+        # Whisper pode perder as ultimas palavras; completa pelo roteiro
+        faltam = texto_roteiro.split()[len(palavras):]
+        if faltam:
+            blocos[-1]["texto"] += " " + " ".join(faltam)
+    return blocos
+
+
 def alinhar(narracao: pathlib.Path, roteiro: dict, destino: pathlib.Path) -> dict:
     try:
         from faster_whisper import WhisperModel
@@ -146,6 +175,12 @@ def alinhar(narracao: pathlib.Path, roteiro: dict, destino: pathlib.Path) -> dic
         "fps": 30, "total_frames": 1800,
         "fonte": "alinhamento faster-whisper da narracao Orus "
                  "(gemini-3.8-flash-tts)",
+        "legenda_config": {
+            "linha_unica": True, "dist_base_pct": 16.5,
+            "y_baseline_ratio": 0.848,
+            "cor_texto": "#FFFFFF", "cor_contorno": "#000000",
+        },
+        "blocos_legenda": gerar_blocos_legenda(palavras, roteiro["texto"]),
         "atos": atos,
     }
     destino.write_text(json.dumps(saida, ensure_ascii=False, indent=2))
