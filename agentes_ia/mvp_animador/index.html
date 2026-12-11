@@ -47,13 +47,20 @@
     @media(min-width:760px){.pain-grid{grid-template-columns:1fr 1fr}}
     .pain-grid li{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:.95rem 1.05rem;line-height:1.55}
     .pain-grid strong{display:block;margin-bottom:.2rem}
+    .v3-stack{margin:.9rem 0 0;padding:.85rem 0 0;border-top:1px dashed rgba(127,127,127,.45);font-size:.94rem;line-height:1.55}
+    .v3-stack ul{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.3rem}
+    .v3-stack li{display:flex;justify-content:space-between;gap:1rem}
+    .v3-stack .val{white-space:nowrap;opacity:.85}
+    .v3-anchor{font-size:1rem}
+    .v3-anchor s{opacity:.75}
+    .v3-save{font-weight:800}
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Pular para o estúdio</a>
 
   <div id="appShell">
-    <div class="v3-topbar">Prévia grátis de 10 segundos, sem cadastro <span>· formato validado no nosso canal: 1,6 mil views no YouTube em ~3h (11/12)</span></div>
+    <div class="v3-topbar">🔥 Promoção de lançamento até 31/12 <span id="v3Today"></span> <span>· depois o preço pode subir · prévia grátis de 10s, sem cadastro</span></div>
     <header class="studio-header">
       <div class="studio-header-inner">
         <div class="brand-group">
@@ -928,7 +935,17 @@
 
                   <div class="plan-price-row">
                     <span class="doc-plan-price">R$ 37</span>
-                    <span class="doc-plan-term">pagamento único / sem mensalidade</span>
+                    <span class="doc-plan-term">preço de lançamento até 31/12 · pagamento único / sem mensalidade</span>
+                  </div>
+                  <div class="v3-stack" aria-label="Valor dos itens do Plano Básico">
+                    <ul>
+                      <li><span>Gerador ilimitado no navegador</span><span class="val">R$ 97</span></li>
+                      <li><span>3 estilos visuais completos</span><span class="val">R$ 47</span></li>
+                      <li><span>Exportação limpa sem marca d'água</span><span class="val">R$ 47</span></li>
+                      <li><span>Pack com 20 roteiros virais "E se..."</span><span class="val">R$ 37</span></li>
+                      <li><span>Guia Rápido de Voz IA Gratuita</span><span class="val">R$ 27</span></li>
+                    </ul>
+                    <p class="v3-anchor">Valor total dos itens: <s>R$ 255</s> → <strong>R$ 37</strong> no lançamento. <span class="v3-save">Você economiza R$ 218.</span></p>
                   </div>
 
                   <ul class="doc-plan-list">
@@ -979,7 +996,16 @@
 
                   <div class="plan-price-row">
                     <span class="doc-plan-price">R$ 67</span>
-                    <span class="doc-plan-term">pagamento único / acesso vitalício</span>
+                    <span class="doc-plan-term">preço de lançamento até 31/12 · pagamento único / acesso vitalício</span>
+                  </div>
+                  <div class="v3-stack" aria-label="Valor dos itens do Plano Pro">
+                    <ul>
+                      <li><span>Tudo do Plano Básico</span><span class="val">R$ 255</span></li>
+                      <li><span>Kit Fábrica 65s Full HD (1080x1920 + JSON 12 blocos)</span><span class="val">R$ 147</span></li>
+                      <li><span>4 Prompts Mestres copiáveis</span><span class="val">R$ 67</span></li>
+                      <li><span>Atualizações vitalícias de bonecos e estilos</span><span class="val">R$ 97</span></li>
+                    </ul>
+                    <p class="v3-anchor">Valor total dos itens: <s>R$ 566</s> → <strong>R$ 67</strong> no lançamento. <span class="v3-save">Você economiza R$ 499.</span></p>
                   </div>
 
                   <ul class="doc-plan-list">
@@ -2235,6 +2261,9 @@
       syncChipSelection();
       initCanvasEngine();
     })();
+  </script>
+  <script>
+    (function(){var el=document.getElementById('v3Today');if(!el)return;var d=new Date();var dd=String(d.getDate()).padStart(2,'0');var mm=String(d.getMonth()+1).padStart(2,'0');el.textContent='· hoje é '+dd+'/'+mm;})();
   </script>
 </body>
 </html>
