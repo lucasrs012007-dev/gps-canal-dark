@@ -1722,7 +1722,7 @@
   }
 
   // ------------------------------------------------ elementos de HUD (4 lados)
-  function drawWatermarkBadge(ctx, presetId, t, showWatermark) {
+  function drawWatermarkBadge(ctx, presetId, t, showWatermark, duration) {
     ctx.save();
     var bx = 16;
     var by = 14;
@@ -1755,7 +1755,7 @@
 
     // cronometro discreto extra no preset Suspense Noir
     if (presetId === 'suspense_noir') {
-      var rem = Math.max(0, (o.duration || DEFAULT_DURATION) - t).toFixed(1);
+      var rem = Math.max(0, (duration || DEFAULT_DURATION) - t).toFixed(1);
       var rtxt = 'T-' + rem + 's';
       var rw = ctx.measureText(rtxt).width + 28;
       var rx = W - 16 - rw;
@@ -2357,7 +2357,7 @@
     }
 
     // selo PREVIA GRATIS (omitido no modo desbloqueado) + cronometro noir
-    drawWatermarkBadge(ctx, presetId, t, isPreview);
+    drawWatermarkBadge(ctx, presetId, t, isPreview, D);
   }
 
   // ------------------------------------------------ fabrica do player

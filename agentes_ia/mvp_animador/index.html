@@ -1996,7 +1996,9 @@
           }
           if (!res.ok || !data || !data.ok || !Array.isArray(data.blocks)) {
             var msg = (data && data.error) || 'Não consegui gerar seu roteiro. Tente de novo.';
-            if (data && data.detail) msg += ' (' + data.detail + ')';
+            if (res.status === 429) {
+              msg = 'Muita gente gerando agora — espera uns segundinhos e toca em gerar de novo.';
+            } else if (data && data.detail) msg += ' (' + data.detail + ')';
             throw new Error(msg);
           }
 
