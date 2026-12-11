@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          pip install --quiet google-genai faster-whisper
+          pip install --quiet google-genai "faster-whisper==1.2.1" "av==12.3.0"
 
       - name: Decodificar cama sonora sincronizada (60s)
         run: |
