@@ -76,6 +76,31 @@ def gerar_narracao(texto: str, destino: pathlib.Path) -> None:
     print(f"narracao gerada: {destino} ({len(dados)} bytes PCM)")
 
 
+def duracao_s(caminho: pathlib.Path) -> float:
+    saida = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(caminho)], text=True)
+    return float(saida.strip())
+
+
+def ajustar_tempo(narracao: pathlib.Path) -> pathlib.Path:
+    """Atempo padrao EP04: fecha a narracao em ~59,9s sem cortar o CTA."""
+    dur = duracao_s(narracao)
+    print(f"narracao bruta: {dur:.3f}s")
+    alvo = 59.9
+    fator = dur / alvo
+    fator = max(0.92, min(1.18, fator))
+    if abs(fator - 1.0) < 0.005:
+        return narracao
+    ajustada = narracao.with_name("narracao_orus_ajustada.wav")
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(narracao),
+         "-filter:a", f"atempo={fator:.4f}", "-c:a", "pcm_s16le",
+         str(ajustada)], check=True)
+    print(f"atempo {fator:.4f} -> {duracao_s(ajustada):.3f}s")
+    return ajustada
+
+
 def alinhar(narracao: pathlib.Path, roteiro: dict, destino: pathlib.Path) -> dict:
     try:
         from faster_whisper import WhisperModel
@@ -127,7 +152,8 @@ def mixar(narracao: pathlib.Path, cama: pathlib.Path,
         "[cama][voz]sidechaincompress=threshold=0.03:ratio=6:"
         "attack=20:release=300[cama_duck];"
         "[voz][cama_duck]amix=inputs=2:duration=first:normalize=0,"
-        f"loudnorm=I={LUFS_ALVO}:TP=-1.5:LRA=11,aresample=48000[out]"
+        f"loudnorm=I={LUFS_ALVO}:TP=-1.5:LRA=11,aresample=48000,"
+        "atrim=0:60,apad=whole_dur=60[out]"
     )
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-i", str(narracao), "-i", str(cama),
@@ -149,10 +175,12 @@ def main() -> None:
 
     narracao = saida / "narracao_orus.wav"
     gerar_narracao(roteiro["texto"], narracao)
-    alinhar(narracao, roteiro, saida / "timestamps.json")
+    narracao = ajustar_tempo(narracao)
+    alinhar(narracao, roteiro, AQUI / "timestamps.json")
     mixar(narracao, pathlib.Path(args.cama), saida / "mix_final.wav")
-    print("OK. Conferir marcos de crescimento contra timestamps.json e, "
-          "se a narracao fugir dos 60s, reajustar a timeline antes do Turbo.")
+    print(f"mix_final.wav: {duracao_s(saida / 'mix_final.wav'):.3f}s")
+    print("OK. Conferir marcos de crescimento contra timestamps.json "
+          "antes do Turbo.")
 
 
 if __name__ == "__main__":
