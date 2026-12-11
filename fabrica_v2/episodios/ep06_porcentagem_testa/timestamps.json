@@ -3,8 +3,7 @@
   "duracao_alvo_s": 60,
   "fps": 30,
   "total_frames": 1800,
-  "estimado": true,
-  "fonte": "ESTIMADO proporcional ao roteiro (sem narracao Orus); regenerar no Actions",
+  "fonte": "alinhamento faster-whisper da narracao Orus (gemini-3.8-flash-tts)",
   "legenda_config": {
     "linha_unica": true,
     "dist_base_pct": 16.5,
@@ -16,375 +15,321 @@
     "atos": [
       [
         0.0,
-        7.554
+        7.6
       ],
       [
-        7.554,
-        12.649
+        7.6,
+        13.48
       ],
       [
-        12.649,
-        17.995
+        13.54,
+        20.72
       ],
       [
-        17.995,
-        23.823
+        20.72,
+        25.64
       ],
       [
-        23.823,
-        31.74
+        25.64,
+        37.52
       ],
       [
-        31.74,
-        38.876
+        37.9,
+        43.62
       ],
       [
-        38.876,
-        46.19
+        43.62,
+        52.8
       ],
       [
-        46.19,
-        60.0
+        52.8,
+        59.7
       ]
     ],
     "gancho_92": 0.0,
-    "onibus": 7.554,
-    "amigo_cetico": 12.649,
-    "chefe": 17.995,
-    "mensagem_corrida": 23.823,
-    "flores_sobe": 31.74,
-    "rua_bolsa_congela": 38.876,
-    "virada_12_cta": 46.19
+    "onibus": 7.6,
+    "amigo_cetico": 13.54,
+    "chefe": 20.72,
+    "mensagem_corrida": 25.64,
+    "flores_sobe": 37.9,
+    "rua_bolsa_congela": 43.62,
+    "virada_12_cta": 52.8
   },
+  "estimado": false,
   "blocos_legenda": [
     {
-      "texto": "Acorda.",
+      "texto": "Acorda, na testa da",
       "t0": 0.0,
-      "t1": 0.399
+      "t1": 1.16
     },
     {
-      "texto": "Na testa da sua",
-      "t0": 0.399,
-      "t1": 1.253
+      "texto": "sua namorada, brilhando,",
+      "t0": 1.16,
+      "t1": 2.26
     },
     {
-      "texto": "namorada, brilhando: noventa",
-      "t0": 1.253,
-      "t1": 2.682
+      "texto": "92 % é o",
+      "t0": 2.26,
+      "t1": 3.68
     },
     {
-      "texto": "e dois por cento.",
-      "t0": 2.682,
-      "t1": 3.629
+      "texto": "quanto ela gosta de",
+      "t0": 3.68,
+      "t1": 4.28
     },
     {
-      "texto": "É o quanto ela",
-      "t0": 3.629,
-      "t1": 4.436
-    },
-    {
-      "texto": "gosta de você de",
-      "t0": 4.436,
-      "t1": 5.336
-    },
-    {
-      "texto": "verdade.",
-      "t0": 5.336,
-      "t1": 5.782
+      "texto": "você, de verdade.",
+      "t0": 4.28,
+      "t1": 5.46
     },
     {
       "texto": "E todo mundo tem",
-      "t0": 5.782,
-      "t1": 6.682
+      "t0": 5.46,
+      "t1": 6.18
     },
     {
-      "texto": "um número assim.",
-      "t0": 6.682,
-      "t1": 7.554
+      "texto": "um número assim, no",
+      "t0": 6.18,
+      "t1": 7.14
     },
     {
-      "texto": "No ônibus, um estranho:",
-      "t0": 7.554,
-      "t1": 8.779
+      "texto": "Anibus, um estranho, 4%,",
+      "t0": 7.14,
+      "t1": 8.72
     },
     {
-      "texto": "quatro por cento.",
-      "t0": 8.779,
-      "t1": 9.698
+      "texto": "o motorista, 11%, sua",
+      "t0": 8.72,
+      "t1": 10.2
     },
     {
-      "texto": "O motorista: onze.",
-      "t0": 9.698,
-      "t1": 10.663
-    },
-    {
-      "texto": "Sua mãe liga: cem.",
-      "t0": 10.663,
-      "t1": 11.656
+      "texto": "mãe liga, 100%.",
+      "t0": 10.2,
+      "t1": 11.24
     },
     {
       "texto": "Mãe não conta, né?",
-      "t0": 11.656,
-      "t1": 12.649
+      "t0": 11.24,
+      "t1": 12.24
     },
     {
-      "texto": "Seu melhor amigo ri:",
-      "t0": 12.649,
-      "t1": 13.735
+      "texto": "Seu melhor amigo rir,",
+      "t0": 12.24,
+      "t1": 13.1
     },
     {
-      "texto": "relaxa, o meu é",
-      "t0": 13.735,
-      "t1": 14.589
+      "texto": "relaxa, é o meu,",
+      "t0": 13.1,
+      "t1": 13.7
     },
     {
-      "texto": "noventa e sete.",
-      "t0": 14.589,
-      "t1": 15.415
+      "texto": "é 97%, aí você",
+      "t0": 13.7,
+      "t1": 14.84
     },
     {
-      "texto": "Aí você olha a",
-      "t0": 15.415,
-      "t1": 16.222
+      "texto": "olha a testa dele,",
+      "t0": 14.84,
+      "t1": 15.74
     },
     {
-      "texto": "testa dele: trinta e",
-      "t0": 16.222,
-      "t1": 17.308
+      "texto": "31%.",
+      "t0": 15.74,
+      "t1": 16.94
     },
     {
-      "texto": "um pra você.",
-      "t0": 17.308,
-      "t1": 17.995
+      "texto": "No trabalho seu chefe",
+      "t0": 16.94,
+      "t1": 18.0
     },
     {
-      "texto": "No trabalho, seu chefe",
-      "t0": 17.995,
-      "t1": 19.174
+      "texto": "aparece, 23%, ontem era",
+      "t0": 18.0,
+      "t1": 19.98
     },
     {
-      "texto": "aparece: vinte e três",
-      "t0": 19.174,
-      "t1": 20.306
+      "texto": "40%, se eu fiz",
+      "t0": 19.98,
+      "t1": 20.86
     },
     {
-      "texto": "por cento.",
-      "t0": 20.306,
-      "t1": 20.872
+      "texto": "o que pra cair",
+      "t0": 20.86,
+      "t1": 21.26
     },
     {
-      "texto": "Ontem era quarenta.",
-      "t0": 20.872,
-      "t1": 21.884
-    },
-    {
-      "texto": "Você fez o quê",
-      "t0": 21.884,
-      "t1": 22.691
-    },
-    {
-      "texto": "pra cair tanto assim?",
-      "t0": 22.691,
-      "t1": 23.823
+      "texto": "tanto assim?",
+      "t0": 21.26,
+      "t1": 22.12
     },
     {
       "texto": "Aí sua namorada manda",
-      "t0": 23.823,
-      "t1": 24.956
+      "t0": 22.12,
+      "t1": 22.92
     },
     {
-      "texto": "mensagem: a gente precisa",
-      "t0": 24.956,
-      "t1": 26.273
+      "texto": "mensagem, a gente precisa",
+      "t0": 22.92,
+      "t1": 24.16
     },
     {
-      "texto": "conversar.",
-      "t0": 26.273,
-      "t1": 26.812
+      "texto": "conversar, você corre pra",
+      "t0": 24.16,
+      "t1": 25.42
     },
     {
-      "texto": "Você corre pra casa.",
-      "t0": 26.812,
-      "t1": 27.897
+      "texto": "casa, o número dela,",
+      "t0": 25.42,
+      "t1": 26.58
     },
     {
-      "texto": "O número dela: sessenta",
-      "t0": 27.897,
-      "t1": 29.123
+      "texto": "61, caindo, 58, 55,",
+      "t0": 26.58,
+      "t1": 29.92
     },
     {
-      "texto": "e um.",
-      "t0": 29.123,
-      "t1": 29.457
-    },
-    {
-      "texto": "Caindo.",
-      "t0": 29.457,
-      "t1": 29.856
-    },
-    {
-      "texto": "Cinquenta e oito.",
-      "t0": 29.856,
-      "t1": 30.774
-    },
-    {
-      "texto": "Cinquenta e cinco.",
-      "t0": 30.774,
-      "t1": 31.74
-    },
-    {
-      "texto": "O que você fez?",
-      "t0": 31.74,
-      "t1": 32.593
+      "texto": "o que você fez?",
+      "t0": 29.92,
+      "t1": 31.08
     },
     {
       "texto": "Esqueceu o aniversário?",
-      "t0": 32.593,
-      "t1": 33.791
+      "t0": 31.08,
+      "t1": 32.12
     },
     {
       "texto": "De novo?",
-      "t0": 33.791,
-      "t1": 34.264
+      "t0": 32.12,
+      "t1": 32.78
     },
     {
       "texto": "Flores, chocolate, desculpa",
-      "t0": 34.264,
-      "t1": 35.647
+      "t0": 32.78,
+      "t1": 34.24
     },
     {
-      "texto": "por tudo.",
-      "t0": 35.647,
-      "t1": 36.166
+      "texto": "por tudo, sobe, 70,",
+      "t0": 34.24,
+      "t1": 35.66
     },
     {
-      "texto": "Sobe: setenta.",
-      "t0": 36.166,
-      "t1": 36.918
+      "texto": "78, 85,",
+      "t0": 35.66,
+      "t1": 37.3
     },
     {
-      "texto": "Setenta e oito.",
-      "t0": 36.918,
-      "t1": 37.744
+      "texto": "ufa,",
+      "t0": 37.3,
+      "t1": 37.9
     },
     {
-      "texto": "Oitenta e cinco.",
-      "t0": 37.744,
-      "t1": 38.617
+      "texto": "na rua casar e",
+      "t0": 37.9,
+      "t1": 38.7
     },
     {
-      "texto": "Ufa.",
-      "t0": 38.617,
-      "t1": 38.876
-    },
-    {
-      "texto": "Na rua, casais se",
-      "t0": 38.876,
-      "t1": 39.823
-    },
-    {
-      "texto": "olhando, números subindo",
-      "t0": 39.823,
-      "t1": 41.067
+      "texto": "se olhando, número subindo",
+      "t0": 38.7,
+      "t1": 39.68
     },
     {
       "texto": "e caindo que nem",
-      "t0": 41.067,
-      "t1": 41.967
+      "t0": 39.68,
+      "t1": 40.14
     },
     {
-      "texto": "bolsa de valores.",
-      "t0": 41.967,
-      "t1": 42.886
+      "texto": "bolsa de valores,",
+      "t0": 40.14,
+      "t1": 41.26
     },
     {
-      "texto": "Aí, de repente, ela",
-      "t0": 42.886,
-      "t1": 43.925
+      "texto": "aí de repente ela",
+      "t0": 41.26,
+      "t1": 42.36
     },
     {
-      "texto": "para, olha direto pra",
-      "t0": 43.925,
-      "t1": 45.057
+      "texto": "para,",
+      "t0": 42.36,
+      "t1": 43.02
     },
     {
-      "texto": "sua testa, e congela.",
-      "t0": 45.057,
-      "t1": 46.19
+      "texto": "olha direto pra sua",
+      "t0": 43.02,
+      "t1": 43.76
     },
     {
-      "texto": "No espelho atrás dela,",
-      "t0": 46.19,
-      "t1": 47.368
+      "texto": "testa e congela,",
+      "t0": 43.76,
+      "t1": 45.26
+    },
+    {
+      "texto": "no espelho atrás dela",
+      "t0": 45.26,
+      "t1": 46.02
     },
     {
       "texto": "você vê o seu",
-      "t0": 47.368,
-      "t1": 48.129
+      "t0": 46.02,
+      "t1": 46.46
     },
     {
-      "texto": "número: doze por cento.",
-      "t0": 48.129,
-      "t1": 49.354
+      "texto": "número,",
+      "t0": 46.46,
+      "t1": 47.22
     },
     {
-      "texto": "Doze.",
-      "t0": 49.354,
-      "t1": 49.66
+      "texto": "12%, 12,",
+      "t0": 47.22,
+      "t1": 50.18
     },
     {
-      "texto": "É o quanto você",
-      "t0": 49.66,
-      "t1": 50.514
+      "texto": "é o quanto você",
+      "t0": 50.18,
+      "t1": 50.8
     },
     {
-      "texto": "gosta dela.",
-      "t0": 50.514,
-      "t1": 51.127
+      "texto": "gosta dela,",
+      "t0": 50.8,
+      "t1": 51.86
     },
     {
-      "texto": "Você cuidou do número",
-      "t0": 51.127,
-      "t1": 52.259
+      "texto": "você cuidou do número",
+      "t0": 51.86,
+      "t1": 52.6
     },
     {
-      "texto": "dela o dia todo.",
-      "t0": 52.259,
-      "t1": 53.159
+      "texto": "dela o dia todo,",
+      "t0": 52.6,
+      "t1": 53.6
     },
     {
-      "texto": "E esqueceu que ela",
-      "t0": 53.159,
-      "t1": 54.152
+      "texto": "e esqueceu que ela",
+      "t0": 53.6,
+      "t1": 54.32
     },
     {
-      "texto": "também via o seu.",
-      "t0": 54.152,
-      "t1": 55.099
+      "texto": "também viu seu.",
+      "t0": 54.32,
+      "t1": 55.64
     },
     {
-      "texto": "Comenta um se você",
-      "t0": 55.099,
-      "t1": 56.092
+      "texto": "Comenta 1 se você",
+      "t0": 55.64,
+      "t1": 56.4
     },
     {
-      "texto": "sobrevivia.",
-      "t0": 56.092,
-      "t1": 56.677
+      "texto": "sobrevivia, comenta 2 se",
+      "t0": 56.4,
+      "t1": 58.1
     },
     {
-      "texto": "Comenta dois se seu",
-      "t0": 56.677,
-      "t1": 57.716
+      "texto": "seu número te entregava",
+      "t0": 58.1,
+      "t1": 59.02
     },
     {
-      "texto": "número te entregava no",
-      "t0": 57.716,
-      "t1": 58.895
-    },
-    {
-      "texto": "primeiro dia.",
-      "t0": 58.895,
+      "texto": "no primeiro dia. dia todo. E esqueceu que ela também via o seu. Comenta um se você sobrevivia. Comenta dois se seu número te entregava no primeiro dia.",
+      "t0": 59.02,
       "t1": 60.0
     }
   ],
@@ -403,147 +348,147 @@
       ],
       "fala": "Acorda. Na testa da sua namorada, brilhando: noventa e dois por cento. É o quanto ela gosta de você de verdade. E todo mundo tem um número assim.",
       "inicio_real_s": 0.0,
-      "fim_real_s": 7.554,
+      "fim_real_s": 7.6,
       "palavras": [
         {
-          "palavra": "Acorda.",
+          "palavra": "Acorda,",
           "inicio_s": 0.0,
-          "fim_s": 0.399
+          "fim_s": 0.4
         },
         {
-          "palavra": "Na",
-          "inicio_s": 0.399,
-          "fim_s": 0.566
+          "palavra": "na",
+          "inicio_s": 0.64,
+          "fim_s": 0.8
         },
         {
           "palavra": "testa",
-          "inicio_s": 0.566,
-          "fim_s": 0.872
+          "inicio_s": 0.8,
+          "fim_s": 1.06
         },
         {
           "palavra": "da",
-          "inicio_s": 0.872,
-          "fim_s": 1.039
+          "inicio_s": 1.06,
+          "fim_s": 1.16
         },
         {
           "palavra": "sua",
-          "inicio_s": 1.039,
-          "fim_s": 1.253
+          "inicio_s": 1.16,
+          "fim_s": 1.3
         },
         {
           "palavra": "namorada,",
-          "inicio_s": 1.253,
-          "fim_s": 1.745
+          "inicio_s": 1.3,
+          "fim_s": 1.64
         },
         {
-          "palavra": "brilhando:",
-          "inicio_s": 1.745,
-          "fim_s": 2.283
+          "palavra": "brilhando,",
+          "inicio_s": 1.76,
+          "fim_s": 2.06
         },
         {
-          "palavra": "noventa",
-          "inicio_s": 2.283,
-          "fim_s": 2.682
+          "palavra": "92",
+          "inicio_s": 2.26,
+          "fim_s": 2.74
         },
         {
-          "palavra": "e",
-          "inicio_s": 2.682,
-          "fim_s": 2.803
+          "palavra": "%",
+          "inicio_s": 2.74,
+          "fim_s": 3.18
         },
         {
-          "palavra": "dois",
-          "inicio_s": 2.803,
-          "fim_s": 3.063
-        },
-        {
-          "palavra": "por",
-          "inicio_s": 3.063,
-          "fim_s": 3.276
-        },
-        {
-          "palavra": "cento.",
-          "inicio_s": 3.276,
-          "fim_s": 3.629
-        },
-        {
-          "palavra": "É",
-          "inicio_s": 3.629,
-          "fim_s": 3.749
+          "palavra": "é",
+          "inicio_s": 3.18,
+          "fim_s": 3.62
         },
         {
           "palavra": "o",
-          "inicio_s": 3.749,
-          "fim_s": 3.87
+          "inicio_s": 3.62,
+          "fim_s": 3.68
         },
         {
           "palavra": "quanto",
-          "inicio_s": 3.87,
-          "fim_s": 4.223
+          "inicio_s": 3.68,
+          "fim_s": 3.8
         },
         {
           "palavra": "ela",
-          "inicio_s": 4.223,
-          "fim_s": 4.436
+          "inicio_s": 3.8,
+          "fim_s": 3.94
         },
         {
           "palavra": "gosta",
-          "inicio_s": 4.436,
-          "fim_s": 4.742
+          "inicio_s": 3.94,
+          "fim_s": 4.12
         },
         {
           "palavra": "de",
-          "inicio_s": 4.742,
-          "fim_s": 4.909
+          "inicio_s": 4.12,
+          "fim_s": 4.28
         },
         {
-          "palavra": "você",
-          "inicio_s": 4.909,
-          "fim_s": 5.169
+          "palavra": "você,",
+          "inicio_s": 4.28,
+          "fim_s": 4.5
         },
         {
           "palavra": "de",
-          "inicio_s": 5.169,
-          "fim_s": 5.336
+          "inicio_s": 4.64,
+          "fim_s": 4.74
         },
         {
           "palavra": "verdade.",
-          "inicio_s": 5.336,
-          "fim_s": 5.782
+          "inicio_s": 4.74,
+          "fim_s": 5.04
         },
         {
           "palavra": "E",
-          "inicio_s": 5.782,
-          "fim_s": 5.902
+          "inicio_s": 5.46,
+          "fim_s": 5.54
         },
         {
           "palavra": "todo",
-          "inicio_s": 5.902,
-          "fim_s": 6.162
+          "inicio_s": 5.54,
+          "fim_s": 5.72
         },
         {
           "palavra": "mundo",
-          "inicio_s": 6.162,
-          "fim_s": 6.469
+          "inicio_s": 5.72,
+          "fim_s": 6.0
         },
         {
           "palavra": "tem",
-          "inicio_s": 6.469,
-          "fim_s": 6.682
+          "inicio_s": 6.0,
+          "fim_s": 6.18
         },
         {
           "palavra": "um",
-          "inicio_s": 6.682,
-          "fim_s": 6.849
+          "inicio_s": 6.18,
+          "fim_s": 6.26
         },
         {
           "palavra": "número",
-          "inicio_s": 6.849,
-          "fim_s": 7.202
+          "inicio_s": 6.26,
+          "fim_s": 6.44
         },
         {
-          "palavra": "assim.",
-          "inicio_s": 7.202,
-          "fim_s": 7.554
+          "palavra": "assim,",
+          "inicio_s": 6.44,
+          "fim_s": 6.68
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 7.0,
+          "fim_s": 7.14
+        },
+        {
+          "palavra": "Anibus,",
+          "inicio_s": 7.14,
+          "fim_s": 7.44
+        },
+        {
+          "palavra": "um",
+          "inicio_s": 7.52,
+          "fim_s": 7.6
         }
       ]
     },
@@ -560,98 +505,98 @@
         92
       ],
       "fala": "No ônibus, um estranho: quatro por cento. O motorista: onze. Sua mãe liga: cem. Mãe não conta, né?",
-      "inicio_real_s": 7.554,
-      "fim_real_s": 12.649,
+      "inicio_real_s": 7.6,
+      "fim_real_s": 13.48,
       "palavras": [
         {
-          "palavra": "No",
-          "inicio_s": 7.554,
-          "fim_s": 7.721
+          "palavra": "estranho,",
+          "inicio_s": 7.6,
+          "fim_s": 7.9
         },
         {
-          "palavra": "ônibus,",
-          "inicio_s": 7.721,
-          "fim_s": 8.121
+          "palavra": "4%,",
+          "inicio_s": 7.98,
+          "fim_s": 8.72
         },
         {
-          "palavra": "um",
-          "inicio_s": 8.121,
-          "fim_s": 8.288
+          "palavra": "o",
+          "inicio_s": 8.72,
+          "fim_s": 8.92
         },
         {
-          "palavra": "estranho:",
-          "inicio_s": 8.288,
-          "fim_s": 8.779
+          "palavra": "motorista,",
+          "inicio_s": 8.92,
+          "fim_s": 9.32
         },
         {
-          "palavra": "quatro",
-          "inicio_s": 8.779,
-          "fim_s": 9.132
+          "palavra": "11%,",
+          "inicio_s": 9.5,
+          "fim_s": 10.06
         },
         {
-          "palavra": "por",
-          "inicio_s": 9.132,
-          "fim_s": 9.346
-        },
-        {
-          "palavra": "cento.",
-          "inicio_s": 9.346,
-          "fim_s": 9.698
-        },
-        {
-          "palavra": "O",
-          "inicio_s": 9.698,
-          "fim_s": 9.819
-        },
-        {
-          "palavra": "motorista:",
-          "inicio_s": 9.819,
-          "fim_s": 10.357
-        },
-        {
-          "palavra": "onze.",
-          "inicio_s": 10.357,
-          "fim_s": 10.663
-        },
-        {
-          "palavra": "Sua",
-          "inicio_s": 10.663,
-          "fim_s": 10.877
+          "palavra": "sua",
+          "inicio_s": 10.06,
+          "fim_s": 10.2
         },
         {
           "palavra": "mãe",
-          "inicio_s": 10.877,
-          "fim_s": 11.09
+          "inicio_s": 10.2,
+          "fim_s": 10.32
         },
         {
-          "palavra": "liga:",
-          "inicio_s": 11.09,
-          "fim_s": 11.397
+          "palavra": "liga,",
+          "inicio_s": 10.32,
+          "fim_s": 10.56
         },
         {
-          "palavra": "cem.",
-          "inicio_s": 11.397,
-          "fim_s": 11.656
+          "palavra": "100%.",
+          "inicio_s": 10.7,
+          "fim_s": 11.24
         },
         {
           "palavra": "Mãe",
-          "inicio_s": 11.656,
-          "fim_s": 11.87
+          "inicio_s": 11.24,
+          "fim_s": 11.4
         },
         {
           "palavra": "não",
-          "inicio_s": 11.87,
-          "fim_s": 12.083
+          "inicio_s": 11.4,
+          "fim_s": 11.46
         },
         {
           "palavra": "conta,",
-          "inicio_s": 12.083,
-          "fim_s": 12.436
+          "inicio_s": 11.46,
+          "fim_s": 11.72
         },
         {
           "palavra": "né?",
-          "inicio_s": 12.436,
-          "fim_s": 12.649
+          "inicio_s": 11.9,
+          "fim_s": 11.9
+        },
+        {
+          "palavra": "Seu",
+          "inicio_s": 12.24,
+          "fim_s": 12.3
+        },
+        {
+          "palavra": "melhor",
+          "inicio_s": 12.3,
+          "fim_s": 12.46
+        },
+        {
+          "palavra": "amigo",
+          "inicio_s": 12.46,
+          "fim_s": 12.7
+        },
+        {
+          "palavra": "rir,",
+          "inicio_s": 12.7,
+          "fim_s": 12.9
+        },
+        {
+          "palavra": "relaxa,",
+          "inicio_s": 13.1,
+          "fim_s": 13.48
         }
       ]
     },
@@ -668,118 +613,118 @@
         92
       ],
       "fala": "Seu melhor amigo ri: relaxa, o meu é noventa e sete. Aí você olha a testa dele: trinta e um pra você.",
-      "inicio_real_s": 12.649,
-      "fim_real_s": 17.995,
+      "inicio_real_s": 13.54,
+      "fim_real_s": 20.72,
       "palavras": [
         {
-          "palavra": "Seu",
-          "inicio_s": 12.649,
-          "fim_s": 12.863
-        },
-        {
-          "palavra": "melhor",
-          "inicio_s": 12.863,
-          "fim_s": 13.216
-        },
-        {
-          "palavra": "amigo",
-          "inicio_s": 13.216,
-          "fim_s": 13.522
-        },
-        {
-          "palavra": "ri:",
-          "inicio_s": 13.522,
-          "fim_s": 13.735
-        },
-        {
-          "palavra": "relaxa,",
-          "inicio_s": 13.735,
-          "fim_s": 14.134
+          "palavra": "é",
+          "inicio_s": 13.54,
+          "fim_s": 13.56
         },
         {
           "palavra": "o",
-          "inicio_s": 14.134,
-          "fim_s": 14.255
+          "inicio_s": 13.56,
+          "fim_s": 13.56
         },
         {
-          "palavra": "meu",
-          "inicio_s": 14.255,
-          "fim_s": 14.468
+          "palavra": "meu,",
+          "inicio_s": 13.56,
+          "fim_s": 13.62
         },
         {
           "palavra": "é",
-          "inicio_s": 14.468,
-          "fim_s": 14.589
+          "inicio_s": 13.7,
+          "fim_s": 13.96
         },
         {
-          "palavra": "noventa",
-          "inicio_s": 14.589,
-          "fim_s": 14.988
+          "palavra": "97%,",
+          "inicio_s": 13.96,
+          "fim_s": 14.6
         },
         {
-          "palavra": "e",
-          "inicio_s": 14.988,
-          "fim_s": 15.109
-        },
-        {
-          "palavra": "sete.",
-          "inicio_s": 15.109,
-          "fim_s": 15.415
-        },
-        {
-          "palavra": "Aí",
-          "inicio_s": 15.415,
-          "fim_s": 15.582
+          "palavra": "aí",
+          "inicio_s": 14.6,
+          "fim_s": 14.7
         },
         {
           "palavra": "você",
-          "inicio_s": 15.582,
-          "fim_s": 15.842
+          "inicio_s": 14.7,
+          "fim_s": 14.84
         },
         {
           "palavra": "olha",
-          "inicio_s": 15.842,
-          "fim_s": 16.102
+          "inicio_s": 14.84,
+          "fim_s": 14.96
         },
         {
           "palavra": "a",
-          "inicio_s": 16.102,
-          "fim_s": 16.222
+          "inicio_s": 14.96,
+          "fim_s": 15.06
         },
         {
           "palavra": "testa",
-          "inicio_s": 16.222,
-          "fim_s": 16.529
+          "inicio_s": 15.06,
+          "fim_s": 15.26
         },
         {
-          "palavra": "dele:",
-          "inicio_s": 16.529,
-          "fim_s": 16.835
+          "palavra": "dele,",
+          "inicio_s": 15.26,
+          "fim_s": 15.48
         },
         {
-          "palavra": "trinta",
-          "inicio_s": 16.835,
-          "fim_s": 17.188
+          "palavra": "31%.",
+          "inicio_s": 15.74,
+          "fim_s": 16.94
         },
         {
-          "palavra": "e",
-          "inicio_s": 17.188,
-          "fim_s": 17.308
+          "palavra": "No",
+          "inicio_s": 16.94,
+          "fim_s": 17.28
         },
         {
-          "palavra": "um",
-          "inicio_s": 17.308,
-          "fim_s": 17.475
+          "palavra": "trabalho",
+          "inicio_s": 17.28,
+          "fim_s": 17.6
         },
         {
-          "palavra": "pra",
-          "inicio_s": 17.475,
-          "fim_s": 17.689
+          "palavra": "seu",
+          "inicio_s": 17.6,
+          "fim_s": 17.8
         },
         {
-          "palavra": "você.",
-          "inicio_s": 17.689,
-          "fim_s": 17.995
+          "palavra": "chefe",
+          "inicio_s": 17.8,
+          "fim_s": 18.0
+        },
+        {
+          "palavra": "aparece,",
+          "inicio_s": 18.0,
+          "fim_s": 18.24
+        },
+        {
+          "palavra": "23%,",
+          "inicio_s": 18.58,
+          "fim_s": 19.64
+        },
+        {
+          "palavra": "ontem",
+          "inicio_s": 19.64,
+          "fim_s": 19.9
+        },
+        {
+          "palavra": "era",
+          "inicio_s": 19.9,
+          "fim_s": 19.98
+        },
+        {
+          "palavra": "40%,",
+          "inicio_s": 19.98,
+          "fim_s": 20.6
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 20.6,
+          "fim_s": 20.72
         }
       ]
     },
@@ -796,113 +741,113 @@
         92
       ],
       "fala": "No trabalho, seu chefe aparece: vinte e três por cento. Ontem era quarenta. Você fez o quê pra cair tanto assim?",
-      "inicio_real_s": 17.995,
-      "fim_real_s": 23.823,
+      "inicio_real_s": 20.72,
+      "fim_real_s": 25.64,
       "palavras": [
         {
-          "palavra": "No",
-          "inicio_s": 17.995,
-          "fim_s": 18.162
+          "palavra": "eu",
+          "inicio_s": 20.72,
+          "fim_s": 20.76
         },
         {
-          "palavra": "trabalho,",
-          "inicio_s": 18.162,
-          "fim_s": 18.654
-        },
-        {
-          "palavra": "seu",
-          "inicio_s": 18.654,
-          "fim_s": 18.867
-        },
-        {
-          "palavra": "chefe",
-          "inicio_s": 18.867,
-          "fim_s": 19.174
-        },
-        {
-          "palavra": "aparece:",
-          "inicio_s": 19.174,
-          "fim_s": 19.619
-        },
-        {
-          "palavra": "vinte",
-          "inicio_s": 19.619,
-          "fim_s": 19.925
-        },
-        {
-          "palavra": "e",
-          "inicio_s": 19.925,
-          "fim_s": 20.046
-        },
-        {
-          "palavra": "três",
-          "inicio_s": 20.046,
-          "fim_s": 20.306
-        },
-        {
-          "palavra": "por",
-          "inicio_s": 20.306,
-          "fim_s": 20.519
-        },
-        {
-          "palavra": "cento.",
-          "inicio_s": 20.519,
-          "fim_s": 20.872
-        },
-        {
-          "palavra": "Ontem",
-          "inicio_s": 20.872,
-          "fim_s": 21.178
-        },
-        {
-          "palavra": "era",
-          "inicio_s": 21.178,
-          "fim_s": 21.392
-        },
-        {
-          "palavra": "quarenta.",
-          "inicio_s": 21.392,
-          "fim_s": 21.884
-        },
-        {
-          "palavra": "Você",
-          "inicio_s": 21.884,
-          "fim_s": 22.144
-        },
-        {
-          "palavra": "fez",
-          "inicio_s": 22.144,
-          "fim_s": 22.357
+          "palavra": "fiz",
+          "inicio_s": 20.76,
+          "fim_s": 20.86
         },
         {
           "palavra": "o",
-          "inicio_s": 22.357,
-          "fim_s": 22.478
+          "inicio_s": 20.86,
+          "fim_s": 20.94
         },
         {
-          "palavra": "quê",
-          "inicio_s": 22.478,
-          "fim_s": 22.691
+          "palavra": "que",
+          "inicio_s": 20.94,
+          "fim_s": 21.0
         },
         {
           "palavra": "pra",
-          "inicio_s": 22.691,
-          "fim_s": 22.905
+          "inicio_s": 21.0,
+          "fim_s": 21.16
         },
         {
           "palavra": "cair",
-          "inicio_s": 22.905,
-          "fim_s": 23.164
+          "inicio_s": 21.16,
+          "fim_s": 21.26
         },
         {
           "palavra": "tanto",
-          "inicio_s": 23.164,
-          "fim_s": 23.471
+          "inicio_s": 21.26,
+          "fim_s": 21.44
         },
         {
           "palavra": "assim?",
-          "inicio_s": 23.471,
-          "fim_s": 23.823
+          "inicio_s": 21.44,
+          "fim_s": 21.7
+        },
+        {
+          "palavra": "Aí",
+          "inicio_s": 22.12,
+          "fim_s": 22.24
+        },
+        {
+          "palavra": "sua",
+          "inicio_s": 22.24,
+          "fim_s": 22.38
+        },
+        {
+          "palavra": "namorada",
+          "inicio_s": 22.38,
+          "fim_s": 22.7
+        },
+        {
+          "palavra": "manda",
+          "inicio_s": 22.7,
+          "fim_s": 22.92
+        },
+        {
+          "palavra": "mensagem,",
+          "inicio_s": 22.92,
+          "fim_s": 23.3
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 23.6,
+          "fim_s": 23.68
+        },
+        {
+          "palavra": "gente",
+          "inicio_s": 23.68,
+          "fim_s": 23.8
+        },
+        {
+          "palavra": "precisa",
+          "inicio_s": 23.8,
+          "fim_s": 24.16
+        },
+        {
+          "palavra": "conversar,",
+          "inicio_s": 24.16,
+          "fim_s": 24.74
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 24.96,
+          "fim_s": 25.14
+        },
+        {
+          "palavra": "corre",
+          "inicio_s": 25.14,
+          "fim_s": 25.26
+        },
+        {
+          "palavra": "pra",
+          "inicio_s": 25.26,
+          "fim_s": 25.42
+        },
+        {
+          "palavra": "casa,",
+          "inicio_s": 25.42,
+          "fim_s": 25.64
         }
       ]
     },
@@ -919,138 +864,138 @@
         55
       ],
       "fala": "Aí sua namorada manda mensagem: a gente precisa conversar. Você corre pra casa. O número dela: sessenta e um. Caindo. Cinquenta e oito. Cinquenta e cinco.",
-      "inicio_real_s": 23.823,
-      "fim_real_s": 31.74,
+      "inicio_real_s": 25.64,
+      "fim_real_s": 37.52,
       "palavras": [
         {
-          "palavra": "Aí",
-          "inicio_s": 23.823,
-          "fim_s": 23.99
-        },
-        {
-          "palavra": "sua",
-          "inicio_s": 23.99,
-          "fim_s": 24.204
-        },
-        {
-          "palavra": "namorada",
-          "inicio_s": 24.204,
-          "fim_s": 24.649
-        },
-        {
-          "palavra": "manda",
-          "inicio_s": 24.649,
-          "fim_s": 24.956
-        },
-        {
-          "palavra": "mensagem:",
-          "inicio_s": 24.956,
-          "fim_s": 25.447
-        },
-        {
-          "palavra": "a",
-          "inicio_s": 25.447,
-          "fim_s": 25.568
-        },
-        {
-          "palavra": "gente",
-          "inicio_s": 25.568,
-          "fim_s": 25.874
-        },
-        {
-          "palavra": "precisa",
-          "inicio_s": 25.874,
-          "fim_s": 26.273
-        },
-        {
-          "palavra": "conversar.",
-          "inicio_s": 26.273,
-          "fim_s": 26.812
-        },
-        {
-          "palavra": "Você",
-          "inicio_s": 26.812,
-          "fim_s": 27.072
-        },
-        {
-          "palavra": "corre",
-          "inicio_s": 27.072,
-          "fim_s": 27.378
-        },
-        {
-          "palavra": "pra",
-          "inicio_s": 27.378,
-          "fim_s": 27.591
-        },
-        {
-          "palavra": "casa.",
-          "inicio_s": 27.591,
-          "fim_s": 27.897
-        },
-        {
-          "palavra": "O",
-          "inicio_s": 27.897,
-          "fim_s": 28.018
+          "palavra": "o",
+          "inicio_s": 25.64,
+          "fim_s": 25.94
         },
         {
           "palavra": "número",
-          "inicio_s": 28.018,
-          "fim_s": 28.371
+          "inicio_s": 25.94,
+          "fim_s": 26.1
         },
         {
-          "palavra": "dela:",
-          "inicio_s": 28.371,
-          "fim_s": 28.677
+          "palavra": "dela,",
+          "inicio_s": 26.1,
+          "fim_s": 26.34
         },
         {
-          "palavra": "sessenta",
-          "inicio_s": 28.677,
-          "fim_s": 29.123
+          "palavra": "61,",
+          "inicio_s": 26.58,
+          "fim_s": 27.34
         },
         {
-          "palavra": "e",
-          "inicio_s": 29.123,
-          "fim_s": 29.243
+          "palavra": "caindo,",
+          "inicio_s": 27.68,
+          "fim_s": 28.12
         },
         {
-          "palavra": "um.",
-          "inicio_s": 29.243,
-          "fim_s": 29.457
+          "palavra": "58,",
+          "inicio_s": 28.32,
+          "fim_s": 28.78
         },
         {
-          "palavra": "Caindo.",
-          "inicio_s": 29.457,
-          "fim_s": 29.856
+          "palavra": "55,",
+          "inicio_s": 28.96,
+          "fim_s": 29.56
         },
         {
-          "palavra": "Cinquenta",
-          "inicio_s": 29.856,
-          "fim_s": 30.348
+          "palavra": "o",
+          "inicio_s": 29.92,
+          "fim_s": 30.1
         },
         {
-          "palavra": "e",
-          "inicio_s": 30.348,
-          "fim_s": 30.468
+          "palavra": "que",
+          "inicio_s": 30.1,
+          "fim_s": 30.24
         },
         {
-          "palavra": "oito.",
-          "inicio_s": 30.468,
-          "fim_s": 30.774
+          "palavra": "você",
+          "inicio_s": 30.24,
+          "fim_s": 30.42
         },
         {
-          "palavra": "Cinquenta",
-          "inicio_s": 30.774,
-          "fim_s": 31.266
+          "palavra": "fez?",
+          "inicio_s": 30.42,
+          "fim_s": 30.68
         },
         {
-          "palavra": "e",
-          "inicio_s": 31.266,
-          "fim_s": 31.387
+          "palavra": "Esqueceu",
+          "inicio_s": 31.08,
+          "fim_s": 31.42
         },
         {
-          "palavra": "cinco.",
-          "inicio_s": 31.387,
-          "fim_s": 31.74
+          "palavra": "o",
+          "inicio_s": 31.42,
+          "fim_s": 31.52
+        },
+        {
+          "palavra": "aniversário?",
+          "inicio_s": 31.52,
+          "fim_s": 31.9
+        },
+        {
+          "palavra": "De",
+          "inicio_s": 32.12,
+          "fim_s": 32.2
+        },
+        {
+          "palavra": "novo?",
+          "inicio_s": 32.2,
+          "fim_s": 32.38
+        },
+        {
+          "palavra": "Flores,",
+          "inicio_s": 32.78,
+          "fim_s": 33.08
+        },
+        {
+          "palavra": "chocolate,",
+          "inicio_s": 33.34,
+          "fim_s": 33.58
+        },
+        {
+          "palavra": "desculpa",
+          "inicio_s": 33.88,
+          "fim_s": 34.24
+        },
+        {
+          "palavra": "por",
+          "inicio_s": 34.24,
+          "fim_s": 34.4
+        },
+        {
+          "palavra": "tudo,",
+          "inicio_s": 34.4,
+          "fim_s": 34.56
+        },
+        {
+          "palavra": "sobe,",
+          "inicio_s": 34.8,
+          "fim_s": 35.04
+        },
+        {
+          "palavra": "70,",
+          "inicio_s": 35.18,
+          "fim_s": 35.46
+        },
+        {
+          "palavra": "78,",
+          "inicio_s": 35.66,
+          "fim_s": 36.22
+        },
+        {
+          "palavra": "85,",
+          "inicio_s": 36.4,
+          "fim_s": 36.78
+        },
+        {
+          "palavra": "ufa,",
+          "inicio_s": 37.3,
+          "fim_s": 37.52
         }
       ]
     },
@@ -1067,123 +1012,123 @@
         85
       ],
       "fala": "O que você fez? Esqueceu o aniversário? De novo? Flores, chocolate, desculpa por tudo. Sobe: setenta. Setenta e oito. Oitenta e cinco. Ufa.",
-      "inicio_real_s": 31.74,
-      "fim_real_s": 38.876,
+      "inicio_real_s": 37.9,
+      "fim_real_s": 43.62,
       "palavras": [
         {
-          "palavra": "O",
-          "inicio_s": 31.74,
-          "fim_s": 31.86
+          "palavra": "na",
+          "inicio_s": 37.9,
+          "fim_s": 38.06
+        },
+        {
+          "palavra": "rua",
+          "inicio_s": 38.06,
+          "fim_s": 38.22
+        },
+        {
+          "palavra": "casar",
+          "inicio_s": 38.22,
+          "fim_s": 38.6
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 38.6,
+          "fim_s": 38.7
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 38.7,
+          "fim_s": 38.7
+        },
+        {
+          "palavra": "olhando,",
+          "inicio_s": 38.7,
+          "fim_s": 38.94
+        },
+        {
+          "palavra": "número",
+          "inicio_s": 39.14,
+          "fim_s": 39.28
+        },
+        {
+          "palavra": "subindo",
+          "inicio_s": 39.28,
+          "fim_s": 39.68
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 39.68,
+          "fim_s": 39.76
+        },
+        {
+          "palavra": "caindo",
+          "inicio_s": 39.76,
+          "fim_s": 39.94
         },
         {
           "palavra": "que",
-          "inicio_s": 31.86,
-          "fim_s": 32.074
+          "inicio_s": 39.94,
+          "fim_s": 40.04
         },
         {
-          "palavra": "você",
-          "inicio_s": 32.074,
-          "fim_s": 32.334
+          "palavra": "nem",
+          "inicio_s": 40.04,
+          "fim_s": 40.14
         },
         {
-          "palavra": "fez?",
-          "inicio_s": 32.334,
-          "fim_s": 32.593
+          "palavra": "bolsa",
+          "inicio_s": 40.14,
+          "fim_s": 40.34
         },
         {
-          "palavra": "Esqueceu",
-          "inicio_s": 32.593,
-          "fim_s": 33.039
+          "palavra": "de",
+          "inicio_s": 40.34,
+          "fim_s": 40.42
         },
         {
-          "palavra": "o",
-          "inicio_s": 33.039,
-          "fim_s": 33.16
+          "palavra": "valores,",
+          "inicio_s": 40.42,
+          "fim_s": 40.66
         },
         {
-          "palavra": "aniversário?",
-          "inicio_s": 33.16,
-          "fim_s": 33.791
+          "palavra": "aí",
+          "inicio_s": 41.26,
+          "fim_s": 41.46
         },
         {
-          "palavra": "De",
-          "inicio_s": 33.791,
-          "fim_s": 33.958
+          "palavra": "de",
+          "inicio_s": 41.46,
+          "fim_s": 41.54
         },
         {
-          "palavra": "novo?",
-          "inicio_s": 33.958,
-          "fim_s": 34.264
+          "palavra": "repente",
+          "inicio_s": 41.54,
+          "fim_s": 41.9
         },
         {
-          "palavra": "Flores,",
-          "inicio_s": 34.264,
-          "fim_s": 34.663
+          "palavra": "ela",
+          "inicio_s": 41.9,
+          "fim_s": 42.36
         },
         {
-          "palavra": "chocolate,",
-          "inicio_s": 34.663,
-          "fim_s": 35.201
+          "palavra": "para,",
+          "inicio_s": 42.36,
+          "fim_s": 42.64
         },
         {
-          "palavra": "desculpa",
-          "inicio_s": 35.201,
-          "fim_s": 35.647
+          "palavra": "olha",
+          "inicio_s": 43.02,
+          "fim_s": 43.2
         },
         {
-          "palavra": "por",
-          "inicio_s": 35.647,
-          "fim_s": 35.86
+          "palavra": "direto",
+          "inicio_s": 43.2,
+          "fim_s": 43.5
         },
         {
-          "palavra": "tudo.",
-          "inicio_s": 35.86,
-          "fim_s": 36.166
-        },
-        {
-          "palavra": "Sobe:",
-          "inicio_s": 36.166,
-          "fim_s": 36.473
-        },
-        {
-          "palavra": "setenta.",
-          "inicio_s": 36.473,
-          "fim_s": 36.918
-        },
-        {
-          "palavra": "Setenta",
-          "inicio_s": 36.918,
-          "fim_s": 37.317
-        },
-        {
-          "palavra": "e",
-          "inicio_s": 37.317,
-          "fim_s": 37.438
-        },
-        {
-          "palavra": "oito.",
-          "inicio_s": 37.438,
-          "fim_s": 37.744
-        },
-        {
-          "palavra": "Oitenta",
-          "inicio_s": 37.744,
-          "fim_s": 38.143
-        },
-        {
-          "palavra": "e",
-          "inicio_s": 38.143,
-          "fim_s": 38.264
-        },
-        {
-          "palavra": "cinco.",
-          "inicio_s": 38.264,
-          "fim_s": 38.617
-        },
-        {
-          "palavra": "Ufa.",
-          "inicio_s": 38.617,
-          "fim_s": 38.876
+          "palavra": "pra",
+          "inicio_s": 43.5,
+          "fim_s": 43.62
         }
       ]
     },
@@ -1200,138 +1145,138 @@
         85
       ],
       "fala": "Na rua, casais se olhando, números subindo e caindo que nem bolsa de valores. Aí, de repente, ela para, olha direto pra sua testa, e congela.",
-      "inicio_real_s": 38.876,
-      "fim_real_s": 46.19,
+      "inicio_real_s": 43.62,
+      "fim_real_s": 52.8,
       "palavras": [
         {
-          "palavra": "Na",
-          "inicio_s": 38.876,
-          "fim_s": 39.043
-        },
-        {
-          "palavra": "rua,",
-          "inicio_s": 39.043,
-          "fim_s": 39.303
-        },
-        {
-          "palavra": "casais",
-          "inicio_s": 39.303,
-          "fim_s": 39.656
-        },
-        {
-          "palavra": "se",
-          "inicio_s": 39.656,
-          "fim_s": 39.823
-        },
-        {
-          "palavra": "olhando,",
-          "inicio_s": 39.823,
-          "fim_s": 40.269
-        },
-        {
-          "palavra": "números",
-          "inicio_s": 40.269,
-          "fim_s": 40.668
-        },
-        {
-          "palavra": "subindo",
-          "inicio_s": 40.668,
-          "fim_s": 41.067
-        },
-        {
-          "palavra": "e",
-          "inicio_s": 41.067,
-          "fim_s": 41.187
-        },
-        {
-          "palavra": "caindo",
-          "inicio_s": 41.187,
-          "fim_s": 41.54
-        },
-        {
-          "palavra": "que",
-          "inicio_s": 41.54,
-          "fim_s": 41.753
-        },
-        {
-          "palavra": "nem",
-          "inicio_s": 41.753,
-          "fim_s": 41.967
-        },
-        {
-          "palavra": "bolsa",
-          "inicio_s": 41.967,
-          "fim_s": 42.273
-        },
-        {
-          "palavra": "de",
-          "inicio_s": 42.273,
-          "fim_s": 42.44
-        },
-        {
-          "palavra": "valores.",
-          "inicio_s": 42.44,
-          "fim_s": 42.886
-        },
-        {
-          "palavra": "Aí,",
-          "inicio_s": 42.886,
-          "fim_s": 43.099
-        },
-        {
-          "palavra": "de",
-          "inicio_s": 43.099,
-          "fim_s": 43.266
-        },
-        {
-          "palavra": "repente,",
-          "inicio_s": 43.266,
-          "fim_s": 43.712
-        },
-        {
-          "palavra": "ela",
-          "inicio_s": 43.712,
-          "fim_s": 43.925
-        },
-        {
-          "palavra": "para,",
-          "inicio_s": 43.925,
-          "fim_s": 44.231
-        },
-        {
-          "palavra": "olha",
-          "inicio_s": 44.231,
-          "fim_s": 44.491
-        },
-        {
-          "palavra": "direto",
-          "inicio_s": 44.491,
-          "fim_s": 44.844
-        },
-        {
-          "palavra": "pra",
-          "inicio_s": 44.844,
-          "fim_s": 45.057
-        },
-        {
           "palavra": "sua",
-          "inicio_s": 45.057,
-          "fim_s": 45.271
+          "inicio_s": 43.62,
+          "fim_s": 43.76
         },
         {
-          "palavra": "testa,",
-          "inicio_s": 45.271,
-          "fim_s": 45.623
+          "palavra": "testa",
+          "inicio_s": 43.76,
+          "fim_s": 44.16
         },
         {
           "palavra": "e",
-          "inicio_s": 45.623,
-          "fim_s": 45.744
+          "inicio_s": 44.16,
+          "fim_s": 44.44
         },
         {
-          "palavra": "congela.",
-          "inicio_s": 45.744,
-          "fim_s": 46.19
+          "palavra": "congela,",
+          "inicio_s": 44.44,
+          "fim_s": 44.84
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 45.26,
+          "fim_s": 45.38
+        },
+        {
+          "palavra": "espelho",
+          "inicio_s": 45.38,
+          "fim_s": 45.62
+        },
+        {
+          "palavra": "atrás",
+          "inicio_s": 45.62,
+          "fim_s": 45.78
+        },
+        {
+          "palavra": "dela",
+          "inicio_s": 45.78,
+          "fim_s": 46.02
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 46.02,
+          "fim_s": 46.18
+        },
+        {
+          "palavra": "vê",
+          "inicio_s": 46.18,
+          "fim_s": 46.3
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 46.3,
+          "fim_s": 46.38
+        },
+        {
+          "palavra": "seu",
+          "inicio_s": 46.38,
+          "fim_s": 46.46
+        },
+        {
+          "palavra": "número,",
+          "inicio_s": 46.46,
+          "fim_s": 46.72
+        },
+        {
+          "palavra": "12%,",
+          "inicio_s": 47.22,
+          "fim_s": 48.56
+        },
+        {
+          "palavra": "12,",
+          "inicio_s": 48.56,
+          "fim_s": 49.38
+        },
+        {
+          "palavra": "é",
+          "inicio_s": 50.18,
+          "fim_s": 50.34
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 50.34,
+          "fim_s": 50.4
+        },
+        {
+          "palavra": "quanto",
+          "inicio_s": 50.4,
+          "fim_s": 50.48
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 50.48,
+          "fim_s": 50.8
+        },
+        {
+          "palavra": "gosta",
+          "inicio_s": 50.8,
+          "fim_s": 50.98
+        },
+        {
+          "palavra": "dela,",
+          "inicio_s": 50.98,
+          "fim_s": 51.3
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 51.86,
+          "fim_s": 52.08
+        },
+        {
+          "palavra": "cuidou",
+          "inicio_s": 52.08,
+          "fim_s": 52.3
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 52.3,
+          "fim_s": 52.38
+        },
+        {
+          "palavra": "número",
+          "inicio_s": 52.38,
+          "fim_s": 52.6
+        },
+        {
+          "palavra": "dela",
+          "inicio_s": 52.6,
+          "fim_s": 52.8
         }
       ]
     },
@@ -1348,258 +1293,133 @@
         12
       ],
       "fala": "No espelho atrás dela, você vê o seu número: doze por cento. Doze. É o quanto você gosta dela. Você cuidou do número dela o dia todo. E esqueceu que ela também via o seu. Comenta um se você sobrevivia. Comenta dois se seu número te entregava no primeiro dia.",
-      "inicio_real_s": 46.19,
-      "fim_real_s": 60.0,
+      "inicio_real_s": 52.8,
+      "fim_real_s": 59.7,
       "palavras": [
         {
-          "palavra": "No",
-          "inicio_s": 46.19,
-          "fim_s": 46.357
-        },
-        {
-          "palavra": "espelho",
-          "inicio_s": 46.357,
-          "fim_s": 46.756
-        },
-        {
-          "palavra": "atrás",
-          "inicio_s": 46.756,
-          "fim_s": 47.062
-        },
-        {
-          "palavra": "dela,",
-          "inicio_s": 47.062,
-          "fim_s": 47.368
-        },
-        {
-          "palavra": "você",
-          "inicio_s": 47.368,
-          "fim_s": 47.628
-        },
-        {
-          "palavra": "vê",
-          "inicio_s": 47.628,
-          "fim_s": 47.795
-        },
-        {
           "palavra": "o",
-          "inicio_s": 47.795,
-          "fim_s": 47.916
-        },
-        {
-          "palavra": "seu",
-          "inicio_s": 47.916,
-          "fim_s": 48.129
-        },
-        {
-          "palavra": "número:",
-          "inicio_s": 48.129,
-          "fim_s": 48.528
-        },
-        {
-          "palavra": "doze",
-          "inicio_s": 48.528,
-          "fim_s": 48.788
-        },
-        {
-          "palavra": "por",
-          "inicio_s": 48.788,
-          "fim_s": 49.002
-        },
-        {
-          "palavra": "cento.",
-          "inicio_s": 49.002,
-          "fim_s": 49.354
-        },
-        {
-          "palavra": "Doze.",
-          "inicio_s": 49.354,
-          "fim_s": 49.66
-        },
-        {
-          "palavra": "É",
-          "inicio_s": 49.66,
-          "fim_s": 49.781
-        },
-        {
-          "palavra": "o",
-          "inicio_s": 49.781,
-          "fim_s": 49.902
-        },
-        {
-          "palavra": "quanto",
-          "inicio_s": 49.902,
-          "fim_s": 50.254
-        },
-        {
-          "palavra": "você",
-          "inicio_s": 50.254,
-          "fim_s": 50.514
-        },
-        {
-          "palavra": "gosta",
-          "inicio_s": 50.514,
-          "fim_s": 50.821
-        },
-        {
-          "palavra": "dela.",
-          "inicio_s": 50.821,
-          "fim_s": 51.127
-        },
-        {
-          "palavra": "Você",
-          "inicio_s": 51.127,
-          "fim_s": 51.387
-        },
-        {
-          "palavra": "cuidou",
-          "inicio_s": 51.387,
-          "fim_s": 51.739
-        },
-        {
-          "palavra": "do",
-          "inicio_s": 51.739,
-          "fim_s": 51.906
-        },
-        {
-          "palavra": "número",
-          "inicio_s": 51.906,
-          "fim_s": 52.259
-        },
-        {
-          "palavra": "dela",
-          "inicio_s": 52.259,
-          "fim_s": 52.519
-        },
-        {
-          "palavra": "o",
-          "inicio_s": 52.519,
-          "fim_s": 52.64
+          "inicio_s": 52.8,
+          "fim_s": 52.92
         },
         {
           "palavra": "dia",
-          "inicio_s": 52.64,
-          "fim_s": 52.853
+          "inicio_s": 52.92,
+          "fim_s": 53.04
         },
         {
-          "palavra": "todo.",
-          "inicio_s": 52.853,
-          "fim_s": 53.159
+          "palavra": "todo,",
+          "inicio_s": 53.04,
+          "fim_s": 53.34
         },
         {
-          "palavra": "E",
-          "inicio_s": 53.159,
-          "fim_s": 53.28
+          "palavra": "e",
+          "inicio_s": 53.6,
+          "fim_s": 53.9
         },
         {
           "palavra": "esqueceu",
-          "inicio_s": 53.28,
-          "fim_s": 53.725
+          "inicio_s": 53.9,
+          "fim_s": 54.14
         },
         {
           "palavra": "que",
-          "inicio_s": 53.725,
-          "fim_s": 53.939
+          "inicio_s": 54.14,
+          "fim_s": 54.24
         },
         {
           "palavra": "ela",
-          "inicio_s": 53.939,
-          "fim_s": 54.152
+          "inicio_s": 54.24,
+          "fim_s": 54.32
         },
         {
           "palavra": "também",
-          "inicio_s": 54.152,
-          "fim_s": 54.505
+          "inicio_s": 54.32,
+          "fim_s": 54.66
         },
         {
-          "palavra": "via",
-          "inicio_s": 54.505,
-          "fim_s": 54.718
-        },
-        {
-          "palavra": "o",
-          "inicio_s": 54.718,
-          "fim_s": 54.839
+          "palavra": "viu",
+          "inicio_s": 54.66,
+          "fim_s": 54.86
         },
         {
           "palavra": "seu.",
-          "inicio_s": 54.839,
-          "fim_s": 55.099
+          "inicio_s": 54.86,
+          "fim_s": 55.08
         },
         {
           "palavra": "Comenta",
-          "inicio_s": 55.099,
-          "fim_s": 55.498
+          "inicio_s": 55.64,
+          "fim_s": 55.96
         },
         {
-          "palavra": "um",
-          "inicio_s": 55.498,
-          "fim_s": 55.665
+          "palavra": "1",
+          "inicio_s": 55.96,
+          "fim_s": 56.14
         },
         {
           "palavra": "se",
-          "inicio_s": 55.665,
-          "fim_s": 55.832
+          "inicio_s": 56.14,
+          "fim_s": 56.26
         },
         {
           "palavra": "você",
-          "inicio_s": 55.832,
-          "fim_s": 56.092
+          "inicio_s": 56.26,
+          "fim_s": 56.4
         },
         {
-          "palavra": "sobrevivia.",
-          "inicio_s": 56.092,
-          "fim_s": 56.677
+          "palavra": "sobrevivia,",
+          "inicio_s": 56.4,
+          "fim_s": 56.98
         },
         {
-          "palavra": "Comenta",
-          "inicio_s": 56.677,
-          "fim_s": 57.076
+          "palavra": "comenta",
+          "inicio_s": 57.14,
+          "fim_s": 57.36
         },
         {
-          "palavra": "dois",
-          "inicio_s": 57.076,
-          "fim_s": 57.336
+          "palavra": "2",
+          "inicio_s": 57.36,
+          "fim_s": 57.64
         },
         {
           "palavra": "se",
-          "inicio_s": 57.336,
-          "fim_s": 57.503
+          "inicio_s": 57.64,
+          "fim_s": 58.1
         },
         {
           "palavra": "seu",
-          "inicio_s": 57.503,
-          "fim_s": 57.716
+          "inicio_s": 58.1,
+          "fim_s": 58.24
         },
         {
           "palavra": "número",
-          "inicio_s": 57.716,
-          "fim_s": 58.069
+          "inicio_s": 58.24,
+          "fim_s": 58.42
         },
         {
           "palavra": "te",
-          "inicio_s": 58.069,
-          "fim_s": 58.236
+          "inicio_s": 58.42,
+          "fim_s": 58.58
         },
         {
           "palavra": "entregava",
-          "inicio_s": 58.236,
-          "fim_s": 58.728
+          "inicio_s": 58.58,
+          "fim_s": 59.02
         },
         {
           "palavra": "no",
-          "inicio_s": 58.728,
-          "fim_s": 58.895
+          "inicio_s": 59.02,
+          "fim_s": 59.12
         },
         {
           "palavra": "primeiro",
-          "inicio_s": 58.895,
-          "fim_s": 59.34
+          "inicio_s": 59.12,
+          "fim_s": 59.44
         },
         {
           "palavra": "dia.",
-          "inicio_s": 59.34,
-          "fim_s": 59.6
+          "inicio_s": 59.44,
+          "fim_s": 59.7
         }
       ]
     }
