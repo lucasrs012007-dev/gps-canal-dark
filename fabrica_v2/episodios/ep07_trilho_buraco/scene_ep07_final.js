@@ -31,9 +31,10 @@ import {
 let TS = { blocos_legenda: [] };
 export function definirTimestamps(ts) { if (ts && ts.blocos_legenda) TS = ts; }
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const FAST = new URLSearchParams(location.search).has('fast');
+const renderer = new THREE.WebGLRenderer({ antialias: !FAST, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !FAST;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1212,6 +1213,15 @@ const papel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.62, 0.44),
   new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }));
 papel.position.set(0.95, DECK + 0.55, TRACK_NEAR + 0.72); papel.visible = false; scene.add(papel);
 // passageiros extras (multidao / fuga pro rival)
+for (const ch of [zeca, chefe, rival, operario]) {
+  const origDraw = ch.draw.bind(ch); let lastKey = '';
+  ch.draw = (state) => {
+    const key = [state.expr || '', state.shirt || '', Math.round((state.purpleK || 0) * 20),
+                 Math.floor((state.t || 0) * 10), Math.floor((state.localT || 0) * 10)].join('|');
+    if (key === lastKey) { ch.__redrew = false; return; }
+    lastKey = key; ch.__redrew = true; origDraw(state);
+  };
+}
 const pass1 = new RicksCharacter2D('protester', 2.25); scene.add(pass1.mesh);
 const pass2 = new RicksCharacter2D('protester', 2.25); scene.add(pass2.mesh);
 pass1.mesh.visible = pass2.mesh.visible = false;
@@ -1345,7 +1355,7 @@ export function renderFrame(tRaw) {
   else if (t < 58.0) { zeca.mesh.position.set(-7.5, DECK + 0.11, TRACK_NEAR); zecaExpr = 'laugh_accel'; }
   else { zeca.mesh.position.set(-1.6, DECK + 2.55, TRACK_NEAR); zecaExpr = 'laugh_accel'; } // acenando do trem
   zeca.draw({ t, localT: t % 4, expr: zecaExpr, beltProgress: 0 });
-  overlayZecaLegs();
+  if (zeca.__redrew) overlayZecaLegs();
   // --- chefe ---
   const chefeVisivel = (t >= 10 && t < 22) || (t >= 48 && t < 53) || t >= 55.5;
   chefe.mesh.visible = chefeVisivel;
@@ -1354,7 +1364,7 @@ export function renderFrame(tRaw) {
     else chefe.mesh.position.set(0.45, DECK + 0.11, TRACK_NEAR - 0.15);
     const purpleK = t < 22 ? smooth(10.25, 11.2, t) : (t >= 55.5 ? 1 : 0.35);
     chefe.draw({ t, localT: Math.max(0, t - 10), expr: t >= 55.5 ? 'shock_crash' : 'exasperated_talk', purpleK });
-    if (t < 17) overlayChefe(purpleK);
+    if (t < 17 && chefe.__redrew) overlayChefe(purpleK);
   }
   // --- rival / operario / passageiros ---
   rival.mesh.visible = (t >= 4 && t < 29) || t >= 55.5;
