@@ -638,7 +638,7 @@ function cenaOnibus() {
     }
   }
   // barras de apoio verticais + catraca ao fundo
-  for (const [x, z] of [[-1.0, -2.2], [1.0, -2.2], [-1.0, 1.4], [1.0, 1.4]]) {
+  for (const [x, z] of [[-1.78, -2.2], [1.78, -2.2], [-1.78, 1.4], [1.78, 1.4]]) { // barras deslocadas p/ liberar rostos/badges (ajuste Gemini 12/12)
     const barra = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.4, 12),
       new THREE.MeshStandardMaterial({ color: 0xf2c929, metalness: 0.6, roughness: 0.35 }));
     barra.position.set(x, 2.2, z); barra.castShadow = true;
@@ -889,7 +889,7 @@ export function renderFrame(t) {
   sala.furo.scale.setScalar(0.001);
 
   let cenaAtual = quarto.cena;
-  const estado = { placar: 'ELA PRA VOCE: 92%', placarCor: '#7CFC9A', placarPulso: 0, cardFinal: 0 };
+  const estado = { placar: 'ELA PRA VOCÊ: 92%', placarCor: '#7CFC9A', placarPulso: 0, cardFinal: 0 };
   for (const m of MARCOS_POP) if (t >= m && t - m < 0.45) estado.placarPulso = t - m;
   const pctEla = t < 25.42 ? 92
     : t < 26.58 ? cresce(t, 25.42, 26.58, 92, 61)
@@ -897,10 +897,10 @@ export function renderFrame(t) {
     : t < 34.24 ? 55
     : t < 37.3 ? cresce(t, 34.24, 37.3, 55, 85) : 85;
   if (t >= 25.42 && t < 45.26) {
-    estado.placar = `ELA PRA VOCE: ${Math.round(pctEla)}%`;
+    estado.placar = `ELA PRA VOCÊ: ${Math.round(pctEla)}%`;
     estado.placarCor = pctEla >= 70 ? '#7CFC9A' : pctEla >= 40 ? '#FFB35C' : '#FF8A7A';
   }
-  if (t >= 45.26) { estado.placar = 'VOCE PRA ELA: 12%'; estado.placarCor = '#FF8A7A'; }
+  if (t >= 45.26) { estado.placar = 'VOCÊ PRA ELA: 12%'; estado.placarCor = '#FF8A7A'; }
 
   if (t < 2.26) {
     // GANCHO frame 0: close busto dela, 92% brilhando ANTES da regra
@@ -909,7 +909,7 @@ export function renderFrame(t) {
       { ...OP_ELA, pose: 'busto', expressao: 'confiante', pct: 92, pctBrilho: true, pctPulso: Math.max(0, t - 0.4) }, t);
     colocar(quarto, zeca, -1.55, 1.55, 0.2, 1.05, 0.25,
       { ...OP_ZECA, pose: 'busto', expressao: 'sonolento', olharX: 1 }, t);
-    enquadrar(t, 0, 2.26, 40, [0.5, 2.6, 4.6], [0.45, 2.5, 4.0], [0.35, 2.45, 0.6]);
+    enquadrar(t, 0, 2.26, 40, [0.5, 2.6, 4.6], [0.45, 2.5, 3.82], [0.35, 2.45, 0.6]);
   } else if (t < 5.46) {
     // regra dita e mostrada: inverte, close nele olhando pra testa dela
     cenaAtual = quarto.cena;
@@ -917,13 +917,13 @@ export function renderFrame(t) {
       { ...OP_ZECA, pose: 'busto', expressao: 'surpreso', olharX: 1, olharY: -1 }, t);
     colocar(quarto, ela, 0.80, 1.62, 0.1, 1.10, -0.2,
       { ...OP_ELA, pose: 'busto', expressao: 'confiante', pct: 92, pctBrilho: true }, t);
-    enquadrar(t, 2.26, 5.46, 40, [-0.4, 2.55, 4.4], [-0.55, 2.5, 3.9], [-0.2, 2.45, 0.5]);
+    enquadrar(t, 2.26, 5.46, 40, [-0.4, 2.55, 4.4], [-0.55, 2.5, 3.62], [-0.2, 2.45, 0.5]);
   } else if (t < 7.14) {
     // abre enquadramento: quarto inteiro, os dois em pe
     cenaAtual = quarto.cena;
     colocar(quarto, zeca, -1.05, 1.78, 0.4, 1.18, 0.15, { ...OP_ZECA, expressao: 'surpreso', olharX: 1 }, t);
     colocar(quarto, ela, 1.05, 1.78, 0.4, 1.18, -0.15, { ...OP_ELA, expressao: 'confiante', pct: 92 }, t);
-    enquadrar(t, 5.46, 7.14, 44, [0, 2.7, 6.8], [0.5, 2.6, 6.2], [0, 2.2, 0.2]);
+    enquadrar(t, 5.46, 7.14, 44, [0, 2.7, 6.8], [0.5, 2.6, 5.95], [0, 2.2, 0.2]);
   } else if (t < 8.72) {
     // ONIBUS: estranho 4% em close, zeca sentado ao lado
     cenaAtual = onibus.cena;
@@ -942,7 +942,7 @@ export function renderFrame(t) {
     // mae liga: celular 100% + zeca reage
     cenaAtual = onibus.cena;
     colocar(onibus, zeca, -0.55, 1.7, -0.4, 1.35, 0, { ...OP_ZECA, pose: 'busto', expressao: 'orgulhoso' }, t);
-    estado.celular = { titulo: 'MAE', texto: '100%\nMAE NAO\nCONTA, NE?' };
+    estado.celular = { titulo: 'MÃE', texto: '100%\nMÃE NÃO\nCONTA, NÉ?' };
     enquadrar(t, 10.2, 12.24, 40, [-0.7, 2.6, 3.8], [-0.85, 2.55, 3.3], [-0.6, 2.45, -0.4]);
   } else if (t < 14.84) {
     // CETICO ri na rua: balao 97

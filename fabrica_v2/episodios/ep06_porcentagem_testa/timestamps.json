@@ -68,7 +68,7 @@
       "t1": 2.26
     },
     {
-      "texto": "92 % é o",
+      "texto": "92% é o",
       "t0": 2.26,
       "t1": 3.68
     },
@@ -93,7 +93,7 @@
       "t1": 7.14
     },
     {
-      "texto": "Anibus, um estranho, 4%,",
+      "texto": "Ônibus, um estranho, 4%,",
       "t0": 7.14,
       "t1": 8.72
     },
@@ -481,7 +481,7 @@
           "fim_s": 7.14
         },
         {
-          "palavra": "Anibus,",
+          "palavra": "Ônibus,",
           "inicio_s": 7.14,
           "fim_s": 7.44
         },
