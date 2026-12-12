@@ -1,0 +1,314 @@
+{
+  "episodio_id": "ep07_trilho_buraco",
+  "duracao_alvo_s": 60,
+  "fps": 30,
+  "total_frames": 1800,
+  "demo_s": 12,
+  "demo_frames": 360,
+  "fonte": "demo 0-12s: narracao Orus em 3 trechos (seg1/seg2/seg3) alinhados aos cortes 0-4/4-10/10-12, blocos proporcionais as palavras; 12-60s estimado do roteiro, substituir pelo alinhamento faster-whisper da narracao final",
+  "legenda_config": {
+    "linha_unica": false,
+    "dist_base_pct": 16.5,
+    "y_baseline_ratio": 0.848,
+    "cor_texto": "#FFD83D",
+    "cor_contorno": "#060501"
+  },
+  "marcos_cena": {
+    "demo": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        10,
+        12
+      ]
+    ],
+    "gancho_serra": 0.0,
+    "badge_12m": 2.55,
+    "aereo_dia1": 4.0,
+    "chefe_roxo": 10.0
+  },
+  "estimado": true,
+  "blocos_legenda": [
+    {
+      "texto": "Você serrou buracos",
+      "t0": 0.0,
+      "t1": 1.1
+    },
+    {
+      "texto": "no trilho a cada",
+      "t0": 1.1,
+      "t1": 2.55
+    },
+    {
+      "texto": "doze metros.",
+      "t0": 2.55,
+      "t1": 3.3
+    },
+    {
+      "texto": "De propósito!",
+      "t0": 3.3,
+      "t1": 4.0
+    },
+    {
+      "texto": "Duas empresas disputando quem",
+      "t0": 4.0,
+      "t1": 5.45
+    },
+    {
+      "texto": "cruza o cânion primeiro.",
+      "t0": 5.45,
+      "t1": 6.9
+    },
+    {
+      "texto": "Você é o engenheiro mais",
+      "t0": 6.9,
+      "t1": 8.35
+    },
+    {
+      "texto": "novo da obra.",
+      "t0": 8.35,
+      "t1": 9.85
+    },
+    {
+      "texto": "Seu chefe vê a folga...",
+      "t0": 10.0,
+      "t1": 11.15
+    },
+    {
+      "texto": "e fica ROXO!",
+      "t0": 11.15,
+      "t1": 12.0
+    },
+    {
+      "texto": "Seu chefe vê um",
+      "t0": 12.0,
+      "t1": 13.0
+    },
+    {
+      "texto": "dedo de folga entre",
+      "t0": 13.0,
+      "t1": 14.0
+    },
+    {
+      "texto": "cada trilho e fica",
+      "t0": 14.0,
+      "t1": 15.0
+    },
+    {
+      "texto": "roxo: Você tá destruindo",
+      "t0": 15.0,
+      "t1": 16.0
+    },
+    {
+      "texto": "meu trilho!",
+      "t0": 16.0,
+      "t1": 17.0
+    },
+    {
+      "texto": "Mas você não fecha",
+      "t0": 17.0,
+      "t1": 19.5
+    },
+    {
+      "texto": "nenhuma. Nem uma.",
+      "t0": 19.5,
+      "t1": 22.0
+    },
+    {
+      "texto": "A empresa rival cola",
+      "t0": 22.0,
+      "t1": 23.4
+    },
+    {
+      "texto": "trilho no trilho, perfeitinho,",
+      "t0": 23.4,
+      "t1": 24.8
+    },
+    {
+      "texto": "e termina primeiro. O",
+      "t0": 24.8,
+      "t1": 26.2
+    },
+    {
+      "texto": "trem deles desliza sem",
+      "t0": 26.2,
+      "t1": 27.6
+    },
+    {
+      "texto": "fazer um som.",
+      "t0": 27.6,
+      "t1": 29.0
+    },
+    {
+      "texto": "Pausa. Seu celular vai",
+      "t0": 29.0,
+      "t1": 30.0
+    },
+    {
+      "texto": "cair no vaso hoje",
+      "t0": 30.0,
+      "t1": 31.0
+    },
+    {
+      "texto": "se você não comentar,",
+      "t0": 31.0,
+      "t1": 32.0
+    },
+    {
+      "texto": "compartilhar e curtir. Voltando.",
+      "t0": 32.0,
+      "t1": 33.0
+    },
+    {
+      "texto": "O seu trem? Teco-teco,",
+      "t0": 33.0,
+      "t1": 34.17
+    },
+    {
+      "texto": "teco-teco, em cada buraco.",
+      "t0": 34.17,
+      "t1": 35.33
+    },
+    {
+      "texto": "O jornal chama de",
+      "t0": 35.33,
+      "t1": 36.5
+    },
+    {
+      "texto": "linha do teco-teco. Todo",
+      "t0": 36.5,
+      "t1": 37.67
+    },
+    {
+      "texto": "mundo troca pro trem",
+      "t0": 37.67,
+      "t1": 38.83
+    },
+    {
+      "texto": "quieto.",
+      "t0": 38.83,
+      "t1": 40.0
+    },
+    {
+      "texto": "Aí chega o verão.",
+      "t0": 40.0,
+      "t1": 41.33
+    },
+    {
+      "texto": "Estranho: suas folgas começam",
+      "t0": 41.33,
+      "t1": 42.67
+    },
+    {
+      "texto": "a encolher. Em maio",
+      "t0": 42.67,
+      "t1": 44.0
+    },
+    {
+      "texto": "cabe uma moeda. Em",
+      "t0": 44.0,
+      "t1": 45.33
+    },
+    {
+      "texto": "julho, mal cabe um",
+      "t0": 45.33,
+      "t1": 46.67
+    },
+    {
+      "texto": "papel.",
+      "t0": 46.67,
+      "t1": 48.0
+    },
+    {
+      "texto": "Seu chefe ri: Até",
+      "t0": 48.0,
+      "t1": 48.83
+    },
+    {
+      "texto": "seus buracos sabem que",
+      "t0": 48.83,
+      "t1": 49.67
+    },
+    {
+      "texto": "você errou. Mas no",
+      "t0": 49.67,
+      "t1": 50.5
+    },
+    {
+      "texto": "trilho perfeito, o ferro",
+      "t0": 50.5,
+      "t1": 51.33
+    },
+    {
+      "texto": "tá rangendo no sol,",
+      "t0": 51.33,
+      "t1": 52.17
+    },
+    {
+      "texto": "empurrando um no outro.",
+      "t0": 52.17,
+      "t1": 53.0
+    },
+    {
+      "texto": "No dia mais quente",
+      "t0": 53.0,
+      "t1": 53.71
+    },
+    {
+      "texto": "do ano, suas folgas",
+      "t0": 53.71,
+      "t1": 54.43
+    },
+    {
+      "texto": "fecham exatas. E o",
+      "t0": 54.43,
+      "t1": 55.14
+    },
+    {
+      "texto": "trilho perfeito entorta de",
+      "t0": 55.14,
+      "t1": 55.86
+    },
+    {
+      "texto": "lado, igual uma cobra,",
+      "t0": 55.86,
+      "t1": 56.57
+    },
+    {
+      "texto": "bem na frente do",
+      "t0": 56.57,
+      "t1": 57.29
+    },
+    {
+      "texto": "trem.",
+      "t0": 57.29,
+      "t1": 58.0
+    },
+    {
+      "texto": "Comenta 1 se você",
+      "t0": 58.0,
+      "t1": 58.5
+    },
+    {
+      "texto": "anda no trem barulhento",
+      "t0": 58.5,
+      "t1": 59.0
+    },
+    {
+      "texto": "que chega, ou 2",
+      "t0": 59.0,
+      "t1": 59.5
+    },
+    {
+      "texto": "no perfeito e silencioso.",
+      "t0": 59.5,
+      "t1": 60.0
+    }
+  ]
+}

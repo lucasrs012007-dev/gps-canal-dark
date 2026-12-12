@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ep07_trilho_buraco - player proprio (demo 12s padrao EP06)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../engine/vendor3d/three.module.min.js" } }
+</script>
+</head>
+<body>
+<script type="module">
+import { renderFrame, ajustarTamanho, definirTimestamps } from './scene_ep07.js';
+const qs = new URLSearchParams(location.search);
+try {
+  const ts = await (await fetch('./timestamps.json')).json();
+  definirTimestamps(ts);
+  window.__timestamps = ts;
+} catch (e) { /* legenda vazia se timestamps ausente */ }
+window.__renderFrame = (f, w, h) => {
+  if (w && h) ajustarTamanho(w, h);
+  renderFrame(f / 30);
+};
+window.renderFrame = renderFrame;
+if (qs.has('preflight')) {
+  let ok = 0; const erros = [];
+  ajustarTamanho(540, 960);
+  for (let f = 0; f < 360; f++) {
+    try { renderFrame(f / 30); ok++; }
+    catch (e) { erros.push(f + ':' + e.message); if (erros.length > 5) break; }
+  }
+  document.title = 'PREFLIGHT ' + (erros.length ? 'FAIL' : 'OK') + ' ' + ok + '/360';
+  document.body.dataset.preflight = ok + '/360';
+  document.body.dataset.erros = erros.join(' | ');
+} else if (qs.has('frame') || qs.has('t')) {
+  const f = qs.has('frame') ? parseInt(qs.get('frame')) : Math.round(parseFloat(qs.get('t')) * 30);
+  window.__renderFrame(f, parseInt(qs.get('w') || '540'), parseInt(qs.get('h') || '960'));
+} else {
+  ajustarTamanho(540, 960);
+  renderFrame(0);
+}
+window.__ready = true;
+window.__pronto = true;
+</script>
+</body>
+</html>
