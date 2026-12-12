@@ -5,7 +5,7 @@
   "duracao_alvo_s": 60,
   "fps": 30,
   "total_frames": 1800,
-  "molde": "Ricks Clips 'Why Perfect Railroads Don't Work' (33,9M) -> POV Zeca, motor EP04/EP05/EP06: personagem 2D contorno grosso 45-70% sobre cenario 3D claro (canion laranja/ceu azul), cortes 1,5-2,5s, placar diegetico, legenda amarela queimada sincronizada, voz Orus",
+  "molde": "Ricks Clips 'Why Perfect Railroads Don't Work' (33,9M) -> POV Zeca, motor EP04/EP05/EP06: personagem 2D contorno grosso 45-70% sobre cenario 3D claro (cidade EP04/viaduto), cortes 1,5-2,5s, placar diegetico, legenda amarela queimada sincronizada, voz Orus",
   "regra": "Folga de proposito a cada 12m absorve a dilatacao do verao; trilho perfeito entorta igual cobra no dia mais quente.",
   "cetico": "chefe da obra (fica roxo, dedo na folga, 'Voce ta destruindo meu trilho!')",
   "cta_piada_meio": "Pausa. Seu celular vai cair no vaso hoje se voce nao comentar, compartilhar e curtir. Voltando. (29-33s)",
@@ -18,7 +18,7 @@
     "allow_paid_fallback": false
   },
   "demo_12s": {
-    "status": "produzida 12/12/2026, aguardando aprovacao Lucas/Gemini",
+    "status": "v3: estilo EP04 aprovado, narracao sem canion, chefe roxo limpo",
     "beats": "0-4 serra+folga+badge 12m | 4-10 aereo dois trilhos DIA 1 | 10-12 chefe roxo dedo na folga",
     "audio": "Orus real em 3 trechos alinhados aos cortes (audio/mix_demo12.wav, 12,000s)"
   },
@@ -31,7 +31,7 @@
         4
       ],
       "fala": "Você serrou buracos no trilho a cada doze metros. De propósito.",
-      "visual": "Zeca de serra no trilho sobre ponte/canion, folga visivel, badge 12m"
+      "visual": "Zeca de serra no trilho sobre viaduto na cidade, folga visivel, badge 12m"
     },
     {
       "ato": 2,
@@ -40,8 +40,8 @@
         4,
         10
       ],
-      "fala": "Duas empresas disputando quem cruza o cânion primeiro. Você é o engenheiro mais novo da obra.",
-      "visual": "Aereo ponte, dois trilhos paralelos, placar OBRA: DIA 1"
+      "fala": "Duas empresas disputando quem cruza a cidade primeiro. Você é o engenheiro mais novo da obra.",
+      "visual": "Aereo viaduto, dois trilhos paralelos, placar OBRA: DIA 1"
     },
     {
       "ato": 3,

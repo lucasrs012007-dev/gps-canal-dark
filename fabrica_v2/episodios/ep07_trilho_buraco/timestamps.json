@@ -5,7 +5,7 @@
   "total_frames": 1800,
   "demo_s": 12,
   "demo_frames": 360,
-  "fonte": "demo 0-12s: narracao Orus em 3 trechos (seg1/seg2/seg3) alinhados aos cortes 0-4/4-10/10-12, blocos proporcionais as palavras; 12-60s estimado do roteiro, substituir pelo alinhamento faster-whisper da narracao final",
+  "fonte": "demo v3 0-12s: seg2 regravado Orus sem canion (cidade/viaduto), mix_demo12_v3.wav 12,000s; blocos proporcionais",
   "legenda_config": {
     "linha_unica": false,
     "dist_base_pct": 16.5,
@@ -61,7 +61,7 @@
       "t1": 5.45
     },
     {
-      "texto": "cruza o cânion primeiro.",
+      "texto": "cruza a cidade primeiro.",
       "t0": 5.45,
       "t1": 6.9
     },

@@ -764,19 +764,7 @@ function overlayZecaLegs() {
 function overlayChefe(purpleK) {
   const ctx = chefe.ctx;
   ctx.save();
-  if (purpleK > 0.01) {
-    ctx.beginPath(); ctx.ellipse(384, 278, 140, 128, 0, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = `rgba(148, 52, 205, ${(0.52 * purpleK).toFixed(3)})`;
-    ctx.fillRect(220, 130, 330, 300);
-    ctx.restore(); ctx.save();
-    // veia de raiva + vapor roxo
-    ctx.strokeStyle = `rgba(90, 20, 140, ${(0.9 * purpleK).toFixed(3)})`;
-    ctx.lineWidth = 9; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(330, 205); ctx.lineTo(352, 228); ctx.lineTo(332, 246);
-    ctx.moveTo(438, 205); ctx.lineTo(416, 228); ctx.lineTo(436, 246);
-    ctx.stroke();
-  }
+  // roxo limpo v3: pintado na base da cabeca (characters, state.purpleK)
   // braco direito esticado pra baixo-direita, dedo indicador na folga
   ctx.strokeStyle = '#060501'; ctx.lineWidth = 19; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(452, 452); ctx.quadraticCurveTo(580, 585, 636, 738); ctx.stroke();
@@ -867,7 +855,7 @@ export function renderFrame(tRaw) {
   if (t < 10.0) chefe.mesh.position.set(14, DECK + 0.11, TRACK_NEAR);
   else chefe.mesh.position.set(0.45, DECK + 0.11, TRACK_NEAR - 0.15);
   const purpleK = smooth(10.25, 11.2, t);
-  chefe.draw({ t, localT: Math.max(0, t - 10), expr: 'exasperated_talk' });
+  chefe.draw({ t, localT: Math.max(0, t - 10), expr: 'exasperated_talk', purpleK });
   if (t >= 10.0) overlayChefe(purpleK);
 
   rival.draw({ t, shirt: '#2e7fc2', phase: 1.7 });

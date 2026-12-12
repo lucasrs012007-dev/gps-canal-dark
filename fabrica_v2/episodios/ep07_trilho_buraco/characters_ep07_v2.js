@@ -170,12 +170,12 @@ export class RicksCharacter2D {
     this.texture.needsUpdate = true;
   }
 
-  _drawHeadBase(ctx, hx, hy, rx, ry, strokeW, shadeSide = -1) {
+  _drawHeadBase(ctx, hx, hy, rx, ry, strokeW, shadeSide = -1, fill = HEAD_CREAM) {
     // Cabeca creme #F4EFE6 com sombreamento 2D sutil e contorno preto grosso
     ctx.save();
     ctx.beginPath();
     ctx.ellipse(hx, hy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = HEAD_CREAM;
+    ctx.fillStyle = fill;
     ctx.fill();
 
     ctx.save();
@@ -603,7 +603,9 @@ export class RicksCharacter2D {
     ctx.translate(cx, headY);
     ctx.rotate(headRoll);
 
-    this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, -1);
+    const purpleK = clamp(Number(state.purpleK || 0), 0, 1);
+    const headFill = `rgb(${Math.round(lerp(244, 196, purpleK))},${Math.round(lerp(239, 140, purpleK))},${Math.round(lerp(230, 232, purpleK))})`;
+    this._drawHeadBase(ctx, 0, 0, headRX, headRY, strokeW, -1, headFill);
 
     // Expressao viva trocando por momento
     const eyeGap = 54;
