@@ -23,7 +23,7 @@ const srv = createServer(async (req, res) => {
   } catch { res.writeHead(404); res.end('nf'); }
 });
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${srv.address().port}/fabrica_v2/episodios/ep07_trilho_buraco/player.html`;
+const base = `http://127.0.0.1:${srv.address().port}/fabrica_v2/episodios/ep07_trilho_buraco/player.html?fast=1`;
 const browser = await puppeteer.launch({
   headless: 'shell', protocolTimeout: 900000,
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -72,14 +72,15 @@ if (mode === '--preflight') {
   const W = parseInt(process.argv[5] || '1080'), H = parseInt(process.argv[6] || '1920');
   const destino = process.argv[7] || join(OUT, 'frames_final');
   mkdirSync(destino, { recursive: true });
-  const NW = 2, total = fim - ini, por = Math.ceil(total / NW);
+  const passo = parseInt(process.argv[8] || '1');
+  const NW = 2, total = Math.ceil((fim - ini) / passo), por = Math.ceil(total / NW);
   const workers = [];
   for (let i = 0; i < NW; i++) {
-    const a = ini + i * por, b = Math.min(fim, a + por);
+    const a = ini + i * por * passo, b = Math.min(fim, a + por * passo);
     if (a >= b) continue;
     workers.push((async () => {
       const page = await novaPagina(W, H);
-      for (let f = a; f < b; f++) {
+      for (let f = a; f < b; f += passo) {
         const data = await page.evaluate((ff, w, h) => { window.__renderFrame(ff, w, h); return window.__captureJpeg(0.92); }, f, W, H);
         const { writeFileSync } = await import('node:fs');
         writeFileSync(join(destino, 'frame_' + String(f).padStart(4, '0') + '.jpg'), Buffer.from(data.split(',')[1], 'base64'));

@@ -37,7 +37,7 @@ renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = !FAST;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMapping = FAST ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18; // exposure EP04
 document.body.appendChild(renderer.domElement);
 
@@ -1477,6 +1477,15 @@ export function renderFrame(tRaw) {
   drawSubtitle(tReal);
   drawHudCards(t);
 }
+window.__captureRaw = () => {
+  const gl = renderer.getContext();
+  const px = new Uint8Array(W * H * 4);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let bin = '';
+  for (let i = 0; i < px.length; i += 32768) bin += String.fromCharCode.apply(null, px.subarray(i, i + 32768));
+  return btoa(bin);
+};
+window.__captureHud = () => hud.toDataURL('image/png');
 window.__captureJpeg = (quality = 0.9) => {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
@@ -1484,5 +1493,6 @@ window.__captureJpeg = (quality = 0.9) => {
   x.drawImage(hud, 0, 0, W, H);
   return c.toDataURL('image/jpeg', quality);
 };
+if (FAST) scene.traverse(o => { const m = o.material; if (m) for (const mm of (Array.isArray(m) ? m : [m])) if (mm.map) { mm.map.anisotropy = 1; mm.map.needsUpdate = true; } });
 ajustarTamanho(540, 960);
 renderFrame(0);
