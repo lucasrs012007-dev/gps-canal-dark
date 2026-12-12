@@ -5,7 +5,7 @@
   "total_frames": 1800,
   "demo_s": 12,
   "demo_frames": 360,
-  "fonte": "demo v3 0-12s: seg2 regravado Orus sem canion (cidade/viaduto), mix_demo12_v3.wav 12,000s; blocos proporcionais",
+  "fonte": "demo v4 0-12s: cenario canion/deserto (sem cidade), narracao Orus original \"cruza o canion primeiro\" mix_demo12.wav 12,000s; chefe roxo forte",
   "legenda_config": {
     "linha_unica": false,
     "dist_base_pct": 16.5,
@@ -61,7 +61,7 @@
       "t1": 5.45
     },
     {
-      "texto": "cruza a cidade primeiro.",
+      "texto": "cruza o cânion primeiro.",
       "t0": 5.45,
       "t1": 6.9
     },
