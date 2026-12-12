@@ -1,130 +1,137 @@
 {
   "episodio_id": "ep07_trilho_buraco",
   "titulo": "E se você deixasse buraco no trilho de propósito? 🚂",
-  "titulo_postagem": "E se o trilho PERFEITO fosse o que descarrila? 🚂💥",
+  "titulo_postagem": "E se você deixasse buraco no trilho de propósito? 🚂",
   "duracao_alvo_s": 60,
   "fps": 30,
   "total_frames": 1800,
-  "molde": "Ricks Clips 'Why Perfect Railroads Don't Work' (33,9M) -> POV Zeca, motor EP04/EP05/EP06: personagem 2D contorno grosso 45-70% sobre cenario 3D claro (cidade EP04/viaduto), cortes 1,5-2,5s, placar diegetico, legenda amarela queimada sincronizada, voz Orus",
+  "molde": "Ricks Clips 'Why Perfect Railroads Don't Work' (33,9M) -> POV Zeca, motor EP04: personagem 2D contorno grosso grande sobre cenario 3D claro, canion molde Ricks (demo v5 aprovada Lucas 12/12 12:46, commit 9617df0), cortes 1,5-2,5s, placar diegetico, legenda BRANCA queimada sincronizada, voz Orus",
   "regra": "Folga de proposito a cada 12m absorve a dilatacao do verao; trilho perfeito entorta igual cobra no dia mais quente.",
-  "cetico": "chefe da obra (fica roxo, dedo na folga, 'Voce ta destruindo meu trilho!')",
+  "cetico": "chefe da obra (fica roxo FORTE, dedo na folga, 'Voce ta destruindo meu trilho!')",
   "cta_piada_meio": "Pausa. Seu celular vai cair no vaso hoje se voce nao comentar, compartilhar e curtir. Voltando. (29-33s)",
   "cta": "1 = trem barulhento que chega | 2 = trem perfeito e silencioso",
-  "placar_diegetico": "badge 12m + OBRA: DIA 1 + termometro 28/35/41 + moeda/papel na folga",
+  "placar_diegetico": "badge 12m + OBRA: DIA 1 + TRILHO PERFEITO + jornal linha do teco-teco + termometro 28/35/41 + moeda/papel na folga",
   "tts": {
     "provider": "gemini",
     "model": "gemini-3.8-flash-tts",
     "speaker": "Orus",
     "allow_paid_fallback": false
   },
-  "demo_12s": {
-    "status": "v3: estilo EP04 aprovado, narracao sem canion, chefe roxo limpo",
-    "beats": "0-4 serra+folga+badge 12m | 4-10 aereo dois trilhos DIA 1 | 10-12 chefe roxo dedo na folga",
-    "audio": "Orus real em 3 trechos alinhados aos cortes (audio/mix_demo12.wav, 12,000s)"
-  },
+  "texto": "Você serrou buracos no trilho a cada doze metros. De propósito. Duas empresas disputando quem cruza o cânion primeiro. Você é o engenheiro mais novo da obra. Seu chefe vê um dedo de folga entre cada trilho e fica roxo: 'Você tá destruindo meu trilho!' Mas você não fecha nenhuma. Nem uma. A empresa rival cola trilho no trilho, perfeitinho, e termina primeiro. O trem deles desliza sem fazer um som. Pausa. Seu celular vai cair no vaso hoje se você não comentar, compartilhar e curtir. Voltando. O seu trem? Teco-teco, teco-teco, em cada buraco. O jornal chama de 'linha do teco-teco'. Todo mundo troca pro trem quieto. Aí chega o verão. Estranho: suas folgas começam a encolher. Em maio cabe uma moeda. Em julho, mal cabe um papel. Seu chefe ri: 'Até seus buracos sabem que você errou.' Mas no trilho perfeito, o ferro tá rangendo no sol, empurrando um no outro. No dia mais quente do ano, suas folgas fecham exatas. E o trilho perfeito entorta de lado, igual uma cobra, bem na frente do trem. Comenta 1 se você anda no trem barulhento que chega, ou 2 no perfeito e silencioso.",
   "atos": [
     {
       "ato": 1,
+      "nome": "gancho_serra",
       "marco": "gancho_serra",
       "alvo_s": [
         0,
         4
       ],
       "fala": "Você serrou buracos no trilho a cada doze metros. De propósito.",
-      "visual": "Zeca de serra no trilho sobre viaduto na cidade, folga visivel, badge 12m"
+      "visual": "Zeca de serra no trilho sobre a ponte do cânion, folga visível, badge 12m"
     },
     {
       "ato": 2,
+      "nome": "aereo_dia1",
       "marco": "aereo_dia1",
       "alvo_s": [
         4,
         10
       ],
-      "fala": "Duas empresas disputando quem cruza a cidade primeiro. Você é o engenheiro mais novo da obra.",
-      "visual": "Aereo viaduto, dois trilhos paralelos, placar OBRA: DIA 1"
+      "fala": "Duas empresas disputando quem cruza o cânion primeiro. Você é o engenheiro mais novo da obra.",
+      "visual": "Aéreo ponte sobre cânion Ricks, dois trilhos paralelos, placar OBRA: DIA 1"
     },
     {
       "ato": 3,
+      "nome": "chefe_roxo",
       "marco": "chefe_roxo",
       "alvo_s": [
         10,
         17
       ],
       "fala": "Seu chefe vê um dedo de folga entre cada trilho e fica roxo: 'Você tá destruindo meu trilho!'",
-      "visual": "Chefe cetico close, rosto roxo, dedo na folga"
+      "visual": "Chefe cético close, rosto roxo FORTE, dedo na folga"
     },
     {
       "ato": 4,
+      "nome": "nao_fecha",
       "marco": "nao_fecha",
       "alvo_s": [
         17,
         22
       ],
       "fala": "Mas você não fecha nenhuma. Nem uma.",
-      "visual": "Zeca cruza bracos, shake de cabeca, folgas em fileira"
+      "visual": "Zeca braços cruzados, shake de cabeça, folgas em fileira, placa FOLGA DE PROPÓSITO"
     },
     {
       "ato": 5,
+      "nome": "rival_perfeito",
       "marco": "rival_perfeito",
       "alvo_s": [
         22,
         29
       ],
       "fala": "A empresa rival cola trilho no trilho, perfeitinho, e termina primeiro. O trem deles desliza sem fazer um som.",
-      "visual": "Rival cola trilhos, trem silencioso desliza, multidao aplaude"
+      "visual": "Rival cola trilhos, placa TRILHO PERFEITO, trem azul silencioso desliza, multidão aplaude"
     },
     {
       "ato": 6,
+      "nome": "cta_piada",
       "marco": "cta_piada",
       "alvo_s": [
         29,
         33
       ],
       "fala": "Pausa. Seu celular vai cair no vaso hoje se você não comentar, compartilhar e curtir. Voltando.",
-      "visual": "Freeze + zoom no rosto do Zeca olhando pra camera, texto grande; volta seco"
+      "visual": "Freeze zoom Zeca olhando pra câmera + card celular no vaso; volta seco"
     },
     {
       "ato": 7,
+      "nome": "teco_teco",
       "marco": "teco_teco",
       "alvo_s": [
         33,
         40
       ],
       "fala": "O seu trem? Teco-teco, teco-teco, em cada buraco. O jornal chama de 'linha do teco-teco'. Todo mundo troca pro trem quieto.",
-      "visual": "Trem balancando, jornal diegetico, passageiros fugindo pro rival"
+      "visual": "Trem vermelho balançando, placa TECO-TECO, jornal diegético, passageiros fogem pro rival"
     },
     {
       "ato": 8,
+      "nome": "verao",
       "marco": "verao",
       "alvo_s": [
         40,
         48
       ],
       "fala": "Aí chega o verão. Estranho: suas folgas começam a encolher. Em maio cabe uma moeda. Em julho, mal cabe um papel.",
-      "visual": "Termometro diegetico 28/35/41, close moeda/papel na folga"
+      "visual": "Termômetro diegético 28→35→41, close moeda→papel na folga"
     },
     {
       "ato": 9,
+      "nome": "chefe_ri",
       "marco": "chefe_ri",
       "alvo_s": [
         48,
         53
       ],
       "fala": "Seu chefe ri: 'Até seus buracos sabem que você errou.' Mas no trilho perfeito, o ferro tá rangendo no sol, empurrando um no outro.",
-      "visual": "Chefe zoando; trilho rival rangendo, faisca, entortando milimetros"
+      "visual": "Chefe zoando; trilho rival rangendo com faísca, entortando milímetros"
     },
     {
       "ato": 10,
+      "nome": "payoff_cobra",
       "marco": "payoff_cobra",
       "alvo_s": [
         53,
         58
       ],
       "fala": "No dia mais quente do ano, suas folgas fecham exatas. E o trilho perfeito entorta de lado, igual uma cobra, bem na frente do trem.",
-      "visual": "Trilho rival vira S gigante, trem rival freia derrapando; trem do Zeca passa teco-teco"
+      "visual": "Folgas fecham, trilho rival vira S gigante laranja, trem rival freia derrapando, trem do Zeca passa teco-teco, chefe roxo chocado"
     },
     {
       "ato": 11,
+      "nome": "card_1_vs_2",
       "marco": "card_1_vs_2",
       "alvo_s": [
         58,

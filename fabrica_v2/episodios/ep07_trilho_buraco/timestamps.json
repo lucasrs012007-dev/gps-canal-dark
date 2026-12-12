@@ -3,312 +3,1490 @@
   "duracao_alvo_s": 60,
   "fps": 30,
   "total_frames": 1800,
-  "demo_s": 12,
-  "demo_frames": 360,
-  "fonte": "demo v4 0-12s: cenario canion/deserto (sem cidade), narracao Orus original \"cruza o canion primeiro\" mix_demo12.wav 12,000s; chefe roxo forte",
+  "fonte": "narracao Orus (gemini-3.8-flash-tts) gerada por ato via conector Gemini; janelas reais medidas dos segmentos (atempo uniforme 1,0332 p/ 59,9s); palavras proporcionais dentro do ato; cena remapeada ato-a-ato (REAL_STARTS->SCENE_STARTS)",
+  "estimado": false,
   "legenda_config": {
-    "linha_unica": false,
+    "linha_unica": true,
     "dist_base_pct": 16.5,
     "y_baseline_ratio": 0.848,
-    "cor_texto": "#FFD83D",
-    "cor_contorno": "#060501"
+    "cor_texto": "#FFFFFF",
+    "cor_contorno": "#000000"
   },
   "marcos_cena": {
-    "demo": [
+    "atos": [
       [
-        0,
-        4
+        0.0,
+        4.599
       ],
       [
-        4,
-        10
+        4.599,
+        9.469
       ],
       [
-        10,
-        12
+        9.469,
+        14.484
+      ],
+      [
+        14.484,
+        16.799
+      ],
+      [
+        16.799,
+        22.705
+      ],
+      [
+        22.705,
+        27.439
+      ],
+      [
+        27.439,
+        34.09
+      ],
+      [
+        34.09,
+        41.37
+      ],
+      [
+        41.37,
+        47.75
+      ],
+      [
+        47.75,
+        55.136
+      ],
+      [
+        55.136,
+        60.0
       ]
     ],
     "gancho_serra": 0.0,
-    "badge_12m": 2.55,
-    "aereo_dia1": 4.0,
-    "chefe_roxo": 10.0
+    "aereo_dia1": 4.599,
+    "chefe_roxo": 9.469,
+    "nao_fecha": 14.484,
+    "rival_perfeito": 16.799,
+    "cta_piada": 22.705,
+    "teco_teco": 27.439,
+    "verao": 34.09,
+    "chefe_ri": 41.37,
+    "payoff_cobra": 47.75,
+    "card_1_vs_2": 55.136
   },
-  "estimado": true,
   "blocos_legenda": [
     {
-      "texto": "Você serrou buracos",
+      "texto": "Você serrou buracos no",
       "t0": 0.0,
-      "t1": 1.1
+      "t1": 1.655
     },
     {
-      "texto": "no trilho a cada",
-      "t0": 1.1,
-      "t1": 2.55
+      "texto": "trilho a cada doze",
+      "t0": 1.655,
+      "t1": 3.049
     },
     {
-      "texto": "doze metros.",
-      "t0": 2.55,
-      "t1": 3.3
+      "texto": "metros.",
+      "t0": 3.049,
+      "t1": 3.609
     },
     {
-      "texto": "De propósito!",
-      "t0": 3.3,
-      "t1": 4.0
+      "texto": "De propósito.",
+      "t0": 3.609,
+      "t1": 4.599
     },
     {
-      "texto": "Duas empresas disputando quem",
-      "t0": 4.0,
-      "t1": 5.45
+      "texto": "Duas empresas disputando",
+      "t0": 4.599,
+      "t1": 5.859
     },
     {
-      "texto": "cruza o cânion primeiro.",
-      "t0": 5.45,
-      "t1": 6.9
+      "texto": "quem cruza o cânion",
+      "t0": 5.859,
+      "t1": 6.912
     },
     {
-      "texto": "Você é o engenheiro mais",
-      "t0": 6.9,
-      "t1": 8.35
+      "texto": "primeiro.",
+      "t0": 6.912,
+      "t1": 7.41
     },
     {
-      "texto": "novo da obra.",
-      "t0": 8.35,
-      "t1": 9.85
+      "texto": "Você é o engenheiro",
+      "t0": 7.41,
+      "t1": 8.463
     },
     {
-      "texto": "Seu chefe vê a folga...",
-      "t0": 10.0,
-      "t1": 11.15
-    },
-    {
-      "texto": "e fica ROXO!",
-      "t0": 11.15,
-      "t1": 12.0
+      "texto": "mais novo da obra.",
+      "t0": 8.463,
+      "t1": 9.469
     },
     {
       "texto": "Seu chefe vê um",
-      "t0": 12.0,
-      "t1": 13.0
+      "t0": 9.469,
+      "t1": 10.349
     },
     {
       "texto": "dedo de folga entre",
-      "t0": 13.0,
-      "t1": 14.0
+      "t0": 10.349,
+      "t1": 11.421
     },
     {
       "texto": "cada trilho e fica",
-      "t0": 14.0,
-      "t1": 15.0
+      "t0": 11.421,
+      "t1": 12.445
     },
     {
-      "texto": "roxo: Você tá destruindo",
-      "t0": 15.0,
-      "t1": 16.0
+      "texto": "roxo: 'Você tá destruindo",
+      "t0": 12.445,
+      "t1": 13.804
     },
     {
-      "texto": "meu trilho!",
-      "t0": 16.0,
-      "t1": 17.0
+      "texto": "meu trilho!' Mas você",
+      "t0": 13.804,
+      "t1": 15.057
     },
     {
-      "texto": "Mas você não fecha",
-      "t0": 17.0,
-      "t1": 19.5
+      "texto": "não fecha nenhuma.",
+      "t0": 15.057,
+      "t1": 16.226
     },
     {
-      "texto": "nenhuma. Nem uma.",
-      "t0": 19.5,
-      "t1": 22.0
+      "texto": "Nem uma.",
+      "t0": 16.226,
+      "t1": 16.799
     },
     {
       "texto": "A empresa rival cola",
-      "t0": 22.0,
-      "t1": 23.4
+      "t0": 16.799,
+      "t1": 17.928
     },
     {
       "texto": "trilho no trilho, perfeitinho,",
-      "t0": 23.4,
-      "t1": 24.8
+      "t0": 17.928,
+      "t1": 19.54
     },
     {
-      "texto": "e termina primeiro. O",
-      "t0": 24.8,
-      "t1": 26.2
+      "texto": "e termina primeiro.",
+      "t0": 19.54,
+      "t1": 20.592
     },
     {
-      "texto": "trem deles desliza sem",
-      "t0": 26.2,
-      "t1": 27.6
+      "texto": "O trem deles desliza",
+      "t0": 20.592,
+      "t1": 21.721
     },
     {
-      "texto": "fazer um som.",
-      "t0": 27.6,
-      "t1": 29.0
+      "texto": "sem fazer um som.",
+      "t0": 21.721,
+      "t1": 22.705
     },
     {
-      "texto": "Pausa. Seu celular vai",
-      "t0": 29.0,
-      "t1": 30.0
+      "texto": "Pausa.",
+      "t0": 22.705,
+      "t1": 23.046
     },
     {
-      "texto": "cair no vaso hoje",
-      "t0": 30.0,
-      "t1": 31.0
+      "texto": "Seu celular vai cair",
+      "t0": 23.046,
+      "t1": 24.095
     },
     {
-      "texto": "se você não comentar,",
-      "t0": 31.0,
-      "t1": 32.0
+      "texto": "no vaso hoje se",
+      "t0": 24.095,
+      "t1": 24.92
     },
     {
-      "texto": "compartilhar e curtir. Voltando.",
-      "t0": 32.0,
-      "t1": 33.0
+      "texto": "você não comentar, compartilhar",
+      "t0": 24.92,
+      "t1": 26.462
     },
     {
-      "texto": "O seu trem? Teco-teco,",
-      "t0": 33.0,
-      "t1": 34.17
+      "texto": "e curtir.",
+      "t0": 26.462,
+      "t1": 26.964
     },
     {
-      "texto": "teco-teco, em cada buraco.",
-      "t0": 34.17,
-      "t1": 35.33
+      "texto": "Voltando.",
+      "t0": 26.964,
+      "t1": 27.439
+    },
+    {
+      "texto": "O seu trem?",
+      "t0": 27.439,
+      "t1": 28.111
+    },
+    {
+      "texto": "Teco-teco, teco-teco, em",
+      "t0": 28.111,
+      "t1": 29.416
+    },
+    {
+      "texto": "cada buraco.",
+      "t0": 29.416,
+      "t1": 30.107
     },
     {
       "texto": "O jornal chama de",
-      "t0": 35.33,
-      "t1": 36.5
+      "t0": 30.107,
+      "t1": 31.1
     },
     {
-      "texto": "linha do teco-teco. Todo",
-      "t0": 36.5,
-      "t1": 37.67
+      "texto": "'linha do teco-teco'.",
+      "t0": 31.1,
+      "t1": 32.259
     },
     {
-      "texto": "mundo troca pro trem",
-      "t0": 37.67,
-      "t1": 38.83
+      "texto": "Todo mundo troca pro",
+      "t0": 32.259,
+      "t1": 33.399
     },
     {
-      "texto": "quieto.",
-      "t0": 38.83,
-      "t1": 40.0
+      "texto": "trem quieto.",
+      "t0": 33.399,
+      "t1": 34.09
     },
     {
       "texto": "Aí chega o verão.",
-      "t0": 40.0,
-      "t1": 41.33
+      "t0": 34.09,
+      "t1": 35.272
     },
     {
       "texto": "Estranho: suas folgas começam",
-      "t0": 41.33,
-      "t1": 42.67
+      "t0": 35.272,
+      "t1": 37.15
     },
     {
-      "texto": "a encolher. Em maio",
-      "t0": 42.67,
-      "t1": 44.0
+      "texto": "a encolher.",
+      "t0": 37.15,
+      "t1": 37.915
     },
     {
-      "texto": "cabe uma moeda. Em",
-      "t0": 44.0,
-      "t1": 45.33
+      "texto": "Em maio cabe uma",
+      "t0": 37.915,
+      "t1": 39.04
     },
     {
-      "texto": "julho, mal cabe um",
-      "t0": 45.33,
-      "t1": 46.67
+      "texto": "moeda.",
+      "t0": 39.04,
+      "t1": 39.48
     },
     {
-      "texto": "papel.",
-      "t0": 46.67,
-      "t1": 48.0
+      "texto": "Em julho, mal cabe",
+      "t0": 39.48,
+      "t1": 40.721
     },
     {
-      "texto": "Seu chefe ri: Até",
-      "t0": 48.0,
-      "t1": 48.83
+      "texto": "um papel.",
+      "t0": 40.721,
+      "t1": 41.37
+    },
+    {
+      "texto": "Seu chefe ri: 'Até",
+      "t0": 41.37,
+      "t1": 42.309
     },
     {
       "texto": "seus buracos sabem que",
-      "t0": 48.83,
-      "t1": 49.67
+      "t0": 42.309,
+      "t1": 43.424
     },
     {
-      "texto": "você errou. Mas no",
-      "t0": 49.67,
-      "t1": 50.5
+      "texto": "você errou.' Mas no",
+      "t0": 43.424,
+      "t1": 44.406
     },
     {
       "texto": "trilho perfeito, o ferro",
-      "t0": 50.5,
-      "t1": 51.33
+      "t0": 44.406,
+      "t1": 45.609
     },
     {
       "texto": "tá rangendo no sol,",
-      "t0": 51.33,
-      "t1": 52.17
+      "t0": 45.609,
+      "t1": 46.592
     },
     {
       "texto": "empurrando um no outro.",
-      "t0": 52.17,
-      "t1": 53.0
+      "t0": 46.592,
+      "t1": 47.75
     },
     {
       "texto": "No dia mais quente",
-      "t0": 53.0,
-      "t1": 53.71
+      "t0": 47.75,
+      "t1": 48.833
     },
     {
       "texto": "do ano, suas folgas",
-      "t0": 53.71,
-      "t1": 54.43
+      "t0": 48.833,
+      "t1": 49.966
     },
     {
-      "texto": "fecham exatas. E o",
-      "t0": 54.43,
-      "t1": 55.14
+      "texto": "fecham exatas.",
+      "t0": 49.966,
+      "t1": 50.785
     },
     {
-      "texto": "trilho perfeito entorta de",
-      "t0": 55.14,
-      "t1": 55.86
+      "texto": "E o trilho perfeito",
+      "t0": 50.785,
+      "t1": 51.919
     },
     {
-      "texto": "lado, igual uma cobra,",
-      "t0": 55.86,
-      "t1": 56.57
+      "texto": "entorta de lado, igual",
+      "t0": 51.919,
+      "t1": 53.203
     },
     {
-      "texto": "bem na frente do",
-      "t0": 56.57,
-      "t1": 57.29
+      "texto": "uma cobra, bem na",
+      "t0": 53.203,
+      "t1": 54.236
     },
     {
-      "texto": "trem.",
-      "t0": 57.29,
-      "t1": 58.0
+      "texto": "frente do trem.",
+      "t0": 54.236,
+      "t1": 55.136
     },
     {
       "texto": "Comenta 1 se você",
-      "t0": 58.0,
-      "t1": 58.5
+      "t0": 55.136,
+      "t1": 56.196
     },
     {
       "texto": "anda no trem barulhento",
-      "t0": 58.5,
-      "t1": 59.0
+      "t0": 56.196,
+      "t1": 57.568
     },
     {
       "texto": "que chega, ou 2",
-      "t0": 59.0,
-      "t1": 59.5
+      "t0": 57.568,
+      "t1": 58.524
     },
     {
       "texto": "no perfeito e silencioso.",
-      "t0": 59.5,
+      "t0": 58.524,
       "t1": 60.0
+    }
+  ],
+  "atos": [
+    {
+      "ato": 1,
+      "nome": "gancho_serra",
+      "marco": "gancho_serra",
+      "alvo_s": [
+        0.0,
+        4.599
+      ],
+      "fala": "Você serrou buracos no trilho a cada doze metros. De propósito.",
+      "inicio_real_s": 0.0,
+      "fim_real_s": 4.599,
+      "palavras": [
+        {
+          "palavra": "Você",
+          "inicio_s": 0.0,
+          "fim_s": 0.365
+        },
+        {
+          "palavra": "serrou",
+          "inicio_s": 0.365,
+          "fim_s": 0.86
+        },
+        {
+          "palavra": "buracos",
+          "inicio_s": 0.86,
+          "fim_s": 1.42
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 1.42,
+          "fim_s": 1.655
+        },
+        {
+          "palavra": "trilho",
+          "inicio_s": 1.655,
+          "fim_s": 2.15
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 2.15,
+          "fim_s": 2.319
+        },
+        {
+          "palavra": "cada",
+          "inicio_s": 2.319,
+          "fim_s": 2.684
+        },
+        {
+          "palavra": "doze",
+          "inicio_s": 2.684,
+          "fim_s": 3.049
+        },
+        {
+          "palavra": "metros.",
+          "inicio_s": 3.049,
+          "fim_s": 3.609
+        },
+        {
+          "palavra": "De",
+          "inicio_s": 3.609,
+          "fim_s": 3.843
+        },
+        {
+          "palavra": "propósito.",
+          "inicio_s": 3.843,
+          "fim_s": 4.599
+        }
+      ]
+    },
+    {
+      "ato": 2,
+      "nome": "aereo_dia1",
+      "marco": "aereo_dia1",
+      "alvo_s": [
+        4.599,
+        9.469
+      ],
+      "fala": "Duas empresas disputando quem cruza o cânion primeiro. Você é o engenheiro mais novo da obra.",
+      "inicio_real_s": 4.599,
+      "fim_real_s": 9.469,
+      "palavras": [
+        {
+          "palavra": "Duas",
+          "inicio_s": 4.599,
+          "fim_s": 4.862
+        },
+        {
+          "palavra": "empresas",
+          "inicio_s": 4.862,
+          "fim_s": 5.314
+        },
+        {
+          "palavra": "disputando",
+          "inicio_s": 5.314,
+          "fim_s": 5.859
+        },
+        {
+          "palavra": "quem",
+          "inicio_s": 5.859,
+          "fim_s": 6.122
+        },
+        {
+          "palavra": "cruza",
+          "inicio_s": 6.122,
+          "fim_s": 6.432
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 6.432,
+          "fim_s": 6.555
+        },
+        {
+          "palavra": "cânion",
+          "inicio_s": 6.555,
+          "fim_s": 6.912
+        },
+        {
+          "palavra": "primeiro.",
+          "inicio_s": 6.912,
+          "fim_s": 7.41
+        },
+        {
+          "palavra": "Você",
+          "inicio_s": 7.41,
+          "fim_s": 7.673
+        },
+        {
+          "palavra": "é",
+          "inicio_s": 7.673,
+          "fim_s": 7.796
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 7.796,
+          "fim_s": 7.918
+        },
+        {
+          "palavra": "engenheiro",
+          "inicio_s": 7.918,
+          "fim_s": 8.463
+        },
+        {
+          "palavra": "mais",
+          "inicio_s": 8.463,
+          "fim_s": 8.726
+        },
+        {
+          "palavra": "novo",
+          "inicio_s": 8.726,
+          "fim_s": 8.99
+        },
+        {
+          "palavra": "da",
+          "inicio_s": 8.99,
+          "fim_s": 9.159
+        },
+        {
+          "palavra": "obra.",
+          "inicio_s": 9.159,
+          "fim_s": 9.469
+        }
+      ]
+    },
+    {
+      "ato": 3,
+      "nome": "chefe_roxo",
+      "marco": "chefe_roxo",
+      "alvo_s": [
+        9.469,
+        14.484
+      ],
+      "fala": "Seu chefe vê um dedo de folga entre cada trilho e fica roxo: 'Você tá destruindo meu trilho!'",
+      "inicio_real_s": 9.469,
+      "fim_real_s": 14.484,
+      "palavras": [
+        {
+          "palavra": "Seu",
+          "inicio_s": 9.469,
+          "fim_s": 9.689
+        },
+        {
+          "palavra": "chefe",
+          "inicio_s": 9.689,
+          "fim_s": 10.005
+        },
+        {
+          "palavra": "vê",
+          "inicio_s": 10.005,
+          "fim_s": 10.177
+        },
+        {
+          "palavra": "um",
+          "inicio_s": 10.177,
+          "fim_s": 10.349
+        },
+        {
+          "palavra": "dedo",
+          "inicio_s": 10.349,
+          "fim_s": 10.617
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 10.617,
+          "fim_s": 10.79
+        },
+        {
+          "palavra": "folga",
+          "inicio_s": 10.79,
+          "fim_s": 11.106
+        },
+        {
+          "palavra": "entre",
+          "inicio_s": 11.106,
+          "fim_s": 11.421
+        },
+        {
+          "palavra": "cada",
+          "inicio_s": 11.421,
+          "fim_s": 11.689
+        },
+        {
+          "palavra": "trilho",
+          "inicio_s": 11.689,
+          "fim_s": 12.053
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 12.053,
+          "fim_s": 12.177
+        },
+        {
+          "palavra": "fica",
+          "inicio_s": 12.177,
+          "fim_s": 12.445
+        },
+        {
+          "palavra": "roxo:",
+          "inicio_s": 12.445,
+          "fim_s": 12.761
+        },
+        {
+          "palavra": "'Você",
+          "inicio_s": 12.761,
+          "fim_s": 13.077
+        },
+        {
+          "palavra": "tá",
+          "inicio_s": 13.077,
+          "fim_s": 13.249
+        },
+        {
+          "palavra": "destruindo",
+          "inicio_s": 13.249,
+          "fim_s": 13.804
+        },
+        {
+          "palavra": "meu",
+          "inicio_s": 13.804,
+          "fim_s": 14.025
+        },
+        {
+          "palavra": "trilho!'",
+          "inicio_s": 14.025,
+          "fim_s": 14.484
+        }
+      ]
+    },
+    {
+      "ato": 4,
+      "nome": "nao_fecha",
+      "marco": "nao_fecha",
+      "alvo_s": [
+        14.484,
+        16.799
+      ],
+      "fala": "Mas você não fecha nenhuma. Nem uma.",
+      "inicio_real_s": 14.484,
+      "fim_real_s": 16.799,
+      "palavras": [
+        {
+          "palavra": "Mas",
+          "inicio_s": 14.484,
+          "fim_s": 14.742
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 14.742,
+          "fim_s": 15.057
+        },
+        {
+          "palavra": "não",
+          "inicio_s": 15.057,
+          "fim_s": 15.316
+        },
+        {
+          "palavra": "fecha",
+          "inicio_s": 15.316,
+          "fim_s": 15.686
+        },
+        {
+          "palavra": "nenhuma.",
+          "inicio_s": 15.686,
+          "fim_s": 16.226
+        },
+        {
+          "palavra": "Nem",
+          "inicio_s": 16.226,
+          "fim_s": 16.484
+        },
+        {
+          "palavra": "uma.",
+          "inicio_s": 16.484,
+          "fim_s": 16.799
+        }
+      ]
+    },
+    {
+      "ato": 5,
+      "nome": "rival_perfeito",
+      "marco": "rival_perfeito",
+      "alvo_s": [
+        16.799,
+        22.705
+      ],
+      "fala": "A empresa rival cola trilho no trilho, perfeitinho, e termina primeiro. O trem deles desliza sem fazer um som.",
+      "inicio_real_s": 16.799,
+      "fim_real_s": 22.705,
+      "palavras": [
+        {
+          "palavra": "A",
+          "inicio_s": 16.799,
+          "fim_s": 16.924
+        },
+        {
+          "palavra": "empresa",
+          "inicio_s": 16.924,
+          "fim_s": 17.339
+        },
+        {
+          "palavra": "rival",
+          "inicio_s": 17.339,
+          "fim_s": 17.658
+        },
+        {
+          "palavra": "cola",
+          "inicio_s": 17.658,
+          "fim_s": 17.928
+        },
+        {
+          "palavra": "trilho",
+          "inicio_s": 17.928,
+          "fim_s": 18.295
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 18.295,
+          "fim_s": 18.469
+        },
+        {
+          "palavra": "trilho,",
+          "inicio_s": 18.469,
+          "fim_s": 18.883
+        },
+        {
+          "palavra": "perfeitinho,",
+          "inicio_s": 18.883,
+          "fim_s": 19.54
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 19.54,
+          "fim_s": 19.665
+        },
+        {
+          "palavra": "termina",
+          "inicio_s": 19.665,
+          "fim_s": 20.08
+        },
+        {
+          "palavra": "primeiro.",
+          "inicio_s": 20.08,
+          "fim_s": 20.592
+        },
+        {
+          "palavra": "O",
+          "inicio_s": 20.592,
+          "fim_s": 20.717
+        },
+        {
+          "palavra": "trem",
+          "inicio_s": 20.717,
+          "fim_s": 20.987
+        },
+        {
+          "palavra": "deles",
+          "inicio_s": 20.987,
+          "fim_s": 21.306
+        },
+        {
+          "palavra": "desliza",
+          "inicio_s": 21.306,
+          "fim_s": 21.721
+        },
+        {
+          "palavra": "sem",
+          "inicio_s": 21.721,
+          "fim_s": 21.943
+        },
+        {
+          "palavra": "fazer",
+          "inicio_s": 21.943,
+          "fim_s": 22.261
+        },
+        {
+          "palavra": "um",
+          "inicio_s": 22.261,
+          "fim_s": 22.435
+        },
+        {
+          "palavra": "som.",
+          "inicio_s": 22.435,
+          "fim_s": 22.705
+        }
+      ]
+    },
+    {
+      "ato": 6,
+      "nome": "cta_piada",
+      "marco": "cta_piada",
+      "alvo_s": [
+        22.705,
+        27.439
+      ],
+      "fala": "Pausa. Seu celular vai cair no vaso hoje se você não comentar, compartilhar e curtir. Voltando.",
+      "inicio_real_s": 22.705,
+      "fim_real_s": 27.439,
+      "palavras": [
+        {
+          "palavra": "Pausa.",
+          "inicio_s": 22.705,
+          "fim_s": 23.046
+        },
+        {
+          "palavra": "Seu",
+          "inicio_s": 23.046,
+          "fim_s": 23.252
+        },
+        {
+          "palavra": "celular",
+          "inicio_s": 23.252,
+          "fim_s": 23.637
+        },
+        {
+          "palavra": "vai",
+          "inicio_s": 23.637,
+          "fim_s": 23.844
+        },
+        {
+          "palavra": "cair",
+          "inicio_s": 23.844,
+          "fim_s": 24.095
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 24.095,
+          "fim_s": 24.256
+        },
+        {
+          "palavra": "vaso",
+          "inicio_s": 24.256,
+          "fim_s": 24.507
+        },
+        {
+          "palavra": "hoje",
+          "inicio_s": 24.507,
+          "fim_s": 24.758
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 24.758,
+          "fim_s": 24.92
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 24.92,
+          "fim_s": 25.171
+        },
+        {
+          "palavra": "não",
+          "inicio_s": 25.171,
+          "fim_s": 25.377
+        },
+        {
+          "palavra": "comentar,",
+          "inicio_s": 25.377,
+          "fim_s": 25.852
+        },
+        {
+          "palavra": "compartilhar",
+          "inicio_s": 25.852,
+          "fim_s": 26.462
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 26.462,
+          "fim_s": 26.578
+        },
+        {
+          "palavra": "curtir.",
+          "inicio_s": 26.578,
+          "fim_s": 26.964
+        },
+        {
+          "palavra": "Voltando.",
+          "inicio_s": 26.964,
+          "fim_s": 27.439
+        }
+      ]
+    },
+    {
+      "ato": 7,
+      "nome": "teco_teco",
+      "marco": "teco_teco",
+      "alvo_s": [
+        27.439,
+        34.09
+      ],
+      "fala": "O seu trem? Teco-teco, teco-teco, em cada buraco. O jornal chama de 'linha do teco-teco'. Todo mundo troca pro trem quieto.",
+      "inicio_real_s": 27.439,
+      "fim_real_s": 34.09,
+      "palavras": [
+        {
+          "palavra": "O",
+          "inicio_s": 27.439,
+          "fim_s": 27.566
+        },
+        {
+          "palavra": "seu",
+          "inicio_s": 27.566,
+          "fim_s": 27.79
+        },
+        {
+          "palavra": "trem?",
+          "inicio_s": 27.79,
+          "fim_s": 28.111
+        },
+        {
+          "palavra": "Teco-teco,",
+          "inicio_s": 28.111,
+          "fim_s": 28.676
+        },
+        {
+          "palavra": "teco-teco,",
+          "inicio_s": 28.676,
+          "fim_s": 29.241
+        },
+        {
+          "palavra": "em",
+          "inicio_s": 29.241,
+          "fim_s": 29.416
+        },
+        {
+          "palavra": "cada",
+          "inicio_s": 29.416,
+          "fim_s": 29.688
+        },
+        {
+          "palavra": "buraco.",
+          "inicio_s": 29.688,
+          "fim_s": 30.107
+        },
+        {
+          "palavra": "O",
+          "inicio_s": 30.107,
+          "fim_s": 30.234
+        },
+        {
+          "palavra": "jornal",
+          "inicio_s": 30.234,
+          "fim_s": 30.604
+        },
+        {
+          "palavra": "chama",
+          "inicio_s": 30.604,
+          "fim_s": 30.925
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 30.925,
+          "fim_s": 31.1
+        },
+        {
+          "palavra": "'linha",
+          "inicio_s": 31.1,
+          "fim_s": 31.47
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 31.47,
+          "fim_s": 31.646
+        },
+        {
+          "palavra": "teco-teco'.",
+          "inicio_s": 31.646,
+          "fim_s": 32.259
+        },
+        {
+          "palavra": "Todo",
+          "inicio_s": 32.259,
+          "fim_s": 32.532
+        },
+        {
+          "palavra": "mundo",
+          "inicio_s": 32.532,
+          "fim_s": 32.853
+        },
+        {
+          "palavra": "troca",
+          "inicio_s": 32.853,
+          "fim_s": 33.175
+        },
+        {
+          "palavra": "pro",
+          "inicio_s": 33.175,
+          "fim_s": 33.399
+        },
+        {
+          "palavra": "trem",
+          "inicio_s": 33.399,
+          "fim_s": 33.671
+        },
+        {
+          "palavra": "quieto.",
+          "inicio_s": 33.671,
+          "fim_s": 34.09
+        }
+      ]
+    },
+    {
+      "ato": 8,
+      "nome": "verao",
+      "marco": "verao",
+      "alvo_s": [
+        34.09,
+        41.37
+      ],
+      "fala": "Aí chega o verão. Estranho: suas folgas começam a encolher. Em maio cabe uma moeda. Em julho, mal cabe um papel.",
+      "inicio_real_s": 34.09,
+      "fim_real_s": 41.37,
+      "palavras": [
+        {
+          "palavra": "Aí",
+          "inicio_s": 34.09,
+          "fim_s": 34.299
+        },
+        {
+          "palavra": "chega",
+          "inicio_s": 34.299,
+          "fim_s": 34.681
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 34.681,
+          "fim_s": 34.832
+        },
+        {
+          "palavra": "verão.",
+          "inicio_s": 34.832,
+          "fim_s": 35.272
+        },
+        {
+          "palavra": "Estranho:",
+          "inicio_s": 35.272,
+          "fim_s": 35.887
+        },
+        {
+          "palavra": "suas",
+          "inicio_s": 35.887,
+          "fim_s": 36.211
+        },
+        {
+          "palavra": "folgas",
+          "inicio_s": 36.211,
+          "fim_s": 36.652
+        },
+        {
+          "palavra": "começam",
+          "inicio_s": 36.652,
+          "fim_s": 37.15
+        },
+        {
+          "palavra": "a",
+          "inicio_s": 37.15,
+          "fim_s": 37.301
+        },
+        {
+          "palavra": "encolher.",
+          "inicio_s": 37.301,
+          "fim_s": 37.915
+        },
+        {
+          "palavra": "Em",
+          "inicio_s": 37.915,
+          "fim_s": 38.124
+        },
+        {
+          "palavra": "maio",
+          "inicio_s": 38.124,
+          "fim_s": 38.449
+        },
+        {
+          "palavra": "cabe",
+          "inicio_s": 38.449,
+          "fim_s": 38.773
+        },
+        {
+          "palavra": "uma",
+          "inicio_s": 38.773,
+          "fim_s": 39.04
+        },
+        {
+          "palavra": "moeda.",
+          "inicio_s": 39.04,
+          "fim_s": 39.48
+        },
+        {
+          "palavra": "Em",
+          "inicio_s": 39.48,
+          "fim_s": 39.689
+        },
+        {
+          "palavra": "julho,",
+          "inicio_s": 39.689,
+          "fim_s": 40.13
+        },
+        {
+          "palavra": "mal",
+          "inicio_s": 40.13,
+          "fim_s": 40.396
+        },
+        {
+          "palavra": "cabe",
+          "inicio_s": 40.396,
+          "fim_s": 40.721
+        },
+        {
+          "palavra": "um",
+          "inicio_s": 40.721,
+          "fim_s": 40.929
+        },
+        {
+          "palavra": "papel.",
+          "inicio_s": 40.929,
+          "fim_s": 41.37
+        }
+      ]
+    },
+    {
+      "ato": 9,
+      "nome": "chefe_ri",
+      "marco": "chefe_ri",
+      "alvo_s": [
+        41.37,
+        47.75
+      ],
+      "fala": "Seu chefe ri: 'Até seus buracos sabem que você errou.' Mas no trilho perfeito, o ferro tá rangendo no sol, empurrando um no outro.",
+      "inicio_real_s": 41.37,
+      "fim_real_s": 47.75,
+      "palavras": [
+        {
+          "palavra": "Seu",
+          "inicio_s": 41.37,
+          "fim_s": 41.572
+        },
+        {
+          "palavra": "chefe",
+          "inicio_s": 41.572,
+          "fim_s": 41.861
+        },
+        {
+          "palavra": "ri:",
+          "inicio_s": 41.861,
+          "fim_s": 42.063
+        },
+        {
+          "palavra": "'Até",
+          "inicio_s": 42.063,
+          "fim_s": 42.309
+        },
+        {
+          "palavra": "seus",
+          "inicio_s": 42.309,
+          "fim_s": 42.555
+        },
+        {
+          "palavra": "buracos",
+          "inicio_s": 42.555,
+          "fim_s": 42.932
+        },
+        {
+          "palavra": "sabem",
+          "inicio_s": 42.932,
+          "fim_s": 43.222
+        },
+        {
+          "palavra": "que",
+          "inicio_s": 43.222,
+          "fim_s": 43.424
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 43.424,
+          "fim_s": 43.669
+        },
+        {
+          "palavra": "errou.'",
+          "inicio_s": 43.669,
+          "fim_s": 44.047
+        },
+        {
+          "palavra": "Mas",
+          "inicio_s": 44.047,
+          "fim_s": 44.248
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 44.248,
+          "fim_s": 44.406
+        },
+        {
+          "palavra": "trilho",
+          "inicio_s": 44.406,
+          "fim_s": 44.74
+        },
+        {
+          "palavra": "perfeito,",
+          "inicio_s": 44.74,
+          "fim_s": 45.205
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 45.205,
+          "fim_s": 45.319
+        },
+        {
+          "palavra": "ferro",
+          "inicio_s": 45.319,
+          "fim_s": 45.609
+        },
+        {
+          "palavra": "tá",
+          "inicio_s": 45.609,
+          "fim_s": 45.767
+        },
+        {
+          "palavra": "rangendo",
+          "inicio_s": 45.767,
+          "fim_s": 46.188
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 46.188,
+          "fim_s": 46.346
+        },
+        {
+          "palavra": "sol,",
+          "inicio_s": 46.346,
+          "fim_s": 46.592
+        },
+        {
+          "palavra": "empurrando",
+          "inicio_s": 46.592,
+          "fim_s": 47.101
+        },
+        {
+          "palavra": "um",
+          "inicio_s": 47.101,
+          "fim_s": 47.259
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 47.259,
+          "fim_s": 47.417
+        },
+        {
+          "palavra": "outro.",
+          "inicio_s": 47.417,
+          "fim_s": 47.75
+        }
+      ]
+    },
+    {
+      "ato": 10,
+      "nome": "payoff_cobra",
+      "marco": "payoff_cobra",
+      "alvo_s": [
+        47.75,
+        55.136
+      ],
+      "fala": "No dia mais quente do ano, suas folgas fecham exatas. E o trilho perfeito entorta de lado, igual uma cobra, bem na frente do trem.",
+      "inicio_real_s": 47.75,
+      "fim_real_s": 55.136,
+      "palavras": [
+        {
+          "palavra": "No",
+          "inicio_s": 47.75,
+          "fim_s": 47.932
+        },
+        {
+          "palavra": "dia",
+          "inicio_s": 47.932,
+          "fim_s": 48.165
+        },
+        {
+          "palavra": "mais",
+          "inicio_s": 48.165,
+          "fim_s": 48.448
+        },
+        {
+          "palavra": "quente",
+          "inicio_s": 48.448,
+          "fim_s": 48.833
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 48.833,
+          "fim_s": 49.015
+        },
+        {
+          "palavra": "ano,",
+          "inicio_s": 49.015,
+          "fim_s": 49.298
+        },
+        {
+          "palavra": "suas",
+          "inicio_s": 49.298,
+          "fim_s": 49.581
+        },
+        {
+          "palavra": "folgas",
+          "inicio_s": 49.581,
+          "fim_s": 49.966
+        },
+        {
+          "palavra": "fecham",
+          "inicio_s": 49.966,
+          "fim_s": 50.35
+        },
+        {
+          "palavra": "exatas.",
+          "inicio_s": 50.35,
+          "fim_s": 50.785
+        },
+        {
+          "palavra": "E",
+          "inicio_s": 50.785,
+          "fim_s": 50.917
+        },
+        {
+          "palavra": "o",
+          "inicio_s": 50.917,
+          "fim_s": 51.048
+        },
+        {
+          "palavra": "trilho",
+          "inicio_s": 51.048,
+          "fim_s": 51.433
+        },
+        {
+          "palavra": "perfeito",
+          "inicio_s": 51.433,
+          "fim_s": 51.919
+        },
+        {
+          "palavra": "entorta",
+          "inicio_s": 51.919,
+          "fim_s": 52.354
+        },
+        {
+          "palavra": "de",
+          "inicio_s": 52.354,
+          "fim_s": 52.536
+        },
+        {
+          "palavra": "lado,",
+          "inicio_s": 52.536,
+          "fim_s": 52.87
+        },
+        {
+          "palavra": "igual",
+          "inicio_s": 52.87,
+          "fim_s": 53.203
+        },
+        {
+          "palavra": "uma",
+          "inicio_s": 53.203,
+          "fim_s": 53.436
+        },
+        {
+          "palavra": "cobra,",
+          "inicio_s": 53.436,
+          "fim_s": 53.821
+        },
+        {
+          "palavra": "bem",
+          "inicio_s": 53.821,
+          "fim_s": 54.053
+        },
+        {
+          "palavra": "na",
+          "inicio_s": 54.053,
+          "fim_s": 54.236
+        },
+        {
+          "palavra": "frente",
+          "inicio_s": 54.236,
+          "fim_s": 54.62
+        },
+        {
+          "palavra": "do",
+          "inicio_s": 54.62,
+          "fim_s": 54.802
+        },
+        {
+          "palavra": "trem.",
+          "inicio_s": 54.802,
+          "fim_s": 55.136
+        }
+      ]
+    },
+    {
+      "ato": 11,
+      "nome": "card_1_vs_2",
+      "marco": "card_1_vs_2",
+      "alvo_s": [
+        55.136,
+        60.0
+      ],
+      "fala": "Comenta 1 se você anda no trem barulhento que chega, ou 2 no perfeito e silencioso.",
+      "inicio_real_s": 55.136,
+      "fim_real_s": 60.0,
+      "palavras": [
+        {
+          "palavra": "Comenta",
+          "inicio_s": 55.136,
+          "fim_s": 55.583
+        },
+        {
+          "palavra": "1",
+          "inicio_s": 55.583,
+          "fim_s": 55.718
+        },
+        {
+          "palavra": "se",
+          "inicio_s": 55.718,
+          "fim_s": 55.905
+        },
+        {
+          "palavra": "você",
+          "inicio_s": 55.905,
+          "fim_s": 56.196
+        },
+        {
+          "palavra": "anda",
+          "inicio_s": 56.196,
+          "fim_s": 56.487
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 56.487,
+          "fim_s": 56.674
+        },
+        {
+          "palavra": "trem",
+          "inicio_s": 56.674,
+          "fim_s": 56.965
+        },
+        {
+          "palavra": "barulhento",
+          "inicio_s": 56.965,
+          "fim_s": 57.568
+        },
+        {
+          "palavra": "que",
+          "inicio_s": 57.568,
+          "fim_s": 57.807
+        },
+        {
+          "palavra": "chega,",
+          "inicio_s": 57.807,
+          "fim_s": 58.202
+        },
+        {
+          "palavra": "ou",
+          "inicio_s": 58.202,
+          "fim_s": 58.389
+        },
+        {
+          "palavra": "2",
+          "inicio_s": 58.389,
+          "fim_s": 58.524
+        },
+        {
+          "palavra": "no",
+          "inicio_s": 58.524,
+          "fim_s": 58.711
+        },
+        {
+          "palavra": "perfeito",
+          "inicio_s": 58.711,
+          "fim_s": 59.21
+        },
+        {
+          "palavra": "e",
+          "inicio_s": 59.21,
+          "fim_s": 59.345
+        },
+        {
+          "palavra": "silencioso.",
+          "inicio_s": 59.345,
+          "fim_s": 60.0
+        }
+      ]
     }
   ]
 }

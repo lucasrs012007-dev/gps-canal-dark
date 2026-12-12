@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Render EP07 demo 12s: preflight/preview/shard/merge/final via Playwright + Chromium.
+"""Render EP07 completo 60s: preflight/preview/shard/merge/final via Playwright + Chromium.
 Deterministico: cada quadro e drawFrame(frame) puro. Audio so entra no merge.
 Ex.: python3 render.py --mode preflight
      python3 render.py --mode preview --largura 540 --altura 960
      python3 render.py --mode shard --shard-index 0 --shard-total 6
-     python3 render.py --mode merge --audio audio/mix_demo12.wav
+     python3 render.py --mode merge --audio audio/mix_final.wav
 """
 import argparse, functools, http.server, os, subprocess, sys, threading
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-TOTAL, FPS = 360, 30  # demo 12s; episodio completo = 1800
+TOTAL, FPS = 1800, 30  # episodio completo 60s
 
 def servidor(raiz):
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(raiz))
@@ -162,7 +162,7 @@ def _via_node(args, raiz, out):
         node("--mode", "frames", "--inicio", "0", "--fim", str(TOTAL), "--passo", "1",
              "--largura", str(args.largura), "--altura", str(args.altura), "--destino", "out/frames")
         folha(out / "frames", out / "folha_contato_1fps_1080.png", passo=30)
-        merge(out / "frames", args.audio or str(raiz / "audio" / "mix_demo12.wav"),
+        merge(out / "frames", args.audio or str(raiz / "audio" / "mix_final.wav"),
               Path(args.saida) if args.saida else out / "ep07_trilho_buraco_1080x1920.mp4")
 
 def main():
@@ -184,7 +184,7 @@ def main():
     out = Path(args.out_dir).resolve() if args.out_dir else raiz / "out"
     out.mkdir(parents=True, exist_ok=True)
     if args.mode == "merge":
-        audio = args.audio or str(raiz / "audio" / "mix_demo12.wav")
+        audio = args.audio or str(raiz / "audio" / "mix_final.wav")
         saida = Path(args.saida) if args.saida else out / "ep07_trilho_buraco_1080x1920.mp4"
         if list((out / "chunks").glob("chunk_*.mp4")):
             merge_chunks(out, audio, saida, args.shard_total)
@@ -229,7 +229,7 @@ def main():
                 if args.mode == "shard":
                     codificar_chunk(destino, ini, len(list(frames)), out, args.shard_index)
                 if args.mode == "final":
-                    merge(destino, args.audio or str(raiz / "audio" / "mix_demo12.wav"),
+                    merge(destino, args.audio or str(raiz / "audio" / "mix_final.wav"),
                           Path(args.saida) if args.saida else out / "ep07_trilho_buraco_1080x1920.mp4")
                     folha(destino, out / "folha_contato_1fps_1080.png", passo=30)
             if erros:

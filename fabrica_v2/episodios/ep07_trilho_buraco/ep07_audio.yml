@@ -1,0 +1,47 @@
+name: EP07 audio Orus
+
+# Mix final EP07: narracao Orus (gemini-3.8-flash-tts) gerada por ato +
+# cama sonora com ducking, loudnorm -14,4 LUFS, 60,000s. O mix viaja como
+# ogg base64 no repo (snapshot nao aceita binario); este workflow decodifica
+# para audio/mix_final.wav e commita (contrato do Turbo). Para regenerar a
+# narracao do zero: produzir_audio_ep07.py com GEMINI_API_KEY (pins abaixo).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/ep07_audio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ep07-audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EP_DIR: fabrica_v2/episodios/ep07_trilho_buraco
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet google-genai "faster-whisper==1.2.1" "av==12.3.0"
+      - name: Decodificar mix final (Orus + cama, 60s)
+        run: |
+          base64 -d "$EP_DIR/audio/mix_final.ogg.b64" > /tmp/mix.ogg
+          ffmpeg -y -v error -i /tmp/mix.ogg -ar 48000 -ac 2 "$EP_DIR/audio/mix_final.wav"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$EP_DIR/audio/mix_final.wav"
+          ffmpeg -i "$EP_DIR/audio/mix_final.wav" -af loudnorm=print_format=json -f null - 2>&1 | tail -14
+      - name: Commitar mix_final.wav na main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$EP_DIR/audio/mix_final.wav"
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "feat(ep07): mix_final.wav 60s narracao Orus + cama (Actions)"
+          git push

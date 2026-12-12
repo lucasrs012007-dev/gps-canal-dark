@@ -3,7 +3,7 @@
 
 Valida o episodio ANTES do Turbo e o MP4 final DEPOIS do merge.
 Padrao: 60s / 1800 quadros @30fps / 1080x1920 (ajuste via timestamps.json
-e flags). Origem: auditar_secao13.py validado no EP04; EP07 fase demo exige mix_demo12.wav (trocar p/ mix_final.wav no episodio completo).
+e flags). Origem: auditar_secao13.py validado no EP04; EP07 completo exige mix_final.wav.
 
 Uso:
   python auditar_secao13.py                 # pre-Turbo (arquivos+timestamps)
@@ -15,7 +15,7 @@ import argparse, json, pathlib, re, subprocess, sys
 
 EP_DIR = pathlib.Path(__file__).resolve().parent
 OBRIGATORIOS = ["render.py", "auditar_secao13.py", "player.html",
-                "timestamps.json", "audio/mix_demo12.wav"]
+                "timestamps.json", "audio/mix_final.wav"]
 PROIBIDOS = [r"Math\.random", r"Date\.now", r"GEMINI_API_KEY\s*=\s*['\"][^'\"]+",
              r"ELEVENLABS_API_KEY\s*=\s*['\"][^'\"]+"]
 
