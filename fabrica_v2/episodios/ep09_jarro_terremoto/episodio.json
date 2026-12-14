@@ -1,0 +1,14 @@
+{
+  "autoFallbackHighlight": false,
+  "cues": [],
+  "destaques": [],
+  "duracao_s": 60.0,
+  "episodio_id": "ep09_jarro_terremoto",
+  "exposure": 1.18,
+  "fov": 44,
+  "fps": 30,
+  "frame0_poster": true,
+  "scene_module": "./scene_ep09.js",
+  "titulo": "O jarro que detectava terremotos",
+  "total_frames": 1800
+}
