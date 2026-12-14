@@ -46,7 +46,7 @@ sun.position.set(18, 30, 14); sun.castShadow = !FAST;
 sun.shadow.mapSize.set(1024, 1024); sun.shadow.camera.left = -25; sun.shadow.camera.right = 25;
 sun.shadow.camera.top = 25; sun.shadow.camera.bottom = -25;
 scene.add(sun);
-scene.add(new THREE.HemisphereLight(0xbfe3ff, 0xffe0b8, 0.85));
+const hemi = new THREE.HemisphereLight(0xbfe3ff, 0xffe0b8, 0.85); scene.add(hemi);
 const bounce = new THREE.DirectionalLight(0xff9a55, 0.45); bounce.position.set(-14, 8, 10); scene.add(bounce);
 scene.fog = new THREE.Fog(0xcfe8ff, 55, 190);
 
@@ -103,7 +103,7 @@ const lua = sph(3.2, new THREE.MeshBasicMaterial({ color: 0xf5f0d8 }), 26, 30, -
 lua.visible = false; scene.add(lua);
 
 // ---------- JARRO (estrela) ----------
-const jarro = new THREE.Group(); jarro.position.set(1.6, 0, 0); scene.add(jarro);
+const jarro = new THREE.Group(); jarro.position.set(2.3, 0, -1.2); jarro.scale.setScalar(0.78); scene.add(jarro);
 const bronze = M(0x8a6a3b, 0.38, 0.85), ouro = M(0xd4a017, 0.3, 0.9), bronzeEsc = M(0x6e5327, 0.45, 0.8);
 const pts = [];
 for (const [r, y] of [[0.01, 0], [1.5, 0.05], [2.05, 0.5], [2.3, 1.4], [2.25, 2.6], [1.95, 3.6], [1.45, 4.15], [1.55, 4.45], [1.1, 4.75], [0.45, 5.05], [0.01, 5.2]]) pts.push(new THREE.Vector2(r, y));
@@ -138,7 +138,7 @@ for (let i = 0; i < 8; i++) {
   jarro.add(sapo); sapos.push(sapo);
 }
 // pendulo interno (revelacao 49-55: jarro abre / corte)
-const pendulo = new THREE.Group(); pendulo.position.set(1.6, 4.6, 0); pendulo.visible = false; scene.add(pendulo);
+const pendulo = new THREE.Group(); pendulo.position.set(2.3, 3.7, -1.2); pendulo.visible = false; scene.add(pendulo);
 pendulo.add(cyl(0.07, 0.07, 3.2, bronzeEsc, 0, -1.6, 0));
 pendulo.add(sph(0.85, ouro, 0, -3.3, 0));
 // cidade distante oeste (terremoto 44-49)
@@ -162,7 +162,7 @@ function placa(texto, bg = '#FFC400', fg = '#141414') {
   g.font = `900 ${linhas.length > 1 ? 92 : 118}px Arial, sans-serif`;
   linhas.forEach((l, i) => g.fillText(l, 320, 150 + (i - (linhas.length - 1) / 2) * 108));
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const o = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.16),
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.74),
     new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.8 }));
   return o;
 }
@@ -174,13 +174,13 @@ const placas = {
   terremoto: placa('TERREMOTO\nNO OESTE!', '#d13038', '#ffffff'),
 };
 for (const p of Object.values(placas)) { p.visible = false; scene.add(p); }
-placas.ano.position.set(-4.6, 4.6, -6); placas.decoracao.position.set(4.8, 5.4, -4);
-placas.inutil.position.set(-4.8, 4.2, -4); placas.oeste.position.set(-4.6, 5.2, -4);
-placas.terremoto.position.set(-6, 6.4, -14);
+placas.ano.position.set(-3.4, 5.0, -5); placas.decoracao.position.set(2.0, 5.6, -3.5);
+placas.inutil.position.set(-3.5, 4.6, -3.5); placas.oeste.position.set(-1.9, 5.4, -3.5);
+placas.terremoto.position.set(-4.2, 6.2, -10);
 
 // personagens EP04
-const zeca = new RicksCharacter2D('driver_smug', 2.55); scene.add(zeca.mesh);
-const imperador = new RicksCharacter2D('traffic_chief', 2.75); scene.add(imperador.mesh);
+const zeca = new RicksCharacter2D('driver_smug', 3.8); scene.add(zeca.mesh);
+const imperador = new RicksCharacter2D('traffic_chief', 3.6); scene.add(imperador.mesh);
 const mensageiro = new RicksCharacter2D('protester', 2.3); scene.add(mensageiro.mesh);
 const corte1 = new RicksCharacter2D('protester', 2.25); scene.add(corte1.mesh);
 const corte2 = new RicksCharacter2D('protester', 2.25); scene.add(corte2.mesh);
@@ -206,6 +206,14 @@ function overlayCoroa() {
   ctx.restore(); imperador.texture.needsUpdate = true;
 }
 
+function desenharCache(ch, state, overlay) {
+  const bucket = Math.floor(state.t * 15);
+  const key = bucket + '|' + (state.expr || '') + '|' + (state.shirt || '');
+  if (ch.__cacheKey === key) { ch.__redrew = false; return; }
+  ch.__cacheKey = key;
+  ch.draw(state);
+  if (overlay) overlay();
+}
 const CHAVES = new Set(['oito', 'dragões', 'jarro', 'bronze', 'riu', '132', 'inventor', 'terremotos', 'bolinha', 'sapo', 'imperador', 'decoração', 'nenhum', 'tremer', 'pai', 'comenta', 'segue', 'compartilha', 'curte', 'inútil', 'dias', 'nada', 'plim', 'oeste', 'gritando', 'prende', 'mensageiro', 'terremoto', 'pêndulo', 'invisível', 'direção', '1', '2', 'confiaria']);
 function desenharHUD(t) {
   hx.clearRect(0, 0, W, H);
@@ -262,24 +270,24 @@ function desenharHUD(t) {
 
 // camera por beat: [tIni, pos, alvo, fov]
 const CAMS = [
-  [0, [0.4, 3.4, 12.5], [0.4, 2.6, 0], 46],
-  [5, [-7.5, 6.5, 15], [0, 3.4, -4], 52],
-  [11, [5.6, 3.6, 10.5], [1.2, 3.0, 0], 42],
-  [18, [-3.4, 3.0, 10], [-0.6, 2.4, 0], 44],
-  [23, [0, 2.9, 8.2], [-1.9, 2.2, 0], 38],
-  [28, [-8.5, 5.5, 16], [0, 2.8, -2], 52],
-  [35, [4.2, 3.2, 9.5], [0.8, 2.8, 0], 40],
-  [42, [-6.5, 6.0, 17], [-3, 3.2, -6], 52],
-  [49, [0.2, 4.4, 11], [1.6, 2.8, 0], 42],
-  [55, [0, 3.6, 13], [0.2, 2.7, 0], 46],
+  [0, [0.2, 3.8, 16.5], [0.2, 2.8, 0], 46],
+  [5, [-8.5, 7.5, 19], [0, 3.2, -3], 52],
+  [11, [4.8, 4.0, 14.5], [1.0, 2.9, 0], 44],
+  [18, [-3.6, 3.6, 14], [-0.4, 2.6, 0], 45],
+  [23, [-0.4, 3.4, 11.5], [-1.6, 2.5, 1], 40],
+  [28, [-9.5, 6.5, 20], [0, 2.8, -2], 52],
+  [35, [3.8, 3.8, 13.5], [0.8, 2.8, 0], 42],
+  [42, [-7.5, 7.0, 21], [-2.5, 3.2, -5], 52],
+  [49, [0.4, 4.8, 15], [1.4, 2.8, 0], 44],
+  [55, [0, 4.0, 17], [0.2, 2.8, 0], 46],
 ];
 export function renderFrame(tRaw) {
   const t = clamp(tRaw, 0, 59.999);
   const noite = smooth(34.2, 35.2, t) * (1 - smooth(41.2, 42.2, t));
   const porSol = smooth(28, 31, t) * (1 - smooth(41.2, 43, t));
-  sun.intensity = lerp(2.5, 0.55, noite) + porSol * 0.2;
+  sun.intensity = lerp(2.5, 0.35, noite) + porSol * 0.2; hemi.intensity = lerp(0.85, 0.28, noite); bounce.intensity = lerp(0.45, 0.12, noite);
   sun.color.setHSL(0.09, 0.75, lerp(0.78, 0.62, porSol));
-  sky.material.color.setScalar(lerp(1, 0.30, noite));
+  sky.material.color.setScalar(lerp(1, 0.16, noite));
   lua.visible = noite > 0.4;
   scene.fog.color.setRGB(lerp(0.81, 0.10, noite), lerp(0.91, 0.13, noite), lerp(1, 0.28, noite));
   nuvens.forEach((n, i) => { n.position.x += Math.sin(t * 0.11 + i) * 0.004; });
@@ -287,7 +295,7 @@ export function renderFrame(tRaw) {
   // jarro: tremor leve no PLIM e no terremoto; abre no pendulo
   const tremor = (t > 35.6 && t < 37.5) ? Math.sin(t * 55) * 0.02 * Math.exp(-(t - 35.6) * 1.6)
     : (t > 44.5 && t < 49) ? Math.sin(t * 42) * 0.03 : 0;
-  jarro.position.x = 1.6 + tremor;
+  jarro.position.x = 2.3 + tremor;
   jarro.rotation.z = tremor * 0.4;
   const abertura = smooth(49.2, 50.2, t) * (1 - smooth(54.4, 55, t));
   corpo.material.transparent = abertura > 0.02;
@@ -324,41 +332,39 @@ export function renderFrame(tRaw) {
 
   // personagens: posicoes/expressoes por beat
   let zExpr = 'smug_grin';
-  if (t < 5) { zeca.mesh.position.set(-2.5, 0, 1.6); }
-  else if (t < 11) { zeca.mesh.position.set(-2.9, 0, 0.6); }
-  else if (t < 18) { zeca.mesh.position.set(-2.7, 0, 1.2); zExpr = 'defeated_sigh'; }
-  else if (t < 23) { zeca.mesh.position.set(-2.4, 0, 1.4); }
-  else if (t < 28) { zeca.mesh.position.set(-1.9, 0, 2.2); zExpr = 'laugh_accel'; }
-  else if (t < 35) { zeca.mesh.position.set(-2.8 + Math.sin(t * 0.7) * 0.5, 0, 1.0); zExpr = 'defeated_sigh'; }
-  else if (t < 42) { zeca.mesh.position.set(-2.3, 0, 1.8); zExpr = t < 36.6 ? 'frozen_grip' : 'shock_crash'; }
-  else if (t < 49) { zeca.mesh.position.set(-2.6, 0, 1.4); zExpr = 'laugh_accel'; }
-  else if (t < 55) { zeca.mesh.position.set(-2.7, 0, 1.2); }
-  else { zeca.mesh.position.set(-2.5, 0, 1.8); zExpr = 'laugh_accel'; }
+  if (t < 5) { zeca.mesh.position.set(-1.55, 0, 3.4); }
+  else if (t < 11) { zeca.mesh.position.set(-1.55, 0, 3.4); }
+  else if (t < 18) { zeca.mesh.position.set(-1.55, 0, 3.4); zExpr = 'defeated_sigh'; }
+  else if (t < 23) { zeca.mesh.position.set(-1.55, 0, 3.4); }
+  else if (t < 28) { zeca.mesh.position.set(-1.35, 0, 3.8); zExpr = 'laugh_accel'; }
+  else if (t < 35) { zeca.mesh.position.set(-1.55 + Math.sin(t * 0.7) * 0.5, 0, 3.4); zExpr = 'defeated_sigh'; }
+  else if (t < 42) { zeca.mesh.position.set(-1.55, 0, 3.4); zExpr = t < 36.6 ? 'frozen_grip' : 'shock_crash'; }
+  else if (t < 49) { zeca.mesh.position.set(-1.55, 0, 3.4); zExpr = 'laugh_accel'; }
+  else if (t < 55) { zeca.mesh.position.set(-1.55, 0, 3.4); }
+  else { zeca.mesh.position.set(-1.55, 0, 3.4); zExpr = 'laugh_accel'; }
   zeca.mesh.position.y += Math.abs(Math.sin(t * 5.2)) * 0.07;
   zeca.mesh.rotation.y = Math.sin(t * 1.4) * 0.08;
-  zeca.draw({ t, localT: t % 4, expr: zExpr, beltProgress: 0 });
-  if (zeca.__redrew) overlayPernas();
+  zeca.faceCamera(camera); desenharCache(zeca, { t, localT: t % 4, expr: zExpr, beltProgress: 0 }, overlayPernas);
 
   imperador.mesh.visible = (t >= 5 && t < 28) || (t >= 42 && t < 55);
   if (imperador.mesh.visible) {
-    imperador.mesh.position.set(5.4, 0.55, -2.6);
+    imperador.mesh.position.set(3.55, 0.35, 3.2);
     imperador.mesh.position.y += Math.abs(Math.sin(t * 6.8)) * (t < 18 ? 0.10 : 0.04); // rindo quicando
     imperador.mesh.rotation.z = Math.sin(t * 6.8) * (t < 18 ? 0.05 : 0.015);
-    imperador.draw({ t, localT: t % 4, expr: t >= 46.8 ? 'shock_crash' : 'laugh_accel' });
-    if (imperador.__redrew) overlayCoroa();
+    imperador.faceCamera(camera); desenharCache(imperador, { t, localT: t % 4, expr: t >= 46.8 ? 'shock_crash' : 'laugh_accel' }, overlayCoroa);
   }
   mensageiro.mesh.visible = t >= 42 && t < 55;
   if (mensageiro.mesh.visible) {
     const entra = smooth(44.8, 46.2, t);
     mensageiro.mesh.position.set(lerp(-11, -5.6, entra), Math.abs(Math.sin(t * 9)) * 0.12, 0.4);
-    mensageiro.draw({ t, shirt: '#7a3fa0', phase: 2.9 });
+    mensageiro.faceCamera(camera); desenharCache(mensageiro, { t, shirt: '#7a3fa0', phase: 2.9 });
   }
   corte1.mesh.visible = corte2.mesh.visible = t < 18;
   if (corte1.mesh.visible) {
-    corte1.mesh.position.set(-6.2, Math.abs(Math.sin(t * 7.3)) * 0.09, -2.2);
-    corte2.mesh.position.set(7.6, Math.abs(Math.sin(t * 7.9 + 2)) * 0.09, -1.4);
-    corte1.draw({ t, shirt: '#1e9e6a', phase: 0.6 });
-    corte2.draw({ t, shirt: '#c2571b', phase: 3.4 });
+    corte1.mesh.position.set(-4.0, Math.abs(Math.sin(t * 7.3)) * 0.09, -2.2);
+    corte2.mesh.position.set(5.0, Math.abs(Math.sin(t * 7.9 + 2)) * 0.09, -1.4);
+    corte1.faceCamera(camera); desenharCache(corte1, { t, shirt: '#1e9e6a', phase: 0.6 });
+    corte2.faceCamera(camera); desenharCache(corte2, { t, shirt: '#c2571b', phase: 3.4 });
   }
 
   // camera viva
