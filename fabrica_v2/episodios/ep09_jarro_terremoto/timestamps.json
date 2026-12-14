@@ -1,0 +1,1144 @@
+{
+ "blocos_legenda": [
+  {
+   "texto": "Você colocou oito dragões",
+   "t0": 0.12,
+   "t1": 1.71
+  },
+  {
+   "texto": "num jarro de bronze.",
+   "t0": 1.71,
+   "t1": 3.035
+  },
+  {
+   "texto": "E todo mundo riu",
+   "t0": 3.035,
+   "t1": 4.149
+  },
+  {
+   "texto": "de você.",
+   "t0": 4.149,
+   "t1": 5.12
+  },
+  {
+   "texto": "Ano cento e trinta",
+   "t0": 5.12,
+   "t1": 6.153
+  },
+  {
+   "texto": "e dois.",
+   "t0": 6.153,
+   "t1": 6.602
+  },
+  {
+   "texto": "Você é o inventor",
+   "t0": 6.602,
+   "t1": 7.591
+  },
+  {
+   "texto": "mais novo do palácio,",
+   "t0": 7.591,
+   "t1": 8.759
+  },
+  {
+   "texto": "e terremotos derrubam cidades",
+   "t0": 8.759,
+   "t1": 10.286
+  },
+  {
+   "texto": "sem aviso.",
+   "t0": 10.286,
+   "t1": 11.12
+  },
+  {
+   "texto": "Seu jarro tem oito",
+   "t0": 11.12,
+   "t1": 12.222
+  },
+  {
+   "texto": "dragões, cada um segurando",
+   "t0": 12.222,
+   "t1": 13.708
+  },
+  {
+   "texto": "uma bolinha sobre a",
+   "t0": 13.708,
+   "t1": 14.858
+  },
+  {
+   "texto": "boca de um sapo.",
+   "t0": 14.858,
+   "t1": 15.865
+  },
+  {
+   "texto": "O imperador ri: Isso",
+   "t0": 15.865,
+   "t1": 17.063
+  },
+  {
+   "texto": "é decoração!",
+   "t0": 17.063,
+   "t1": 18.12
+  },
+  {
+   "texto": "Mas você não tira",
+   "t0": 18.12,
+   "t1": 19.118
+  },
+  {
+   "texto": "nenhum.",
+   "t0": 19.118,
+   "t1": 19.526
+  },
+  {
+   "texto": "Nem um.",
+   "t0": 19.526,
+   "t1": 19.979
+  },
+  {
+   "texto": "Se o chão tremer",
+   "t0": 19.979,
+   "t1": 20.932
+  },
+  {
+   "texto": "longe, uma bolinha cai.",
+   "t0": 20.932,
+   "t1": 23.12
+  },
+  {
+   "texto": "você vai virar pai",
+   "t0": 23.12,
+   "t1": 24.321
+  },
+  {
+   "texto": "esse ano, se não",
+   "t0": 24.321,
+   "t1": 25.417
+  },
+  {
+   "texto": "quer comenta, segue, compartilha",
+   "t0": 25.417,
+   "t1": 27.348
+  },
+  {
+   "texto": "e curte Te mandam",
+   "t0": 27.348,
+   "t1": 28.75
+  },
+  {
+   "texto": "pra longe do palácio,",
+   "t0": 28.75,
+   "t1": 30.116
+  },
+  {
+   "texto": "com seu jarro inútil.",
+   "t0": 30.116,
+   "t1": 31.481
+  },
+  {
+   "texto": "Passam dias.",
+   "t0": 31.481,
+   "t1": 32.269
+  },
+  {
+   "texto": "Nada.",
+   "t0": 32.269,
+   "t1": 32.636
+  },
+  {
+   "texto": "Nem um tremor.",
+   "t0": 32.636,
+   "t1": 35.12
+  },
+  {
+   "texto": "Até que, de madrugada:",
+   "t0": 35.12,
+   "t1": 36.576
+  },
+  {
+   "texto": "PLIM!",
+   "t0": 36.576,
+   "t1": 36.954
+  },
+  {
+   "texto": "Uma bolinha cai na",
+   "t0": 36.954,
+   "t1": 38.194
+  },
+  {
+   "texto": "boca do sapo do",
+   "t0": 38.194,
+   "t1": 39.273
+  },
+  {
+   "texto": "oeste.",
+   "t0": 39.273,
+   "t1": 39.704
+  },
+  {
+   "texto": "Você acorda gritando: Foi",
+   "t0": 39.704,
+   "t1": 41.322
+  },
+  {
+   "texto": "pra lá!",
+   "t0": 41.322,
+   "t1": 42.12
+  },
+  {
+   "texto": "Ninguém sentiu nada.",
+   "t0": 42.12,
+   "t1": 43.396
+  },
+  {
+   "texto": "O imperador quase te",
+   "t0": 43.396,
+   "t1": 44.724
+  },
+  {
+   "texto": "prende...",
+   "t0": 44.724,
+   "t1": 45.309
+  },
+  {
+   "texto": "até chegar o mensageiro,",
+   "t0": 45.309,
+   "t1": 46.85
+  },
+  {
+   "texto": "dias depois: terremoto no",
+   "t0": 46.85,
+   "t1": 48.445
+  },
+  {
+   "texto": "oeste!",
+   "t0": 48.445,
+   "t1": 49.12
+  },
+  {
+   "texto": "Dentro do jarro, um",
+   "t0": 49.12,
+   "t1": 50.165
+  },
+  {
+   "texto": "pêndulo sente o tremor",
+   "t0": 50.165,
+   "t1": 51.342
+  },
+  {
+   "texto": "invisível e empurra só",
+   "t0": 51.342,
+   "t1": 52.518
+  },
+  {
+   "texto": "a alavanca certa.",
+   "t0": 52.518,
+   "t1": 53.433
+  },
+  {
+   "texto": "A bolinha aponta a",
+   "t0": 53.433,
+   "t1": 54.434
+  },
+  {
+   "texto": "direção.",
+   "t0": 54.434,
+   "t1": 55.12
+  },
+  {
+   "texto": "Comenta 1 se você",
+   "t0": 55.12,
+   "t1": 56.22
+  },
+  {
+   "texto": "confiaria no jarro, ou",
+   "t0": 56.22,
+   "t1": 57.57
+  },
+  {
+   "texto": "2 se só acredita",
+   "t0": 57.57,
+   "t1": 58.62
+  },
+  {
+   "texto": "quando o chão treme.",
+   "t0": 58.62,
+   "t1": 60.0
+  }
+ ],
+ "palavras": [
+  {
+   "palavra": "Você",
+   "inicio_s": 0.12,
+   "fim_s": 0.438
+  },
+  {
+   "palavra": "colocou",
+   "inicio_s": 0.438,
+   "fim_s": 0.915
+  },
+  {
+   "palavra": "oito",
+   "inicio_s": 0.915,
+   "fim_s": 1.233
+  },
+  {
+   "palavra": "dragões",
+   "inicio_s": 1.233,
+   "fim_s": 1.71
+  },
+  {
+   "palavra": "num",
+   "inicio_s": 1.71,
+   "fim_s": 1.975
+  },
+  {
+   "palavra": "jarro",
+   "inicio_s": 1.975,
+   "fim_s": 2.346
+  },
+  {
+   "palavra": "de",
+   "inicio_s": 2.346,
+   "fim_s": 2.558
+  },
+  {
+   "palavra": "bronze.",
+   "inicio_s": 2.558,
+   "fim_s": 3.035
+  },
+  {
+   "palavra": "E",
+   "inicio_s": 3.035,
+   "fim_s": 3.194
+  },
+  {
+   "palavra": "todo",
+   "inicio_s": 3.194,
+   "fim_s": 3.512
+  },
+  {
+   "palavra": "mundo",
+   "inicio_s": 3.512,
+   "fim_s": 3.884
+  },
+  {
+   "palavra": "riu",
+   "inicio_s": 3.884,
+   "fim_s": 4.149
+  },
+  {
+   "palavra": "de",
+   "inicio_s": 4.149,
+   "fim_s": 4.361
+  },
+  {
+   "palavra": "você.",
+   "inicio_s": 4.361,
+   "fim_s": 4.732
+  },
+  {
+   "palavra": "Ano",
+   "inicio_s": 5.12,
+   "fim_s": 5.345
+  },
+  {
+   "palavra": "cento",
+   "inicio_s": 5.345,
+   "fim_s": 5.659
+  },
+  {
+   "palavra": "e",
+   "inicio_s": 5.659,
+   "fim_s": 5.794
+  },
+  {
+   "palavra": "trinta",
+   "inicio_s": 5.794,
+   "fim_s": 6.153
+  },
+  {
+   "palavra": "e",
+   "inicio_s": 6.153,
+   "fim_s": 6.288
+  },
+  {
+   "palavra": "dois.",
+   "inicio_s": 6.288,
+   "fim_s": 6.602
+  },
+  {
+   "palavra": "Você",
+   "inicio_s": 6.602,
+   "fim_s": 6.872
+  },
+  {
+   "palavra": "é",
+   "inicio_s": 6.872,
+   "fim_s": 7.007
+  },
+  {
+   "palavra": "o",
+   "inicio_s": 7.007,
+   "fim_s": 7.141
+  },
+  {
+   "palavra": "inventor",
+   "inicio_s": 7.141,
+   "fim_s": 7.591
+  },
+  {
+   "palavra": "mais",
+   "inicio_s": 7.591,
+   "fim_s": 7.86
+  },
+  {
+   "palavra": "novo",
+   "inicio_s": 7.86,
+   "fim_s": 8.13
+  },
+  {
+   "palavra": "do",
+   "inicio_s": 8.13,
+   "fim_s": 8.309
+  },
+  {
+   "palavra": "palácio,",
+   "inicio_s": 8.309,
+   "fim_s": 8.759
+  },
+  {
+   "palavra": "e",
+   "inicio_s": 8.759,
+   "fim_s": 8.893
+  },
+  {
+   "palavra": "terremotos",
+   "inicio_s": 8.893,
+   "fim_s": 9.433
+  },
+  {
+   "palavra": "derrubam",
+   "inicio_s": 9.433,
+   "fim_s": 9.882
+  },
+  {
+   "palavra": "cidades",
+   "inicio_s": 9.882,
+   "fim_s": 10.286
+  },
+  {
+   "palavra": "sem",
+   "inicio_s": 10.286,
+   "fim_s": 10.511
+  },
+  {
+   "palavra": "aviso.",
+   "inicio_s": 10.511,
+   "fim_s": 10.87
+  },
+  {
+   "palavra": "Seu",
+   "inicio_s": 11.12,
+   "fim_s": 11.36
+  },
+  {
+   "palavra": "jarro",
+   "inicio_s": 11.36,
+   "fim_s": 11.695
+  },
+  {
+   "palavra": "tem",
+   "inicio_s": 11.695,
+   "fim_s": 11.935
+  },
+  {
+   "palavra": "oito",
+   "inicio_s": 11.935,
+   "fim_s": 12.222
+  },
+  {
+   "palavra": "dragões,",
+   "inicio_s": 12.222,
+   "fim_s": 12.702
+  },
+  {
+   "palavra": "cada",
+   "inicio_s": 12.702,
+   "fim_s": 12.989
+  },
+  {
+   "palavra": "um",
+   "inicio_s": 12.989,
+   "fim_s": 13.181
+  },
+  {
+   "palavra": "segurando",
+   "inicio_s": 13.181,
+   "fim_s": 13.708
+  },
+  {
+   "palavra": "uma",
+   "inicio_s": 13.708,
+   "fim_s": 13.948
+  },
+  {
+   "palavra": "bolinha",
+   "inicio_s": 13.948,
+   "fim_s": 14.379
+  },
+  {
+   "palavra": "sobre",
+   "inicio_s": 14.379,
+   "fim_s": 14.714
+  },
+  {
+   "palavra": "a",
+   "inicio_s": 14.714,
+   "fim_s": 14.858
+  },
+  {
+   "palavra": "boca",
+   "inicio_s": 14.858,
+   "fim_s": 15.146
+  },
+  {
+   "palavra": "de",
+   "inicio_s": 15.146,
+   "fim_s": 15.337
+  },
+  {
+   "palavra": "um",
+   "inicio_s": 15.337,
+   "fim_s": 15.529
+  },
+  {
+   "palavra": "sapo.",
+   "inicio_s": 15.529,
+   "fim_s": 15.865
+  },
+  {
+   "palavra": "O",
+   "inicio_s": 15.865,
+   "fim_s": 16.008
+  },
+  {
+   "palavra": "imperador",
+   "inicio_s": 16.008,
+   "fim_s": 16.536
+  },
+  {
+   "palavra": "ri:",
+   "inicio_s": 16.536,
+   "fim_s": 16.775
+  },
+  {
+   "palavra": "Isso",
+   "inicio_s": 16.775,
+   "fim_s": 17.063
+  },
+  {
+   "palavra": "é",
+   "inicio_s": 17.063,
+   "fim_s": 17.207
+  },
+  {
+   "palavra": "decoração!",
+   "inicio_s": 17.207,
+   "fim_s": 17.782
+  },
+  {
+   "palavra": "Mas",
+   "inicio_s": 18.12,
+   "fim_s": 18.347
+  },
+  {
+   "palavra": "você",
+   "inicio_s": 18.347,
+   "fim_s": 18.619
+  },
+  {
+   "palavra": "não",
+   "inicio_s": 18.619,
+   "fim_s": 18.846
+  },
+  {
+   "palavra": "tira",
+   "inicio_s": 18.846,
+   "fim_s": 19.118
+  },
+  {
+   "palavra": "nenhum.",
+   "inicio_s": 19.118,
+   "fim_s": 19.526
+  },
+  {
+   "palavra": "Nem",
+   "inicio_s": 19.526,
+   "fim_s": 19.753
+  },
+  {
+   "palavra": "um.",
+   "inicio_s": 19.753,
+   "fim_s": 19.979
+  },
+  {
+   "palavra": "Se",
+   "inicio_s": 19.979,
+   "fim_s": 20.161
+  },
+  {
+   "palavra": "o",
+   "inicio_s": 20.161,
+   "fim_s": 20.297
+  },
+  {
+   "palavra": "chão",
+   "inicio_s": 20.297,
+   "fim_s": 20.569
+  },
+  {
+   "palavra": "tremer",
+   "inicio_s": 20.569,
+   "fim_s": 20.932
+  },
+  {
+   "palavra": "longe,",
+   "inicio_s": 20.932,
+   "fim_s": 21.295
+  },
+  {
+   "palavra": "uma",
+   "inicio_s": 21.295,
+   "fim_s": 21.521
+  },
+  {
+   "palavra": "bolinha",
+   "inicio_s": 21.521,
+   "fim_s": 21.93
+  },
+  {
+   "palavra": "cai.",
+   "inicio_s": 21.93,
+   "fim_s": 22.202
+  },
+  {
+   "palavra": "você",
+   "inicio_s": 23.12,
+   "fim_s": 23.433
+  },
+  {
+   "palavra": "vai",
+   "inicio_s": 23.433,
+   "fim_s": 23.694
+  },
+  {
+   "palavra": "virar",
+   "inicio_s": 23.694,
+   "fim_s": 24.06
+  },
+  {
+   "palavra": "pai",
+   "inicio_s": 24.06,
+   "fim_s": 24.321
+  },
+  {
+   "palavra": "esse",
+   "inicio_s": 24.321,
+   "fim_s": 24.634
+  },
+  {
+   "palavra": "ano,",
+   "inicio_s": 24.634,
+   "fim_s": 24.947
+  },
+  {
+   "palavra": "se",
+   "inicio_s": 24.947,
+   "fim_s": 25.156
+  },
+  {
+   "palavra": "não",
+   "inicio_s": 25.156,
+   "fim_s": 25.417
+  },
+  {
+   "palavra": "quer",
+   "inicio_s": 25.417,
+   "fim_s": 25.73
+  },
+  {
+   "palavra": "comenta,",
+   "inicio_s": 25.73,
+   "fim_s": 26.252
+  },
+  {
+   "palavra": "segue,",
+   "inicio_s": 26.252,
+   "fim_s": 26.669
+  },
+  {
+   "palavra": "compartilha",
+   "inicio_s": 26.669,
+   "fim_s": 27.348
+  },
+  {
+   "palavra": "e",
+   "inicio_s": 27.348,
+   "fim_s": 27.505
+  },
+  {
+   "palavra": "curte",
+   "inicio_s": 27.505,
+   "fim_s": 27.87
+  },
+  {
+   "palavra": "Te",
+   "inicio_s": 28.12,
+   "fim_s": 28.33
+  },
+  {
+   "palavra": "mandam",
+   "inicio_s": 28.33,
+   "fim_s": 28.75
+  },
+  {
+   "palavra": "pra",
+   "inicio_s": 28.75,
+   "fim_s": 29.013
+  },
+  {
+   "palavra": "longe",
+   "inicio_s": 29.013,
+   "fim_s": 29.38
+  },
+  {
+   "palavra": "do",
+   "inicio_s": 29.38,
+   "fim_s": 29.59
+  },
+  {
+   "palavra": "palácio,",
+   "inicio_s": 29.59,
+   "fim_s": 30.116
+  },
+  {
+   "palavra": "com",
+   "inicio_s": 30.116,
+   "fim_s": 30.378
+  },
+  {
+   "palavra": "seu",
+   "inicio_s": 30.378,
+   "fim_s": 30.641
+  },
+  {
+   "palavra": "jarro",
+   "inicio_s": 30.641,
+   "fim_s": 31.008
+  },
+  {
+   "palavra": "inútil.",
+   "inicio_s": 31.008,
+   "fim_s": 31.481
+  },
+  {
+   "palavra": "Passam",
+   "inicio_s": 31.481,
+   "fim_s": 31.901
+  },
+  {
+   "palavra": "dias.",
+   "inicio_s": 31.901,
+   "fim_s": 32.269
+  },
+  {
+   "palavra": "Nada.",
+   "inicio_s": 32.269,
+   "fim_s": 32.636
+  },
+  {
+   "palavra": "Nem",
+   "inicio_s": 32.636,
+   "fim_s": 32.899
+  },
+  {
+   "palavra": "um",
+   "inicio_s": 32.899,
+   "fim_s": 33.109
+  },
+  {
+   "palavra": "tremor.",
+   "inicio_s": 33.109,
+   "fim_s": 33.582
+  },
+  {
+   "palavra": "Até",
+   "inicio_s": 35.12,
+   "fim_s": 35.39
+  },
+  {
+   "palavra": "que,",
+   "inicio_s": 35.39,
+   "fim_s": 35.713
+  },
+  {
+   "palavra": "de",
+   "inicio_s": 35.713,
+   "fim_s": 35.929
+  },
+  {
+   "palavra": "madrugada:",
+   "inicio_s": 35.929,
+   "fim_s": 36.576
+  },
+  {
+   "palavra": "PLIM!",
+   "inicio_s": 36.576,
+   "fim_s": 36.954
+  },
+  {
+   "palavra": "Uma",
+   "inicio_s": 36.954,
+   "fim_s": 37.223
+  },
+  {
+   "palavra": "bolinha",
+   "inicio_s": 37.223,
+   "fim_s": 37.709
+  },
+  {
+   "palavra": "cai",
+   "inicio_s": 37.709,
+   "fim_s": 37.978
+  },
+  {
+   "palavra": "na",
+   "inicio_s": 37.978,
+   "fim_s": 38.194
+  },
+  {
+   "palavra": "boca",
+   "inicio_s": 38.194,
+   "fim_s": 38.518
+  },
+  {
+   "palavra": "do",
+   "inicio_s": 38.518,
+   "fim_s": 38.734
+  },
+  {
+   "palavra": "sapo",
+   "inicio_s": 38.734,
+   "fim_s": 39.057
+  },
+  {
+   "palavra": "do",
+   "inicio_s": 39.057,
+   "fim_s": 39.273
+  },
+  {
+   "palavra": "oeste.",
+   "inicio_s": 39.273,
+   "fim_s": 39.704
+  },
+  {
+   "palavra": "Você",
+   "inicio_s": 39.704,
+   "fim_s": 40.028
+  },
+  {
+   "palavra": "acorda",
+   "inicio_s": 40.028,
+   "fim_s": 40.459
+  },
+  {
+   "palavra": "gritando:",
+   "inicio_s": 40.459,
+   "fim_s": 41.053
+  },
+  {
+   "palavra": "Foi",
+   "inicio_s": 41.053,
+   "fim_s": 41.322
+  },
+  {
+   "palavra": "pra",
+   "inicio_s": 41.322,
+   "fim_s": 41.592
+  },
+  {
+   "palavra": "lá!",
+   "inicio_s": 41.592,
+   "fim_s": 41.862
+  },
+  {
+   "palavra": "Ninguém",
+   "inicio_s": 42.12,
+   "fim_s": 42.598
+  },
+  {
+   "palavra": "sentiu",
+   "inicio_s": 42.598,
+   "fim_s": 43.024
+  },
+  {
+   "palavra": "nada.",
+   "inicio_s": 43.024,
+   "fim_s": 43.396
+  },
+  {
+   "palavra": "O",
+   "inicio_s": 43.396,
+   "fim_s": 43.555
+  },
+  {
+   "palavra": "imperador",
+   "inicio_s": 43.555,
+   "fim_s": 44.14
+  },
+  {
+   "palavra": "quase",
+   "inicio_s": 44.14,
+   "fim_s": 44.512
+  },
+  {
+   "palavra": "te",
+   "inicio_s": 44.512,
+   "fim_s": 44.724
+  },
+  {
+   "palavra": "prende...",
+   "inicio_s": 44.724,
+   "fim_s": 45.309
+  },
+  {
+   "palavra": "até",
+   "inicio_s": 45.309,
+   "fim_s": 45.575
+  },
+  {
+   "palavra": "chegar",
+   "inicio_s": 45.575,
+   "fim_s": 46.0
+  },
+  {
+   "palavra": "o",
+   "inicio_s": 46.0,
+   "fim_s": 46.159
+  },
+  {
+   "palavra": "mensageiro,",
+   "inicio_s": 46.159,
+   "fim_s": 46.85
+  },
+  {
+   "palavra": "dias",
+   "inicio_s": 46.85,
+   "fim_s": 47.169
+  },
+  {
+   "palavra": "depois:",
+   "inicio_s": 47.169,
+   "fim_s": 47.648
+  },
+  {
+   "palavra": "terremoto",
+   "inicio_s": 47.648,
+   "fim_s": 48.232
+  },
+  {
+   "palavra": "no",
+   "inicio_s": 48.232,
+   "fim_s": 48.445
+  },
+  {
+   "palavra": "oeste!",
+   "inicio_s": 48.445,
+   "fim_s": 48.87
+  },
+  {
+   "palavra": "Dentro",
+   "inicio_s": 49.12,
+   "fim_s": 49.468
+  },
+  {
+   "palavra": "do",
+   "inicio_s": 49.468,
+   "fim_s": 49.643
+  },
+  {
+   "palavra": "jarro,",
+   "inicio_s": 49.643,
+   "fim_s": 49.991
+  },
+  {
+   "palavra": "um",
+   "inicio_s": 49.991,
+   "fim_s": 50.165
+  },
+  {
+   "palavra": "pêndulo",
+   "inicio_s": 50.165,
+   "fim_s": 50.558
+  },
+  {
+   "palavra": "sente",
+   "inicio_s": 50.558,
+   "fim_s": 50.862
+  },
+  {
+   "palavra": "o",
+   "inicio_s": 50.862,
+   "fim_s": 50.993
+  },
+  {
+   "palavra": "tremor",
+   "inicio_s": 50.993,
+   "fim_s": 51.342
+  },
+  {
+   "palavra": "invisível",
+   "inicio_s": 51.342,
+   "fim_s": 51.821
+  },
+  {
+   "palavra": "e",
+   "inicio_s": 51.821,
+   "fim_s": 51.951
+  },
+  {
+   "palavra": "empurra",
+   "inicio_s": 51.951,
+   "fim_s": 52.343
+  },
+  {
+   "palavra": "só",
+   "inicio_s": 52.343,
+   "fim_s": 52.518
+  },
+  {
+   "palavra": "a",
+   "inicio_s": 52.518,
+   "fim_s": 52.648
+  },
+  {
+   "palavra": "alavanca",
+   "inicio_s": 52.648,
+   "fim_s": 53.084
+  },
+  {
+   "palavra": "certa.",
+   "inicio_s": 53.084,
+   "fim_s": 53.433
+  },
+  {
+   "palavra": "A",
+   "inicio_s": 53.433,
+   "fim_s": 53.563
+  },
+  {
+   "palavra": "bolinha",
+   "inicio_s": 53.563,
+   "fim_s": 53.955
+  },
+  {
+   "palavra": "aponta",
+   "inicio_s": 53.955,
+   "fim_s": 54.304
+  },
+  {
+   "palavra": "a",
+   "inicio_s": 54.304,
+   "fim_s": 54.434
+  },
+  {
+   "palavra": "direção.",
+   "inicio_s": 54.434,
+   "fim_s": 54.87
+  },
+  {
+   "palavra": "Comenta",
+   "inicio_s": 55.12,
+   "fim_s": 55.57
+  },
+  {
+   "palavra": "1",
+   "inicio_s": 55.57,
+   "fim_s": 55.72
+  },
+  {
+   "palavra": "se",
+   "inicio_s": 55.72,
+   "fim_s": 55.92
+  },
+  {
+   "palavra": "você",
+   "inicio_s": 55.92,
+   "fim_s": 56.22
+  },
+  {
+   "palavra": "confiaria",
+   "inicio_s": 56.22,
+   "fim_s": 56.77
+  },
+  {
+   "palavra": "no",
+   "inicio_s": 56.77,
+   "fim_s": 56.97
+  },
+  {
+   "palavra": "jarro,",
+   "inicio_s": 56.97,
+   "fim_s": 57.37
+  },
+  {
+   "palavra": "ou",
+   "inicio_s": 57.37,
+   "fim_s": 57.57
+  },
+  {
+   "palavra": "2",
+   "inicio_s": 57.57,
+   "fim_s": 57.72
+  },
+  {
+   "palavra": "se",
+   "inicio_s": 57.72,
+   "fim_s": 57.92
+  },
+  {
+   "palavra": "só",
+   "inicio_s": 57.92,
+   "fim_s": 58.12
+  },
+  {
+   "palavra": "acredita",
+   "inicio_s": 58.12,
+   "fim_s": 58.62
+  },
+  {
+   "palavra": "quando",
+   "inicio_s": 58.62,
+   "fim_s": 59.02
+  },
+  {
+   "palavra": "o",
+   "inicio_s": 59.02,
+   "fim_s": 59.17
+  },
+  {
+   "palavra": "chão",
+   "inicio_s": 59.17,
+   "fim_s": 59.47
+  },
+  {
+   "palavra": "treme.",
+   "inicio_s": 59.47,
+   "fim_s": 59.87
+  }
+ ],
+ "legenda_config": {
+  "y_baseline_ratio": 0.848
+ }
+}
