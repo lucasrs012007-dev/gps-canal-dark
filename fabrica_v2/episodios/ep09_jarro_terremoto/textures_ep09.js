@@ -1040,5 +1040,3 @@ export function createCtaBoardTexture() {
 
   return toTex(c, 1, 1, true);
 }
-
-

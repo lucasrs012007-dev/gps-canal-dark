@@ -1617,4 +1617,3 @@ export class RicksCharacter2D {
     ctx.fill();
   }
 }
-
