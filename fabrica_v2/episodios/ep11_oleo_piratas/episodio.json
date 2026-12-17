@@ -1,0 +1,13 @@
+{
+ "episodio_id": "ep11_oleo_piratas",
+ "titulo": "E se você jogasse ÓLEO no mar pra fugir de piratas?",
+ "scene_module": "./scene_ep11.js",
+ "duracao_s": 71.6,
+ "fps": 30,
+ "total_frames": 2148,
+ "fov": 46,
+ "exposure": 1.14,
+ "autoFallbackHighlight": false,
+ "frame0_poster": true,
+ "nota": "COMPLETO 71.6s COM VOZ Nikolas (75.677s atempo 1.07), timestamps reais Whisper 252 palavras, demo v4 aprovada Lucas+Gemini. Turbo: workflow render_zeca_3d_turbo.yml episodio_dir=fabrica_v2/episodios/ep11_oleo_piratas. NAO postar sem check final Lucas."
+}

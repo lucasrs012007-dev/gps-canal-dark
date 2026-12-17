@@ -1,0 +1,182 @@
+{
+ "texto": "Você tá despejando óleo de cozinha no mar… com um navio pirata tão perto que dá pra ouvir eles rindo. Seu capitão te agarra pelo colarinho: \"a gente vai ser abordado e você tá fazendo sopa?!\" Mas você nem levanta a cabeça. Só aponta pras nuvens pretas: \"entra na tempestade.\" Ele grita que vocês nunca vão sobreviver. E você só responde: \"confia no óleo.\" você vai virar pai esse ano, se não quer comenta, segue, compartilha e curte. Aí um gancho de ferro bate no casco. O capitão gira o leme de uma vez… e os piratas comemoram: pra que gastar bala de canhão se a tempestade mata de graça? Lá dentro, as ondas ficam maiores que o mastro. A tripulação se amarra em qualquer coisa presa no chão. E você continua despejando, pouquinho por vez, sempre do lado que o vento vem. Então os piratas pulam pra abordar… e na frente sobe uma onda grande o bastante pra engolir os dois navios. Você vê: marinheiro de verdade carregava óleo só pra isso. Chamavam de óleo de tempestade. Já soprou uma tigela de sopa? O caldo ondula, mas a parte oleosa fica lisinha, porque seu sopro não consegue agarrar nela. E onda não quebra se o vento não agarrar. Então, quando a onda chega no seu pedaço oleoso de mar… ela só levanta o navio e pousa de volta. E cinquenta metros atrás, ela quebra inteira em cima dos piratas. Comenta 1 se você confiava no óleo, ou 2 se fugia remando.",
+ "atos": [
+  "01_oleo_lateral",
+  "02_piratas_entre",
+  "03_colarinho",
+  "04_aponta_nuvens",
+  "05_leme_entra_tempestade",
+  "06_capitao_gritando",
+  "07_confia_no_oleo_close",
+  "08_cta_maldicao",
+  "09_gancho_casco",
+  "10_leme_gira",
+  "11_piratas_comemoram",
+  "12_onda_maior_mastro",
+  "13_tripulacao_amarrada",
+  "14_fiozinho_lado_vento",
+  "15_mancha_lisa_aerea",
+  "16_piratas_pulando_cordas",
+  "17_onda_gigante_frente",
+  "18_oleo_de_tempestade_reveal",
+  "19_tigela_sopa",
+  "20_macro_sopa",
+  "21_vento_escorrega_corte",
+  "22_onda_levanta_pousa",
+  "23_quebra_nos_piratas",
+  "24_zeca_acena_capitao_queixo",
+  "25_cards_voto"
+ ],
+ "beats": [
+  {
+   "beat": "01_oleo_lateral",
+   "palavra_idx": 0,
+   "inicio_s": 0.0,
+   "fim_s": 2.093
+  },
+  {
+   "beat": "02_piratas_entre",
+   "palavra_idx": 8,
+   "inicio_s": 2.093,
+   "fim_s": 5.252
+  },
+  {
+   "beat": "03_colarinho",
+   "palavra_idx": 20,
+   "inicio_s": 5.252,
+   "fim_s": 9.271
+  },
+  {
+   "beat": "04_aponta_nuvens",
+   "palavra_idx": 36,
+   "inicio_s": 9.271,
+   "fim_s": 12.729
+  },
+  {
+   "beat": "05_leme_entra_tempestade",
+   "palavra_idx": 47,
+   "inicio_s": 12.729,
+   "fim_s": 13.738
+  },
+  {
+   "beat": "06_capitao_gritando",
+   "palavra_idx": 50,
+   "inicio_s": 13.738,
+   "fim_s": 16.28
+  },
+  {
+   "beat": "07_confia_no_oleo_close",
+   "palavra_idx": 57,
+   "inicio_s": 16.28,
+   "fim_s": 18.243
+  },
+  {
+   "beat": "08_cta_maldicao",
+   "palavra_idx": 64,
+   "inicio_s": 18.243,
+   "fim_s": 22.28
+  },
+  {
+   "beat": "09_gancho_casco",
+   "palavra_idx": 78,
+   "inicio_s": 22.28,
+   "fim_s": 24.374
+  },
+  {
+   "beat": "10_leme_gira",
+   "palavra_idx": 86,
+   "inicio_s": 24.374,
+   "fim_s": 26.131
+  },
+  {
+   "beat": "11_piratas_comemoram",
+   "palavra_idx": 94,
+   "inicio_s": 26.131,
+   "fim_s": 30.206
+  },
+  {
+   "beat": "12_onda_maior_mastro",
+   "palavra_idx": 110,
+   "inicio_s": 30.206,
+   "fim_s": 32.654
+  },
+  {
+   "beat": "13_tripulacao_amarrada",
+   "palavra_idx": 119,
+   "inicio_s": 32.654,
+   "fim_s": 35.383
+  },
+  {
+   "beat": "14_fiozinho_lado_vento",
+   "palavra_idx": 129,
+   "inicio_s": 35.383,
+   "fim_s": 38.056
+  },
+  {
+   "beat": "15_mancha_lisa_aerea",
+   "palavra_idx": 136,
+   "inicio_s": 38.056,
+   "fim_s": 39.383
+  },
+  {
+   "beat": "16_piratas_pulando_cordas",
+   "palavra_idx": 143,
+   "inicio_s": 39.383,
+   "fim_s": 41.14
+  },
+  {
+   "beat": "17_onda_gigante_frente",
+   "palavra_idx": 149,
+   "inicio_s": 41.14,
+   "fim_s": 44.579
+  },
+  {
+   "beat": "18_oleo_de_tempestade_reveal",
+   "palavra_idx": 163,
+   "inicio_s": 44.579,
+   "fim_s": 50.131
+  },
+  {
+   "beat": "19_tigela_sopa",
+   "palavra_idx": 178,
+   "inicio_s": 50.131,
+   "fim_s": 51.832
+  },
+  {
+   "beat": "20_macro_sopa",
+   "palavra_idx": 184,
+   "inicio_s": 51.832,
+   "fim_s": 56.729
+  },
+  {
+   "beat": "21_vento_escorrega_corte",
+   "palavra_idx": 200,
+   "inicio_s": 56.729,
+   "fim_s": 58.561
+  },
+  {
+   "beat": "22_onda_levanta_pousa",
+   "palavra_idx": 209,
+   "inicio_s": 58.561,
+   "fim_s": 63.514
+  },
+  {
+   "beat": "23_quebra_nos_piratas",
+   "palavra_idx": 229,
+   "inicio_s": 63.514,
+   "fim_s": 66.206
+  },
+  {
+   "beat": "24_zeca_acena_capitao_queixo",
+   "palavra_idx": 239,
+   "inicio_s": 66.206,
+   "fim_s": 66.729
+  },
+  {
+   "beat": "25_cards_voto",
+   "palavra_idx": 240,
+   "inicio_s": 66.729,
+   "fim_s": 71.6
+  }
+ ]
+}

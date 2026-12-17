@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>ep11 71.6s com voz Nikolas</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../engine/vendor3d/three.module.min.js"}}</script></head>
+<body><script type="module">
+import {renderFrame,ajustarTamanho,definirTimestamps} from './scene_ep11_60.js';
+try{const ts=await(await fetch('./timestamps60.json')).json();definirTimestamps(ts);}catch(e){}
+window.__renderFrame=(f,w,h)=>{if(w&&h)ajustarTamanho(w,h);renderFrame(f/30);};
+ajustarTamanho(540,960);renderFrame(0);window.__ready=true;
+</script></body></html>
