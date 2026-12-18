@@ -1,0 +1,115 @@
+{
+ "titulo": "EP27 demo — Porta 03:14",
+ "regra": "FONTE ÚNICA de tempo dos efeitos: a cena (scene_demo.js) e o mixer (mix_sfx.py) leem este arquivo",
+ "cues": [
+  {
+   "id": "chuva_loop",
+   "t": 0.0,
+   "ate": 10.0,
+   "visual": "chuva caindo (HUD) em todos os planos; cheia na fachada, abafada dentro do apê"
+  },
+  {
+   "id": "trovao",
+   "t": 0.0,
+   "visual": "raio + clarão na fachada (A1) e tranco de câmera"
+  },
+  {
+   "id": "whoosh_corte",
+   "t": 1.0,
+   "visual": "corte A1→A2"
+  },
+  {
+   "id": "caixa_registradora",
+   "t": 1.1,
+   "visual": "placa R$ 1,00: janela pulsa + punch-in"
+  },
+  {
+   "id": "whoosh_corte_2",
+   "t": 2.1,
+   "visual": "corte A2→B"
+  },
+  {
+   "id": "risada_debochada",
+   "t": 3.8,
+   "visual": "o cético ri do aviso"
+  },
+  {
+   "id": "whoosh_corte_3",
+   "t": 4.2,
+   "visual": "corte B→C"
+  },
+  {
+   "id": "sting_porta",
+   "t": 5.92,
+   "visual": "palavra \"porta\": punch-in na cláusula 7"
+  },
+  {
+   "id": "whoosh_corte_4",
+   "t": 6.4,
+   "visual": "corte C→D"
+  },
+  {
+   "id": "caneta_rabisco",
+   "t": 6.6,
+   "ate": 7.5,
+   "visual": "ponta da caneta rabisca a assinatura (progresso = tempo do som)"
+  },
+  {
+   "id": "plim_celular",
+   "t": 7.7,
+   "visual": "\"Li e aceito\" marcado + punch-in"
+  },
+  {
+   "id": "whoosh_corte_5",
+   "t": 8.2,
+   "visual": "corte D→E1 (salto de tempo)"
+  },
+  {
+   "id": "clique_0314",
+   "t": 8.6,
+   "visual": "relógio: 03:13:59 → 03:14:00 + punch-in"
+  },
+  {
+   "id": "luz_pisca",
+   "t": 8.6,
+   "visual": "abajur pisca"
+  },
+  {
+   "id": "whoosh_corte_6",
+   "t": 9.0,
+   "visual": "corte E1→E2"
+  },
+  {
+   "id": "batida_porta_1",
+   "t": 9.1,
+   "visual": "porta dá tranco (1ª batida); o cético vira pra porta"
+  },
+  {
+   "id": "batida_porta_2",
+   "t": 9.28,
+   "visual": "2ª batida: porta dá tranco"
+  },
+  {
+   "id": "batida_porta_3",
+   "t": 9.46,
+   "visual": "3ª batida: porta dá tranco"
+  },
+  {
+   "id": "macaneta_gira",
+   "t": 9.58,
+   "ate": 9.72,
+   "visual": "maçaneta mexe sozinha; o cético em choque"
+  },
+  {
+   "id": "rangido_porta",
+   "t": 9.7,
+   "ate": 10.2,
+   "visual": "porta abre uma fresta: olhos no escuro"
+  },
+  {
+   "id": "corte_seco",
+   "t": 10.0,
+   "visual": "fim (corte seco, sem cauda)"
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// EP27 DEMO "Apartamento 1 Real" — stills, prova dos beats do molde, quadros e MP4 (sem voz; trilha muda até entrar a voz/SFX).
+// EP27 DEMO "Porta 03:14" — stills, prova dos beats/continuidade/sincronia, quadros e MP4 (SFX do sfx_map.json; voz NÃO gerada, só manifesto).
 //   node render.mjs --stills                          -> qa/stills/*.jpg (beats do molde) + qa/folha_contato.jpg + qa/folha_safe_area.jpg + qa/sfx_cues.json
 //   node render.mjs --prova                           -> varre os 600 quadros (__demoProbe) → qa/prova_demo.json (checklist do molde, 180°, contato, cortes)
 //   node render.mjs --frames [ini fim] [W H] [dest]   -> frame_%04d.jpg (padrão 0..599, 1080x1920, out/frames_1080)
-//   node render.mjs --final                           -> out/ep27_apartamento_1_real_demo_1080x1920.mp4 (+ 540x960) + gate ffprobe/movimento → qa/gate_ffprobe.json
+//   node render.mjs --final                           -> out/ep27_porta_0314_demo_1080x1920.mp4 (+ 540x960) com audio/sfx_mix.wav + gate ffprobe/movimento → qa/gate_ffprobe.json
 // Playwright + Chromium pré-instalados, servidor estático local (raiz fabrica_v2/). Falha se houver erro de console.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module';
@@ -13,12 +13,12 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
 const EP = path.relative(RAIZ, AQUI).split(path.sep).join('/');
 const EPI = JSON.parse(fs.readFileSync(path.join(AQUI, 'episodio.json'), 'utf8'));
-const FPS = EPI.fps, TOTAL = EPI.total_frames, NOME = 'ep27_apartamento_1_real_demo';
+const FPS = EPI.fps, TOTAL = EPI.total_frames, NOME = 'ep27_porta_0314_demo';
 const STILLS = [
-  [0.05, 'A1_gancho_raio_fachada'], [0.6, 'A1_fachada_chuva'], [1.2, 'A2_numero_diegetico_placa_R$1_KA-CHING'], [1.9, 'A2_placa'],
-  [2.6, 'B_POV_cetico_segura_contrato'], [3.7, 'B_paradoxo_PFF'], [4.5, 'C_POV_contrato_R$1'], [5.5, 'C_regra_clausula_7'], [6.0, 'C_DUN_espelho'],
-  [6.9, 'D_assina_sem_ler'], [7.4, 'D_rabisco'], [7.8, 'D_analogia_celular_PLIM_li_e_aceito'], [8.4, 'E1_relogio_2h59_TIC'], [8.7, 'E1_3h00_DONG'],
-  [9.15, 'E2_olha_o_espelho'], [9.4, 'E2_vira_reflexo_nao_vira'], [9.7, 'E2_reflexo_sorri_VUMP'], [9.98, 'E2_ultimo_quadro'],
+  [0.03, 'A1_trovao_raio_fachada'], [0.6, 'A1_fachada_chuva'], [1.2, 'A2_caixa_registradora_placa_R$1'], [1.85, 'A2_placa'],
+  [2.5, 'B_POV_cetico_segura_contrato'], [3.9, 'B_risada_debochada'], [4.5, 'C_contrato_R$1'], [5.2, 'C_regra_0314'], [6.0, 'C_sting_porta'],
+  [6.7, 'D_assina_sem_ler'], [7.3, 'D_rabisco'], [7.8, 'D_plim_li_e_aceito'], [8.4, 'E1_relogio_0313'], [8.7, 'E1_clique_0314'],
+  [9.05, 'E2_porta_esquerda'], [9.12, 'E2_batida_1'], [9.62, 'E2_macaneta_gira'], [9.9, 'E2_fresta_olhos'], [9.983, 'E2_ultimo_quadro'],
 ];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
 function servidor() {
@@ -61,31 +61,58 @@ try {
       const [d, ds] = await page.evaluate(([f, W, H, lab]) => { window.__renderFrame(f, W, H); return [window.__captureJpeg(.9), window.__captureQA({ safe: true, label: lab, type: 'image/jpeg', q: .85 })]; }, [f, W, H, `${(f / FPS).toFixed(2)}s  ${nome}`]);
       const a = path.join(dest, base + '.jpg'), b = path.join(destS, base + '.jpg'); salvar(d, a); salvar(ds, b); lista.push(a); listaS.push(b);
     }
-    const sfx = await page.evaluate(() => window.__SFX), planos = await page.evaluate(() => window.__PLANOS);
-    fs.writeFileSync(path.join(AQUI, 'qa', 'sfx_cues.json'), JSON.stringify({ nota: 'SFX escancarado entra DEPOIS (regra fixa): pontos marcados aqui e como onomatopeia na tela', cues: sfx, planos }, null, 1));
+    const sfx = await page.evaluate(() => window.__SFXMAP), planos = await page.evaluate(() => window.__PLANOS);
+    fs.writeFileSync(path.join(AQUI, 'qa', 'sfx_cues.json'), JSON.stringify({ nota: 'cópia do sfx_map.json lido pela cena (fonte única de tempo); sem onomatopeia na tela', cues: sfx.cues, planos }, null, 1));
     await browser.close();
     folha(lista, 6, path.join(AQUI, 'qa', 'folha_contato.jpg')); folha(listaS, 6, path.join(AQUI, 'qa', 'folha_safe_area.jpg'));
     console.log('folha qa/folha_contato.jpg'); checaErros(erros);
   } else if (args[0] === '--prova') {
-    const { browser, page, erros } = await abrir(porta, 270, 480); const Q = [];
+    const { browser, page, erros } = await abrir(porta, 270, 480); const Q = [], SALTO = 8.2;
     for (let f = 0; f < TOTAL; f++) Q.push(await page.evaluate(f => window.__demoProbe(f, 270, 480), f));
     const planos = await page.evaluate(() => window.__PLANOS); await browser.close();
-    const em = (a, b) => Q.filter(q => q.t >= a && q.t < b), dentro = p => p && p[0] >= 0 && p[0] <= 270 && p[1] >= 0 && p[1] <= 480;
-    const comLeg = (q, w) => q.leg && q.leg.toLowerCase().includes(w);
-    const contatos = Q.filter(q => q.contato).map(q => q.contato.sobreposicao);
-    const durPlanos = planos.map(p => r3(p[2] - p[1]));
+    const SM = JSON.parse(fs.readFileSync(path.join(AQUI, 'sfx_map.json'), 'utf8')).cues, VM = JSON.parse(fs.readFileSync(path.join(AQUI, 'audio', 'voice_manifest.json'), 'utf8'));
+    const ev = id => SM.find(c => c.id === id), fq = t => Math.round(t * FPS), q = t => Q[Math.min(TOTAL - 1, Math.max(0, fq(t)))];
+    const em = (a, b) => Q.filter(x => x.t >= a - 1e-6 && x.t < b - 1e-6), dentro = p => p && p[0] >= 0 && p[0] <= 270 && p[1] >= 0 && p[1] <= 480;
+    const contatos = Q.filter(x => x.contato).map(x => x.contato.sobreposicao), durPlanos = planos.map(p => r3(p[2] - p[1]));
+    const palavrasVM = new Set(VM.segments.flatMap(s => s.palavras.map(p => p.palavra.toUpperCase().replace(/[.,!?:]+$/, ''))));
+    const comLeg = Q.filter(x => x.leg), legTxt = [...new Set(comLeg.map(x => x.leg.txt))];
+    // zero onomatopeia: o bloco da demo (renderFrame em diante) não pode ter nenhum texto de onomatopeia desenhado
+    const src = fs.readFileSync(path.join(AQUI, 'scene_demo.js'), 'utf8'), bloco = src.slice(src.indexOf('// ================= DEMO EP27'));
+    const ONO = /['"`](KA-?CHING|PLIM|DUN+|PFF+|TIC|TAC|DONG|VUMP|TOC|BAM|POW|CRE+C|NHE+C|SKRR+|CLIC|SHH+)[!.]*['"`]/i;
+    const amg = Q.filter(x => x.amigo), E2 = em(9.0, 10), inc = arr => arr.every((v, k) => k === 0 || v >= arr[k - 1] - 1e-9);
+    const corte = t => q(t - 1 / FPS).plano !== q(t).plano;
+    const fovPunch = (id, jan = .3) => { const c = ev(id), f0 = q(c.t - 1 / FPS).fov; return em(c.t, c.t + jan).some(x => x.fov < f0 - .5); };
+    const S = {
+      chuva_loop: em(0, 10).length === TOTAL, trovao: q(ev('trovao').t).flash > 0,
+      caixa_registradora: q(ev('caixa_registradora').t - 1 / FPS).plano === 'A2' && fovPunch('caixa_registradora'),
+      risada_debochada: q(ev('risada_debochada').t - 1 / FPS).riso === 0 && em(ev('risada_debochada').t, ev('risada_debochada').t + .25).some(x => x.riso > .5),
+      sting_porta: fovPunch('sting_porta'),
+      caneta_rabisco: q(ev('caneta_rabisco').t - 1 / FPS).ass === 0 && q(ev('caneta_rabisco').t + 2 / FPS).ass > 0 && q(ev('caneta_rabisco').ate).ass >= .999,
+      plim_celular: !q(ev('plim_celular').t - 1 / FPS).check && q(ev('plim_celular').t).check && fovPunch('plim_celular'),
+      clique_0314: q(ev('clique_0314').t - 1 / FPS).relogio === '03:13' && q(ev('clique_0314').t).relogio === '03:14',
+      luz_pisca: em(ev('luz_pisca').t, ev('luz_pisca').t + .25).some(x => x.luz_abajur < q(ev('luz_pisca').t - 1 / FPS).luz_abajur * .9),
+      batida_porta_1: q(ev('batida_porta_1').t - 1 / FPS).porta.ang === 0 && em(ev('batida_porta_1').t, ev('batida_porta_1').t + .1).some(x => Math.abs(x.porta.ang) > .005) && q(ev('batida_porta_1').t).amigo.alvo === 'porta' && q(ev('batida_porta_1').t - 1 / FPS).amigo.alvo === 'relogio',
+      batida_porta_2: em(ev('batida_porta_2').t, ev('batida_porta_2').t + .1).some(x => Math.abs(x.porta.ang) > .005),
+      batida_porta_3: em(ev('batida_porta_3').t, ev('batida_porta_3').t + .1).some(x => Math.abs(x.porta.ang) > .005),
+      macaneta_gira: q(ev('macaneta_gira').t - 1 / FPS).porta.mac === 0 && em(ev('macaneta_gira').t, ev('macaneta_gira').ate).some(x => Math.abs(x.porta.mac) > .1) && q(ev('macaneta_gira').t).amigo.expr === 'shock',
+      rangido_porta: !q(ev('rangido_porta').t - 1 / FPS).porta.olhos && q(ev('rangido_porta').t - 1 / FPS).porta.ang < .05 && Q[TOTAL - 1].porta.ang > .15 && Q[TOTAL - 1].porta.olhos,
+      corte_seco: Q.length === TOTAL && Math.abs(TOTAL / FPS - ev('corte_seco').t) < 1e-9,
+    };
+    for (const c of SM.filter(c => c.id.startsWith('whoosh_corte'))) S[c.id] = corte(c.t);
     const C = {
-      paradoxo_gancho: { nota: '"Esse apê custa 1 real" na fachada sob chuva/raio + "Ninguém passa da primeira noite"', ok: em(0, 2.1).every(q => q.fachada) && Q.some(q => q.t < 2.1 && comLeg(q, 'real')) && Q.some(q => q.seg === 'S02' && comLeg(q, 'noite')) },
-      numero_diegetico: { nota: 'R$ 1,00 na placa da janela (A2) e no contrato (B/C) dentro do quadro', ok: em(1.0, 2.1).every(q => dentro(q.preco)) && em(4.2, 5.0).every(q => dentro(q.preco)) },
-      pov_cetico: { nota: 'o cético segura o contrato (mão sobre a borda do papel); C = o que ele vê', ok: em(2.1, 8.2).every(q => q.amigo && q.amigo.pose === 'segura' && q.contato && q.contato.sobreposicao > 0) },
-      regra: { nota: 'cláusula 7 acende (às 3h, não olhe o espelho) na legenda da regra', ok: em(5.4, 6.4).every(q => q.clausula > .9 && dentro(q.clausulaTela)) && Q.some(q => comLeg(q, 'espelho')) },
-      analogia_celular: { nota: 'assina sem ler + "Li e aceito" marcado no PLIM, legenda "termo de celular"', ok: em(7.7, 8.2).every(q => q.check) && em(6.4, 7.7).every(q => !q.check) && Q.some(q => comLeg(q, 'celular')) },
-      relogio_3h: { nota: 'relógio da parede vira 03:00:00 na badalada (8,60 s)', ok: Q.filter(q => q.plano === 'E1').some(q => q.relogio < 10800) && Q.filter(q => q.plano === 'E1').some(q => q.relogio >= 10800) },
-      pista_espelho: { nota: 'ele olha o espelho, vira (face −1) e o reflexo NÃO vira; no VUMP o reflexo olha a câmera', ok: em(9.0, 9.3).every(q => q.amigo.face === 1) && em(9.3, 10).every(q => q.amigo.face === -1 && q.reflexo && !q.reflexo.virou_junto) && em(9.45, 10).every(q => q.reflexo.olha === 'camera') },
-      sem_maldicao: { nota: 'demo de validação: sem maldição/CTA (entra na versão completa)', ok: !Q.some(q => q.leg && /pai|segue|curte/i.test(q.leg)) },
-      regra_180: { nota: 'toda câmera em +z olhando −z', ok: Q.every(q => q.cam_dir_z < 0) },
+      legenda_1_palavra_sem_caixa: { nota: 'toda legenda na tela = 1 palavra, sem caixa/fundo, palavra do manifesto de voz', palavras_vistas: legTxt, ok: comLeg.length > 0 && comLeg.every(x => x.leg.n === 1 && x.leg.fundo === false && !/\s/.test(x.leg.txt) && palavrasVM.has(x.leg.txt)) },
+      legenda_no_tempo_da_voz: { nota: 'cada palavra entra no quadro do inicio_s do manifesto (±1 quadro)', ok: comLeg.every(x => x.t >= x.leg.inicio - 1 / FPS - 1e-6) && VM.segments.flatMap(s => s.palavras).every(p => { const x = q(p.inicio_s + 1 / FPS); return x.leg && x.leg.inicio === p.inicio_s; }) },
+      zero_onomatopeia: { nota: 'nenhum texto de onomatopeia no bloco da demo; só a palavra falada aparece', ok: !ONO.test(bloco) && legTxt.every(w => palavrasVM.has(w)) },
+      porta_0314_lado_certo: { nota: 'porta na parede ESQUERDA (x=-11,4) e sempre à esquerda do cético na tela em E2; olhar vira pra esquerda na batida', ok: E2.every(x => x.porta.tela[0] < x.amigo.tela[0] && x.porta.tela[0] > 0 && x.porta.tela[2] && x.amigo.tela[0] < .9) && em(ev('batida_porta_1').t, 10).every(x => x.amigo.alvo === 'porta') },
+      relogio_0314: { nota: 'relógio da parede: 03:13 antes do clique, 03:14 no clique (8,60 s), nunca volta', ok: S.clique_0314 && inc(em(SALTO, 10).map(x => x.relogio_s)) && inc(em(0, SALTO).map(x => x.relogio_s)) },
+      continuidade: { nota: 'cético no MESMO lugar de B a E2; cláusula acesa fica; assinatura e check nunca resetam; porta só abre', ok: amg.length === em(2.1, 10).length && amg.every(x => x.amigo.x === amg[0].amigo.x && x.amigo.z === amg[0].amigo.z && x.amigo.pose === 'segura') && em(6.4, 10).every(x => x.clausula >= .999) && inc(em(6.4, 10).map(x => x.ass)) && inc(em(6.4, 10).map(x => x.check ? 1 : 0)) && inc(em(ev('rangido_porta').t, 10).map(x => x.porta.ang)) },
+      sfx_sincronizado: { nota: 'cada efeito do sfx_map.json bate com o evento visual no próprio quadro', cues: S, ok: Object.values(S).every(Boolean) && SM.every(c => c.id in S) },
+      numero_diegetico: { nota: 'R$ 1,00 na placa (A2) e no contrato (C)', ok: em(1.0, 2.1).every(x => dentro(x.preco)) && em(4.2, 5.0).every(x => dentro(x.preco)) },
+      pov_cetico: { nota: 'o cético segura o contrato (mão sobre a borda do papel), cético→risada→medo', ok: amg.every(x => x.contato && x.contato.sobreposicao > 0) && amg.some(x => x.amigo.expr === 'skeptic') && amg.some(x => x.amigo.expr === 'laugh') },
+      sem_maldicao: { nota: 'sem maldição/CTA (entra depois)', ok: !legTxt.some(w => /^(PAI|SEGUE|CURTE|COMENTA)$/.test(w)) },
+      regra_180: { nota: 'toda câmera em +z olhando −z', ok: Q.every(x => x.cam_dir_z < 0) },
       cortes_2a3s: { nota: 'nenhum plano > 3 s', duracoes: durPlanos, ok: durPlanos.every(d => d <= 3) },
-      contato_mao_papel: { nota: 'sobreposição mão×borda do papel (m) sempre > 0', min: r3(Math.min(...contatos)), ok: Math.min(...contatos) > 0 },
+      contato_mao_papel: { nota: 'sobreposição mão×borda do papel sempre > 0', min: r3(Math.min(...contatos)), ok: Math.min(...contatos) > 0 },
     };
     const ok = Object.values(C).every(c => c.ok) && !erros.length;
     fs.writeFileSync(path.join(AQUI, 'qa', 'prova_demo.json'), JSON.stringify({ quadros: Q.length, fps: FPS, erros_console: erros.length, checklist: C, ok }, null, 1));
@@ -103,10 +130,10 @@ try {
     await browser.close(); checaErros(erros);
   } else if (args[0] === '--final') {
     const src = path.join(AQUI, 'out', 'frames_1080'), mp4 = path.join(AQUI, 'out', `${NOME}_1080x1920.mp4`), leve = path.join(AQUI, 'out', `${NOME}_540x960.mp4`);
-    // trilha MUDA (silêncio AAC) só pra compatibilidade das plataformas: voz e SFX entram depois
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(src, 'frame_%04d.jpg'), '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
+    // áudio = audio/sfx_mix.wav (python3 mix_sfx.py, mesmos tempos do sfx_map.json); voz NÃO gerada (só o manifesto)
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(src, 'frame_%04d.jpg'), '-i', path.join(AQUI, 'audio', 'sfx_mix.wav'),
       '-map', '0:v:0', '-map', '1:a:0', '-frames:v', String(TOTAL), '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
-      '-c:a', 'aac', '-b:a', '128k', '-t', String(TOTAL / FPS), '-movflags', '+faststart', mp4]);
+      '-c:a', 'aac', '-b:a', '192k', '-t', String(TOTAL / FPS), '-movflags', '+faststart', mp4]);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp4, '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'copy', '-movflags', '+faststart', leve]);
     const pr = f => { const j = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,width,height,avg_frame_rate,nb_read_frames,duration', '-of', 'json', f]).toString()).streams;
       const v = j.find(s => s.codec_type === 'video'), a = j.find(s => s.codec_type === 'audio');

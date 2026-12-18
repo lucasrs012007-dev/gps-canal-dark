@@ -3,36 +3,95 @@
  "fps": 60,
  "erros_console": 0,
  "checklist": {
-  "paradoxo_gancho": {
-   "nota": "\"Esse apê custa 1 real\" na fachada sob chuva/raio + \"Ninguém passa da primeira noite\"",
+  "legenda_1_palavra_sem_caixa": {
+   "nota": "toda legenda na tela = 1 palavra, sem caixa/fundo, palavra do manifesto de voz",
+   "palavras_vistas": [
+    "ESSE",
+    "APÊ",
+    "CUSTA",
+    "1",
+    "REAL",
+    "NINGUÉM",
+    "PASSA",
+    "DA",
+    "PRIMEIRA",
+    "NOITE",
+    "REGRA",
+    "ÀS",
+    "3:14",
+    "NÃO",
+    "ABRA",
+    "A",
+    "PORTA",
+    "ELE",
+    "ASSINOU",
+    "IGUAL",
+    "TERMO",
+    "DE",
+    "CELULAR",
+    "TRÊS",
+    "E",
+    "CATORZE"
+   ],
+   "ok": true
+  },
+  "legenda_no_tempo_da_voz": {
+   "nota": "cada palavra entra no quadro do inicio_s do manifesto (±1 quadro)",
+   "ok": true
+  },
+  "zero_onomatopeia": {
+   "nota": "nenhum texto de onomatopeia no bloco da demo; só a palavra falada aparece",
+   "ok": true
+  },
+  "porta_0314_lado_certo": {
+   "nota": "porta na parede ESQUERDA (x=-11,4) e sempre à esquerda do cético na tela em E2; olhar vira pra esquerda na batida",
+   "ok": true
+  },
+  "relogio_0314": {
+   "nota": "relógio da parede: 03:13 antes do clique, 03:14 no clique (8,60 s), nunca volta",
+   "ok": true
+  },
+  "continuidade": {
+   "nota": "cético no MESMO lugar de B a E2; cláusula acesa fica; assinatura e check nunca resetam; porta só abre",
+   "ok": true
+  },
+  "sfx_sincronizado": {
+   "nota": "cada efeito do sfx_map.json bate com o evento visual no próprio quadro",
+   "cues": {
+    "chuva_loop": true,
+    "trovao": true,
+    "caixa_registradora": true,
+    "risada_debochada": true,
+    "sting_porta": true,
+    "caneta_rabisco": true,
+    "plim_celular": true,
+    "clique_0314": true,
+    "luz_pisca": true,
+    "batida_porta_1": true,
+    "batida_porta_2": true,
+    "batida_porta_3": true,
+    "macaneta_gira": true,
+    "rangido_porta": true,
+    "corte_seco": true,
+    "whoosh_corte": true,
+    "whoosh_corte_2": true,
+    "whoosh_corte_3": true,
+    "whoosh_corte_4": true,
+    "whoosh_corte_5": true,
+    "whoosh_corte_6": true
+   },
    "ok": true
   },
   "numero_diegetico": {
-   "nota": "R$ 1,00 na placa da janela (A2) e no contrato (B/C) dentro do quadro",
+   "nota": "R$ 1,00 na placa (A2) e no contrato (C)",
    "ok": true
   },
   "pov_cetico": {
-   "nota": "o cético segura o contrato (mão sobre a borda do papel); C = o que ele vê",
-   "ok": true
-  },
-  "regra": {
-   "nota": "cláusula 7 acende (às 3h, não olhe o espelho) na legenda da regra",
-   "ok": true
-  },
-  "analogia_celular": {
-   "nota": "assina sem ler + \"Li e aceito\" marcado no PLIM, legenda \"termo de celular\"",
-   "ok": true
-  },
-  "relogio_3h": {
-   "nota": "relógio da parede vira 03:00:00 na badalada (8,60 s)",
-   "ok": true
-  },
-  "pista_espelho": {
-   "nota": "ele olha o espelho, vira (face −1) e o reflexo NÃO vira; no VUMP o reflexo olha a câmera",
+   "nota": "o cético segura o contrato (mão sobre a borda do papel), cético→risada→medo",
    "ok": true
   },
   "sem_maldicao": {
-   "nota": "demo de validação: sem maldição/CTA (entra na versão completa)",
+   "nota": "sem maldição/CTA (entra depois)",
    "ok": true
   },
   "regra_180": {
@@ -53,7 +112,7 @@
    "ok": true
   },
   "contato_mao_papel": {
-   "nota": "sobreposição mão×borda do papel (m) sempre > 0",
+   "nota": "sobreposição mão×borda do papel sempre > 0",
    "min": 0.09,
    "ok": true
   }

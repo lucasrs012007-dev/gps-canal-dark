@@ -1,124 +1,114 @@
 {
- "nota": "SFX escancarado entra DEPOIS (regra fixa): pontos marcados aqui e como onomatopeia na tela",
+ "nota": "cópia do sfx_map.json lido pela cena (fonte única de tempo); sem onomatopeia na tela",
  "cues": [
   {
-   "t": 0,
-   "id": "trovao",
-   "txt": "CABRUM!",
-   "cor": "#ffffff",
-   "pos": [
-    0.5,
-    0.2
-   ]
-  },
-  {
+   "id": "chuva_loop",
    "t": 0,
    "ate": 10,
-   "id": "chuva_loop",
-   "txt": null,
-   "nota": "cheia em A1/A2, abafada dentro do apê"
+   "visual": "chuva caindo (HUD) em todos os planos; cheia na fachada, abafada dentro do apê"
   },
   {
-   "t": 1.1,
+   "id": "trovao",
+   "t": 0,
+   "visual": "raio + clarão na fachada (A1) e tranco de câmera"
+  },
+  {
+   "id": "whoosh_corte",
+   "t": 1,
+   "visual": "corte A1→A2"
+  },
+  {
    "id": "caixa_registradora",
-   "txt": "KA-CHING!",
-   "cor": "#ffd23f",
-   "pos": [
-    0.5,
-    0.25
-   ]
+   "t": 1.1,
+   "visual": "placa R$ 1,00: janela pulsa + punch-in"
   },
   {
+   "id": "whoosh_corte_2",
    "t": 2.1,
-   "id": "whoosh_corte",
-   "txt": null
+   "visual": "corte A2→B"
   },
   {
-   "t": 3.55,
    "id": "risada_debochada",
-   "txt": "PFF!",
-   "cor": "#ffffff",
-   "pos": [
-    0.3,
-    0.26
-   ]
+   "t": 3.8,
+   "visual": "o cético ri do aviso"
   },
   {
+   "id": "whoosh_corte_3",
    "t": 4.2,
-   "id": "whoosh_corte",
-   "txt": null
+   "visual": "corte B→C"
   },
   {
+   "id": "sting_porta",
    "t": 5.92,
-   "id": "sting_grave",
-   "txt": "DUN!",
-   "cor": "#ff4d4d",
-   "pos": [
-    0.72,
-    0.24
-   ]
+   "visual": "palavra \"porta\": punch-in na cláusula 7"
   },
   {
+   "id": "whoosh_corte_4",
+   "t": 6.4,
+   "visual": "corte C→D"
+  },
+  {
+   "id": "caneta_rabisco",
    "t": 6.6,
    "ate": 7.5,
-   "id": "caneta_rabisco",
-   "txt": "RISC RISC",
-   "cor": "#9fd8f7",
-   "pos": [
-    0.5,
-    0.22
-   ]
+   "visual": "ponta da caneta rabisca a assinatura (progresso = tempo do som)"
   },
   {
-   "t": 7.7,
    "id": "plim_celular",
-   "txt": "PLIM!",
-   "cor": "#7CFF8A",
-   "pos": [
-    0.7,
-    0.3
-   ]
+   "t": 7.7,
+   "visual": "\"Li e aceito\" marcado + punch-in"
   },
   {
+   "id": "whoosh_corte_5",
    "t": 8.2,
-   "ate": 8.6,
-   "id": "tic_tac",
-   "txt": "TIC TAC",
-   "cor": "#ffffff",
-   "pos": [
-    0.5,
-    0.2
-   ]
+   "visual": "corte D→E1 (salto de tempo)"
   },
   {
+   "id": "clique_0314",
    "t": 8.6,
-   "id": "badalada_3h",
-   "txt": "DONG!",
-   "cor": "#ffd23f",
-   "pos": [
-    0.5,
-    0.2
-   ]
+   "visual": "relógio: 03:13:59 → 03:14:00 + punch-in"
   },
   {
+   "id": "luz_pisca",
+   "t": 8.6,
+   "visual": "abajur pisca"
+  },
+  {
+   "id": "whoosh_corte_6",
    "t": 9,
-   "id": "luz_apaga",
-   "txt": null
+   "visual": "corte E1→E2"
   },
   {
-   "t": 9.45,
-   "id": "sting_espelho",
-   "txt": "VUMP!",
-   "cor": "#c77dff",
-   "pos": [
-    0.62,
-    0.22
-   ]
+   "id": "batida_porta_1",
+   "t": 9.1,
+   "visual": "porta dá tranco (1ª batida); o cético vira pra porta"
   },
   {
-   "t": 10,
+   "id": "batida_porta_2",
+   "t": 9.28,
+   "visual": "2ª batida: porta dá tranco"
+  },
+  {
+   "id": "batida_porta_3",
+   "t": 9.46,
+   "visual": "3ª batida: porta dá tranco"
+  },
+  {
+   "id": "macaneta_gira",
+   "t": 9.58,
+   "ate": 9.72,
+   "visual": "maçaneta mexe sozinha; o cético em choque"
+  },
+  {
+   "id": "rangido_porta",
+   "t": 9.7,
+   "ate": 10.2,
+   "visual": "porta abre uma fresta: olhos no escuro"
+  },
+  {
    "id": "corte_seco",
-   "txt": null
+   "t": 10,
+   "visual": "fim (corte seco, sem cauda)"
   }
  ],
  "planos": [
@@ -134,42 +124,42 @@
    1,
    2.1,
    "S01",
-   "NÚMERO DIEGÉTICO: placa \"ALUGA-SE R$ 1,00\" colada na janela acesa"
+   "NÚMERO DIEGÉTICO: placa \"ALUGA-SE R$ 1,00\" na janela acesa"
   ],
   [
    "B",
    2.1,
    4.2,
    "S02",
-   "PARADOXO + POV CÉTICO: o cético segura o contrato e desdenha"
+   "PARADOXO + POV CÉTICO: segura o contrato e desdenha"
   ],
   [
    "C",
    4.2,
    6.4,
    "S03",
-   "REGRA (POV do cético): contrato, R$ 1,00, cláusula 7 acende"
+   "REGRA (o que o cético lê): cláusula 7 — às 03:14, não abra a porta"
   ],
   [
    "D",
    6.4,
    8.2,
    "S04",
-   "ANALOGIA CELULAR: assina sem ler, marca \"Li e aceito\""
+   "ANALOGIA CELULAR: assina sem ler, \"Li e aceito os termos\""
   ],
   [
    "E1",
    8.2,
    9,
    "S05",
-   "relógio da parede vira 3:00"
+   "relógio da parede: 03:13 → 03:14 (salto de tempo declarado)"
   ],
   [
    "E2",
    9,
    10,
    "S05",
-   "PISTA DO ESPELHO: ele vira, o reflexo não"
+   "PORTA 03:14: batem 3x, a maçaneta mexe, a porta abre uma fresta"
   ]
  ]
 }

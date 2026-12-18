@@ -1,7 +1,7 @@
-// EP27 DEMO DE VALIDAÇÃO — "Apartamento 1 Real" (10 s, 600 quadros a 60 fps, 1080x1920). Só GANCHO + REGRA (sem maldição, sem voz).
+// EP27 DEMO DE VALIDAÇÃO — "Porta 03:14" (10 s, 600 quadros a 60 fps, 1080x1920). Só GANCHO + REGRA (sem maldição; voz não gerada).
 // Motor: cópia do motor do EP26 (personagens 2D em canvas com contorno grosso sobre 3D claro Three.js, sala única roomGroup,
 // worldState = função pura do tempo, regra dos 180°: toda câmera em +z olhando −z). O bloco "DEMO EP27" no fim substitui o roteiro do EP26.
-// Legendas = texto do roteiro com tempo ESTIMADO (timestamps.json, sem voz). SFX: só marcados (SFX + onomatopeia), entram depois.
+// Tempos: voz/legenda ← audio/voice_manifest.json (via timestamps.json); efeitos ← sfx_map.json (mesmo arquivo que o mixer usa).
 import * as THREE from 'three';
 export const FPS = 60, TOTAL = 600, DUR = TOTAL / FPS; // 46.7333s (master 46.727s → Δ 0.006s)
 export const SAFE = { l: .06, r: .86, t: .09, b: .80 };
@@ -677,7 +677,7 @@ function colaMao(p, alvo) {
 const maoYCanvas = (p, yMundo) => CH - yMundo / p.h * CH; // y do canvas pra mão bater na altura do prop
 
 // ---------------- HUD ----------------
-const CHAVES = new Set(['real', '1', '7:', 'cláusula', 'espelho', 'celular', 'assinou', 'três', 'ninguém', 'primeira', 'sofá', 'sozinho', 'noite', 'riu', 'piso', 'torto', 'três', 'estalou', 'garra', 'porta', 'luz', 'apagou', 'travou', 'riso', 'morreu', 'chão', 'buraco', 'pai', 'comenta', 'segue', 'compartilha', 'curte', 'fantasma', 'alguém', 'vão', 'invasor', 'meses', 'alçapão', 'polícia', 'câmera', 'provar']);
+const CHAVES = new Set(['real', '1', 'ninguém', 'primeira', 'regra:', '3:14', 'porta', 'celular', 'assinou', 'catorze', 'sofá', 'sozinho', 'noite', 'riu', 'piso', 'torto', 'três', 'estalou', 'garra', 'porta', 'luz', 'apagou', 'travou', 'riso', 'morreu', 'chão', 'buraco', 'pai', 'comenta', 'segue', 'compartilha', 'curte', 'fantasma', 'alguém', 'vão', 'invasor', 'meses', 'alçapão', 'polícia', 'câmera', 'provar']);
 function proj(v) { const p = v.clone().project(camera); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; }
 function balao(txt, px, py, cauda, idade, corTxt = INK) {
   if (idade < 0) return;
@@ -765,7 +765,7 @@ function iconeCamera(cx, cy, s) {
   hx.fillStyle = '#9fd8f7'; hx.beginPath(); hx.arc(0, s * .05, s * .32, 0, 7); hx.fill(); hx.stroke();
   hx.fillStyle = '#ff3b3b'; hx.beginPath(); hx.arc(s * .55, -s * .28, s * .1, 0, 7); hx.fill(); hx.restore();
 }
-function legenda(t) { // legenda = TEXTO REAL da voz (timestamps.json ← manifesto); grupo de até 3 palavras, palavra falada em amarelo
+function legendaGrupoEP26(t) { // (não usada na demo) legenda = TEXTO REAL da voz (timestamps.json ← manifesto); grupo de até 3 palavras, palavra falada em amarelo
   const g = GRUPOS.find(q => t >= q.ini && t < q.fim); if (!g) return null;
   const ativa = g.w.findIndex(p => t >= p.inicio_s && t < p.fim_s), age = t - g.ini;
   const pop = 1 + .22 * Math.exp(-age * 11) * Math.cos(age * 18);
@@ -1027,39 +1027,28 @@ function invasorNoBuraco(t, st, sobe = 1) { // invasor espiando: mãos na borda 
 }
 const ALVO_AMIGO_PORTA = () => ({ ...amigoPorta(), nome: 'amigo' });
 
-// ================= DEMO EP27 "Apartamento 1 Real" (validação: GANCHO + REGRA, 10 s, sem voz, sem maldição) =================
-// Molde adaptado: paradoxo (custa 1 real e ninguém passa da 1ª noite) → POV do cético lendo o contrato → número diegético
-// (R$ 1,00 na placa da janela e no contrato) → regra (cláusula 7) → analogia celular ("Li e aceito" igual termo de app)
-// → pista do espelho (o reflexo não vira junto). SFX escancarado entra DEPOIS: cada ponto está marcado em SFX (e na tela).
-export const DEMO = { titulo: 'Apartamento 1 Real', fps: FPS, total: TOTAL };
-export const PLANOS2 = [ // [id, ini, fim, segmento, nota] — corte a cada 1–2,2 s
+// ================= DEMO EP27 "Porta 03:14" (validação: GANCHO + REGRA, 10 s; sem maldição — entra na versão completa) =================
+// Molde: paradoxo (apê de 1 real onde ninguém passa da 1ª noite) → POV do cético com o contrato → número diegético (R$ 1,00 na placa
+// e no contrato; 03:14 no relógio da parede) → regra (cláusula 7: às 03:14, não abra a porta) → analogia celular ("Li e aceito")
+// → 03:14: batem na porta. A PORTA é sempre a da parede ESQUERDA da sala (sempre à esquerda da tela: câmeras em +z olhando −z).
+// SINCRONIA: todo evento visual com som lê o tempo do MAPA DE SFX (sfx_map.json, fonte única; o mixer de áudio lê o mesmo arquivo).
+// Voz: audio/voice_manifest.json (texto + tempos; voz NÃO gerada). Legenda = 1 palavra por vez, sem caixa, no tempo do manifesto.
+export const DEMO = { titulo: 'Porta 03:14', fps: FPS, total: TOTAL };
+export const PLANOS2 = [ // [id, ini, fim, segmento, nota]
   ['A1', 0, 1.0, 'S01', 'GANCHO: fachada do prédio na chuva, raio'],
-  ['A2', 1.0, 2.1, 'S01', 'NÚMERO DIEGÉTICO: placa "ALUGA-SE R$ 1,00" colada na janela acesa'],
-  ['B', 2.1, 4.2, 'S02', 'PARADOXO + POV CÉTICO: o cético segura o contrato e desdenha'],
-  ['C', 4.2, 6.4, 'S03', 'REGRA (POV do cético): contrato, R$ 1,00, cláusula 7 acende'],
-  ['D', 6.4, 8.2, 'S04', 'ANALOGIA CELULAR: assina sem ler, marca "Li e aceito"'],
-  ['E1', 8.2, 9.0, 'S05', 'relógio da parede vira 3:00'],
-  ['E2', 9.0, DUR, 'S05', 'PISTA DO ESPELHO: ele vira, o reflexo não'],
+  ['A2', 1.0, 2.1, 'S01', 'NÚMERO DIEGÉTICO: placa "ALUGA-SE R$ 1,00" na janela acesa'],
+  ['B', 2.1, 4.2, 'S02', 'PARADOXO + POV CÉTICO: segura o contrato e desdenha'],
+  ['C', 4.2, 6.4, 'S03', 'REGRA (o que o cético lê): cláusula 7 — às 03:14, não abra a porta'],
+  ['D', 6.4, 8.2, 'S04', 'ANALOGIA CELULAR: assina sem ler, "Li e aceito os termos"'],
+  ['E1', 8.2, 9.0, 'S05', 'relógio da parede: 03:13 → 03:14 (salto de tempo declarado)'],
+  ['E2', 9.0, DUR, 'S05', 'PORTA 03:14: batem 3x, a maçaneta mexe, a porta abre uma fresta'],
 ];
 CORTES = PLANOS2.slice(1).map(p => p[1]);
-export const SFX = [ // pontos de SFX (entra depois; aqui só marcados + onomatopeia visível)
-  { t: 0.00, id: 'trovao', txt: 'CABRUM!', cor: '#ffffff', pos: [.5, .2] },
-  { t: 0.00, ate: 10.0, id: 'chuva_loop', txt: null, nota: 'cheia em A1/A2, abafada dentro do apê' },
-  { t: 1.10, id: 'caixa_registradora', txt: 'KA-CHING!', cor: '#ffd23f', pos: [.5, .25] },
-  { t: 2.10, id: 'whoosh_corte', txt: null },
-  { t: 3.55, id: 'risada_debochada', txt: 'PFF!', cor: '#ffffff', pos: [.3, .26] },
-  { t: 4.20, id: 'whoosh_corte', txt: null },
-  { t: 5.92, id: 'sting_grave', txt: 'DUN!', cor: '#ff4d4d', pos: [.72, .24] },
-  { t: 6.60, ate: 7.50, id: 'caneta_rabisco', txt: 'RISC RISC', cor: '#9fd8f7', pos: [.5, .22] },
-  { t: 7.70, id: 'plim_celular', txt: 'PLIM!', cor: '#7CFF8A', pos: [.7, .3] },
-  { t: 8.20, ate: 8.60, id: 'tic_tac', txt: 'TIC TAC', cor: '#ffffff', pos: [.5, .2] },
-  { t: 8.60, id: 'badalada_3h', txt: 'DONG!', cor: '#ffd23f', pos: [.5, .2] },
-  { t: 9.00, id: 'luz_apaga', txt: null },
-  { t: 9.45, id: 'sting_espelho', txt: 'VUMP!', cor: '#c77dff', pos: [.62, .22] },
-  { t: 10.0, id: 'corte_seco', txt: null },
-];
-window.__SFX = SFX; window.__PLANOS = PLANOS2;
-const DT = { raio: 0, kaching: 1.10, pff: 3.55, dun: 5.92, caneta: [6.6, 7.5], plim: 7.70, dong: 8.60, vira: 9.30, vump: 9.45 };
+export const SALTO_TEMPO = 8.2; // único corte em que o relógio pula (noite → 03:13)
+let SFXMAP = [];
+export function definirSFX(m) { SFXMAP = m.cues; }
+const ev = id => { const c = SFXMAP.find(q => q.id === id); if (!c) throw new Error(`SFX ${id} ausente no sfx_map.json`); return c; };
+window.__PLANOS = PLANOS2;
 
 // ---------- FACHADA (plano de estabelecimento: fora da sala, mesma convenção +z → −z) ----------
 const FX0 = 60, PW = 9, PH = 15.75, PD = 6;
@@ -1123,7 +1112,7 @@ function desenhaContrato(dest, ass, check) {
   const d = clamp(dest, 0, 1);
   if (d > 0) { g.fillStyle = `rgba(255,214,0,${.85 * d})`; rr(g, 34, 404, 444, 130, 14); g.fill(); }
   g.fillStyle = d > .5 ? '#c0101a' : '#3a3f55'; g.font = '900 34px Arial'; g.fillText('CLÁUSULA 7:', 256, 432);
-  g.font = `900 ${32 + 4 * d}px Arial`; g.fillStyle = d > .5 ? '#c0101a' : '#3a3f55'; g.fillText('ÀS 3H, NÃO OLHE', 256, 474); g.fillText('O ESPELHO.', 256, 512);
+  g.font = `900 ${32 + 4 * d}px Arial`; g.fillStyle = d > .5 ? '#c0101a' : '#3a3f55'; g.fillText('ÀS 03:14, NÃO', 256, 474); g.fillText('ABRA A PORTA.', 256, 512);
   // "Li e aceito" — igual termo de uso de celular
   g.strokeStyle = INK; g.lineWidth = 7; g.fillStyle = '#ffffff'; rr(g, CT_CHECK[0] - 22, CT_CHECK[1] - 22, 44, 44, 8); g.fill(); g.stroke();
   if (check) { g.strokeStyle = '#1a9e3a'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(CT_CHECK[0] - 14, CT_CHECK[1]); g.lineTo(CT_CHECK[0] - 3, CT_CHECK[1] + 12); g.lineTo(CT_CHECK[0] + 20, CT_CHECK[1] - 18); g.stroke(); }
@@ -1142,46 +1131,62 @@ function seguraContrato(p) { // o papel fica COLADO na mão (borda do papel sob 
   return { mao: hw, sobreposicao: CT_W / 2 - Math.abs(hw.clone().sub(contrato.position).dot(dir)) }; // > 0 = mão sobre o papel
 }
 
-// ---------- RELÓGIO DE PAREDE + ESPELHO (parede do fundo, z = −7.2) ----------
-export const ESP = { x: -2.6, y: 3.55, w: 1.5, h: 3.0, z: -7.08 }, REL = { x: -2.6, y: 6.6, r: .55 };
+
+// ---------- RELÓGIO DE PAREDE (parede do fundo, perto da porta: os dois no mesmo quadro do reveal) ----------
+export const REL = { x: -8.0, y: 6.4, r: .55 };
 const rlCv = document.createElement('canvas'); rlCv.width = rlCv.height = 256; const rlG = rlCv.getContext('2d');
 const rlTex = new THREE.CanvasTexture(rlCv); rlTex.colorSpace = THREE.SRGBColorSpace;
 const relogioParede = new THREE.Group(); relogioParede.position.set(REL.x, REL.y, -7.15); sala.add(relogioParede);
 const aro = new THREE.Mesh(new THREE.CylinderGeometry(REL.r + .08, REL.r + .08, .14, 40), M(0x8a4a1e, .6)); aro.rotation.x = Math.PI / 2; relogioParede.add(aro); outline(aro, .03);
 const mostrador = new THREE.Mesh(new THREE.CircleGeometry(REL.r, 40), new THREE.MeshStandardMaterial({ map: rlTex, emissive: 0xffffff, emissiveMap: rlTex, emissiveIntensity: .6 })); mostrador.position.z = .08; relogioParede.add(mostrador);
 let rlKey = '';
-function desenhaRelogio(seg) { // seg = segundos do dia (contínuo; ponteiro de segundos dá "tic" com overshoot)
+function desenhaRelogio(seg) { // seg = segundos do dia; ponteiro de segundos avança com overshoot; ponteiro de minutos salta no minuto cheio
   const k = Math.round(seg * 60); if (k === rlKey) return; rlKey = k;
   const g = rlG; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 256, 256); g.translate(128, 128);
   g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 120, 0, 7); g.stroke();
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.lineWidth = i % 3 ? 4 : 9; g.beginPath(); g.moveTo(Math.sin(a) * 96, -Math.cos(a) * 96); g.lineTo(Math.sin(a) * 112, -Math.cos(a) * 112); g.stroke(); }
   g.fillStyle = INK; g.font = '900 34px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; [['12', 0, -74], ['3', 76, 0], ['6', 0, 76], ['9', -76, 0]].forEach(([s, x, y]) => g.fillText(s, x, y));
-  const s0 = Math.floor(seg), fr = seg - s0, tic = s0 + (fr < .12 ? back(fr / .12) : 1) - 1;
+  g.fillStyle = '#1b1b22'; g.beginPath(); g.roundRect(-50, 20, 100, 40, 8); g.fill(); g.fillStyle = '#ff3b3b'; g.font = '900 32px monospace'; g.fillText(hhmm(seg), 0, 41); // visor digital: a hora é legível no quadro
+  const s0 = Math.floor(seg), fr = seg - s0, tic = s0 - 1 + (fr < .12 ? back(fr / .12) : 1), mn = Math.floor(seg / 60);
   const ang = v => v * Math.PI * 2, mao = (a, len, lw, cor) => { g.strokeStyle = cor; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(-Math.sin(a) * 14, Math.cos(a) * 14); g.lineTo(Math.sin(a) * len, -Math.cos(a) * len); g.stroke(); };
-  mao(ang((seg / 3600 % 12) / 12), 58, 13, INK); mao(ang((seg / 60 % 60) / 60), 88, 9, INK); mao(ang(((tic % 60) + 60) % 60 / 60), 96, 4, '#e0262f');
+  mao(ang((mn / 60 % 12) / 12), 58, 13, INK); mao(ang((mn % 60) / 60), 88, 9, INK); mao(ang(((tic % 60) + 60) % 60 / 60), 96, 4, '#e0262f');
   g.fillStyle = '#e0262f'; g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill(); rlTex.needsUpdate = true;
 }
-const espelho = new THREE.Group(); espelho.position.set(ESP.x, ESP.y, ESP.z); sala.add(espelho);
-for (const [w, h, x, y] of [[ESP.w + .3, .18, 0, ESP.h / 2 + .06], [ESP.w + .3, .18, 0, -ESP.h / 2 - .06], [.18, ESP.h + .3, -ESP.w / 2 - .06, 0], [.18, ESP.h + .3, ESP.w / 2 + .06, 0]]) box(espelho, w, h, .16, M(0xc9a24a, .4), x, y, 0, .03);
-const ESW = 300, ESH = 600, esCv = document.createElement('canvas'); esCv.width = ESW; esCv.height = ESH; const esG = esCv.getContext('2d');
-const esTex = new THREE.CanvasTexture(esCv); esTex.colorSpace = THREE.SRGBColorSpace;
-const vidro = new THREE.Mesh(new THREE.PlaneGeometry(ESP.w, ESP.h), new THREE.MeshBasicMaterial({ map: esTex, toneMapped: false })); vidro.position.z = .02; espelho.add(vidro);
-const refl = personagem({ ...amigo.cfg }); refl.mesh.visible = refl.sh.visible = false; // só desenha no canvas (nunca entra na cena)
-function desenhaEspelho(t, st, luz) { // reflexo desenhado no vidro (espelhado); st = null → só o brilho do vidro
-  const g = esG; g.setTransform(1, 0, 0, 1, 0, 0);
-  const gr = g.createLinearGradient(0, 0, ESW * .4, ESH); gr.addColorStop(0, luz ? '#a9bde3' : '#6f82b3'); gr.addColorStop(1, luz ? '#4b5b86' : '#27304f'); g.fillStyle = gr; g.fillRect(0, 0, ESW, ESH);
-  g.fillStyle = 'rgba(15,20,40,.35)'; g.fillRect(0, ESH * .8, ESW, ESH * .2); // rodapé refletido
-  if (st) {
-    desenhaPersonagem(refl, t, st);
-    const sx = 90, sy = 30, sw = 470, sh = 560, dw = ESW * 1.25, dh = dw * sh / sw, dx = -ESW * .32, dy = ESH * .08;
-    g.save(); g.translate(dx + dw, dy); g.scale(-1, 1); g.drawImage(refl.cv, sx, sy, sw, sh, 0, 0, dw, dh); g.restore();
-    g.fillStyle = luz ? 'rgba(160,185,235,.16)' : 'rgba(60,80,150,.22)'; g.fillRect(0, 0, ESW, ESH);
-  }
-  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 18; for (const o of [.18, .3]) { g.beginPath(); g.moveTo(ESW * (o + .5), 0); g.lineTo(ESW * (o - .2), ESH * .5); g.stroke(); }
-  esTex.needsUpdate = true;
+const hhmm = seg => { const m = Math.floor(seg / 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+// relógio: noite da assinatura (20:15…) até o salto declarado; depois 03:13:5x → 03:14:00 EXATAMENTE no clique do mapa de SFX
+const relogioSeg = t => t < SALTO_TEMPO ? 20 * 3600 + 15 * 60 + t : 3 * 3600 + 14 * 60 + (t - ev('clique_0314').t);
+
+// ---------- PORTA 03:14: olhos no escuro da fresta (só depois que a porta abre) ----------
+const olhos = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .5), new THREE.MeshBasicMaterial({ map: ctex(256, 116, g => {
+  g.clearRect(0, 0, 256, 116); for (const x of [70, 186]) { const gr = g.createRadialGradient(x, 58, 4, x, 58, 50); gr.addColorStop(0, 'rgba(255,240,140,1)'); gr.addColorStop(.35, 'rgba(255,200,40,.9)'); gr.addColorStop(1, 'rgba(255,160,0,0)'); g.fillStyle = gr; g.fillRect(x - 56, 0, 112, 116);
+    g.fillStyle = '#1a1000'; g.beginPath(); g.ellipse(x, 58, 6, 20, 0, 0, 7); g.fill(); }
+}), transparent: true, toneMapped: false, depthWrite: false }));
+// a câmera do reveal vê a parede esquerda de raspão: olhos colados no escuro da fresta, esticados no eixo da parede pra compensar o escorço
+olhos.scale.set(1.25, 1.2, 1); olhos.rotation.y = Math.PI / 2; olhos.position.set(-11.46, 4.25, -1.25); sala.add(olhos);
+function portaEstado(t) { // ângulo da porta (rad, + = abre pra dentro) e mexida da maçaneta — tudo nos tempos do mapa de SFX
+  let ang = 0, mac = 0;
+  for (const id of ['batida_porta_1', 'batida_porta_2', 'batida_porta_3']) { const a = t - ev(id).t; if (a >= 0 && a < .22) ang += .035 * Math.sin(a * 60) * Math.exp(-a * 18); }
+  const m = ev('macaneta_gira'), a = t - m.t; if (a >= 0) mac = a < (m.ate - m.t) ? Math.sin(a * 40) * .5 : 0;
+  const r = ev('rangido_porta'); if (t >= r.t) ang += .52 * easeIO((t - r.t) / (r.ate - r.t));
+  return { ang, mac, aberta: t >= r.t };
 }
 
-// ---------- HUD da demo: chuva, raio, mão com caneta, onomatopeias dos SFX ----------
+// ---------- LEGENDA: 1 palavra por vez, sem caixa/fundo, no tempo do manifesto de voz ----------
+function legenda(t) {
+  const P = TS.palavras; let i = -1;
+  for (let k = 0; k < P.length; k++) { const nx = P[k + 1], fim = Math.min(P[k].fim_s + .2, nx ? nx.inicio_s : 1e9); if (t >= P[k].inicio_s && t < fim) { i = k; break; } }
+  if (i < 0) return null;
+  const p = P[i], txt = p.palavra.toUpperCase().replace(/[.,!?:]+$/, ''), age = t - p.inicio_s;
+  const pop = 1 + .18 * Math.exp(-age * 14) * Math.cos(age * 20), chave = CHAVES.has(p.palavra.toLowerCase().replace(/[^a-zà-ÿ0-9:]/gi, ''));
+  let fs = W * .13; hx.save(); hx.font = `900 ${fs}px Arial`; let tw = hx.measureText(txt).width; if (tw > W * .7) { fs *= W * .7 / tw; hx.font = `900 ${fs}px Arial`; tw = hx.measureText(txt).width; }
+  const cx = W * (SAFE.l + SAFE.r) / 2, cy = H * LEG_Y;
+  hx.translate(cx, cy); hx.scale(pop, pop); hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.lineJoin = 'round';
+  hx.lineWidth = fs * .24; hx.strokeStyle = INK; hx.strokeText(txt, 0, 0); hx.fillStyle = chave ? '#FFD23F' : '#ffffff'; hx.fillText(txt, 0, 0); hx.restore();
+  return { ativa: { palavra: p.palavra, inicio_s: p.inicio_s, seg: p.seg }, txt, seg: p.seg, palavras_na_tela: 1, caixa_de_fundo: false,
+    caixa: [(cx - tw / 2 * pop) / W, (cy - fs * .6 * pop) / H, (cx + tw / 2 * pop) / W, (cy + fs * .6 * pop) / H] };
+}
+
+// ---------- HUD da demo: chuva, raio, mão com caneta (sem onomatopeias) ----------
 function chuva(t, dens = 1, alpha = .5) {
   hx.save(); hx.strokeStyle = `rgba(205,220,255,${alpha})`; hx.lineWidth = Math.max(1.2, W * .0035); hx.lineCap = 'round';
   const n = Math.round(110 * dens);
@@ -1189,8 +1194,8 @@ function chuva(t, dens = 1, alpha = .5) {
     hx.beginPath(); hx.moveTo(x0 - y * .14, y); hx.lineTo(x0 - (y + len) * .14, y + len); hx.stroke(); }
   hx.restore();
 }
-function raio(t) { // relâmpago desenhado (só nos primeiros quadros)
-  if (t > .3) return; hx.save(); hx.globalAlpha = t < .08 || (t > .16 && t < .24) ? 1 : .35; hx.lineJoin = 'round';
+function raio(a) { // relâmpago desenhado nos primeiros quadros depois do trovão (a = t − trovão)
+  if (a < 0 || a > .3) return; hx.save(); hx.globalAlpha = a < .08 || (a > .16 && a < .24) ? 1 : .35; hx.lineJoin = 'round';
   const pts = [[.72, 0], [.64, .06], [.7, .08], [.6, .15], [.66, .16], [.55, .25]];
   for (const [lw, c] of [[W * .03, 'rgba(160,190,255,.6)'], [W * .012, '#ffffff']]) { hx.strokeStyle = c; hx.lineWidth = lw; hx.beginPath(); pts.forEach(([x, y], i) => i ? hx.lineTo(x * W, y * H) : hx.moveTo(x * W, y * H)); hx.stroke(); }
   hx.restore();
@@ -1204,24 +1209,23 @@ function maoCaneta(tip) { // mão do cético (canhota) com caneta: a PONTA fica 
   hx.lineWidth = 6 * s; for (const k of [-1, 0, 1]) ln(hx0 + 8 * s, hy0 - 8 * s + k * 10 * s, hx0 + 26 * s, hy0 - 14 * s + k * 10 * s);
   hx.restore();
 }
-function onomatopeias(t) {
-  for (const c of SFX) { if (!c.txt) continue; const fim = (c.ate ?? c.t) + .6; if (t >= c.t && t < fim) estouro(c.txt, W * c.pos[0], H * c.pos[1], t - c.t, c.cor, c.txt.length > 6 ? .62 : .8); }
-}
+const pulso = (t, id, dur = .3) => { const a = t - ev(id).t; return a >= 0 && a < dur ? Math.sin(a / dur * Math.PI) : 0; };
 
-// ---------- WORLD STATE (sala única) ----------
-const AM = { x: -6.0, z: -1.0 }, AM_E = { x: -5.3, z: -3.6 };
+// ---------- WORLD STATE (sala única; nada reseta entre cortes) ----------
+export const AM = { x: -6.0, z: -1.0 }; // o cético fica no MESMO lugar de B a E2 (continuidade)
 function mundoDemo(t) {
   sofa.position.set(CASA.x, SOFA_Y, CASA.z); sofa.rotation.set(0, CASA.ry, 0); sofa.scale.set(1, 1, 1); sofa.updateMatrixWorld();
   alcapao.position.set(HATCH.x, 0, HZ0); alcapao.rotation.set(0, 0, 0);
   marcas.visible = false; saco.visible = false; vao.visible = false; corte.visible = false; pata.visible = false; pataBuraco.forEach(m => { m.visible = false; });
-  portaPivo.rotation.set(0, 0, 0); corredor.visible = false; corredorEscuro.visible = true; luzCorredor.intensity = 0; luzVao.intensity = 0; luzBuraco.intensity = 0;
-  const aceso = t < DT.dong + .4; // abajur apaga logo depois da badalada das 3h
-  cupula.material.emissiveIntensity = aceso ? 1.4 : 0; lampLight.intensity = aceso ? 30 : 0;
+  const pe = portaEstado(t);
+  portaPivo.rotation.set(0, pe.ang, 0); macaneta.rotation.set(pe.mac, 0, 0); macaneta.position.y = MACANETA.y + pe.mac * .03;
+  corredor.visible = false; corredorEscuro.visible = true; luzCorredor.intensity = 0; luzVao.intensity = 0; luzBuraco.intensity = 0;
+  olhos.visible = pe.aberta && t >= ev('rangido_porta').t + .08;
+  cupula.material.emissiveIntensity = 1.4; lampLight.intensity = 30 * (1 - .55 * pulso(t, 'luz_pisca', .25)); // abajur aceso a noite toda (pisca no 03:14)
   contrato.visible = false;
   for (const p of PERS) { p.mesh.visible = p.sh.visible = false; p.st = null; p.alvo = null; p.contato = null; }
-  return { sofa: { vel: 0 }, hatch: { H: 0, phi: 0, py: 0 }, fb: false };
+  return { sofa: { vel: 0 }, hatch: { H: 0, phi: 0, py: 0 }, fb: false, porta: pe };
 }
-const relogioSeg = t => t < 8.2 ? 20 * 3600 + 15 * 60 + t : 3 * 3600 + (t - DT.dong); // noite (20:15) até o salto de tempo do corte E1; 03:00:00 exato na badalada
 let QAD = null;
 
 export function renderFrame(tIn) {
@@ -1231,64 +1235,65 @@ export function renderFrame(tIn) {
   const pl = PLANOS2.find(p => t >= p[1] && t < p[2]) || PLANOS2[PLANOS2.length - 1]; ctx.plano = pl[0]; ctx.seg = pl[3];
   const bt = t - pl[1], u = bt / (pl[2] - pl[1]);
   renderer.clippingPlanes = []; fachada.visible = pl[0] === 'A1' || pl[0] === 'A2';
-  luzPoste.intensity = fachada.visible ? 40 : 0; luzJanela.intensity = fachada.visible ? 14 * (1 + .5 * Math.exp(-Math.max(0, t - DT.kaching) * 6) * (t >= DT.kaching ? 1 : 0)) : 0;
-  const qa = { contato: null, preco: null, clausula: 0, check: false, reflexo: null, amigo: null, relogio: null };
+  const tTrov = t - ev('trovao').t, kch = pulso(t, 'caixa_registradora', .35);
+  luzPoste.intensity = fachada.visible ? 40 : 0; luzJanela.intensity = fachada.visible ? 14 * (1 + 1.2 * kch) : 0;
+  const qa = { contato: null, preco: null, clausula: 0, ass: 0, check: false, amigo: null, relogio: null, flash: 0, riso: 0 };
   desenhaContrato(0, 0, false);
-  if (pl[0] === 'A1' || pl[0] === 'A2') {
+  if (fachada.visible) {
     ctx.luz = 'lua';
-    if (pl[0] === 'A1') { camL([FX0 + .8, 3.4, 25, FX0, 8.2, 0, 52], [FX0 + .6, 3.6, 21.5, FX0, 8.4, 0, 50], easeIO(u)); tranco(t, 0, 1.2, .45); }
+    if (pl[0] === 'A1') { camL([FX0 + .8, 3.4, 25, FX0, 8.2, 0, 52], [FX0 + .6, 3.6, 21.5, FX0, 8.4, 0, 50], easeIO(u)); tranco(t, ev('trovao').t, 1.2, .45); }
     else { camL([JANELA.x + .35, JANELA.y - .1, JANELA.z + 4.4, JANELA.x, JANELA.y - .2, JANELA.z, 38], [JANELA.x + .2, JANELA.y - .15, JANELA.z + 3.1, JANELA.x, JANELA.y - .22, JANELA.z, 36], easeIO(u)); balanco(t, .3);
-      const a = t - DT.kaching; if (a >= 0 && a < .3) camera.fov -= Math.sin(a / .3 * Math.PI) * 4; }
-    ctx.flashFb = t < .08 ? .45 : t > .16 && t < .24 ? .35 : t < .38 ? .12 * (1 - t / .38) : 0;
-    ctx.overlays.push(() => { chuva(t, 1.1, .55); raio(t); });
+      camera.fov -= 4 * kch; }
+    ctx.flashFb = tTrov < 0 ? 0 : tTrov < .08 ? .45 : tTrov > .16 && tTrov < .24 ? .35 : tTrov < .38 ? .12 * (1 - tTrov / .38) : 0; qa.flash = ctx.flashFb;
+    ctx.overlays.push(() => { chuva(t, 1.1, .55); raio(tTrov); });
     qa.preco = proj(placa.localToWorld(V(0, -.05, 0)));
-  } else if (pl[0] === 'B' || pl[0] === 'C' || pl[0] === 'D') {
+  } else {
     ctx.luz = 'noite';
+    // o cético: MESMO lugar o tempo todo; de B a E1 olha o contrato (à direita dele); em E2 vira pra porta (esquerda) na 1ª batida
+    const naPorta = t >= ev('batida_porta_1').t, sus = t >= ev('macaneta_gira').t;
+    const ri = sm(0, .1, t - ev('risada_debochada').t) * (1 - sm(.45, .7, t - ev('risada_debochada').t)); qa.riso = ri;
+    const alvo = naPorta ? { x: -11.4, z: .2, nome: 'porta' } : t >= SALTO_TEMPO ? { x: REL.x, z: -6.9, nome: 'relogio' } : { x: AM.x + 1.5, z: AM.z, nome: 'contrato' };
+    const expr = sus ? 'shock' : naPorta ? 'worried' : ri > .05 ? 'laugh' : pl[0] === 'E1' || pl[0] === 'E2' ? 'worried' : 'skeptic';
+    // câmera provisória (poe gira o plano do personagem pra câmera); B e E2 têm enquadramento próprio
     if (pl[0] === 'B') { camL([-4.4, 4.1, 7.8, -5.1, 3.2, -1.0, 46], [-4.5, 4.0, 6.6, -5.1, 3.2, -1.0, 44], easeIO(u)); balanco(t, .6); }
-    else camera.position.set(-4.8, 2.6, 2.0); // provisório (o enquadramento final é relativo ao papel)
-    const ri = sm(DT.pff, DT.pff + .1, t) * (1 - sm(DT.pff + .45, DT.pff + .7, t));
-    poe(amigo, AM.x, AM.z, { x: AM.x + 1.5, z: AM.z, nome: 'contrato' }, { pose: 'segura', expr: ri > .05 ? 'laugh' : 'skeptic', riso: ri, look: 1, roupa: 'dia' }, t);
+    else if (pl[0] === 'E2') { camL([-8.3, 4.0, 10.6, -8.55, 2.9, -1.0, 56], [-8.45, 3.95, 10.8, -8.65, 2.9, -1.0, 59.5], easeIO(u)); balanco(t, .35);
+      for (const id of ['batida_porta_1', 'batida_porta_2', 'batida_porta_3']) tranco(t, ev(id).t, .5, .2); camera.fov -= 3 * pulso(t, 'rangido_porta', .5); }
+    else camera.position.set(-4.8, 2.6, 2.0);
+    poe(amigo, AM.x, AM.z, alvo, { pose: 'segura', expr, riso: ri, trem: sus ? 1 : .3, look: 1, roupa: 'dia' }, t);
     qa.contato = seguraContrato(amigo); const cc = contrato.position;
-    const dest = pl[0] === 'C' ? sm(5.05, 5.35, t) : pl[0] === 'D' ? 1 : 0; // cláusula 7 acende na fala da regra e fica acesa
-    const ass = pl[0] === 'D' ? sm(DT.caneta[0], DT.caneta[1], t) : 0, chk = pl[0] === 'D' && t >= DT.plim;
-    desenhaContrato(dest, ass, chk); qa.clausula = dest; qa.check = chk;
-    if (pl[0] === 'C') { // POV do cético: o papel na mão dele, desce do preço pra cláusula 7
+    const fala = TS.palavras.find(p => p.seg === 'S03' && p.palavra.startsWith('3:14'));
+    const dest = pl[0] === 'C' ? sm(fala.inicio_s, fala.inicio_s + .25, t) : t >= PLANOS2[4][1] ? 1 : 0;
+    const cn = ev('caneta_rabisco'), ass = t < cn.t ? 0 : sm(cn.t, cn.ate, t), chk = t >= ev('plim_celular').t;
+    desenhaContrato(dest, pl[0] === 'B' || pl[0] === 'C' ? 0 : ass, pl[0] === 'B' || pl[0] === 'C' ? false : chk); qa.clausula = dest; qa.ass = ass; qa.check = chk;
+    if (pl[0] === 'C') { // o que o cético lê: desce do preço pra cláusula 7; punch no "porta"
       const k = easeIO(sm(.15, 1.6, bt)); camL([cc.x - .3, cc.y + .3, cc.z + 3.1, cc.x - .02, cc.y + .2, cc.z, 44], [cc.x - .22, cc.y - .1, cc.z + 2.35, cc.x, cc.y - .18, cc.z, 44], k); balanco(t, .15);
-      const a = t - DT.dun; if (a >= 0 && a < .3) camera.fov -= Math.sin(a / .3 * Math.PI) * 4;
-    } else if (pl[0] === 'D') { // assina sem ler (rabisco + "Li e aceito"), câmera no pé do papel
+      camera.fov -= 4 * pulso(t, 'sting_porta');
+    } else if (pl[0] === 'D') { // assina sem ler + "Li e aceito"
       camL([cc.x - .1, cc.y - .4, cc.z + 2.3, cc.x, cc.y - .48, cc.z, 44], [cc.x - .1, cc.y - .42, cc.z + 2.05, cc.x, cc.y - .5, cc.z, 43], u); balanco(t, .15);
-      const a = t - DT.plim; if (a >= 0 && a < .3) camera.fov -= Math.sin(a / .3 * Math.PI) * 3;
-      const tipC = ass < 1 && t >= DT.caneta[0] ? RABISCO(ass) : t < DT.caneta[0] ? RABISCO(0) : [CT_CHECK[0] + 4, CT_CHECK[1] - 6];
-      const tip = ctMundo(...tipC); ctx.overlays.push(() => maoCaneta(tip)); qa.caneta = { tip: tip.toArray() };
+      camera.fov -= 3 * pulso(t, 'plim_celular');
+      const tipC = t < cn.t ? RABISCO(0) : ass < 1 ? RABISCO(ass) : [CT_CHECK[0] + 4, CT_CHECK[1] - 6];
+      const tip = ctMundo(...tipC); ctx.overlays.push(() => maoCaneta(tip)); qa.caneta = tip.toArray();
+    } else if (pl[0] === 'E1') { // close do relógio: 03:13 → 03:14 no clique
+      camL([REL.x + .15, REL.y - .1, -4.2, REL.x, REL.y, -7.15, 40], [REL.x + .1, REL.y - .05, -4.7, REL.x, REL.y, -7.15, 40], u);
+      const p = pulso(t, 'clique_0314', .35); camera.fov -= 7 * p; tranco(t, ev('clique_0314').t, .8, .35);
     }
+    ctx.piscaLuz = .35 * pulso(t, 'luz_pisca', .25);
     qa.preco = proj(ctMundo(...CT_PRECO)); qa.clausulaTela = proj(ctMundo(...CT_CLAUS));
     ctx.overlays.push(() => chuva(t, .25, .14)); // chuva lá fora (abafada)
-  } else if (pl[0] === 'E1') {
-    ctx.luz = t < DT.dong + .4 ? 'noite' : 'lua';
-    camL([REL.x + .15, REL.y - .1, -4.2, REL.x, REL.y, -7.15, 40], [REL.x + .1, REL.y - .05, -4.7, REL.x, REL.y, -7.15, 40], u);
-    const a = t - DT.dong; if (a >= 0 && a < .35) { camera.fov -= Math.sin(a / .35 * Math.PI) * 7; tranco(t, DT.dong, .8, .35); }
-    ctx.piscaLuz = t > DT.dong + .3 ? .25 * sm(DT.dong + .3, DT.dong + .4, t) : 0;
-  } else { // E2: a pista — ele olha o espelho (quebra a regra), vira; o reflexo NÃO vira e sorri pra câmera
-    ctx.luz = 'lua';
-    const k = easeIO(sm(DT.vump - 9.0, 1.0, bt)); camL([-4.3, 4.2, 6.2, -4.1, 3.4, -5.0, 50], [-3.4, 3.9, 1.6, -3.2, 3.4, -6.0, 44], k); balanco(t, .4);
-    const virou = t >= DT.vira;
-    poe(amigo, AM_E.x, AM_E.z, virou ? { x: -10, z: AM_E.z, nome: 'porta' } : { x: ESP.x, z: ESP.z, nome: 'espelho' }, { pose: 'segura', expr: virou ? 'skeptic' : 'worried', look: 1, roupa: 'dia' }, t);
-    qa.contato = seguraContrato(amigo); desenhaContrato(1, 1, true);
-    const sorri = t >= DT.vump, stR = { pose: 'segura', expr: sorri ? 'laugh' : 'worried', riso: sorri ? .55 : 0, look: sorri ? 0 : 1, roupa: 'dia' };
-    qa.reflexo = { olha: sorri ? 'camera' : 'amigo', face_no_espelho: -1, virou_junto: false };
   }
-  relogioParede.visible = true; desenhaRelogio(relogioSeg(t)); qa.relogio = relogioSeg(t);
-  if (pl[0] === 'E2') { const sorri = t >= DT.vump; desenhaEspelho(t, { pose: 'segura', expr: sorri ? 'laugh' : 'worried', riso: sorri ? .55 : 0, look: sorri ? 0 : 1, roupa: 'dia' }, false); }
-  else desenhaEspelho(t, null, ctx.luz !== 'lua');
-  ctx.overlays.push(() => onomatopeias(t));
+  relogioParede.visible = true; desenhaRelogio(relogioSeg(t)); qa.relogio = hhmm(relogioSeg(t)); qa.relogio_s = relogioSeg(t);
   sofaSombra.position.set(sofa.position.x, .03, sofa.position.z); sofaSombra.rotation.z = sofa.rotation.y; sofaSombra.material.opacity = .3;
   camera.updateProjectionMatrix(); camera.lookAt(camAlvo);
   setLuz(ctx.luz);
   if (fachada.visible) { scene.background.set(0x141a33); hemi.intensity = .8 + 1.6 * ctx.flashFb; }
   renderer.render(scene, camera); hudDraw(t, ctx);
   const fw = V(); camera.getWorldDirection(fw);
-  if (amigo.mesh.visible) qa.amigo = { face: amigo.face, alvo: amigo.alvo.nome, pose: amigo.st.pose, expr: amigo.st.expr };
-  ULT = { t, ctx, w }; QAD = { t, plano: ctx.plano, seg: ctx.seg, cam_dir_z: fw.z, fachada: fachada.visible, leg: ctx.leg ? ctx.leg.txt : null, ...qa };
+  const tela = v => { const q = v.clone().project(camera); return [q.x * .5 + .5, -q.y * .5 + .5, Math.abs(q.z) < 1]; };
+  if (amigo.mesh.visible) qa.amigo = { x: amigo.mesh.position.x, z: amigo.mesh.position.z, face: amigo.face, alvo: amigo.alvo.nome, pose: amigo.st.pose, expr: amigo.st.expr, tela: tela(V(AM.x, 3, AM.z)) };
+  const bolaW = V(); bola.getWorldPosition(bolaW);
+  ULT = { t, ctx, w };
+  QAD = { t, plano: ctx.plano, seg: ctx.seg, cam_dir_z: fw.z, fov: camera.fov, fachada: fachada.visible, porta: { ang: w.porta.ang, mac: w.porta.mac, olhos: olhos.visible, tela: tela(bolaW) }, relogio_tela: tela(relogioParede.position),
+    leg: ctx.leg ? { txt: ctx.leg.txt, n: ctx.leg.palavras_na_tela, fundo: ctx.leg.caixa_de_fundo, inicio: ctx.leg.ativa.inicio_s } : null, luz_abajur: lampLight.intensity, ...qa };
 }
 window.__demoProbe = (f, w, h) => { if (w && h) ajustarTamanho(w, h); renderFrame(f / FPS); return JSON.parse(JSON.stringify(QAD)); };
 

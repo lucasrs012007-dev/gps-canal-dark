@@ -1,5 +1,5 @@
 {
- "fonte": "roteiro da demo (SEM voz): tempos ESTIMADOS ~2,7 palavras/s; ao gravar a voz, trocar por ASR do master",
+ "fonte": "audio/voice_manifest.json (tempos ALVO, voz não gerada)",
  "estimado": true,
  "duracao_s": 10.0,
  "segmentos": [
@@ -25,7 +25,7 @@
    "end": 6.4,
    "fala_ini": 4.35,
    "fala_fim": 6.3,
-   "subtitle": "Cláusula 7: às 3h, não olhe o espelho."
+   "subtitle": "Regra: às 3:14, não abra a porta."
   },
   {
    "id": "S04",
@@ -39,9 +39,9 @@
    "id": "S05",
    "start": 8.2,
    "end": 10.0,
-   "fala_ini": 8.6,
-   "fala_fim": 9.25,
-   "subtitle": "Três horas."
+   "fala_ini": 8.64,
+   "fala_fim": 9.06,
+   "subtitle": "Três e catorze."
   }
  ],
  "palavras": [
@@ -107,49 +107,43 @@
   },
   {
    "seg": "S03",
-   "palavra": "Cláusula",
+   "palavra": "Regra:",
    "inicio_s": 4.35,
-   "fim_s": 4.8
-  },
-  {
-   "seg": "S03",
-   "palavra": "7:",
-   "inicio_s": 4.8,
-   "fim_s": 5.05
+   "fim_s": 4.72
   },
   {
    "seg": "S03",
    "palavra": "às",
-   "inicio_s": 5.05,
-   "fim_s": 5.17
+   "inicio_s": 4.72,
+   "fim_s": 4.86
   },
   {
    "seg": "S03",
-   "palavra": "3h,",
-   "inicio_s": 5.17,
-   "fim_s": 5.45
+   "palavra": "3:14,",
+   "inicio_s": 4.86,
+   "fim_s": 5.4
   },
   {
    "seg": "S03",
    "palavra": "não",
-   "inicio_s": 5.5,
-   "fim_s": 5.65
+   "inicio_s": 5.45,
+   "fim_s": 5.62
   },
   {
    "seg": "S03",
-   "palavra": "olhe",
-   "inicio_s": 5.65,
-   "fim_s": 5.85
+   "palavra": "abra",
+   "inicio_s": 5.62,
+   "fim_s": 5.84
   },
   {
    "seg": "S03",
-   "palavra": "o",
-   "inicio_s": 5.85,
+   "palavra": "a",
+   "inicio_s": 5.84,
    "fim_s": 5.92
   },
   {
    "seg": "S03",
-   "palavra": "espelho.",
+   "palavra": "porta.",
    "inicio_s": 5.92,
    "fim_s": 6.3
   },
@@ -192,14 +186,20 @@
   {
    "seg": "S05",
    "palavra": "Três",
-   "inicio_s": 8.6,
-   "fim_s": 8.85
+   "inicio_s": 8.64,
+   "fim_s": 8.8
   },
   {
    "seg": "S05",
-   "palavra": "horas.",
-   "inicio_s": 8.85,
-   "fim_s": 9.25
+   "palavra": "e",
+   "inicio_s": 8.8,
+   "fim_s": 8.86
+  },
+  {
+   "seg": "S05",
+   "palavra": "catorze.",
+   "inicio_s": 8.86,
+   "fim_s": 9.06
   }
  ]
 }

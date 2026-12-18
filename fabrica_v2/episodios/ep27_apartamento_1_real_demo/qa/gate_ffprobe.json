@@ -7,7 +7,7 @@
   "video_s": 10,
   "audio_s": 10,
   "dif_s": 0,
-  "bytes": 2441534
+  "bytes": 2630235
  },
  "1080": {
   "w": 1080,
@@ -17,14 +17,14 @@
   "video_s": 10,
   "audio_s": 10,
   "dif_s": 0,
-  "bytes": 9419207
+  "bytes": 9704814
  },
  "movimento": {
   "pares": 599,
   "identicos": 0,
   "quase_parados_lt_0_05": 0,
-  "mad_min": 0.122,
-  "mad_med": 5.187
+  "mad_min": 0.099,
+  "mad_med": 5.095
  },
  "ok": true
 }

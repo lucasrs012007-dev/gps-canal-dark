@@ -1,0 +1,193 @@
+{
+ "titulo": "EP27 demo — Porta 03:14",
+ "status": "MANIFESTO PRONTO, VOZ NÃO GERADA (gerar só com OK do Lucas: voz e texto confirmados antes; 1x, sem regenerar)",
+ "voz_sugerida": "ElevenLabs Nikolas (voz atual do canal — confirmar)",
+ "duracao_total_s": 10.0,
+ "fala_lida_como": {
+  "3:14": "três e catorze",
+  "1": "um"
+ },
+ "regra_de_tempo": "cada palavra tem inicio_s/fim_s ALVO; ao gerar, alinhar (ASR) e re-sincronizar legenda/beats pelos tempos reais",
+ "segments": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "end": 2.1,
+   "text": "Esse apê custa 1 real.",
+   "fala_ini": 0.2,
+   "fala_fim": 1.85,
+   "palavras": [
+    {
+     "palavra": "Esse",
+     "inicio_s": 0.2,
+     "fim_s": 0.42
+    },
+    {
+     "palavra": "apê",
+     "inicio_s": 0.42,
+     "fim_s": 0.72
+    },
+    {
+     "palavra": "custa",
+     "inicio_s": 0.72,
+     "fim_s": 1.02
+    },
+    {
+     "palavra": "1",
+     "inicio_s": 1.02,
+     "fim_s": 1.25
+    },
+    {
+     "palavra": "real.",
+     "inicio_s": 1.25,
+     "fim_s": 1.85
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "start": 2.1,
+   "end": 4.2,
+   "text": "Ninguém passa da primeira noite.",
+   "fala_ini": 2.3,
+   "fala_fim": 4.05,
+   "palavras": [
+    {
+     "palavra": "Ninguém",
+     "inicio_s": 2.3,
+     "fim_s": 2.7
+    },
+    {
+     "palavra": "passa",
+     "inicio_s": 2.7,
+     "fim_s": 3.0
+    },
+    {
+     "palavra": "da",
+     "inicio_s": 3.0,
+     "fim_s": 3.12
+    },
+    {
+     "palavra": "primeira",
+     "inicio_s": 3.12,
+     "fim_s": 3.55
+    },
+    {
+     "palavra": "noite.",
+     "inicio_s": 3.55,
+     "fim_s": 4.05
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "start": 4.2,
+   "end": 6.4,
+   "text": "Regra: às 3:14, não abra a porta.",
+   "fala_ini": 4.35,
+   "fala_fim": 6.3,
+   "palavras": [
+    {
+     "palavra": "Regra:",
+     "inicio_s": 4.35,
+     "fim_s": 4.72
+    },
+    {
+     "palavra": "às",
+     "inicio_s": 4.72,
+     "fim_s": 4.86
+    },
+    {
+     "palavra": "3:14,",
+     "inicio_s": 4.86,
+     "fim_s": 5.4
+    },
+    {
+     "palavra": "não",
+     "inicio_s": 5.45,
+     "fim_s": 5.62
+    },
+    {
+     "palavra": "abra",
+     "inicio_s": 5.62,
+     "fim_s": 5.84
+    },
+    {
+     "palavra": "a",
+     "inicio_s": 5.84,
+     "fim_s": 5.92
+    },
+    {
+     "palavra": "porta.",
+     "inicio_s": 5.92,
+     "fim_s": 6.3
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "start": 6.4,
+   "end": 8.2,
+   "text": "Ele assinou igual termo de celular.",
+   "fala_ini": 6.55,
+   "fala_fim": 8.05,
+   "palavras": [
+    {
+     "palavra": "Ele",
+     "inicio_s": 6.55,
+     "fim_s": 6.7
+    },
+    {
+     "palavra": "assinou",
+     "inicio_s": 6.7,
+     "fim_s": 7.05
+    },
+    {
+     "palavra": "igual",
+     "inicio_s": 7.05,
+     "fim_s": 7.3
+    },
+    {
+     "palavra": "termo",
+     "inicio_s": 7.3,
+     "fim_s": 7.55
+    },
+    {
+     "palavra": "de",
+     "inicio_s": 7.55,
+     "fim_s": 7.62
+    },
+    {
+     "palavra": "celular.",
+     "inicio_s": 7.62,
+     "fim_s": 8.05
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "start": 8.2,
+   "end": 10.0,
+   "text": "Três e catorze.",
+   "fala_ini": 8.64,
+   "fala_fim": 9.06,
+   "palavras": [
+    {
+     "palavra": "Três",
+     "inicio_s": 8.64,
+     "fim_s": 8.8
+    },
+    {
+     "palavra": "e",
+     "inicio_s": 8.8,
+     "fim_s": 8.86
+    },
+    {
+     "palavra": "catorze.",
+     "inicio_s": 8.86,
+     "fim_s": 9.06
+    }
+   ]
+  }
+ ]
+}

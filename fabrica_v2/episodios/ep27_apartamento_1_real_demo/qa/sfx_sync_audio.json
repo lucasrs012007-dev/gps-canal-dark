@@ -1,0 +1,120 @@
+{
+ "nota": "pico de energia (janelas de 10 ms) nos 120 ms depois vs 60 ms antes do início de cada efeito em audio/sfx_mix.wav (whoosh começa 0,09 s antes do corte pra estourar NO corte); >0 dB = entra no tempo do mapa",
+ "cues": [
+  {
+   "id": "trovao",
+   "t_mapa": 0.0,
+   "inicio_audio_s": 0.0,
+   "ganho_db": 67.0
+  },
+  {
+   "id": "whoosh_corte",
+   "t_mapa": 1.0,
+   "inicio_audio_s": 0.91,
+   "ganho_db": 5.2
+  },
+  {
+   "id": "caixa_registradora",
+   "t_mapa": 1.1,
+   "inicio_audio_s": 1.1,
+   "ganho_db": 7.0
+  },
+  {
+   "id": "whoosh_corte_2",
+   "t_mapa": 2.1,
+   "inicio_audio_s": 2.01,
+   "ganho_db": 8.5
+  },
+  {
+   "id": "risada_debochada",
+   "t_mapa": 3.8,
+   "inicio_audio_s": 3.8,
+   "ganho_db": 25.9
+  },
+  {
+   "id": "whoosh_corte_3",
+   "t_mapa": 4.2,
+   "inicio_audio_s": 4.11,
+   "ganho_db": 9.7
+  },
+  {
+   "id": "sting_porta",
+   "t_mapa": 5.92,
+   "inicio_audio_s": 5.92,
+   "ganho_db": 30.2
+  },
+  {
+   "id": "whoosh_corte_4",
+   "t_mapa": 6.4,
+   "inicio_audio_s": 6.31,
+   "ganho_db": 0.8
+  },
+  {
+   "id": "caneta_rabisco",
+   "t_mapa": 6.6,
+   "inicio_audio_s": 6.6,
+   "ganho_db": 2.6
+  },
+  {
+   "id": "plim_celular",
+   "t_mapa": 7.7,
+   "inicio_audio_s": 7.7,
+   "ganho_db": 25.7
+  },
+  {
+   "id": "whoosh_corte_5",
+   "t_mapa": 8.2,
+   "inicio_audio_s": 8.11,
+   "ganho_db": 12.2
+  },
+  {
+   "id": "clique_0314",
+   "t_mapa": 8.6,
+   "inicio_audio_s": 8.6,
+   "ganho_db": 28.3
+  },
+  {
+   "id": "luz_pisca",
+   "t_mapa": 8.6,
+   "inicio_audio_s": 8.6,
+   "ganho_db": 28.3
+  },
+  {
+   "id": "whoosh_corte_6",
+   "t_mapa": 9.0,
+   "inicio_audio_s": 8.91,
+   "ganho_db": 16.9
+  },
+  {
+   "id": "batida_porta_1",
+   "t_mapa": 9.1,
+   "inicio_audio_s": 9.1,
+   "ganho_db": 10.0
+  },
+  {
+   "id": "batida_porta_2",
+   "t_mapa": 9.28,
+   "inicio_audio_s": 9.28,
+   "ganho_db": 15.3
+  },
+  {
+   "id": "batida_porta_3",
+   "t_mapa": 9.46,
+   "inicio_audio_s": 9.46,
+   "ganho_db": 27.5
+  },
+  {
+   "id": "macaneta_gira",
+   "t_mapa": 9.58,
+   "inicio_audio_s": 9.58,
+   "ganho_db": 8.7
+  },
+  {
+   "id": "rangido_porta",
+   "t_mapa": 9.7,
+   "inicio_audio_s": 9.7,
+   "ganho_db": 12.1
+  }
+ ],
+ "ok": true
+}
