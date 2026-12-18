@@ -1,0 +1,10 @@
+{
+ "episodio_id": "ep26_moveis_toda_noite_demo",
+ "titulo": "E se alguém mudasse seus móveis toda noite? (DEMO)",
+ "scene_module": "./scene_ep26_demo.js",
+ "duracao_s": 15.0,
+ "fps": 30,
+ "total_frames": 450,
+ "status": "DEMO 15s sem voz, aguardando OK do Lucas. Nao e episodio completo; nao disparar Turbo; nao postar.",
+ "molde_ref": "REA Ricks Clips: gancho de acao 0-2s, riso cetico (~18s no completo), revelacao visual (~48s no completo) antes da explicacao. Na demo os 3 momentos estao comprimidos em 15s."
+}
