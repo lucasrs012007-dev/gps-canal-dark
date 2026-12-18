@@ -1,9 +1,28 @@
-// EP26 DEMO 15s — "E se alguém mudasse seus móveis toda noite?"
+// EP26 DEMO v2 (15s) — "E se alguém mudasse seus móveis toda noite?"
+// Ajustes Gemini/Lucas v2: sofá JÁ deslizando no frame 0 com referência fixa (tapete, rodapé, janela, sombras);
+// corte pra reação em 1.5s; riso cético curto (6.3–8.3 = 2.0s); nos 15s só SOFÁ + CÉTICA + PISTA PARCIAL
+// (dedos segurando o sofá por baixo) — sem revelação completa (sem criatura inteira, sem olhos acendendo).
 // Molde EP04/Ricks: 2D contorno grosso (personagens em canvas) sobre 3D claro (Three.js).
-// Ref REA (só molde, não personagens/roteiro): gancho de AÇÃO 0-2s, riso cético, revelação visual antes da explicação.
-// Demo SEM voz: legenda placeholder (timestamps.json "estimado"). Cada quadro = renderFrame(t) puro.
+// Demo SEM voz: legenda placeholder (timestamps.json "estimado"). Cada quadro = renderFrame(t) puro (determinístico).
 import * as THREE from 'three';
 export const DUR = 15.0, FPS = 30;
+// Área limpa (safe area) do QA: fora dela fica a UI das plataformas (topo, coluna de botões à direita, faixa da legenda/descrição)
+export const SAFE = { l: .06, r: .86, t: .09, b: .80 };
+// Tempos dos planos (s)
+export const T = {
+  reacao: 1.5, manha: 3.0, dupla: 5.3, close: 6.6, noite: 8.3, insert: 9.9, nv: 11.5, zoom: 13.2, fim: DUR,
+  risoIni: 6.3, risoFim: 8.3, pataIni: 13.0, pataSome: 14.25,
+};
+export const PLANOS = [
+  ['P0', 0, T.reacao, 'Gancho: sofá já deslizando no frame 0, câmera travada, refs fixas'],
+  ['P1', T.reacao, T.manha, 'Reação: close do Zeca na porta, !?'],
+  ['P2', T.manha, T.dupla, 'Manhã: bagunça + café derramado (punch-in)'],
+  ['P3', T.dupla, T.close, '3/4: Zeca explica, Bia cética; explode no riso em 6.3s'],
+  ['P4', T.close, T.noite, 'Close do riso cético (riso 6.3–8.3 = 2.0s)'],
+  ['P5', T.noite, T.insert, 'Noite: Zeca arma o celular'],
+  ['P6', T.insert, T.nv, 'Insert REC → mergulho na tela'],
+  ['P7', T.nv, T.fim, 'Visão noturna: sofá treme/anda + pista parcial (dedos), zoom digital'],
+];
 let TS = { palavras: [], duracao_s: DUR }; export function definirTimestamps(ts) { if (ts) TS = ts; }
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -24,6 +43,8 @@ export function ajustarTamanho(w, h) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * clamp(k, 0, 1);
 const sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 const ease = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
+const frac = v => v - Math.floor(v);
+const hash = n => frac(Math.sin(n * 91.7 + 13.1) * 43758.5453);
 const INK = '#0b0f19';
 const inkMat = new THREE.MeshBasicMaterial({ color: 0x0b0f19, side: THREE.BackSide });
 const M = (c, r = .8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
@@ -49,31 +70,37 @@ function cyl(p, rt, rb, h, mat, x = 0, y = 0, z = 0, ol = .035) {
   if (ol) outline(o, ol); p.add(o); return o;
 }
 
-// ---------------- LUZ PADRÃO: Key + Hemisphere + Rim (+ lâmpada quente à noite) ----------------
+// ---------------- LUZ PADRÃO: Key + Hemisphere + Rim (+ abajur/corredor quentes à noite) ----------------
+// Key SEMPRE do mesmo ângulo (frente-direita) em todas as cenas; a noite muda cor/intensidade e o rim vem da janela.
 const hemi = new THREE.HemisphereLight(0xfff4e6, 0xe8b98a, 1.15); scene.add(hemi);
 const key = new THREE.DirectionalLight(0xffe6c0, 2.6); key.position.set(9, 16, 12); key.castShadow = true;
 key.shadow.mapSize.set(1536, 1536); Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16 });
 key.shadow.bias = -0.0005; key.shadow.radius = 4; scene.add(key);
 const rim = new THREE.DirectionalLight(0xbfe2ff, 1.0); rim.position.set(-8, 10, -14); scene.add(rim);
-const lampLight = new THREE.PointLight(0xffb45e, 0, 16, 1.6); lampLight.position.set(-7.4, 4.6, -5.2); scene.add(lampLight);
+const lampLight = new THREE.PointLight(0xffb45e, 0, 12, 1.6); scene.add(lampLight);
+const luzCorredor = new THREE.PointLight(0xffc27a, 0, 12, 1.4); luzCorredor.position.set(-10.2, 4.6, -1.3); scene.add(luzCorredor);
 function setLuz(modo) {
+  key.position.set(9, 16, 12);
   if (modo === 'dia') {
     scene.background = new THREE.Color(0xf6e7cf); scene.fog = new THREE.Fog(0xf6e7cf, 40, 90);
     hemi.color.set(0xfff4e6); hemi.groundColor.set(0xe8b98a); hemi.intensity = 1.15;
-    key.color.set(0xffe6c0); key.intensity = 2.6; key.position.set(9, 16, 12);
-    rim.color.set(0xbfe2ff); rim.intensity = 1.0; lampLight.intensity = 0; renderer.toneMappingExposure = 1.12;
+    key.color.set(0xffe6c0); key.intensity = 2.6;
+    rim.color.set(0xbfe2ff); rim.intensity = 1.0; rim.position.set(-8, 10, -14);
+    lampLight.intensity = 0; luzCorredor.intensity = 0; renderer.toneMappingExposure = 1.12;
     windowGlass.material.map = texCeuDia; tvTela.material.color.set(0x1a2230);
   } else if (modo === 'noite') { // noite "clara": azul legível, nunca escuro sobre escuro
     scene.background = new THREE.Color(0x2b3566); scene.fog = new THREE.Fog(0x2b3566, 40, 90);
-    hemi.color.set(0xa9b8ff); hemi.groundColor.set(0x4a3f7a); hemi.intensity = 1.25;
-    key.color.set(0xc4d4ff); key.intensity = 1.7; key.position.set(5, 14, -10); // luar entrando pela janela
-    rim.color.set(0x8fb4ff); rim.intensity = 1.3; lampLight.intensity = 38; renderer.toneMappingExposure = 1.22;
+    hemi.color.set(0xb4c2ff); hemi.groundColor.set(0x51468a); hemi.intensity = 1.35;
+    key.color.set(0xc8d6ff); key.intensity = 1.6;
+    rim.color.set(0x9cc0ff); rim.intensity = 1.7; rim.position.set(4, 9, -14); // luar pela janela = contorno
+    if (!lampLight.userData.off) lampLight.intensity = 30; renderer.toneMappingExposure = 1.2;
     windowGlass.material.map = texCeuNoite; tvTela.material.color.set(0x0e1426);
-  } else { // 'nv' visão noturna da câmera do celular
+  } else { // 'nv' visão noturna da câmera do celular (infravermelho)
     scene.background = new THREE.Color(0x0b3a18); scene.fog = new THREE.Fog(0x0b3a18, 14, 40);
     hemi.color.set(0x9dffb0); hemi.groundColor.set(0x145c26); hemi.intensity = 1.7;
-    key.color.set(0xb8ffc4); key.intensity = 1.5; key.position.set(6, 12, 8);
-    rim.color.set(0x7dff9a); rim.intensity = 1.2; lampLight.intensity = 0; renderer.toneMappingExposure = 1.15;
+    key.color.set(0xb8ffc4); key.intensity = 1.5;
+    rim.color.set(0x7dff9a); rim.intensity = 1.2; rim.position.set(4, 9, -14);
+    lampLight.intensity = 0; luzCorredor.intensity = 0; renderer.toneMappingExposure = 1.15;
     windowGlass.material.map = texCeuNoite; tvTela.material.color.set(0x0e2a14);
   }
   windowGlass.material.needsUpdate = true;
@@ -88,12 +115,12 @@ const texPiso = ctex(512, 512, g => {
     g.strokeStyle = 'rgba(120,70,30,.22)'; g.lineWidth = 2;
     for (let k = 0; k < 4; k++) { g.beginPath(); const y = i * 64 + 12 + k * 13; g.moveTo(0, y); g.bezierCurveTo(170, y + 4, 340, y - 4, 512, y + 2); g.stroke(); }
   }
-}, 5, 5);
+}, 8, 10);
 const texParede = ctex(512, 512, g => {
   g.fillStyle = '#f4e2c2'; g.fillRect(0, 0, 512, 512);
   for (let x = 0; x < 512; x += 64) { g.fillStyle = 'rgba(232,150,110,.16)'; g.fillRect(x, 0, 26, 512); }
   g.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc((i * 97) % 512, (i * 151) % 512, 5, 0, 7); g.fill(); }
-}, 6, 2);
+}, 9.6, 3.64);
 function ceuTex(noite) {
   return ctex(512, 512, g => {
     const gr = g.createLinearGradient(0, 0, 0, 512);
@@ -113,16 +140,21 @@ function ceuTex(noite) {
 }
 const texCeuDia = ceuTex(false), texCeuNoite = ceuTex(true);
 const sala = new THREE.Group(); scene.add(sala);
-const piso = new THREE.Mesh(new THREE.PlaneGeometry(30, 24), new THREE.MeshStandardMaterial({ map: texPiso, roughness: .75 }));
-piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0, 0); piso.receiveShadow = true; sala.add(piso);
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), new THREE.MeshStandardMaterial({ map: texPiso, roughness: .75 }));
+piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0, 6); piso.receiveShadow = true; sala.add(piso);
 const matParede = new THREE.MeshStandardMaterial({ map: texParede, roughness: .95 });
-const paredeFundo = new THREE.Mesh(new THREE.PlaneGeometry(30, 11), matParede); paredeFundo.position.set(0, 5.5, -7.2); paredeFundo.receiveShadow = true; sala.add(paredeFundo);
-const paredeEsq = new THREE.Mesh(new THREE.PlaneGeometry(24, 11), matParede); paredeEsq.rotation.y = Math.PI / 2; paredeEsq.position.set(-11.5, 5.5, 0); paredeEsq.receiveShadow = true; sala.add(paredeEsq);
-box(sala, 30, .5, .2, M(0xffffff), 0, .25, -7.1, 0); box(sala, .2, .5, 24, M(0xffffff), -11.4, .25, 0, 0);
-// porta na parede esquerda
+const paredeFundo = new THREE.Mesh(new THREE.PlaneGeometry(48, 20), matParede); paredeFundo.position.set(0, 10, -7.2); paredeFundo.receiveShadow = true; sala.add(paredeFundo);
+const paredeEsq = new THREE.Mesh(new THREE.PlaneGeometry(48, 20), matParede); paredeEsq.rotation.y = Math.PI / 2; paredeEsq.position.set(-11.5, 10, 6); paredeEsq.receiveShadow = true; sala.add(paredeEsq);
+box(sala, 48, .5, .2, M(0xffffff), 0, .25, -7.1, 0); box(sala, .2, .5, 48, M(0xffffff), -11.4, .25, 6, 0); // rodapés
+// porta na parede esquerda (à noite fica aberta: corredor aceso atrás do Zeca)
 box(sala, .25, 6.6, .35, M(0xffffff), -11.3, 3.3, -3.2); box(sala, .25, 6.6, .35, M(0xffffff), -11.3, 3.3, 0.6);
 box(sala, .25, .35, 4.15, M(0xffffff), -11.3, 6.6, -1.3);
-box(sala, .1, 6.4, 3.7, M(0xb9784a), -11.38, 3.2, -1.3, 0);
+const porta = box(sala, .1, 6.4, 3.7, M(0xb9784a), -11.38, 3.2, -1.3, 0);
+const corredor = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 6.4), new THREE.MeshBasicMaterial({ map: ctex(256, 440, g => {
+  const gr = g.createLinearGradient(0, 0, 0, 440); gr.addColorStop(0, '#ffe3a6'); gr.addColorStop(1, '#e9a35a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 440);
+  g.fillStyle = 'rgba(160,90,40,.35)'; g.fillRect(0, 330, 256, 110); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(150, 60, 70, 150);
+}), toneMapped: false }));
+corredor.rotation.y = Math.PI / 2; corredor.position.set(-11.44, 3.2, -1.3); corredor.visible = false; sala.add(corredor);
 // janela no fundo
 const windowGlass = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.6), new THREE.MeshBasicMaterial({ map: texCeuDia, toneMapped: false })); windowGlass.position.set(4.2, 5.0, -7.15); sala.add(windowGlass);
 for (const [w, h, x, y] of [[4.6, .3, 4.2, 6.95], [4.6, .3, 4.2, 3.05], [.3, 4.2, 2.05, 5.0], [.3, 4.2, 6.35, 5.0], [.18, 3.6, 4.2, 5.0], [4.2, .14, 4.2, 5.0]])
@@ -133,21 +165,69 @@ const quadro = new THREE.Group(); quadro.position.set(-4.6, 5.2, -7.05); sala.ad
 box(quadro, 2.4, 1.7, .12, M(0x8a5a2b), 0, 0, 0, .035);
 const texQuadro = ctex(256, 180, g => { g.fillStyle = '#9fd8f7'; g.fillRect(0, 0, 256, 180); g.fillStyle = '#4caf50'; g.beginPath(); g.moveTo(0, 180); g.lineTo(80, 70); g.lineTo(150, 180); g.fill(); g.fillStyle = '#2e8b40'; g.beginPath(); g.moveTo(90, 180); g.lineTo(180, 50); g.lineTo(256, 180); g.fill(); g.fillStyle = '#ffd54a'; g.beginPath(); g.arc(205, 40, 22, 0, 7); g.fill(); });
 const quadroImg = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.4), new THREE.MeshStandardMaterial({ map: texQuadro })); quadroImg.position.z = .07; quadro.add(quadroImg);
-// tapete
+// tapete (referência fixa do gancho: anéis concêntricos)
 const tapete = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshStandardMaterial({ map: ctex(256, 256, g => { g.fillStyle = '#f2c14e'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#e07a3a'; g.lineWidth = 14; for (let r = 30; r < 130; r += 34) { g.beginPath(); g.arc(128, 128, r, 0, 7); g.stroke(); } }), roughness: 1 }));
 tapete.rotation.x = -Math.PI / 2; tapete.position.set(0, .02, -1.6); tapete.receiveShadow = true; sala.add(tapete);
 
 // SOFÁ (protagonista dos móveis) — origem no chão, frente = +z
 const sofa = new THREE.Group(); scene.add(sofa);
 const mSofa = M(0x2fb3a8, .9), mSofaD = M(0x23897f, .9), mAlmof = M(0xffd166, .95);
-box(sofa, 5.0, .9, 2.0, mSofa, 0, .75, 0);           // assento base (fundo em y=.30)
+box(sofa, 5.0, .9, 2.0, mSofa, 0, .75, 0);           // assento base (fundo em y=.30, frente em z=+1.0)
 box(sofa, 5.0, 1.7, .55, mSofaD, 0, 1.9, -.75);      // encosto
 for (const s of [-1, 1]) box(sofa, .55, 1.45, 2.0, mSofaD, s * 2.5, 1.0, 0); // braços
 for (const s of [-1, 1]) box(sofa, 2.2, .38, 1.4, mSofa, s * 1.13, 1.38, .15, .035); // almofadas assento
 box(sofa, .9, .9, .3, mAlmof, -1.6, 2.0, -.35, .03).rotation.z = .2;
 for (const sx of [-2.2, 2.2]) for (const sz of [-.8, .8]) cyl(sofa, .09, .07, .3, M(0x5a3a1a), sx, .15, sz, 0);
-const sofaSombra = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.6), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .28, depthWrite: false }));
+const sofaSombra = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.6), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .3, depthWrite: false }));
 sofaSombra.rotation.x = -Math.PI / 2; sofaSombra.position.y = .03; scene.add(sofaSombra);
+// PISTA PARCIAL: dedos peludos segurando a borda de baixo do assento (sprite 2D colado na frente do sofá = contato real)
+// O sprite desce .2 abaixo do chão (escondido pelo piso): se o sofá dá um tranco pra cima, o pulso não "flutua".
+const PCW = 512, PCH = 552, PX_U = 512, PATA_W = PCW / PX_U, PATA_H = PCH / PX_U, PATA_BAIXO = .2;
+const BORDA = PCH - (.30 + PATA_BAIXO) * PX_U; // linha do fundo do assento (y=.30 no sofá) no canvas
+const pataCv = document.createElement('canvas'); pataCv.width = PCW; pataCv.height = PCH; const pataG = pataCv.getContext('2d');
+const pataTex = new THREE.CanvasTexture(pataCv); pataTex.colorSpace = THREE.SRGBColorSpace;
+const pata = new THREE.Mesh(new THREE.PlaneGeometry(PATA_W, PATA_H).translate(0, PATA_H / 2 - PATA_BAIXO, 0),
+  new THREE.MeshStandardMaterial({ map: pataTex, emissive: 0x4a4a4a, emissiveMap: pataTex, alphaTest: .45, roughness: 1 }));
+pata.position.set(1.35, 0, 1.0 + .075); pata.visible = false; sofa.add(pata);
+function desenhaPata(t, k, puxa) {
+  const g = pataG; g.clearRect(0, 0, PCW, PCH);
+  const aperto = ease(k) * (1 - puxa); // força da pegada: amassa o estofado em volta das garras
+  // marcas no estofado (ficam no lugar enquanto os dedos apertam)
+  if (aperto > .05 && puxa <= 0) { // só durante a pegada (na retração somem junto: nada flutuando)
+    g.save(); g.strokeStyle = INK; g.lineCap = 'round'; g.lineWidth = 5;
+    for (let i = 0; i < 4; i++) {
+      const fx = 172 + i * 56, top = BORDA - [138, 162, 156, 128][i] - 34;
+      g.beginPath(); g.moveTo(fx - 20, top + 6); g.quadraticCurveTo(fx - 10, top - 10 * aperto, fx - 2, top - 2); g.stroke();
+      g.beginPath(); g.moveTo(fx + 4, top - 2); g.quadraticCurveTo(fx + 14, top - 10 * aperto, fx + 22, top + 6); g.stroke();
+    }
+    g.restore();
+  }
+  const off = (1 - ease(k)) * 240 + ease(puxa) * 330;
+  g.save(); g.translate(0, off); g.lineJoin = 'round'; g.lineCap = 'round';
+  const fur = '#4a4360', furD = '#2b2636', furL = '#6b6285';
+  // costas da mão/pulso no vão escuro sob o sofá
+  g.fillStyle = furD; g.strokeStyle = INK; g.lineWidth = 12;
+  g.beginPath(); g.moveTo(150, PCH + 60); g.lineTo(138, BORDA + 18); g.quadraticCurveTo(256, BORDA - 26, 374, BORDA + 18); g.lineTo(362, PCH + 60); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = INK; g.lineWidth = 7; // tufos de pelo no pulso
+  for (const [px, py, s] of [[140, BORDA + 70, -1], [372, BORDA + 64, 1], [146, BORDA + 120, -1], [366, BORDA + 118, 1]]) { g.beginPath(); g.moveTo(px, py); g.lineTo(px + s * 22, py - 10); g.lineTo(px + 2, py + 14); g.stroke(); }
+  // 4 dedos compridos subindo pela frente do assento, nós marcados, garras claras cravadas no estofado
+  for (let i = 0; i < 4; i++) {
+    const fx = 172 + i * 56, len = [138, 162, 156, 128][i] + Math.sin(t * 9 + i * 1.7) * 4 * (1 - aperto * .6), curl = Math.sin(t * 7 + i * 1.3) * 4;
+    const x0 = fx - 24 + curl * .3, topo = BORDA - len;
+    g.fillStyle = fur; g.strokeStyle = INK; g.lineWidth = 11;
+    rr(g, x0, topo, 48, len + 46, 24); g.fill(); g.stroke();
+    g.save(); rr(g, x0, topo, 48, len + 46, 24); g.clip(); g.fillStyle = furL; g.fillRect(x0 + 6, topo, 12, len + 46); g.restore(); // brilho de um lado
+    g.strokeStyle = INK; g.lineWidth = 5; // nós dos dedos
+    for (const kk of [.36, .66]) { const yy = BORDA - len * kk; g.beginPath(); g.moveTo(fx - 14, yy); g.quadraticCurveTo(fx, yy + 8, fx + 14, yy); g.stroke(); }
+    g.lineWidth = 4; // pelos saindo das laterais
+    for (const kk of [.2, .5, .8]) { const yy = BORDA - len * kk; g.beginPath(); g.moveTo(x0 + 2, yy); g.lineTo(x0 - 9, yy - 8); g.stroke(); g.beginPath(); g.moveTo(x0 + 46, yy + 4); g.lineTo(x0 + 57, yy - 4); g.stroke(); }
+    // garra: gancho claro e pontudo saindo da ponta do dedo (lê na visão noturna, sem mostrar mais nada)
+    const gx = fx + curl * .3, gy = topo + 6;
+    g.fillStyle = '#fffbea'; g.strokeStyle = INK; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(gx - 14, gy + 4); g.quadraticCurveTo(gx - 12, gy - 30, gx + 6, gy - 40); g.quadraticCurveTo(gx + 2, gy - 18, gx + 14, gy + 4); g.closePath(); g.fill(); g.stroke();
+  }
+  g.restore(); pataTex.needsUpdate = true;
+}
 // poltrona
 const poltrona = new THREE.Group(); scene.add(poltrona);
 box(poltrona, 2.0, .8, 1.8, M(0xe86f4a), 0, .7, 0); box(poltrona, 2.0, 1.4, .45, M(0xc9583a), 0, 1.6, -.7);
@@ -163,6 +243,8 @@ const tvTela = box(rack, 3.3, 1.8, .05, new THREE.MeshBasicMaterial({ color: 0x1
 const abajur = new THREE.Group(); scene.add(abajur);
 cyl(abajur, .5, .6, .15, M(0x2a2f3a), 0, .08, 0); cyl(abajur, .06, .06, 3.8, M(0x2a2f3a), 0, 2.0, 0, .02);
 const cupula = cyl(abajur, .55, .9, 1.0, new THREE.MeshStandardMaterial({ color: 0xfff1c9, emissive: 0xffc46b, emissiveIntensity: 0 }), 0, 4.2, 0);
+const abajurSombra = new THREE.Mesh(new THREE.CircleGeometry(.9, 24), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .3, depthWrite: false }));
+abajurSombra.rotation.x = -Math.PI / 2; abajurSombra.position.y = .035; abajur.add(abajurSombra);
 // planta
 const planta = new THREE.Group(); scene.add(planta);
 cyl(planta, .55, .42, 1.0, M(0xd9643a), 0, .5, 0);
@@ -178,9 +260,8 @@ box(celular, .62, 1.1, .07, M(0x15181f, .4), 0, 0, 0, .02);
 const telaCv = document.createElement('canvas'); telaCv.width = 256; telaCv.height = 448; const telaG = telaCv.getContext('2d');
 const telaTex = new THREE.CanvasTexture(telaCv); telaTex.colorSpace = THREE.SRGBColorSpace;
 const tela = new THREE.Mesh(new THREE.PlaneGeometry(.54, 1.0), new THREE.MeshBasicMaterial({ map: telaTex, toneMapped: false })); tela.position.z = .04; celular.add(tela);
-celular.rotation.y = 0; // tela (+z local) olha pra longe do sofá; definido em renderFrame
-function desenhaTela(t, nv) {
-  const g = telaG; g.fillStyle = nv ? '#0f4a1f' : '#101622'; g.fillRect(0, 0, 256, 448);
+function desenhaTela(t) {
+  const g = telaG; g.fillStyle = '#101622'; g.fillRect(0, 0, 256, 448);
   g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 6;
   for (const [x, y, dx, dy] of [[24, 60, 1, 1], [232, 60, -1, 1], [24, 388, 1, -1], [232, 388, -1, -1]]) { g.beginPath(); g.moveTo(x, y + dy * 40); g.lineTo(x, y); g.lineTo(x + dx * 40, y); g.stroke(); }
   if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#ff2b2b'; g.beginPath(); g.arc(46, 30, 12, 0, 7); g.fill(); }
@@ -190,50 +271,33 @@ function desenhaTela(t, nv) {
   g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(64, 200, 128, 70); // "sofá" no visor
   telaTex.needsUpdate = true;
 }
-// poeira (InstancedMesh leve) — rastro do sofá arrastado
-const POEIRA = 44; const poeira = new THREE.InstancedMesh(new THREE.SphereGeometry(.22, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf3e6d3, roughness: 1, transparent: true, opacity: .85 }), POEIRA);
-scene.add(poeira); const dm = new THREE.Object3D();
-function poeiraAt(x0, z0, dir, idade, forca = 1) {
-  poeira.visible = forca > 0;
-  for (let i = 0; i < POEIRA; i++) {
-    const ph = ((i * .137 + idade * 1.4) % 1), r = .3 + ph * 1.6 * forca;
-    dm.position.set(x0 - dir * (ph * 2.6 + (i % 5) * .25), .15 + ph * 1.3 + Math.sin(i) * .2, z0 + Math.sin(i * 2.3) * 1.1);
-    dm.scale.setScalar(r * (1 - ph) + .05); dm.updateMatrix(); poeira.setMatrixAt(i, dm.matrix);
-  }
-  poeira.instanceMatrix.needsUpdate = true;
+// POEIRA do gancho (InstancedMesh leve, opaca, com contorno): nuvens nascem na traseira do sofá e FICAM paradas no mundo
+const POEIRA = 66, NRASTRO = 48;
+const geoPoeira = new THREE.IcosahedronGeometry(.22, 2);
+const poeira = new THREE.InstancedMesh(geoPoeira, new THREE.MeshStandardMaterial({ color: 0xfbf3e6, emissive: 0x3a3a46, roughness: 1 }), POEIRA);
+const poeiraInk = new THREE.InstancedMesh(geoPoeira, inkMat, POEIRA);
+scene.add(poeira, poeiraInk); poeira.frustumCulled = poeiraInk.frustumCulled = false;
+const dm = new THREE.Object3D();
+function puff(i, x, y, z, r) {
+  dm.position.set(x, y, z); dm.scale.setScalar(Math.max(r, 1e-4) / .22); dm.updateMatrix(); poeira.setMatrixAt(i, dm.matrix);
+  dm.scale.setScalar(r > 1e-3 ? (r + .035) / .22 : 1e-4); dm.updateMatrix(); poeiraInk.setMatrixAt(i, dm.matrix);
 }
-// criatura (revelação) — sprite 2D: patas espalmadas no FUNDO do sofá (contato real)
-const criCv = document.createElement('canvas'); criCv.width = 640; criCv.height = 360; const criG = criCv.getContext('2d');
-const criTex = new THREE.CanvasTexture(criCv); criTex.colorSpace = THREE.SRGBColorSpace;
-const CRI_W = 3.2, CRI_H = 1.8;
-const criatura = new THREE.Mesh(new THREE.PlaneGeometry(CRI_W, CRI_H).translate(0, CRI_H / 2, 0), new THREE.MeshBasicMaterial({ map: criTex, transparent: true, alphaTest: .4, toneMapped: false }));
-scene.add(criatura);
-function desenhaCriatura(t, abre) {
-  const g = criG; g.clearRect(0, 0, 640, 360);
-  const lw = 12; g.lineJoin = 'round'; g.lineCap = 'round';
-  // braços pra cima até o topo (y=0 = fundo do sofá)
-  for (const s of [-1, 1]) {
-    const bx = 320 + s * 120, px = 320 + s * 190;
-    for (const [c, w] of [[INK, 58], ['#3a2f5e', 40]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(bx, 250); g.quadraticCurveTo(bx + s * 80, 140, px, 26); g.stroke(); }
-    g.fillStyle = '#3a2f5e'; g.strokeStyle = INK; g.lineWidth = lw; rr(g, px - 52, 4, 104, 40, 18); g.fill(); g.stroke();
-    g.strokeStyle = INK; g.lineWidth = 6; for (const d of [-24, 0, 24]) { g.beginPath(); g.moveTo(px + d, 8); g.lineTo(px + d, 30); g.stroke(); }
+function poeiraTrilha(t, xAt, z0, tPara) {
+  poeira.visible = poeiraInk.visible = true;
+  let i = 0;
+  for (; i < NRASTRO; i++) { // rastro: nascimentos entre -0.9s (antes do frame 0) e o tranco
+    const ts = -0.9 + (i / NRASTRO) * (tPara + .9 - .04), age = t - ts, vida = 1.05 + .3 * hash(i + 3);
+    let r = 0; if (age >= 0 && age <= vida) r = (.1 + .5 * age) * (.7 + .6 * hash(i + 11)) * Math.pow(Math.sin(Math.PI * age / vida), .6);
+    const x = xAt(ts) + 2.55 + (hash(i) - .5) * .5 + age * .3;
+    const z = z0 + ((i % 3) - 1) * .85 + (hash(i + 7) - .5) * .3;
+    puff(i, x, .14 + age * .62 + (i % 2) * .12, z, r);
   }
-  // corpo peludo
-  g.fillStyle = '#2b2346'; g.strokeStyle = INK; g.lineWidth = lw; g.beginPath();
-  const n = 26; for (let i = 0; i <= n; i++) { const a = Math.PI + i / n * Math.PI, r = (i % 2 ? 150 : 170) + Math.sin(t * 9 + i) * 4; const x = 320 + Math.cos(a) * r * 1.25, y = 360 + Math.sin(a) * r; i ? g.lineTo(x, y) : g.moveTo(x, y); }
-  g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = 'rgba(150,140,220,.35)'; g.beginPath(); g.ellipse(250, 240, 60, 30, -.4, 0, 7); g.fill();
-  // olhos brilhando (abrem na revelação)
-  for (const s of [-1, 1]) {
-    const ex = 320 + s * 62, ey = 262, ry = 40 * abre;
-    const gl = g.createRadialGradient(ex, ey, 4, ex, ey, 80); gl.addColorStop(0, 'rgba(255,250,150,.9)'); gl.addColorStop(1, 'rgba(255,250,150,0)');
-    g.fillStyle = gl; g.beginPath(); g.arc(ex, ey, 80 * abre, 0, 7); g.fill();
-    g.fillStyle = '#fff35a'; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.ellipse(ex, ey, 40, Math.max(ry, 3), 0, 0, 7); g.fill(); g.stroke();
-    if (abre > .3) { g.fillStyle = INK; g.beginPath(); g.ellipse(ex + s * -6, ey, 9, ry * .8, 0, 0, 7); g.fill(); }
+  for (let j = 0; i < POEIRA; i++, j++) { // baforada do tranco na frente (esquerda) do sofá
+    const n = POEIRA - NRASTRO, a = j / n * Math.PI * 2, age = t - tPara;
+    let r = 0; if (age >= 0 && age < 1.1) r = (.22 + .5 * age) * Math.pow(Math.sin(Math.PI * age / 1.1), .5);
+    puff(i, xAt(tPara) - 2.65 - Math.abs(Math.cos(a)) * age * 1.3, .16 + age * .5, z0 + Math.sin(a) * (1.05 + age * .7), r);
   }
-  // sorriso com dentinhos
-  g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.moveTo(262, 318); g.quadraticCurveTo(320, 350 + 10 * abre, 378, 318); g.closePath(); g.fill(); g.stroke();
-  criTex.needsUpdate = true;
+  poeira.instanceMatrix.needsUpdate = poeiraInk.instanceMatrix.needsUpdate = true;
 }
 
 // ---------------- PERSONAGENS 2D (contorno grosso, canvas -> plano no 3D) ----------------
@@ -247,23 +311,25 @@ function personagem(cfg) {
   mesh.castShadow = true; scene.add(mesh);
   const sh = new THREE.Mesh(new THREE.CircleGeometry(1.0, 28), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .32, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = .04; sh.scale.set(1.15, .55, 1); scene.add(sh);
-  return { cv, ctx: cv.getContext('2d'), tex, mesh, sh, cfg, key: '', h };
+  return { cv, ctx: cv.getContext('2d', { willReadFrequently: true }), tex, mesh, sh, cfg, key: '', h, w };
 }
 function limb(x, a, b, c, d, e, f, lw, cor) { x.strokeStyle = cor; x.lineWidth = lw; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(c, d, e, f); x.stroke(); }
 function listras(x, cor) { x.fillStyle = cor; for (let i = -10; i < 30; i++) x.fillRect(0, i * 36, CW, 14); }
 function desenhaPersonagem(p, t, st) {
-  const k = [Math.floor(t * 15), st.pose, st.expr, st.look, st.mouth | 0, st.roupa].join('|');
+  const k = [Math.floor(t * 15), st.pose, st.expr, st.look, st.mouth | 0, st.roupa, st.anda ? 1 : 0].join('|');
   if (p.key === k) return; p.key = k;
   const x = p.ctx, c = p.cfg, pj = st.roupa === 'pijama';
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.lineJoin = 'round';
-  const cx = 320, feetY = 752, pose = st.pose, walk = pose === 'walk';
+  const cx = 320, feetY = 752, pose = st.pose, walk = pose === 'walk' || !!st.anda;
   const bob = walk ? Math.abs(Math.sin(t * 9.5)) * 14 : Math.sin(t * 3.2) * 4;
   const hipY = feetY - 214 - bob, torsoH = 206, torsoW = 200, torsoTop = hipY - torsoH + 18, shY = torsoTop + 52;
   const headY = torsoTop - 96, fx = (st.look || 0) * 14;
   const shirt = pj ? c.pijama : c.shirt, pants = pj ? c.pijama : c.pants;
   let lean = walk ? Math.sin(t * 9.5) * .03 : Math.sin(t * 1.7) * .015;
-  if (pose === 'laugh') lean = -.13 + Math.sin(t * 22) * .035;
+  if (pose === 'laugh') lean = -.1 + Math.sin(t * 22) * .03;
+  if (pose === 'laughPoint') lean = -.065 + Math.sin(t * 22) * .03; // inclina menos: cabeça não foge pra borda
   if (pose === 'shock') lean = -.05 + Math.sin(t * 40) * .012;
+  p.cabeca = { cx, headY, lean, feetY }; // QA: caixa da cabeça
   x.save(); x.translate(cx, feetY); x.rotate(lean); x.translate(-cx, -feetY);
   // cabelo de trás (Bia)
   if (c.hair === 'longo') { x.fillStyle = c.hairCor; x.strokeStyle = INK; x.lineWidth = 12; rr(x, cx - 140, headY - 70, 280, 230, 90); x.fill(); x.stroke(); }
@@ -286,38 +352,46 @@ function desenhaPersonagem(p, t, st) {
   else if (c.estampa === 'estrela') { x.fillStyle = '#ffd166'; x.font = '900 70px Arial'; x.textAlign = 'center'; x.fillText('★', cx, torsoTop + 120); }
   else { x.fillStyle = 'rgba(255,255,255,.85)'; rr(x, cx + 30, torsoTop + 70, 50, 46, 8); x.fill(); }
   x.restore(); x.strokeStyle = INK; x.lineWidth = 15; rr(x, cx - torsoW / 2, torsoTop, torsoW, torsoH, 74); x.stroke();
-  if (pj) { // calça listrada por cima
-    x.save(); x.globalCompositeOperation = 'source-atop'; x.restore();
-  }
   // braços
   const tremor = st.expr === 'shock' ? Math.sin(t * 46) * 5 : 0, wave = Math.sin(t * 4) * 8;
-  function mao(hx2, hy2, r = 21) { x.fillStyle = c.pele; x.strokeStyle = INK; x.lineWidth = 9; x.beginPath(); x.arc(hx2, hy2, r, 0, 7); x.fill(); x.stroke(); }
+  const pele = c.pele, antebraco = pj ? shirt : pele;
+  function mao(hx2, hy2, r = 21) { x.fillStyle = pele; x.strokeStyle = INK; x.lineWidth = 9; x.beginPath(); x.arc(hx2, hy2, r, 0, 7); x.fill(); x.stroke(); }
   function braco(s, ex, ey, hx2, hy2, semMao) {
     const sx = cx + s * 90;
     limb(x, sx, shY, (sx + ex) / 2, (shY + ey) / 2, ex, ey, 48, INK); limb(x, sx, shY, (sx + ex) / 2, (shY + ey) / 2, ex, ey, 35, shirt);
-    limb(x, ex, ey, (ex + hx2) / 2, (ey + hy2) / 2, hx2, hy2, 36, INK); limb(x, ex, ey, (ex + hx2) / 2, (ey + hy2) / 2, hx2, hy2, 24, pj ? shirt : c.pele);
+    limb(x, ex, ey, (ex + hx2) / 2, (ey + hy2) / 2, hx2, hy2, 36, INK); limb(x, ex, ey, (ex + hx2) / 2, (ey + hy2) / 2, hx2, hy2, 24, antebraco);
     if (!semMao) mao(hx2, hy2);
   }
   function maoAberta(hx2, hy2, s) {
     mao(hx2, hy2, 24); x.strokeStyle = INK; x.lineWidth = 10; x.lineCap = 'round';
     for (const a of [-.9, -.3, .3, .9]) { const ang = -Math.PI / 2 + a * .55 + s * .2; x.beginPath(); x.moveTo(hx2 + Math.cos(ang) * 20, hy2 + Math.sin(ang) * 20); x.lineTo(hx2 + Math.cos(ang) * 40, hy2 + Math.sin(ang) * 40); x.stroke(); }
-    x.strokeStyle = c.pele; x.lineWidth = 5;
+    x.strokeStyle = pele; x.lineWidth = 5;
     for (const a of [-.9, -.3, .3, .9]) { const ang = -Math.PI / 2 + a * .55 + s * .2; x.beginPath(); x.moveTo(hx2 + Math.cos(ang) * 18, hy2 + Math.sin(ang) * 18); x.lineTo(hx2 + Math.cos(ang) * 38, hy2 + Math.sin(ang) * 38); x.stroke(); }
+  }
+  function dedoApontando(ax, ay) { // indicador esticado a partir da mão (ax, ay) pra frente (+x)
+    x.strokeStyle = INK; x.lineWidth = 18; x.lineCap = 'round'; x.beginPath(); x.moveTo(ax + 4, ay - 2); x.lineTo(ax + 50, ay - 12); x.stroke();
+    x.strokeStyle = pele; x.lineWidth = 8; x.beginPath(); x.moveTo(ax + 6, ay - 2); x.lineTo(ax + 48, ay - 12); x.stroke();
   }
   const depoisCabeca = [];
   if (pose === 'shock') {
-    for (const s of [-1, 1]) { braco(s, cx + s * 165, shY - 6, cx + s * 196, shY - 112 + tremor * s, true); maoAberta(cx + s * 196, shY - 112 + tremor * s, s); }
+    for (const s of [-1, 1]) { braco(s, cx + s * 150, shY - 2, cx + s * 174, shY - 122 + tremor * s, true); maoAberta(cx + s * 174, shY - 122 + tremor * s, s); }
   } else if (pose === 'headhold') {
     depoisCabeca.push(() => { for (const s of [-1, 1]) braco(s, cx + s * 178, shY - 20, cx + s * 120, headY + 26 + wave * .3); });
   } else if (pose === 'point') { // aponta com o braço da FRENTE (+x = lado pra onde olha)
     braco(-1, cx - 112, shY + 92, cx - 116, shY + 176 + wave * .4);
-    braco(1, cx + 170, shY + 8, cx + 236, shY - 18 + wave * .3);
-    x.strokeStyle = INK; x.lineWidth = 18; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx + 240, shY - 20 + wave * .3); x.lineTo(cx + 286, shY - 30 + wave * .3); x.stroke();
-    x.strokeStyle = c.pele; x.lineWidth = 8; x.beginPath(); x.moveTo(cx + 242, shY - 20 + wave * .3); x.lineTo(cx + 284, shY - 30 + wave * .3); x.stroke();
-  } else if (pose === 'laugh') { // mão na barriga + outra batendo no ar
-    const slap = Math.sin(t * 14) * 22;
-    braco(1, cx + 140, shY + 112, cx + 34, shY + 150);
-    braco(-1, cx - 168, shY + 12, cx - 200, shY - 86 + slap, true); maoAberta(cx - 200, shY - 86 + slap, -1);
+    braco(1, cx + 146, shY + 24, cx + 186, shY + 2 + wave * .3); dedoApontando(cx + 186, shY + 2 + wave * .3);
+  } else if (pose === 'explica') { // "eu juro!": duas palmas abertas na altura do peito, balançando
+    for (const s of [-1, 1]) { const b = Math.sin(t * 7 + (s > 0 ? 0 : 1.4)) * 7; braco(s, cx + s * 128, shY + 98, cx + s * 158, shY + 58 + b, true); maoAberta(cx + s * 158, shY + 58 + b, s); }
+  } else if (pose === 'laughPoint') { // ri apontando pra quem falou (braço da frente) + mão de trás na barriga (silhueta compacta)
+    const sh2 = Math.sin(t * 22) * 7;
+    braco(-1, cx - 126, shY + 118, cx - 26, shY + 152);
+    braco(1, cx + 144, shY + 24 + sh2, cx + 188, shY + 2 + sh2); dedoApontando(cx + 188, shY + 2 + sh2);
+  } else if (pose === 'cross') { // braços cruzados (cética)
+    for (const s of [-1, 1]) { limb(x, cx + s * 90, shY, cx + s * 116, shY + 56, cx + s * 112, shY + 112, 48, INK); limb(x, cx + s * 90, shY, cx + s * 116, shY + 56, cx + s * 112, shY + 112, 35, shirt); }
+    limb(x, cx - 112, shY + 112, cx - 10, shY + 132, cx + 84, shY + 96, 38, INK); limb(x, cx - 112, shY + 112, cx - 10, shY + 132, cx + 84, shY + 96, 26, antebraco);
+    mao(cx + 92, shY + 92, 19);
+    limb(x, cx + 112, shY + 112, cx + 14, shY + 146, cx - 86, shY + 110, 38, INK); limb(x, cx + 112, shY + 112, cx + 14, shY + 146, cx - 86, shY + 110, 26, antebraco);
+    mao(cx - 94, shY + 106, 19);
   } else if (pose === 'mug') {
     const tilt = st.expr === 'shock' ? .5 + Math.sin(t * 30) * .05 : 0;
     x.save(); x.translate(cx, shY + 118); x.rotate(tilt);
@@ -346,8 +420,8 @@ function desenhaPersonagem(p, t, st) {
   }
   // cabeça
   const hRX = 124, hRY = 112;
-  for (const s of [-1, 1]) { x.fillStyle = c.pele; x.strokeStyle = INK; x.lineWidth = 11; x.beginPath(); x.ellipse(cx + s * 122 + fx * .3, headY + 12, 24, 30, 0, 0, 7); x.fill(); x.stroke(); }
-  x.fillStyle = c.pele; x.strokeStyle = INK; x.lineWidth = 15; x.beginPath(); x.ellipse(cx, headY, hRX, hRY, 0, 0, 7); x.fill(); x.stroke();
+  for (const s of [-1, 1]) { x.fillStyle = pele; x.strokeStyle = INK; x.lineWidth = 11; x.beginPath(); x.ellipse(cx + s * 122 + fx * .3, headY + 12, 24, 30, 0, 0, 7); x.fill(); x.stroke(); }
+  x.fillStyle = pele; x.strokeStyle = INK; x.lineWidth = 15; x.beginPath(); x.ellipse(cx, headY, hRX, hRY, 0, 0, 7); x.fill(); x.stroke();
   x.save(); x.beginPath(); x.ellipse(cx, headY, hRX, hRY, 0, 0, 7); x.clip();
   x.fillStyle = 'rgba(200,110,70,.18)'; x.beginPath(); x.ellipse(cx + 40, headY + 30, 120, 100, 0, 0, 7); x.fill(); x.restore();
   // cabelo
@@ -373,14 +447,25 @@ function desenhaPersonagem(p, t, st) {
     const big = ex === 'shock', erx = big ? 27 : 19, ery = big ? 30 : 24;
     for (const s of [-1, 1]) {
       x.fillStyle = '#fff'; x.strokeStyle = INK; x.lineWidth = 7; x.beginPath(); x.ellipse(cx + s * 44 + fx, ly, erx, ery, 0, 0, 7); x.fill(); x.stroke();
-      x.fillStyle = INK; x.beginPath(); x.arc(cx + s * 44 + fx + lx * (erx - 10), ly + 2, big ? 7 : 10, 0, 7); x.fill();
-      x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + s * 44 + fx + lx * (erx - 10) - 3, ly - 3, 3, 0, 7); x.fill();
+      x.fillStyle = INK; x.beginPath(); x.arc(cx + s * 44 + fx + lx * (erx - 10), ly + (ex === 'skeptic' ? 6 : 2), big ? 7 : 10, 0, 7); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + s * 44 + fx + lx * (erx - 10) - 3, ly - 3 + (ex === 'skeptic' ? 4 : 0), 3, 0, 7); x.fill();
+      if (ex === 'skeptic') { // pálpebra meio baixada (cara de "aham, sei")
+        x.save(); x.beginPath(); x.ellipse(cx + s * 44 + fx, ly, erx + 1, ery + 1, 0, 0, 7); x.clip();
+        x.fillStyle = pele; x.fillRect(cx + s * 44 + fx - erx - 2, ly - ery - 2, 2 * erx + 4, ery * .95); x.restore();
+        x.strokeStyle = INK; x.lineWidth = 8; x.beginPath(); x.moveTo(cx + s * 44 + fx - erx, ly - ery * .08); x.lineTo(cx + s * 44 + fx + erx, ly - ery * .08); x.stroke();
+      }
     }
   }
   // sobrancelhas
   x.strokeStyle = INK; x.lineWidth = 10;
   for (const s of [-1, 1]) {
-    const bx = cx + s * 44 + fx, by = ex === 'shock' ? ly - 50 : ly - 38;
+    const bx = cx + s * 44 + fx;
+    if (ex === 'skeptic') { // uma sobe arqueada, a outra desce reta
+      if (s < 0) { x.beginPath(); x.arc(bx, ly - 34, 22, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); }
+      else { x.beginPath(); x.moveTo(bx - 20, ly - 28); x.lineTo(bx + 20, ly - 32); x.stroke(); }
+      continue;
+    }
+    const by = ex === 'shock' ? ly - 50 : ly - 38;
     const inner = ex === 'worried' ? -12 : ex === 'shock' ? -6 : ex === 'laugh' ? -4 : 0;
     x.beginPath(); x.moveTo(bx - s * 18, by + inner * -.2); x.lineTo(bx + s * 18, by + inner); x.stroke();
   }
@@ -396,6 +481,8 @@ function desenhaPersonagem(p, t, st) {
     x.beginPath(); x.moveTo(cx - 52 + fx, my - 10); x.quadraticCurveTo(cx + fx, my - 16, cx + 52 + fx, my - 10); x.quadraticCurveTo(cx + fx, my + op * 2, cx - 52 + fx, my - 10); x.fill(); x.stroke();
     x.fillStyle = '#fff'; x.fillRect(cx - 40 + fx, my - 10, 80, 12);
     x.fillStyle = '#e5646a'; x.beginPath(); x.ellipse(cx + fx, my + op * .9, 22, 12, 0, 0, 7); x.fill();
+  } else if (ex === 'skeptic') { // meio sorriso torto
+    x.beginPath(); x.moveTo(cx - 26 + fx, my + 2); x.quadraticCurveTo(cx + 4 + fx, my + 10, cx + 30 + fx, my - 14); x.stroke();
   } else if (ex === 'shock' || mo > 0) {
     const r = ex === 'shock' ? 24 + Math.sin(t * 30) * 2 : 8 + mo * 7;
     x.beginPath(); x.ellipse(cx + fx, my, r * .85, r * 1.1, 0, 0, 7); x.fill(); x.stroke();
@@ -405,7 +492,7 @@ function desenhaPersonagem(p, t, st) {
   } else if (ex === 'sleepy') {
     x.beginPath(); x.moveTo(cx - 18 + fx, my); x.lineTo(cx + 18 + fx, my); x.stroke();
   } else { x.beginPath(); x.arc(cx + fx, my - 16, 28, .25 * Math.PI, .75 * Math.PI); x.stroke(); }
-  if (ex === 'sleepy') { x.fillStyle = c.pele; for (const s of [-1, 1]) { x.fillRect(cx + s * 44 + fx - 22, ly - 28, 44, 26); } x.strokeStyle = INK; x.lineWidth = 7; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 44 + fx - 20, ly - 2); x.lineTo(cx + s * 44 + fx + 20, ly - 2); x.stroke(); } }
+  if (ex === 'sleepy') { x.fillStyle = pele; for (const s of [-1, 1]) { x.fillRect(cx + s * 44 + fx - 22, ly - 28, 44, 26); } x.strokeStyle = INK; x.lineWidth = 7; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * 44 + fx - 20, ly - 2); x.lineTo(cx + s * 44 + fx + 20, ly - 2); x.stroke(); } }
   for (const f of depoisCabeca) f();
   x.restore();
   p.tex.needsUpdate = true;
@@ -416,19 +503,20 @@ const PERS = [zeca, bia];
 // face=+1 olha pra direita da tela; olhar dirigido a quem/que interage
 function poe(p, x0, z0, face, st, t) {
   p.mesh.visible = p.sh.visible = true; p.mesh.position.set(x0, 0, z0); p.sh.position.set(x0, .04, z0);
-  p.mesh.scale.x = face; desenhaPersonagem(p, t, st);
+  p.mesh.scale.x = face; p.st = st; desenhaPersonagem(p, t, st);
 }
 
-// ---------------- HUD: legenda pop, balão, visão noturna, flashes ----------------
-const CHAVES = new Set(['móveis', 'noite', 'manhã', 'lugar', 'riu', 'câmera', 'gravando', 'sofá', 'mexe', 'embaixo', 'ninguém']);
-const CORTES = [2.0, 4.4, 6.4, 8.4, 10.2, 12.2];
-function proj(v) { const p = v.clone().project(camera); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; }
+// ---------------- HUD: legenda pop, balão, linhas de velocidade, visor da câmera, glitch, flashes ----------------
+const CHAVES = new Set(['móveis', 'noite', 'manhã', 'lugar', 'riu', 'câmera', 'gravando', 'sofá', 'mexe', 'ninguém', 'espera', 'isso']);
+const CORTES = [T.reacao, T.manha, T.dupla, T.close, T.noite, T.insert, T.nv];
+function proj(v) { const p = v.clone().project(camera); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; } // só depois do render (câmera do quadro)
 function balao(txt, px, py, cauda, idade, corTxt = INK) {
+  if (idade < 0) return;
   const pop = .6 + .4 * ease(sm(0, .22, idade)) + .08 * Math.exp(-idade * 8) * Math.sin(idade * 30);
-  hx.save(); hx.translate(px, py); hx.scale(pop, pop);
-  hx.font = `900 ${W * .085}px Arial`; const tw = hx.measureText(txt).width, bw = tw + W * .09, bh = W * .15;
-  hx.restore(); hx.save(); px = clamp(px, bw / 2 * pop + W * .03, W - bw / 2 * pop - W * .03); py = clamp(py, H * .07 + bh / 2, H * .7);
-  hx.translate(px, py); hx.scale(pop, pop); hx.font = `900 ${W * .085}px Arial`;
+  hx.save(); hx.font = `900 ${W * .085}px Arial`; const tw = hx.measureText(txt).width, bw = tw + W * .09, bh = W * .15; hx.restore();
+  // dentro da área limpa
+  px = clamp(px, W * SAFE.l + bw / 2 * pop + W * .01, W * SAFE.r - bw / 2 * pop - W * .01); py = clamp(py, H * SAFE.t + bh / 2 + W * .01, H * .7);
+  hx.save(); hx.translate(px, py); hx.scale(pop, pop); hx.font = `900 ${W * .085}px Arial`;
   hx.fillStyle = 'rgba(0,0,0,.25)'; rr(hx, -bw / 2 + 6, -bh / 2 + 8, bw, bh, bh / 2); hx.fill();
   hx.fillStyle = '#ffffff'; hx.strokeStyle = INK; hx.lineWidth = W * .012;
   hx.beginPath(); hx.moveTo(cauda[0] * .2, bh / 2 - 4); hx.lineTo(cauda[0], cauda[1]); hx.lineTo(cauda[0] * .2 + W * .06, bh / 2 - 4); hx.closePath(); hx.fill(); hx.stroke();
@@ -437,27 +525,62 @@ function balao(txt, px, py, cauda, idade, corTxt = INK) {
   hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.fillStyle = corTxt; hx.fillText(txt, 0, 2); hx.restore();
 }
 function estouro(txt, px, py, idade, cor) {
-  if (idade < 0) return; px = clamp(px, W * .17, W * .83); py = clamp(py, H * .2, H * .7); const pop = .5 + .5 * ease(sm(0, .18, idade)) + .15 * Math.exp(-idade * 7) * Math.sin(idade * 26);
+  if (idade < 0) return; px = clamp(px, W * (SAFE.l + .1), W * (SAFE.r - .1)); py = clamp(py, H * (SAFE.t + .06), H * .7);
+  const pop = .5 + .5 * ease(sm(0, .18, idade)) + .15 * Math.exp(-idade * 7) * Math.sin(idade * 26);
   hx.save(); hx.translate(px, py); hx.rotate(-.12 + Math.sin(idade * 20) * .03 * Math.exp(-idade * 3)); hx.scale(pop, pop);
   hx.font = `900 ${W * .16}px Arial`; hx.textAlign = 'center'; hx.textBaseline = 'middle';
   hx.lineWidth = W * .03; hx.strokeStyle = INK; hx.lineJoin = 'round'; hx.strokeText(txt, 0, 0); hx.fillStyle = cor; hx.fillText(txt, 0, 0); hx.restore();
 }
+function linhasVelocidade(vel, t) { // traços 2D atrás do sofá, na direção do movimento na TELA
+  if (vel < .06) return;
+  const [ax, ay] = proj(new THREE.Vector3(sofa.position.x, 1, sofa.position.z)), [bx, by] = proj(new THREE.Vector3(sofa.position.x + 1, 1, sofa.position.z));
+  let dx = bx - ax, dy = by - ay; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n; // direção "pra trás" do movimento (+x do mundo)
+  const fr = Math.round(t * FPS);
+  hx.save(); hx.lineCap = 'round';
+  [[.62, 1.05], [1.05, -1.0], [1.5, .25], [1.95, 1.05], [.85, -.3], [2.35, -.6]].forEach(([y, dz], i) => {
+    const [px, py] = proj(new THREE.Vector3(sofa.position.x + 2.85, y, sofa.position.z + dz));
+    const gap = W * (.015 + .02 * hash(fr * 7 + i)), len = W * (.09 + .13 * hash(i * 3 + 1)) * vel * (.75 + .5 * hash(fr + i * 11));
+    const x0 = px + dx * gap, y0 = py + dy * gap, x1 = x0 + dx * len, y1 = y0 + dy * len;
+    hx.strokeStyle = 'rgba(11,15,25,.85)'; hx.lineWidth = W * .017; hx.beginPath(); hx.moveTo(x0, y0); hx.lineTo(x1, y1); hx.stroke();
+    hx.strokeStyle = 'rgba(255,255,255,.95)'; hx.lineWidth = W * .008; hx.beginPath(); hx.moveTo(x0, y0); hx.lineTo(x1, y1); hx.stroke();
+  });
+  hx.restore();
+}
+function visorNV(t, ctx) { // visor da câmera do celular: scanlines, REC, hora, zoom
+  hx.fillStyle = 'rgba(0,0,0,.16)'; for (let y = (t * 60) % 6; y < H; y += 6) hx.fillRect(0, y, W, 2);
+  hx.strokeStyle = 'rgba(220,255,225,.9)'; hx.lineWidth = W * .009; const m = W * .07, L = W * .1;
+  for (const [x0, y0, dx, dy] of [[m, H * .1, 1, 1], [W - m, H * .1, -1, 1], [m, H * .76, 1, -1], [W - m, H * .76, -1, -1]]) { hx.beginPath(); hx.moveTo(x0, y0 + dy * L); hx.lineTo(x0, y0); hx.lineTo(x0 + dx * L, y0); hx.stroke(); }
+  hx.font = `900 ${W * .055}px Arial`; hx.textBaseline = 'middle'; hx.textAlign = 'left';
+  if (Math.floor(t * 2) % 2 === 0) { hx.fillStyle = '#ff3030'; hx.beginPath(); hx.arc(m + W * .06, H * .14, W * .02, 0, 7); hx.fill(); }
+  hx.fillStyle = '#eaffee'; hx.fillText('REC', m + W * .1, H * .142);
+  hx.textAlign = 'right'; const seg = Math.floor((t - T.nv) * 9 + 4);
+  hx.fillText('03:' + String(12 + Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'), W * SAFE.r, H * .142);
+  if (ctx.zoom > 1.05) { hx.font = `900 ${W * .05}px Arial`; hx.fillStyle = '#eaffee'; hx.fillText('ZOOM ' + ctx.zoom.toFixed(1) + 'x', W * SAFE.r, H * .72); }
+}
+function caixaFoco(px, py, idade) { // caixa de foco do zoom digital
+  const s = W * (.32 + .06 * Math.exp(-idade * 6) * Math.cos(idade * 25)), L = s * .22;
+  hx.save(); hx.strokeStyle = 'rgba(235,255,235,.95)'; hx.lineWidth = W * .008;
+  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x0 = px + sx * s / 2, y0 = py + sy * s / 2; hx.beginPath(); hx.moveTo(x0, y0 - sy * L); hx.lineTo(x0, y0); hx.lineTo(x0 - sx * L, y0); hx.stroke(); }
+  hx.restore();
+}
+function glitch(k, f) { // fatias deslocadas da própria imagem 3D + barras de cor (fim da gravação)
+  const src = renderer.domElement;
+  for (let i = 0; i < 9; i++) {
+    const r = hash(f * 13 + i), y = r * H, h = H * (.015 + .06 * hash(f * 7 + i * 3)), dx = (hash(f * 5 + i * 9) - .5) * W * .22 * k;
+    hx.drawImage(src, 0, y, W, h, dx, y, W, h);
+  }
+  hx.fillStyle = `rgba(255,0,140,${.16 * k})`; hx.fillRect(0, H * hash(f + 1), W, H * .025);
+  hx.fillStyle = `rgba(0,255,120,${.18 * k})`; hx.fillRect(0, H * hash(f + 2), W, H * .02);
+}
 function hudDraw(t, ctx) {
   hx.clearRect(0, 0, W, H);
+  if (ctx.glitch > 0) glitch(ctx.glitch, Math.round(t * FPS));
   // grade de cor por clima
-  const grade = ctx.luz === 'dia' ? ['rgba(255,215,140,.10)', 'rgba(60,30,0,.10)'] : ctx.luz === 'noite' ? ['rgba(60,70,150,.10)', 'rgba(10,10,40,.22)'] : ['rgba(60,255,110,.10)', 'rgba(0,40,10,.25)'];
+  const grade = ctx.luz === 'dia' ? ['rgba(255,215,140,.10)', 'rgba(60,30,0,.10)'] : ctx.luz === 'noite' ? ['rgba(50,62,150,.12)', 'rgba(10,10,45,.24)'] : ['rgba(60,255,110,.10)', 'rgba(0,40,10,.25)'];
   const lg = hx.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, grade[0]); lg.addColorStop(1, grade[1]); hx.fillStyle = lg; hx.fillRect(0, 0, W, H);
-  const vg = hx.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H / 2, H * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, ctx.luz === 'nv' ? 'rgba(0,25,5,.65)' : 'rgba(10,15,35,.28)');
+  const vg = hx.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H / 2, H * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, ctx.luz === 'nv' ? 'rgba(0,25,5,.65)' : ctx.luz === 'noite' ? 'rgba(8,12,40,.36)' : 'rgba(10,15,35,.26)');
   hx.fillStyle = vg; hx.fillRect(0, 0, W, H);
-  if (ctx.luz === 'nv') { // visor da câmera: scanlines, REC, hora
-    hx.fillStyle = 'rgba(0,0,0,.16)'; for (let y = (t * 60) % 6; y < H; y += 6) hx.fillRect(0, y, W, 2);
-    hx.strokeStyle = 'rgba(220,255,225,.9)'; hx.lineWidth = W * .009; const m = W * .07, L = W * .1;
-    for (const [x0, y0, dx, dy] of [[m, H * .1, 1, 1], [W - m, H * .1, -1, 1], [m, H * .76, 1, -1], [W - m, H * .76, -1, -1]]) { hx.beginPath(); hx.moveTo(x0, y0 + dy * L); hx.lineTo(x0, y0); hx.lineTo(x0 + dx * L, y0); hx.stroke(); }
-    hx.font = `900 ${W * .055}px Arial`; hx.textBaseline = 'middle'; hx.textAlign = 'left';
-    if (Math.floor(t * 2) % 2 === 0) { hx.fillStyle = '#ff3030'; hx.beginPath(); hx.arc(m + W * .06, H * .14, W * .02, 0, 7); hx.fill(); }
-    hx.fillStyle = '#eaffee'; hx.fillText('REC', m + W * .1, H * .142);
-    hx.textAlign = 'right'; const seg = Math.floor((t - 10.2) * 7 + 12); hx.fillText('03:' + String(12 + Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'), W - m - W * .03, H * .142);
-  }
+  if (ctx.luz === 'nv') visorNV(t, ctx);
   // flash/whip no corte
   for (const c of CORTES) {
     const a = t - c; if (a >= 0 && a < .14) {
@@ -485,129 +608,211 @@ function hudDraw(t, ctx) {
   hx.strokeText('DEMO sem voz', W * .03, H * .03); hx.fillText('DEMO sem voz', W * .03, H * .03); hx.restore();
 }
 
-// ---------------- DIREÇÃO: 7 planos, corte ~2s, punch-in em impacto ----------------
-// Posições-base da sala
-const SOFA_CASA = { x: 0, z: -3.4, ry: 0 };
+// ---------------- DIREÇÃO v2: 8 planos (cortes 1.3–2.3s), punch-in em impacto ----------------
+const SOFA_CASA = { x: 0, z: -3.4 };
+// Gancho: o sofá JÁ vinha deslizando antes do frame 0 (velocidade constante), freia e dá o tranco em 1.08s
+const G = { x0: 1.0, v: 3.6, tCruz: .6, tPara: 1.0, z: -3.0 };
+function sofaX(t) {
+  if (t <= G.tCruz) return G.x0 - G.v * t; // t<0 extrapola: rastro de poeira já existe no frame 0
+  const d = G.tPara - G.tCruz, u = Math.min(t, G.tPara) - G.tCruz;
+  return G.x0 - G.v * G.tCruz - G.v * u + G.v / (2 * d) * u * u;
+}
+function sofaVel(t) { if (t <= G.tCruz) return G.v; if (t >= G.tPara) return 0; return G.v * (1 - (t - G.tCruz) / (G.tPara - G.tCruz)); }
+const P0CAM = { x: .27 };
+const ZECA_PORTA = { x: -9.3, z: -1.0 };
+const ZECA3 = { x: -1.7, z: 3.2 }, BIA = { x: 1.45, z: 3.5 }; // 3/4 e close do riso: mesma marcação (continuidade)
+const INS = { lado0: .95, lado1: .12, alvo: 1.8 }; // insert do celular: tela inteira dentro da área limpa
+const P1CAM = { px: -4.32, py: 3.9, pz: 7.35, lx: -9.32, ly: 3.3, lz: -.99 }; // à noite o Zeca aparece na porta (corredor aceso atrás)
 function resetSala() {
-  sofa.position.set(SOFA_CASA.x, 0, SOFA_CASA.z); sofa.rotation.set(0, 0, 0);
+  sofa.position.set(SOFA_CASA.x, 0, SOFA_CASA.z); sofa.rotation.set(0, 0, 0); sofa.scale.set(1, 1, 1);
   poltrona.position.set(-7.2, 0, -3.2); poltrona.rotation.set(0, .5, 0);
   mesa.position.set(0, 0, -.2); mesa.rotation.set(0, 0, 0);
-  abajur.position.set(-7.4, 0, -5.6); abajur.rotation.set(0, 0, 0);
+  abajur.position.set(-7.4, 0, -5.6); abajur.rotation.set(0, 0, 0); abajur.scale.setScalar(1);
   planta.position.set(-9.6, 0, -5.8); planta.rotation.set(0, 0, 0); planta.scale.setScalar(1);
-  quadro.rotation.z = 0; criatura.visible = false; poeira.visible = false; celular.visible = true;
-  cupula.material.emissiveIntensity = 0;
-  for (const p of PERS) { p.mesh.visible = p.sh.visible = false; }
+  quadro.rotation.z = 0; poeira.visible = poeiraInk.visible = false; celular.visible = true; tripe.visible = false; pata.visible = false;
+  porta.visible = true; corredor.visible = false; cupula.material.emissiveIntensity = 0; lampLight.userData.off = false;
+  luzCorredor.intensity = 0; lampLight.intensity = 0; // determinístico: nada vaza do quadro anterior
+  for (const p of PERS) { p.mesh.visible = p.sh.visible = false; p.st = null; }
 }
-function noiteSala() { mesa.position.set(-5.2, 0, 1.6); mesa.rotation.y = .3; }
+function noiteSala() { // arrumação das noites: mesa encostada (nada na frente do sofá), abajur aceso atrás do sofá
+  mesa.position.set(-8.6, 0, 3.2); mesa.rotation.y = .3; poltrona.position.set(-8.4, 0, -4.9); poltrona.rotation.set(0, .6, 0);
+  abajur.position.set(-4.9, 0, -6.1); cupula.material.emissiveIntensity = 1.4;
+  lampLight.position.set(-4.9, 4.6, -5.7);
+}
 function bagunca() { // "de manhã, tudo fora do lugar"
   sofa.position.set(.8, 0, -5.6); sofa.rotation.y = Math.PI;           // virado pra parede
   poltrona.position.set(0, 1.05, -.2); poltrona.rotation.set(0, -.4, 0); // em cima da mesa de centro
   abajur.position.set(7.6, 1.3, -6.1); abajur.rotation.set(0, 0, 0); abajur.scale.setScalar(.6); // em cima do rack
-  planta.position.set(-9.6, 0, -5.8); planta.rotation.z = Math.PI / 2; planta.position.y = .55; // deitada
+  planta.position.set(-6.4, .55, -5.8); planta.rotation.z = Math.PI / 2;  // deitada
   quadro.rotation.z = Math.PI;                                           // de cabeça pra baixo
 }
 const camAlvo = new THREE.Vector3();
 function cam(px, py, pz, lx, ly, lz, fov) { camera.position.set(px, py, pz); camAlvo.set(lx, ly, lz); camera.fov = fov; }
 function balanco(t, amp = 1) { camera.position.x += Math.sin(t * 1.3) * .06 * amp; camera.position.y += Math.sin(t * 1.9 + 1) * .04 * amp; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+let ULT = null; // último quadro (QA)
 
 export function renderFrame(t) {
   t = clamp(t, 0, DUR - 1e-4);
-  resetSala(); abajur.scale.setScalar(1);
-  const ctx = { luz: 'dia', overlays: [] };
-  if (t < 2.0) {
-    // P0 GANCHO DE AÇÃO (0-2s): sofá dispara pela sala sozinho; Zeca de pijama na porta, choque. Whip + punch-in em 1.05s.
-    ctx.luz = 'noite'; cupula.material.emissiveIntensity = 1.4;
-    noiteSala(); const k = ease(sm(0, 1.0, t));
-    sofa.position.set(lerp(4.2, -1.2, k), 0, -3.2); sofa.rotation.y = -.35 * (1 - k) + Math.sin(t * 22) * .04 * (1 - k); sofa.rotation.z = Math.sin(t * 30) * .02 * (1 - k);
-    poltrona.rotation.y = .5 + t * 5.5;
-    poeiraAt(sofa.position.x + 2.2, -3.2, -1, t, 1 - sm(1.2, 2.0, t) * .7);
-    poe(zeca, -2.4, 3.4, 1, { pose: 'shock', expr: t < .35 ? 'sleepy' : 'shock', look: 1, roupa: 'pijama' }, t);
-    if (t < 1.05) {
-      cam(lerp(-1.0, -1.6, k), 3.3, 12.4, lerp(.2, -1.2, k), 2.3, -2.4, 47); balanco(t, 2);
-    } else {
-      const b = t - 1.05; // whip pro rosto + punch-in
-      cam(-.2, 4.0, 8.6, -2.2, 3.7, 3.4, lerp(40, 31, ease(b / .35))); balanco(t, 1.5);
-      const [px, py] = proj(new THREE.Vector3(-1.2, 5.9, 3.4)); ctx.overlays.push(() => estouro('!?', px, py, b, '#FFC400'));
-    }
-  } else if (t < 4.4) {
-    // P1 DE MANHÃ: sala toda fora do lugar; Zeca entra com café, vê e derrama. Câmera dolly lateral + punch em 3.3s.
-    const bt = t - 2.0; ctx.luz = 'dia'; bagunca();
-    planta.position.set(-6.4, .55, -5.8);
-    const anda = clamp(bt / 1.1, 0, 1), zx = lerp(-4.9, -3.4, ease(anda));
-    poe(zeca, zx, 1.6, 1, { pose: 'mug', expr: bt < 1.25 ? 'neutral' : 'shock', look: 1, roupa: 'dia' }, t);
-    if (bt < 1.3) { cam(lerp(2.2, 1.4, bt / 1.3), 4.8, 12.4, -2.0, 2.4, -2.6, 50); balanco(t); }
-    else { const b = bt - 1.3; cam(-1.4, 4.0, 7.6, lerp(-3.4, -3.6, b), 3.4, 1.6, lerp(38, 32, ease(b / .3))); balanco(t);
-      const [px, py] = proj(new THREE.Vector3(zx + .8, 6.2, 1.6)); ctx.overlays.push(() => estouro('!', px, py, b - .05, '#ff5a3c')); }
-  } else if (t < 6.4) {
-    // P2 PLANO 3/4: Zeca aponta o sofá olhando pra Bia; Bia olha pro Zeca e começa a rir (ceticismo).
-    const bt = t - 4.4; ctx.luz = 'dia'; bagunca();
-    poe(zeca, -2.0, 3.2, 1, { pose: 'point', expr: 'worried', look: 1, mouth: Math.floor(t * 9) % 3 + (bt < 1.3 ? 1 : 0), roupa: 'dia' }, t);
-    poe(bia, 2.0, 3.5, -1, { pose: bt < 1.1 ? 'idle' : 'laugh', expr: bt < 1.1 ? 'neutral' : 'laugh', look: 1, roupa: 'dia' }, t);
-    cam(lerp(.4, 0, bt / 2), 4.2, lerp(15.0, 14.3, bt / 2), .1, 2.9, 0, 45); balanco(t);
-  } else if (t < 8.4) {
-    // P3 RISO CÉTICO: close na Bia gargalhando, balão KKKK (branco/preto, alto contraste). Punch-in no pico.
-    const bt = t - 6.4; ctx.luz = 'dia'; bagunca();
-    poe(bia, 2.0, 3.5, -1, { pose: 'laugh', expr: 'laugh', look: 1, roupa: 'dia' }, t);
-    poe(zeca, -2.0, 3.2, 1, { pose: 'idle', expr: 'worried', look: 1, roupa: 'dia' }, t);
-    const punch = bt > .9 ? ease((bt - .9) / .25) : 0;
-    cam(4.0, 3.9, 10.4, 1.7, 3.5, 3.5, lerp(40, 33, punch)); balanco(t, 1.2);
+  resetSala();
+  const ctx = { luz: 'dia', overlays: [], plano: '', vel: 0, zoom: 1, glitch: 0, pata: 0 };
+  if (t < T.reacao) {
+    // P0 GANCHO (0–1.5s): o sofá JÁ está deslizando sozinho no frame 0; câmera TRAVADA (tripé) pra ler o movimento
+    // contra referências fixas: anéis do tapete, rodapé, janela/cortinas, abajur e sombras de contato paradas.
+    ctx.plano = 'P0'; ctx.luz = 'noite'; noiteSala();
+    const x = sofaX(t), vel = sofaVel(t) / G.v, b = t - G.tPara;
+    sofa.position.set(x, Math.abs(Math.sin(t * 43)) * .025 * vel, G.z);
+    sofa.rotation.set(0, Math.sin(t * 29) * .025 * vel, b < 0 ? -.05 * vel : .09 * Math.exp(-b * 5) * Math.sin(b * 16));
+    if (b >= 0) { const s = .05 * Math.exp(-6 * b) * Math.cos(b * 18); sofa.scale.set(1 + s * .6, 1 - s, 1 + s * .6); }
+    poeiraTrilha(t, sofaX, G.z, G.tPara);
+    cam(P0CAM.x, 6.9, 21.0, P0CAM.x, 0.6, -3.0, 50);
+    if (b >= 0 && b < .4) { const a = 1 - b / .4; camera.position.x += Math.sin(b * 70) * .07 * a; camera.position.y += Math.sin(b * 55) * .05 * a; }
+    ctx.vel = vel; ctx.overlays.push(() => linhasVelocidade(vel, t));
+  } else if (t < T.manha) {
+    // P1 REAÇÃO (corte em 1.5s): close do Zeca na porta do corredor, olhando pro sofá (direita da tela); punch-in + !?
+    const bt = t - T.reacao; ctx.plano = 'P1'; ctx.luz = 'noite'; noiteSala();
+    sofa.position.set(sofaX(G.tPara), 0, G.z); poeiraTrilha(t, sofaX, G.z, G.tPara);
+    porta.visible = false; corredor.visible = true; luzCorredor.intensity = 26;
+    poe(zeca, ZECA_PORTA.x, ZECA_PORTA.z, 1, { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama' }, t);
+    const pk = ease(bt / .3);
+    cam(P1CAM.px, P1CAM.py, P1CAM.pz, P1CAM.lx, P1CAM.ly, P1CAM.lz, lerp(48, 42, pk)); balanco(t, 1.2);
+    if (bt < .35) { const a = 1 - bt / .35; camera.position.x += Math.sin(bt * 60) * .05 * a; }
+    ctx.overlays.push(() => { const [px, py] = proj(V(ZECA_PORTA.x + 1.0, 6.15, ZECA_PORTA.z)); estouro('!?', px, py, bt - .04, '#FFC400'); });
+  } else if (t < T.dupla) {
+    // P2 MANHÃ: sala toda fora do lugar; Zeca entra com café, vê e derrama. Punch-in rápido (sem corte) em 4.15s.
+    const bt = t - T.manha; ctx.plano = 'P2'; ctx.luz = 'dia'; bagunca();
+    const anda = clamp(bt / 1.0, 0, 1), zx = lerp(-2.3, -1.6, ease(anda)), viu = bt >= 1.05;
+    poe(zeca, zx, 1.6, 1, { pose: 'mug', anda: anda < 1, expr: viu ? 'shock' : 'neutral', look: 1, roupa: 'dia' }, t);
+    const zk = ease(sm(1.12, 1.42, bt));
+    cam(lerp(lerp(2.0, 1.5, bt / 1.12), zx + .5, zk), lerp(4.8, 4.0, zk), lerp(12.4, 9.9, zk), lerp(-2.0, zx + .2, zk), lerp(2.4, 3.05, zk), lerp(-2.6, 1.6, zk), lerp(50, 40, zk)); balanco(t);
+    if (viu) ctx.overlays.push(() => { const [px, py] = proj(V(zx + 1.55, 5.2, 1.6)); estouro('!', px, py, bt - 1.12, '#ff5a3c'); });
+  } else if (t < T.close) {
+    // P3 3/4: Zeca aponta a bagunça explicando (olha pra Bia); Bia de braços cruzados, CÉTICA; explode no riso em 6.3s.
+    const bt = t - T.dupla; ctx.plano = 'P3'; ctx.luz = 'dia'; bagunca();
+    const ri = t >= T.risoIni;
+    poe(zeca, ZECA3.x, ZECA3.z, 1, { pose: ri ? 'idle' : 'explica', expr: 'worried', look: 1, mouth: ri ? 0 : Math.floor(t * 9) % 3 + 1, roupa: 'dia' }, t);
+    poe(bia, BIA.x, BIA.z, -1, { pose: ri ? 'laughPoint' : 'cross', expr: ri ? 'laugh' : 'skeptic', look: 1, roupa: 'dia' }, t);
+    cam(lerp(.5, .2, bt / 1.3), 4.3, lerp(20.2, 19.6, bt / 1.3), .23, 3.0, 0, 45); balanco(t);
+    if (ri) ctx.overlays.push(() => { const [px, py] = proj(V(BIA.x - .2, 6.5, BIA.z)); balao('PFFF!', px, py, [W * .06, W * .15], t - T.risoIni); });
+  } else if (t < T.noite) {
+    // P4 RISO CÉTICO CURTO: close na Bia rindo e apontando PRO ZECA (fora de quadro à esquerda); acaba no corte de 8.3s.
+    const bt = t - T.close; ctx.plano = 'P4'; ctx.luz = 'dia'; bagunca();
+    poe(bia, BIA.x, BIA.z, -1, { pose: 'laughPoint', expr: 'laugh', look: 1, roupa: 'dia' }, t);
+    const punch = bt > .7 ? ease((bt - .7) / .25) : 0;
+    cam(BIA.x + .22, 3.9, BIA.z + 9.7, BIA.x + .17, 3.55, BIA.z, lerp(42, 38, punch)); balanco(t, 1.2);
     camera.position.y += Math.sin(t * 22) * .03 * punch;
-    const [px, py] = proj(new THREE.Vector3(.6, 6.3, 3.5)); ctx.overlays.push(() => balao(bt > .9 ? 'KKKKKK' : 'KKK', px, py, [W * .1, W * .16], bt - .1));
-  } else if (t < 10.2) {
-    // P4 NOITE: Zeca de pijama arma a câmera do celular (celular NAS mãos; tripé vazio na mesinha).
-    const bt = t - 8.4; ctx.luz = 'noite'; noiteSala(); cupula.material.emissiveIntensity = 1.4; celular.visible = false;
+    ctx.overlays.push(() => { const [px, py] = proj(V(BIA.x + .2, 6.2, BIA.z)); balao(bt > .7 ? 'KKKKKK' : 'KKK', px, py, [-W * .08, W * .15], bt - .05); });
+  } else if (t < T.insert) {
+    // P5 NOITE: Zeca de pijama arma a câmera do celular (celular NAS mãos; tripé vazio na mesinha).
+    const bt = t - T.noite; ctx.plano = 'P5'; ctx.luz = 'noite'; noiteSala(); tripe.visible = true; celular.visible = false;
     poe(zeca, 3.4, 2.0, -1, { pose: 'phone', expr: 'worried', look: 1, roupa: 'pijama' }, t);
-    cam(lerp(-.6, .2, bt / 1.8), 4.2, lerp(9.6, 8.8, bt / 1.8), 2.6, 3.2, 0, 44); balanco(t);
-  } else if (t < 12.2) {
-    // P5 INSERT celular no tripé gravando -> mergulha na tela -> imagem da câmera (visão noturna). Sofá treme.
-    const bt = t - 10.2; noiteSala();
-    const dirAway = new THREE.Vector3(5.4 - SOFA_CASA.x, 0, 1.4 - SOFA_CASA.z).normalize();
-    celular.rotation.y = Math.atan2(dirAway.x, dirAway.z) - lateral.rotation.y;
-    const fonePos = new THREE.Vector3(5.4, 1.72 + 1.35, 1.4);
-    if (bt < .75) {
-      ctx.luz = 'noite'; cupula.material.emissiveIntensity = 0; desenhaTela(t, false);
-      const k = ease(bt / .75), side = new THREE.Vector3(-dirAway.z, 0, dirAway.x);
-      const dive = sm(.5, .75, bt);
-      const from = fonePos.clone().addScaledVector(dirAway, lerp(3.4, 2.1, k) - dive * 1.5).addScaledVector(side, lerp(1.3, .55, k) * (1 - dive)); from.y += lerp(.7, .35, k) * (1 - dive);
-      const alvo = fonePos.clone().addScaledVector(dirAway, -2.5); alvo.y -= .5 * (1 - dive);
-      cam(from.x, from.y, from.z, lerp(alvo.x, fonePos.x, dive), lerp(alvo.y, fonePos.y, dive), lerp(alvo.z, fonePos.z, dive), lerp(42, 30, dive));
-    } else { // ponto de vista da câmera do celular
-      ctx.luz = 'nv'; celular.visible = false; const b = bt - .75;
-      const shake = sm(.25, .5, b) * (1 - sm(1.0, 1.2, b));
-      sofa.position.x += Math.sin(t * 38) * .06 * shake; sofa.rotation.z = Math.sin(t * 31) * .02 * shake;
-      sofa.position.x -= sm(.7, 1.2, b) * .5; sofa.position.y = sm(1.0, 1.25, b) * .18;
-      cam(fonePos.x, fonePos.y, fonePos.z, SOFA_CASA.x - .3, 1.3, SOFA_CASA.z, lerp(72, 64, b / 1.25));
-      camera.position.x += Math.sin(t * 2.1) * .015;
-    }
+    cam(lerp(.6, 1.1, bt / 1.6), 4.3, lerp(10.6, 10.0, bt / 1.6), 3.6, 3.25, 1.4, 42); balanco(t);
+  } else if (t < T.nv) {
+    // P6 INSERT: celular no tripé gravando -> mergulha na tela (vira a imagem da câmera no próximo plano).
+    const bt = t - T.insert; ctx.plano = 'P6'; ctx.luz = 'noite'; noiteSala(); tripe.visible = true; cupula.material.emissiveIntensity = 0; lampLight.userData.off = true; lampLight.intensity = 0;
+    const dirAway = V(5.4 - SOFA_CASA.x, 0, 1.4 - SOFA_CASA.z).normalize();
+    celular.rotation.y = Math.atan2(dirAway.x, dirAway.z) - lateral.rotation.y; desenhaTela(t);
+    const fonePos = V(5.4, 1.72 + 1.35, 1.4);
+    const k = ease(bt / 1.2), side = V(-dirAway.z, 0, dirAway.x), dive = sm(1.15, 1.6, bt);
+    const from = fonePos.clone().addScaledVector(dirAway, lerp(4.0, 2.7, k) - dive * 1.6).addScaledVector(side, lerp(INS.lado0, INS.lado1, k) * (1 - dive)); from.y += lerp(.7, .35, k) * (1 - dive);
+    const alvo = fonePos.clone().addScaledVector(dirAway, -INS.alvo); alvo.y -= .5 * (1 - dive);
+    cam(from.x, from.y, from.z, lerp(alvo.x, fonePos.x, dive), lerp(alvo.y, fonePos.y, dive), lerp(alvo.z, fonePos.z, dive), lerp(42, 30, dive));
   } else {
-    // P6 REVELAÇÃO VISUAL (antes da explicação): o sofá sobe e embaixo tem ALGUÉM segurando com as duas mãos.
-    const bt = t - 12.2; ctx.luz = 'nv'; noiteSala();
-    sofa.position.set(SOFA_CASA.x - .5, 1.3 * ease(sm(0, .5, bt)), SOFA_CASA.z); // fundo do sofá = .30 + sofa.y
-    const fundo = .30 + sofa.position.y;
-    sofa.rotation.z = Math.sin(t * 6) * .01;
-    criatura.visible = true; criatura.position.set(SOFA_CASA.x - .5, 0, SOFA_CASA.z + .25);
-    criatura.scale.set(1, fundo / CRI_H, 1); // patas tocam exatamente o fundo do sofá
-    desenhaCriatura(t, sm(.55, .8, bt) * (Math.floor(bt * 10) === 18 ? .1 : 1));
-    const punch = bt > 1.2 ? ease((bt - 1.2) / .3) : 0;
-    cam(lerp(-.2, -.5, bt / 2.8), lerp(1.1, .95, punch), lerp(5.8, 4.6, punch), SOFA_CASA.x - .5, lerp(1.1, .9, punch), SOFA_CASA.z, lerp(46, 38, punch));
-    camera.position.x += Math.sin(t * 2.3) * .02;
-    const [px, py] = proj(new THREE.Vector3(SOFA_CASA.x - 2.0, fundo + 1.2, SOFA_CASA.z + 1.0));
-    if (bt > .85) ctx.overlays.push(() => estouro('!?', px, py, bt - .85, '#FFC400'));
+    // P7 VISÃO NOTURNA (POV do celular): sala parada → sofá treme (12.45) → tranco pra esquerda (12.95) →
+    // zoom digital (13.2) → PISTA PARCIAL: só dedos peludos segurando a borda de baixo do sofá → somem (14.25) → !? → glitch.
+    ctx.plano = 'P7'; ctx.luz = 'nv'; noiteSala(); tripe.visible = true; celular.visible = false; cupula.material.emissiveIntensity = 0;
+    const treme = sm(12.45, 12.6, t) * (1 - sm(12.9, 13.0, t)) + .6 * sm(13.45, 13.55, t) * (1 - sm(14.0, 14.15, t));
+    const desliza = .55 * ease(sm(12.95, 13.15, t)) + .18 * ease(sm(13.55, 14.0, t));
+    // a pegada dá um tranco pra cima no lado dos dedos (alguém tem força ali embaixo); solta e o sofá cai com squash
+    const ergue = .07 * ease(sm(13.02, 13.2, t)) * (1 - sm(14.25, 14.31, t)), q = t - 14.31;
+    sofa.position.set(SOFA_CASA.x - desliza + Math.sin(t * 38) * .05 * treme, ergue, SOFA_CASA.z);
+    sofa.rotation.z = Math.sin(t * 31) * .02 * treme + .35 * ergue;
+    if (q > 0) { const sq = .045 * Math.exp(-q * 9) * Math.cos(q * 22); sofa.scale.set(1 + sq * .6, 1 - sq, 1 + sq * .6); }
+    const k = sm(T.pataIni, T.pataIni + .22, t), puxa = sm(T.pataSome, T.pataSome + .17, t);
+    if (k > 0 && puxa < 1) { pata.visible = true; desenhaPata(t, k, puxa); }
+    ctx.pata = pata.visible ? 1 : 0;
+    const fonePos = V(5.4, 1.72 + 1.35, 1.4), pataW = V(SOFA_CASA.x - desliza + 1.35, .42, SOFA_CASA.z + 1.08); // alvo sem o tremor: o tremor aparece no quadro
+    const zk = ease(sm(T.zoom, T.zoom + .18, t)), base = V(SOFA_CASA.x - .3, 1.3, SOFA_CASA.z);
+    let fov = lerp(66, 15, zk); if (t > T.zoom + .18) fov *= 1 + .05 * Math.exp(-(t - T.zoom - .18) * 6) * Math.sin((t - T.zoom) * 25);
+    cam(fonePos.x, fonePos.y, fonePos.z, lerp(base.x, pataW.x, zk), lerp(base.y, pataW.y, zk), lerp(base.z, pataW.z, zk), fov);
+    camera.position.x += Math.sin(t * 2.1) * .012;
+    ctx.zoom = 66 / fov;
+    if (zk > .5) ctx.overlays.push(() => { const [px, py] = proj(pataW); caixaFoco(px, py, t - T.zoom); });
+    if (t > T.pataSome + .17) ctx.overlays.push(() => { const [px, py] = proj(pataW); estouro('!?', px, clamp(py - H * .17, H * .26, H * .6), t - T.pataSome - .17, '#FFC400'); });
+    ctx.glitch = sm(14.78, 14.9, t);
   }
   sofaSombra.position.set(sofa.position.x, .03, sofa.position.z); sofaSombra.rotation.z = sofa.rotation.y;
-  sofaSombra.material.opacity = .28 * clamp(1 - sofa.position.y * .5, .25, 1);
+  sofaSombra.material.opacity = .3 * clamp(1 - sofa.position.y * .5, .25, 1);
   camera.updateProjectionMatrix();
   // personagens viram ~parcialmente pra câmera (nunca de perfil chapado)
   for (const p of PERS) if (p.mesh.visible) p.mesh.rotation.y = Math.atan2(camera.position.x - p.mesh.position.x, camera.position.z - p.mesh.position.z) * .6;
   camera.lookAt(camAlvo);
   setLuz(ctx.luz);
   renderer.render(scene, camera); hudDraw(t, ctx);
+  ULT = { t, ctx };
 }
-window.__captureJpeg = (q = .93) => {
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  g.drawImage(renderer.domElement, 0, 0); g.drawImage(hud, 0, 0); return c.toDataURL('image/jpeg', q);
+
+// ---------------- CAPTURA + QA ----------------
+function compoe() { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(renderer.domElement, 0, 0); g.drawImage(hud, 0, 0); return [c, g]; }
+window.__captureJpeg = (q = .93) => compoe()[0].toDataURL('image/jpeg', q);
+window.__capturePng = () => compoe()[0].toDataURL('image/png');
+// QA: guia da área limpa + rótulo (só pra prova; nunca entra no vídeo)
+window.__captureQA = (o = {}) => {
+  const [c, g] = compoe();
+  if (o.safe) {
+    g.save(); g.fillStyle = 'rgba(255,30,90,.16)';
+    g.fillRect(0, 0, W, H * SAFE.t); g.fillRect(0, H * SAFE.b, W, H * (1 - SAFE.b));
+    g.fillRect(0, H * SAFE.t, W * SAFE.l, H * (SAFE.b - SAFE.t)); g.fillRect(W * SAFE.r, H * SAFE.t, W * (1 - SAFE.r), H * (SAFE.b - SAFE.t));
+    g.strokeStyle = '#ff2d6f'; g.setLineDash([W * .02, W * .012]); g.lineWidth = Math.max(2, W * .005); g.strokeRect(W * SAFE.l, H * SAFE.t, W * (SAFE.r - SAFE.l), H * (SAFE.b - SAFE.t)); g.restore();
+  }
+  for (const m of o.marcas || []) { // linha tracejada vertical (ex.: onde o sofá estava no frame 0)
+    const x = m.x * W, y0 = (m.y0 ?? .3) * H, y1 = (m.y1 ?? .75) * H, cor = m.cor || '#ff2d6f';
+    g.save(); g.lineCap = 'round';
+    g.strokeStyle = '#000'; g.lineWidth = Math.max(4, W * .011); g.setLineDash([W * .022, W * .014]); g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke();
+    g.strokeStyle = cor; g.lineWidth = Math.max(2, W * .006); g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke();
+    if (m.txt) {
+      g.setLineDash([]); g.font = `800 ${W * .032}px Arial`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.lineJoin = 'round';
+      const tx = clamp(x, W * .08, W * .92); g.lineWidth = W * .012; g.strokeStyle = '#000'; g.strokeText(m.txt, tx, y0 - W * .01); g.fillStyle = cor; g.fillText(m.txt, tx, y0 - W * .01);
+    }
+    g.restore();
+  }
+  if (o.label) {
+    const fs = W * .038; g.save(); g.font = `800 ${fs}px Arial`; g.textBaseline = 'middle';
+    const lines = String(o.label).split('\n'); const bh = fs * 1.35 * lines.length + fs * .5;
+    g.fillStyle = 'rgba(0,0,0,.78)'; g.fillRect(0, 0, W, bh); g.fillStyle = '#ffffff';
+    lines.forEach((l, i) => g.fillText(l, W * .03, fs * .9 + i * fs * 1.35)); g.restore();
+  }
+  return c.toDataURL(o.type || 'image/png', o.q || .92);
 };
-window.__capturePng = () => {
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  g.drawImage(renderer.domElement, 0, 0); g.drawImage(hud, 0, 0); return c.toDataURL('image/png');
+// QA: medidas do quadro (plano, sofá, riso, pista, caixas dos personagens na tela em fração 0..1)
+function bboxCanvas(p) {
+  if (p._bbKey === p.key) return p._bb;
+  const d = p.ctx.getImageData(0, 0, CW, CH).data; let x0 = CW, y0 = CH, x1 = -1, y1 = -1;
+  for (let y = 0; y < CH; y += 2) for (let x = 0; x < CW; x += 2) if (d[(y * CW + x) * 4 + 3] > 128) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  p._bb = [x0, y0, x1, y1]; p._bbKey = p.key; return p._bb;
+}
+function canvasParaTela(p, a, b) { const v = V((a / CW - .5) * p.w, (1 - b / CH) * p.h, 0); p.mesh.localToWorld(v); const q = v.project(camera); return [q.x * .5 + .5, -q.y * .5 + .5]; }
+function caixaTela(p, pts) { const s = pts.map(([a, b]) => canvasParaTela(p, a, b)); return [Math.min(...s.map(q => q[0])), Math.min(...s.map(q => q[1])), Math.max(...s.map(q => q[0])), Math.max(...s.map(q => q[1]))]; }
+function caixaCabeca(p) { // cabeça + cabelo + orelhas, girada junto com a inclinação do corpo
+  const { cx, headY, lean, feetY } = p.cabeca, cs = Math.cos(lean), sn = Math.sin(lean), longo = p.cfg.hair === 'longo';
+  const a0 = cx - 152, a1 = cx + (longo ? 196 : 152), b0 = headY - (longo ? 130 : 144), b1 = headY + (longo ? 166 : 120);
+  return [[a0, b0], [a1, b0], [a0, b1], [a1, b1]].map(([a, b]) => { const dx = a - cx, dy = b - feetY; return [cx + dx * cs - dy * sn, feetY + dx * sn + dy * cs]; });
+}
+window.__probe = (f, w, h) => {
+  if (w && h) ajustarTamanho(w, h);
+  renderFrame(f / FPS);
+  const { t, ctx } = ULT, sp = V(sofa.position.x, 1.0, sofa.position.z).project(camera);
+  const pers = {};
+  for (const [nome, p] of [['zeca', zeca], ['bia', bia]]) if (p.mesh.visible) {
+    const [x0, y0, x1, y1] = bboxCanvas(p);
+    pers[nome] = { pose: p.st.pose, expr: p.st.expr, corpo: caixaTela(p, [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]), cabeca: caixaTela(p, caixaCabeca(p)) };
+  }
+  // caixa do sofá na tela (8 cantos do volume: braços ±2.8, chão→topo do encosto 2.75, fundo→frente ±1.0)
+  const cs = []; for (const a of [-2.8, 2.8]) for (const b of [0, 2.75]) for (const c of [-1.0, 1.0]) { const v = V(a, b, c); sofa.localToWorld(v); v.project(camera); cs.push([v.x * .5 + .5, -v.y * .5 + .5]); }
+  const sofaCaixa = [Math.min(...cs.map(q => q[0])), Math.min(...cs.map(q => q[1])), Math.max(...cs.map(q => q[0])), Math.max(...cs.map(q => q[1]))];
+  let celCaixa = null;
+  if (celular.visible && ctx.plano === 'P6') { const cc = []; for (const a of [-.31, .31]) for (const b of [-.55, .55]) for (const c of [-.035, .035]) { const v = V(a, b, c); celular.localToWorld(v); v.project(camera); cc.push([v.x * .5 + .5, -v.y * .5 + .5]); } celCaixa = [Math.min(...cc.map(q => q[0])), Math.min(...cc.map(q => q[1])), Math.max(...cc.map(q => q[0])), Math.max(...cc.map(q => q[1]))]; }
+  return { f, t, plano: ctx.plano, luz: ctx.luz, vel: ctx.vel, zoom: ctx.zoom, pata: ctx.pata, criatura: false,
+    sofa: [sofa.position.x, sofa.position.y, sofa.position.z], sofaTela: [sp.x * .5 + .5, -sp.y * .5 + .5], sofaCaixa, celCaixa, pers };
 };
+window.__meta = () => ({ DUR, FPS, SAFE, T, PLANOS, CORTES });

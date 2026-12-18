@@ -1,0 +1,244 @@
+{
+ "gerado_em": "2026-12-18T12:10:12.456Z",
+ "resolucao": [
+  540,
+  960
+ ],
+ "fps": 30,
+ "total_quadros": 450,
+ "safe_area": {
+  "l": 0.06,
+  "r": 0.86,
+  "t": 0.09,
+  "b": 0.8
+ },
+ "ajuste1_sofa_andando_no_frame0": {
+  "frame0": {
+   "t": 0,
+   "plano": "P0",
+   "velocidade_rel": 1,
+   "sofa_x_mundo": 1
+  },
+  "frame15_0p5s": {
+   "t": 0.5,
+   "velocidade_rel": 1,
+   "sofa_x_mundo": -0.8
+  },
+  "deslocamento_0_a_0p5s": {
+   "mundo": 1.8,
+   "px_540": 75,
+   "largura_sofa_px_frame0": 250
+  },
+  "quadros_0a15_em_movimento": "16/16",
+  "camera": "travada no P0 (tripé), refs fixas: anéis do tapete, rodapé, janela/cortinas, abajur + sombra, poeira parada no mundo",
+  "ok": true
+ },
+ "ajuste2_corte_reacao": {
+  "primeiro_quadro_P1": 45,
+  "t_s": 1.5,
+  "limite_s": 2.5,
+  "ok": true
+ },
+ "ajuste3_riso_cetico": {
+  "ini_s": 6.3,
+  "fim_s": 8.3,
+  "dur_s": 2,
+  "contiguo": true,
+  "faixa_pedida_s": [
+   1.5,
+   2.5
+  ],
+  "ok": true
+ },
+ "ajuste4_sem_revelacao": {
+  "criatura_inteira_em_algum_quadro": false,
+  "olhos_acendendo": false,
+  "pista_parcial_dedos": {
+   "ini_s": 13.033,
+   "fim_s": 14.433,
+   "dur_s": 1.4
+  },
+  "nota": "código da criatura removido da cena v2; só existe o sprite dos dedos (pata) colado na frente do sofá",
+  "ok": true
+ },
+ "ajuste5_area_limpa": {
+  "P1/zeca": {
+   "quadros": 45,
+   "cabeca_fora_safe": 0,
+   "corpo_cortado_lados_tela": 0,
+   "corpo_fora_safe_lados": 0,
+   "pior": {
+    "cabeca": [
+     0.188,
+     0.284,
+     0.743,
+     0.565
+    ],
+    "corpo": [
+     0.119,
+     0.292,
+     0.83,
+     0.939
+    ]
+   }
+  },
+  "P2/zeca": {
+   "quadros": 69,
+   "cabeca_fora_safe": 0,
+   "corpo_cortado_lados_tela": 0,
+   "corpo_fora_safe_lados": 0,
+   "pior": {
+    "cabeca": [
+     0.083,
+     0.2,
+     0.793,
+     0.534
+    ],
+    "corpo": [
+     0.083,
+     0.203,
+     0.794,
+     0.966
+    ]
+   }
+  },
+  "P3/zeca": {
+   "quadros": 39,
+   "cabeca_fora_safe": 0,
+   "corpo_cortado_lados_tela": 0,
+   "corpo_fora_safe_lados": 0,
+   "pior": {
+    "cabeca": [
+     0.09,
+     0.381,
+     0.394,
+     0.526
+    ],
+    "corpo": [
+     0.062,
+     0.381,
+     0.425,
+     0.728
+    ]
+   }
+  },
+  "P3/bia": {
+   "quadros": 39,
+   "cabeca_fora_safe": 0,
+   "corpo_cortado_lados_tela": 0,
+   "corpo_fora_safe_lados": 0,
+   "pior": {
+    "cabeca": [
+     0.473,
+     0.4,
+     0.853,
+     0.568
+    ],
+    "corpo": [
+     0.448,
+     0.408,
+     0.837,
+     0.737
+    ]
+   }
+  },
+  "P4/bia": {
+   "quadros": 51,
+   "cabeca_fora_safe": 0,
+   "corpo_cortado_lados_tela": 0,
+   "corpo_fora_safe_lados": 19,
+   "pior": {
+    "cabeca": [
+     0.118,
+     0.346,
+     0.842,
+     0.688
+    ],
+    "corpo": [
+     0.027,
+     0.364,
+     0.808,
+     1.022
+    ]
+   }
+  },
+  "P5/zeca": {
+   "quadros": 48,
+   "cabeca_fora_safe": 0,
+   "corpo_cortado_lados_tela": 0,
+   "corpo_fora_safe_lados": 0,
+   "pior": {
+    "cabeca": [
+     0.188,
+     0.264,
+     0.815,
+     0.574
+    ],
+    "corpo": [
+     0.182,
+     0.267,
+     0.806,
+     0.986
+    ]
+   }
+  }
+ },
+ "planos": [
+  {
+   "plano": "P0",
+   "ini_s": 0,
+   "fim_s": 1.5,
+   "quadros": 45,
+   "dur_s": 1.5
+  },
+  {
+   "plano": "P1",
+   "ini_s": 1.5,
+   "fim_s": 3,
+   "quadros": 45,
+   "dur_s": 1.5
+  },
+  {
+   "plano": "P2",
+   "ini_s": 3,
+   "fim_s": 5.3,
+   "quadros": 69,
+   "dur_s": 2.3
+  },
+  {
+   "plano": "P3",
+   "ini_s": 5.3,
+   "fim_s": 6.6,
+   "quadros": 39,
+   "dur_s": 1.3
+  },
+  {
+   "plano": "P4",
+   "ini_s": 6.6,
+   "fim_s": 8.3,
+   "quadros": 51,
+   "dur_s": 1.7
+  },
+  {
+   "plano": "P5",
+   "ini_s": 8.3,
+   "fim_s": 9.9,
+   "quadros": 48,
+   "dur_s": 1.6
+  },
+  {
+   "plano": "P6",
+   "ini_s": 9.9,
+   "fim_s": 11.5,
+   "quadros": 48,
+   "dur_s": 1.6
+  },
+  {
+   "plano": "P7",
+   "ini_s": 11.5,
+   "fim_s": 15,
+   "quadros": 105,
+   "dur_s": 3.5
+  }
+ ]
+}

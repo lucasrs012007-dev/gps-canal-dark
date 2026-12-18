@@ -3,207 +3,232 @@
  "estimado": true,
  "fps": 30,
  "total_frames": 450,
- "nota": "DEMO PROVISORIA sem voz: legenda placeholder so pra validar motor/ritmo. Texto final = roteiro Gemini + Whisper Nikolas (com OK do Lucas).",
+ "nota": "DEMO v2 PROVISORIA sem voz: legenda placeholder pra ver ritmo/legibilidade. Texto final = roteiro Gemini + Whisper Nikolas (com OK do Lucas).",
  "palavras": [
   {
    "palavra": "E",
    "inicio_s": 0.0,
-   "fim_s": 0.18
+   "fim_s": 0.16
   },
   {
    "palavra": "SE",
-   "inicio_s": 0.18,
-   "fim_s": 0.36
+   "inicio_s": 0.16,
+   "fim_s": 0.32
   },
   {
    "palavra": "ALGUÉM",
-   "inicio_s": 0.36,
-   "fim_s": 0.72
+   "inicio_s": 0.32,
+   "fim_s": 0.66
   },
   {
    "palavra": "MUDASSE",
-   "inicio_s": 0.72,
-   "fim_s": 1.1
+   "inicio_s": 0.66,
+   "fim_s": 1.02
   },
   {
    "palavra": "SEUS",
-   "inicio_s": 1.1,
-   "fim_s": 1.32
+   "inicio_s": 1.02,
+   "fim_s": 1.22
   },
   {
    "palavra": "MÓVEIS",
-   "inicio_s": 1.32,
-   "fim_s": 1.62
+   "inicio_s": 1.22,
+   "fim_s": 1.56
   },
   {
    "palavra": "TODA",
-   "inicio_s": 1.62,
-   "fim_s": 1.86
+   "inicio_s": 1.56,
+   "fim_s": 1.8
   },
   {
    "palavra": "NOITE?",
-   "inicio_s": 1.86,
-   "fim_s": 2.3
+   "inicio_s": 1.8,
+   "fim_s": 2.6
   },
   {
    "palavra": "DE",
-   "inicio_s": 2.4,
-   "fim_s": 2.55
+   "inicio_s": 3.1,
+   "fim_s": 3.26
   },
   {
    "palavra": "MANHÃ,",
-   "inicio_s": 2.55,
-   "fim_s": 2.95
+   "inicio_s": 3.26,
+   "fim_s": 3.66
   },
   {
    "palavra": "TUDO",
-   "inicio_s": 2.95,
-   "fim_s": 3.3
+   "inicio_s": 3.66,
+   "fim_s": 3.98
   },
   {
    "palavra": "FORA",
-   "inicio_s": 3.3,
-   "fim_s": 3.6
+   "inicio_s": 3.98,
+   "fim_s": 4.26
   },
   {
    "palavra": "DO",
-   "inicio_s": 3.6,
-   "fim_s": 3.72
+   "inicio_s": 4.26,
+   "fim_s": 4.4
   },
   {
    "palavra": "LUGAR",
-   "inicio_s": 3.72,
-   "fim_s": 4.3
+   "inicio_s": 4.4,
+   "fim_s": 5.1
   },
   {
    "palavra": "NINGUÉM",
-   "inicio_s": 4.5,
-   "fim_s": 4.95
+   "inicio_s": 5.3,
+   "fim_s": 5.72
   },
   {
    "palavra": "ACREDITA",
-   "inicio_s": 4.95,
-   "fim_s": 5.5
+   "inicio_s": 5.72,
+   "fim_s": 6.12
   },
   {
    "palavra": "EM",
-   "inicio_s": 5.5,
-   "fim_s": 5.65
+   "inicio_s": 6.12,
+   "fim_s": 6.24
   },
   {
    "palavra": "VOCÊ",
-   "inicio_s": 5.65,
-   "fim_s": 6.2
+   "inicio_s": 6.24,
+   "fim_s": 6.5
   },
   {
    "palavra": "SEU",
-   "inicio_s": 6.5,
-   "fim_s": 6.7
+   "inicio_s": 6.6,
+   "fim_s": 6.8
   },
   {
    "palavra": "AMIGO",
-   "inicio_s": 6.7,
-   "fim_s": 7.05
+   "inicio_s": 6.8,
+   "fim_s": 7.14
   },
   {
    "palavra": "RIU",
-   "inicio_s": 7.05,
-   "fim_s": 7.35
+   "inicio_s": 7.14,
+   "fim_s": 7.44
   },
   {
    "palavra": "NA",
-   "inicio_s": 7.35,
-   "fim_s": 7.5
+   "inicio_s": 7.44,
+   "fim_s": 7.58
   },
   {
    "palavra": "SUA",
-   "inicio_s": 7.5,
-   "fim_s": 7.7
+   "inicio_s": 7.58,
+   "fim_s": 7.78
   },
   {
    "palavra": "CARA",
-   "inicio_s": 7.7,
+   "inicio_s": 7.78,
    "fim_s": 8.3
   },
   {
    "palavra": "ENTÃO",
-   "inicio_s": 8.6,
-   "fim_s": 8.95
+   "inicio_s": 8.4,
+   "fim_s": 8.72
   },
   {
    "palavra": "VOCÊ",
-   "inicio_s": 8.95,
-   "fim_s": 9.2
+   "inicio_s": 8.72,
+   "fim_s": 8.96
   },
   {
    "palavra": "DEIXA",
-   "inicio_s": 9.2,
-   "fim_s": 9.45
+   "inicio_s": 8.96,
+   "fim_s": 9.2
   },
   {
    "palavra": "A",
-   "inicio_s": 9.45,
-   "fim_s": 9.55
+   "inicio_s": 9.2,
+   "fim_s": 9.3
   },
   {
    "palavra": "CÂMERA",
-   "inicio_s": 9.55,
-   "fim_s": 9.95
+   "inicio_s": 9.3,
+   "fim_s": 9.7
   },
   {
    "palavra": "GRAVANDO",
-   "inicio_s": 9.95,
-   "fim_s": 10.6
+   "inicio_s": 9.7,
+   "fim_s": 10.4
   },
   {
-   "palavra": "3",
-   "inicio_s": 10.8,
+   "palavra": "A",
+   "inicio_s": 10.6,
+   "fim_s": 10.75
+  },
+  {
+   "palavra": "NOITE",
+   "inicio_s": 10.75,
    "fim_s": 11.0
   },
   {
-   "palavra": "DA",
+   "palavra": "INTEIRA",
    "inicio_s": 11.0,
-   "fim_s": 11.15
+   "fim_s": 11.4
+  },
+  {
+   "palavra": "3",
+   "inicio_s": 11.6,
+   "fim_s": 11.8
+  },
+  {
+   "palavra": "DA",
+   "inicio_s": 11.8,
+   "fim_s": 11.95
   },
   {
    "palavra": "MANHÃ...",
-   "inicio_s": 11.15,
-   "fim_s": 11.6
+   "inicio_s": 11.95,
+   "fim_s": 12.5
   },
   {
    "palavra": "O",
-   "inicio_s": 11.7,
-   "fim_s": 11.85
+   "inicio_s": 12.6,
+   "fim_s": 12.75
   },
   {
    "palavra": "SOFÁ",
-   "inicio_s": 11.85,
-   "fim_s": 12.1
+   "inicio_s": 12.75,
+   "fim_s": 13.0
   },
   {
    "palavra": "SE",
-   "inicio_s": 12.1,
-   "fim_s": 12.25
+   "inicio_s": 13.0,
+   "fim_s": 13.15
   },
   {
    "palavra": "MEXE",
-   "inicio_s": 12.25,
-   "fim_s": 12.7
+   "inicio_s": 13.15,
+   "fim_s": 13.5
   },
   {
-   "palavra": "E",
-   "inicio_s": 12.9,
-   "fim_s": 13.05
-  },
-  {
-   "palavra": "EMBAIXO",
-   "inicio_s": 13.05,
-   "fim_s": 13.55
-  },
-  {
-   "palavra": "DELE...",
+   "palavra": "ESPERA...",
    "inicio_s": 13.55,
-   "fim_s": 14.6
+   "fim_s": 14.1
+  },
+  {
+   "palavra": "O",
+   "inicio_s": 14.15,
+   "fim_s": 14.25
+  },
+  {
+   "palavra": "QUE",
+   "inicio_s": 14.25,
+   "fim_s": 14.4
+  },
+  {
+   "palavra": "É",
+   "inicio_s": 14.4,
+   "fim_s": 14.5
+  },
+  {
+   "palavra": "ISSO?",
+   "inicio_s": 14.5,
+   "fim_s": 15.0
   }
  ]
 }
