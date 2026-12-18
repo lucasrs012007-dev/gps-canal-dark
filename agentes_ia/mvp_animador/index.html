@@ -140,6 +140,7 @@
               <li class="fact-pill">Zero código, zero terminal</li>
               <li class="fact-pill fact-pill-accent">Pagamento único na Cakto</li>
             </ul>
+            <p class="v3-proof-label">O formato no nosso canal "E Se Você?" (feito na nossa Fábrica v2, não no gerador web):</p>
             <div class="v3-proof-strip" aria-label="Prova do formato no canal E Se Você em 11 de dezembro de 2026">
               <div class="v3-proof-item"><strong>1,6 mil</strong><span>views no YouTube em ~3h (EP04, 11/12)</span></div>
               <div class="v3-proof-item"><strong>2.254</strong><span>views no Instagram (EP04, 11/12)</span></div>
@@ -364,7 +365,7 @@
                 </svg>
                 <span id="generateErrorText"></span>
               </div>
-              <p id="generateHint" class="generate-hint">Prévia grátis de 10s criada por IA sobre a sua ideia, com narração em pt-BR. Download liberado nos planos.</p>
+              <p id="generateHint" class="generate-hint">Prévia grátis de 10s criada por IA sobre a sua ideia, com narração de amostra em pt-BR. Download liberado nos planos.</p>
             </div>
           </section>
 
@@ -426,8 +427,8 @@
               <button
                 type="button"
                 class="pro-feature-btn"
-                data-modal-feature="Kit Fábrica 65s Full HD"
-                data-modal-desc="Estrutura determinística em 12 blocos, 4 Prompts Mestres copiáveis e modelo JSON para produzir episódios completos de 65s."
+                data-modal-feature="Vídeos de até 65s em Full HD"
+                data-modal-desc="No Plano Pro você recebe 4 prompts prontos pra colar no assistente de IA que você já usa. Saem roteiros de 61 a 65 segundos com gancho forte, 5 aberturas diferentes e chamada pra comentário, mais o passo a passo pra fechar o vídeo em Full HD (1080x1920) pronto pro Reels, Shorts e TikTok."
                 aria-haspopup="dialog"
                 aria-controls="upgradeModalDialog"
               >
@@ -439,10 +440,10 @@
                 </span>
                 <span class="pro-feature-copy">
                   <span class="pro-feature-header">
-                    <span class="pro-feature-title">Kit Fábrica 65s Full HD</span>
-                    <span class="badge badge-free">Testar grátis</span>
+                    <span class="pro-feature-title">Vídeos de até 65s em Full HD</span>
+                    <span class="badge badge-pro">Pro</span>
                   </span>
-                  <span class="pro-feature-desc">Prompts Mestres + arquitetura 1080x1920 + JSON em 12 blocos.</span>
+                  <span class="pro-feature-desc">Roteiros de 60 a 65s que prendem e o passo a passo pra fechar em Full HD, pronto pro Reels e Shorts.</span>
                 </span>
               </button>
 
@@ -493,6 +494,23 @@
                 role="img"
                 aria-label="Monitor de prévia vertical 9 por 16 do StudioStick IA"
               ></canvas>
+              <div id="previewEndCard" class="preview-endcard" hidden aria-labelledby="previewEndTitle" role="region">
+                <p class="preview-endcard-kicker">Fim da prévia grátis</p>
+                <h3 id="previewEndTitle" class="preview-endcard-title">Gostou? Libere o vídeo completo</h3>
+                <p class="preview-endcard-text">Baixe sem marca d'água e gere a sua ideia em até 60 segundos.</p>
+                <a
+                  id="endCardCheckoutBasicoLink"
+                  href="https://pay.cakto.com.br/36ncn5u_1388968"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-block"
+                >Baixar sem marca d'água e liberar 60s · R$ 37</a>
+                <p class="preview-endcard-fee">+ R$ 0,99 de taxa do checkout (total R$ 37,99) · garantia de 7 dias</p>
+                <div class="preview-endcard-actions">
+                  <a class="preview-endcard-link" href="#planos-comparativo">Ver o Plano Pro</a>
+                  <button type="button" id="btnEndCardReplay" class="preview-endcard-link">Assistir de novo</button>
+                </div>
+              </div>
             </div>
 
             <div class="timeline-block">
@@ -580,6 +598,21 @@
       </div>
 
       <div class="landing-sections">
+
+        <!-- Prova do gerador: só vídeos REAIS feitos neste gerador web.
+             Para preencher, adicione itens em GERADOR_PROVAS no script do fim da página. -->
+        <section id="feito-no-gerador" class="landing-section" aria-labelledby="feitoGeradorHeading">
+          <div class="landing-heading-group">
+            <span class="badge badge-free">Feito aqui no gerador</span>
+            <h2 id="feitoGeradorHeading" class="landing-title">A prova do gerador é a sua ideia rodando agora</h2>
+            <p id="feitoGeradorLead" class="landing-lead" hidden>Sem edição por fora: a ideia digitada, o estilo escolhido e o vídeo do jeito que o StudioStick gerou.</p>
+          </div>
+          <div id="geradorProvaGrid" class="gerador-prova-grid" hidden></div>
+          <div id="geradorProvaVazio" class="gerador-prova-vazio">
+            <p>Digite uma ideia "E se..." lá em cima e veja a prévia de 10 segundos nascer na hora, de graça e sem cadastro. O que aparece no monitor é o que o gerador entrega.</p>
+            <a class="btn btn-primary" href="#gerador">Gerar a minha prévia grátis</a>
+          </div>
+        </section>
 
         <!-- Landing v2: Prova visual (gerador web x canal) + Diferencial sem codigo -->
         <section id="prova-visual" class="landing-section" aria-labelledby="provaVisualHeading">
@@ -699,7 +732,7 @@
                 <tr><th scope="row">Escrever código ou comando no terminal</th><td>Nunca</td><td>Sim, para configurar o ambiente</td></tr>
                 <tr><th scope="row">Gerar o vídeo</th><td>Escreve a ideia, escolhe o estilo, exporta</td><td>Você monta o fluxo e configura cada ferramenta</td></tr>
                 <tr><th scope="row">Tempo até o primeiro vídeo</th><td>Minutos, na prévia grátis</td><td>Uma tarde, contando a instalação</td></tr>
-                <tr><th scope="row">Preço</th><td>Pagamento único R$ 37 ou R$ 67</td><td>Pagamento único (curso) + ferramentas à parte</td></tr>
+                <tr><th scope="row">Preço</th><td>Pagamento único R$ 37 ou R$ 67 (+ R$ 0,99 de taxa do checkout)</td><td>Pagamento único (curso) + ferramentas à parte</td></tr>
               </tbody>
             </table>
           </div>
@@ -939,7 +972,7 @@
                 </tr>
 
                 <tr>
-                  <th scope="row">Kit Fábrica 65s Full HD (arquitetura 1080x1920 + modelo JSON 12 blocos)</th>
+                  <th scope="row">Kit pra vídeos de até 65s em Full HD (roteiros prontos + passo a passo de fechamento)</th>
                   <td class="compare-col-plan">
                     <span class="compare-icon compare-icon-no" aria-hidden="true">
                       <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>
@@ -1028,6 +1061,7 @@
 
                   <div class="plan-price-row">
                     <span class="doc-plan-price">R$ 37</span>
+                    <span class="fee-note">+ R$ 0,99 de taxa do checkout · total R$ 37,99</span>
                     <span class="doc-plan-term">preço de lançamento até 31/12 · pagamento único / sem mensalidade</span>
                   </div>
                   <div class="v3-stack" aria-label="Valor dos itens do Plano Básico">
@@ -1089,14 +1123,15 @@
 
                   <div class="plan-price-row">
                     <span class="doc-plan-price">R$ 67</span>
+                    <span class="fee-note">+ R$ 0,99 de taxa do checkout · total R$ 67,99</span>
                     <span class="doc-plan-term">preço de lançamento até 31/12 · pagamento único / acesso vitalício</span>
                   </div>
                   <div class="v3-stack" aria-label="Valor dos itens do Plano Pro">
                     <ul>
                       <li><span>Tudo do Plano Básico</span><span class="val">R$ 255</span></li>
-                      <li><span>Kit Fábrica 65s Full HD (1080x1920 + JSON 12 blocos)</span><span class="val">R$ 147</span></li>
-                      <li><span>4 Prompts Mestres copiáveis</span><span class="val">R$ 67</span></li>
-                      <li><span>Atualizações vitalícias de bonecos e estilos</span><span class="val">R$ 97</span></li>
+                      <li><span>Kit pra vídeos de até 65s em Full HD, prontos pro Reels e Shorts</span><span class="val">R$ 147</span></li>
+                      <li><span>4 prompts prontos pra criar roteiros que prendem até o fim</span><span class="val">R$ 67</span></li>
+                      <li><span>Novos bonecos e estilos sem pagar de novo</span><span class="val">R$ 97</span></li>
                     </ul>
                     <p class="v3-anchor">Valor total dos itens: <s>R$ 566</s> → <strong>R$ 67</strong> no lançamento. <span class="v3-save">Você economiza R$ 499.</span></p>
                   </div>
@@ -1112,19 +1147,19 @@
                       <span class="doc-check-badge" aria-hidden="true">
                         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                       </span>
-                      <span>Kit Fábrica 65s Full HD: arquitetura determinística 1080x1920 + modelo JSON pronto em 12 blocos</span>
+                      <span>Vídeos de até 65s em Full HD (1080x1920), o tamanho que o Reels, o Shorts e o TikTok mostram sem cortar</span>
                     </li>
                     <li class="doc-plan-item">
                       <span class="doc-check-badge" aria-hidden="true">
                         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                       </span>
-                      <span>4 Prompts Mestres copiáveis (roteiro 61s a 65s, direção Canvas + HUD, 5 ganchos e CTA A/B)</span>
+                      <span>4 prompts pra colar na IA que você já usa: roteiro de 61 a 65s, cenas quadro a quadro, 5 aberturas diferentes e chamada pra comentário</span>
                     </li>
                     <li class="doc-plan-item">
                       <span class="doc-check-badge" aria-hidden="true">
                         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                       </span>
-                      <span>Acesso vitalício às futuras atualizações de novos bonecos e estilos visuais</span>
+                      <span>Novos bonecos e estilos entram na sua página sem pagar de novo</span>
                     </li>
                   </ul>
                 </div>
@@ -1142,7 +1177,7 @@
             </div>
 
             <p class="doc-footnote">
-              Pagamento processado pela Cakto em ambiente seguro (Pix ou cartão). Os links acima abrem o checkout oficial da Cakto em nova aba e incluem 7 dias de garantia.
+              Pagamento processado pela Cakto em ambiente seguro (Pix ou cartão). A Cakto soma R$ 0,99 de taxa de serviço no checkout, então o Básico fecha em <strong>R$ 37,99</strong> e o Pro em <strong>R$ 67,99</strong>. Esse total aparece na tela de pagamento antes de você confirmar. Os links acima abrem o checkout oficial da Cakto em nova aba e incluem 7 dias de garantia.
             </p>
           </div>
         </section>
@@ -1269,9 +1304,9 @@
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
                 </span>
                 <div class="not-copy">
-                  <h4 class="not-title">O Kit Fábrica 65s do Pro não é uma fila paga em servidor</h4>
+                  <h4 class="not-title">O kit de 65s do Pro não depende de servidor nem de créditos</h4>
                   <p class="not-desc">
-                    No Plano Pro você recebe a arquitetura determinística completa (1080x1920), os 4 Prompts Mestres copiáveis e o modelo JSON em 12 blocos para produzir episódios de 61s a 65s com total autonomia.
+                    No Plano Pro você recebe os 4 prompts prontos e o passo a passo pra montar episódios de 61 a 65 segundos em Full HD por conta própria, no seu ritmo, sem fila e sem pagar por vídeo.
                   </p>
                 </div>
               </li>
@@ -1374,7 +1409,7 @@
                 <span>Tem mensalidade ou alguma cobrança escondida depois?</span>
               </summary>
               <p class="faq-answer">
-                Não. Tanto o Plano Básico (R$ 37) quanto o Plano Pro (R$ 67) são de pagamento único pela Cakto. Não existe assinatura recorrente nem cobrança por vídeo exportado.
+                Não tem mensalidade nem assinatura. Você paga uma vez só, pela Cakto: R$ 37 no Básico ou R$ 67 no Pro, mais R$ 0,99 de taxa de serviço do checkout (total de R$ 37,99 ou R$ 67,99). Esse total já aparece na tela de pagamento antes de você confirmar, e não existe cobrança por vídeo exportado.
               </p>
             </details>
 
@@ -1398,7 +1433,7 @@
                 <span>Qual é a diferença real entre o Plano Básico (R$ 37) e o Plano Pro (R$ 67)?</span>
               </summary>
               <p class="faq-answer">
-                O Plano Básico (R$ 37) desbloqueia o estúdio sem marca d'água, os 3 estilos visuais, exportação direta no navegador, o Guia Rápido de Voz IA Gratuita e o Pack com 20 Roteiros Virais. O Plano Pro (R$ 67) entrega tudo isso mais o Kit Fábrica 65s Full HD (arquitetura 1080x1920, 4 Prompts Mestres copiáveis e modelo JSON em 12 blocos) e acesso vitalício às futuras atualizações de bonecos e estilos.
+                O Plano Básico (R$ 37) desbloqueia o estúdio sem marca d'água, os 3 estilos visuais, exportação direta no navegador, o Guia Rápido de Voz IA Gratuita e o Pack com 20 Roteiros Virais. O Plano Pro (R$ 67) entrega tudo isso e mais o kit pra vídeos de até 65s em Full HD, prontos pro Reels e Shorts: 4 prompts prontos pra roteiros que prendem até o fim, o passo a passo pra fechar o vídeo e os novos bonecos e estilos sem pagar de novo. Nos dois planos a Cakto soma R$ 0,99 de taxa do checkout.
               </p>
             </details>
 
@@ -1524,8 +1559,13 @@
 
     <footer class="studio-footer">
       <div class="studio-footer-inner">
-        <span>StudioStick IA: ilha local de animação 2D vertical.</span>
-        <span>Prévia gratuita de 10s em 540x960 com narração gerada por IA. Vídeos de 30s/60s e download nos planos.</span>
+        <span>StudioStick IA · animações verticais "E se..." feitas no navegador. Prévia grátis de 10s; vídeos de 30s/60s e download nos planos.</span>
+        <nav class="footer-legal" aria-label="Termos e políticas">
+          <a href="./termos.html">Termos de uso</a>
+          <a href="./privacidade.html">Privacidade</a>
+          <a href="./reembolso.html">Reembolso em até 7 dias</a>
+        </nav>
+        <span>Pagamento processado pela Cakto. Ao preço do plano a Cakto soma R$ 0,99 de taxa do checkout.</span>
       </div>
     </footer>
   </div>
@@ -1546,7 +1586,7 @@
           <span id="upgradeModalBadge" class="badge badge-free">Planos StudioStick IA</span>
           <h2 id="upgradeModalTitle" class="modal-title">Escolha o plano ideal para publicar sem limites</h2>
           <p id="upgradeModalSubtitle" class="modal-subtitle">
-            Compare o Plano Básico e o Plano Pro (pagamento único) para liberar o StudioStick IA sem marca d'água, exportação no navegador e o Kit Completo da Fábrica 65s.
+            Compare o Plano Básico e o Plano Pro (pagamento único) para liberar o StudioStick IA sem marca d'água, exportação no navegador e o kit de vídeos de até 65s do Pro.
           </p>
         </div>
 
@@ -1573,6 +1613,7 @@
 
             <div class="plan-price-row">
               <span class="plan-price">R$ 37</span>
+              <span class="fee-note">+ R$ 0,99 de taxa do checkout · total R$ 37,99</span>
               <span class="plan-term">pagamento único / acesso vitalício</span>
             </div>
 
@@ -1630,6 +1671,7 @@
 
             <div class="plan-price-row">
               <span class="plan-price">R$ 67</span>
+              <span class="fee-note">+ R$ 0,99 de taxa do checkout · total R$ 67,99</span>
               <span class="plan-term">pagamento único / kit completo</span>
             </div>
 
@@ -1644,13 +1686,13 @@
                 <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6L9 17l-5-5"/>
                 </svg>
-                <span>Kit da Fábrica Automática 65s Full HD (estrutura determinística com HUD viral e legendas sincronizadas)</span>
+                <span>Kit pra vídeos de até 65s em Full HD, com legendas no ritmo da fala, pronto pro Reels e Shorts</span>
               </li>
               <li class="plan-item">
                 <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6L9 17l-5-5"/>
                 </svg>
-                <span>Prompts Mestres de Roteiro e Cenas em 12 blocos com retenção e CTA A/B</span>
+                <span>4 prompts prontos pra roteiros que prendem até o fim e puxam comentário</span>
               </li>
               <li class="plan-item">
                 <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1719,6 +1761,18 @@
       var timelineFill = document.getElementById('timelineFill');
       var liveRegion = document.getElementById('studioLiveRegion');
       var narrationNotice = document.getElementById('narrationNotice');
+      var previewEndCard = document.getElementById('previewEndCard');
+
+      // Tela de fim da prévia grátis: aparece quando os 10s acabam e
+      // some quando o vídeo volta a tocar ou uma nova prévia é gerada.
+      function showPreviewEndCard() {
+        if (!previewEndCard) return;
+        previewEndCard.hidden = false;
+      }
+      function hidePreviewEndCard() {
+        if (!previewEndCard) return;
+        previewEndCard.hidden = true;
+      }
 
       var modalBackdrop = document.getElementById('upgradeModalBackdrop');
       var modalDialog = document.getElementById('upgradeModalDialog');
@@ -1900,9 +1954,11 @@
             },
             onStateChange: function (isPlaying) {
               updatePlayButton(Boolean(isPlaying));
+              if (isPlaying) hidePreviewEndCard();
             },
             onFinish: function () {
               updatePlayButton(false);
+              showPreviewEndCard();
               setMonitorStatus('Concluído', false);
               updateTimeline(currentDuration, currentDuration);
               announce('Prévia de ' + Math.round(currentDuration) + ' segundos concluída no monitor.');
@@ -2066,7 +2122,7 @@
         modalTitle.textContent = opts.title || 'Escolha o plano ideal para publicar sem limites';
         modalSubtitle.textContent =
           opts.subtitle ||
-          'Compare o Plano Básico e o Plano Pro (pagamento único) para liberar o StudioStick IA sem marca d\'água, exportação no navegador e o Kit Completo da Fábrica 65s.';
+          'Compare o Plano Básico e o Plano Pro (pagamento único) para liberar o StudioStick IA sem marca d\'água, exportação no navegador e o kit de vídeos de até 65s do Pro.';
 
         modalBackdrop.hidden = false;
         document.body.classList.add('modal-open');
@@ -2207,7 +2263,7 @@
             openUpgradeModal({
               badge: 'Vídeo completo',
               title: 'Desbloqueie vídeos de ' + dur + ' segundos',
-              subtitle: 'A prévia grátis é de 10 segundos. Nos planos Básico (R$ 37) e Pro (R$ 67), você libera vídeos de 30s e 60s, download limpo e o estúdio sem marca d\'água, com pagamento único.'
+              subtitle: 'A prévia grátis é de 10 segundos. Nos planos Básico (R$ 37) e Pro (R$ 67), você libera vídeos de 30s e 60s, download limpo e o estúdio sem marca d\'água, com pagamento único (+ R$ 0,99 de taxa do checkout).'
             });
             announce('Vídeos de ' + dur + ' segundos estão disponíveis nos planos pagos.');
             return;
@@ -2222,7 +2278,7 @@
           hasStartedOnce = false;
           if (generateHint) {
             generateHint.textContent =
-              'Prévia grátis de 10s criada por IA sobre a sua ideia, com narração em pt-BR. Download liberado nos planos.';
+              'Prévia grátis de 10s criada por IA sobre a sua ideia, com narração de amostra em pt-BR. Download liberado nos planos.';
           }
           refreshStaticPreviewIfIdle();
           updateTimeline(0, dur);
@@ -2231,7 +2287,18 @@
         });
       });
 
-      btnGenerate.addEventListener('click', triggerGeneration);
+      btnGenerate.addEventListener('click', function () {
+        hidePreviewEndCard();
+        triggerGeneration();
+      });
+
+      var btnEndCardReplay = document.getElementById('btnEndCardReplay');
+      if (btnEndCardReplay) {
+        btnEndCardReplay.addEventListener('click', function () {
+          hidePreviewEndCard();
+          btnReplay.click();
+        });
+      }
 
       btnTogglePlay.addEventListener('click', function () {
         var tema = temaInput.value.trim();
@@ -2280,7 +2347,7 @@
         openUpgradeModal({
           badge: 'Download do vídeo',
           title: 'Desbloqueie o download limpo',
-          subtitle: 'Você pode testar a prévia grátis de 10 segundos aqui. Para baixar o vídeo limpo, gerar 30s/60s e publicar sem marca d\'água, escolha o Plano Básico (R$ 37) ou o Plano Pro (R$ 67), com pagamento único e garantia de 7 dias.'
+          subtitle: 'Você pode testar a prévia grátis de 10 segundos aqui. Para baixar o vídeo limpo, gerar 30s/60s e publicar sem marca d\'água, escolha o Plano Básico (R$ 37) ou o Plano Pro (R$ 67), com pagamento único (+ R$ 0,99 de taxa do checkout) e garantia de 7 dias.'
         });
         announce('O download do vídeo está disponível nos planos pagos.');
         return;
@@ -2382,6 +2449,46 @@
   </script>
   <script>
     (function(){var el=document.getElementById('v3Today');if(!el)return;var d=new Date();var dd=String(d.getDate()).padStart(2,'0');var mm=String(d.getMonth()+1).padStart(2,'0');el.textContent='· hoje é '+dd+'/'+mm;})();
+  </script>
+  <script>
+    // Prova do gerador: coloque aqui SÓ vídeos feitos neste gerador web
+    // (não use vídeos da Fábrica v2). Exemplo de item:
+    // { ideia: 'E se você ganhasse 1 real dobrado todo dia?', estilo: 'Escala Viral 2D',
+    //   video: './provas/real-dobrado.mp4', poster: './provas/real-dobrado.jpg' }
+    var GERADOR_PROVAS = [];
+
+    (function () {
+      var grid = document.getElementById('geradorProvaGrid');
+      var vazio = document.getElementById('geradorProvaVazio');
+      var titulo = document.getElementById('feitoGeradorHeading');
+      var lead = document.getElementById('feitoGeradorLead');
+      if (!grid || !GERADOR_PROVAS.length) return;
+      GERADOR_PROVAS.forEach(function (item) {
+        var fig = document.createElement('figure');
+        fig.className = 'gerador-prova-card';
+        var v = document.createElement('video');
+        v.src = item.video;
+        if (item.poster) v.poster = item.poster;
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = 'none';
+        v.setAttribute('aria-label', 'Vídeo feito no gerador: ' + item.ideia);
+        var cap = document.createElement('figcaption');
+        var ideia = document.createElement('strong');
+        ideia.textContent = item.ideia;
+        var estilo = document.createElement('span');
+        estilo.textContent = 'Estilo ' + item.estilo + ' · feito no StudioStick';
+        cap.appendChild(ideia);
+        cap.appendChild(estilo);
+        fig.appendChild(v);
+        fig.appendChild(cap);
+        grid.appendChild(fig);
+      });
+      grid.hidden = false;
+      if (vazio) vazio.hidden = true;
+      if (lead) lead.hidden = false;
+      if (titulo) titulo.textContent = 'Vídeos feitos neste gerador, do jeito que saem';
+    })();
   </script>
 </body>
 </html>

@@ -2508,3 +2508,124 @@ svg {
     transform: none;
   }
 }
+
+/* ---- Melhorias 18/12: taxa do checkout, fim da prévia, prova do gerador, rodapé legal ---- */
+.plan-price-row { flex-wrap: wrap; }
+.fee-note {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.v3-proof-label {
+  margin: 0.4rem 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.preview-endcard {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.4rem 1.15rem;
+  text-align: center;
+  background: rgba(7, 9, 13, 0.9);
+  color: var(--color-text-primary);
+}
+.preview-endcard[hidden] { display: none; }
+.preview-endcard-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.preview-endcard-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 5.6vw, 1.7rem);
+  line-height: 1.12;
+}
+.preview-endcard-text,
+.preview-endcard-fee {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+.preview-endcard-fee { font-size: 0.8rem; }
+.preview-endcard .btn { white-space: normal; line-height: 1.25; }
+.preview-endcard-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+.preview-endcard-link {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.2rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.preview-endcard-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.gerador-prova-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+.gerador-prova-grid[hidden], .gerador-prova-vazio[hidden] { display: none; }
+.gerador-prova-card {
+  margin: 0;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-bg-interactive);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.gerador-prova-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+.gerador-prova-card figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.8rem 0.85rem;
+  font-size: 0.88rem;
+}
+.gerador-prova-card figcaption span { color: var(--color-text-secondary); }
+.gerador-prova-vazio {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  padding: 1.1rem 1.2rem;
+  background: var(--color-bg-surface);
+  border: 1px dashed var(--color-bg-interactive);
+  border-radius: 14px;
+}
+.gerador-prova-vazio p { margin: 0; color: var(--color-text-secondary); line-height: 1.55; }
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+.footer-legal a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-legal a:hover { color: var(--color-accent-hover); }
