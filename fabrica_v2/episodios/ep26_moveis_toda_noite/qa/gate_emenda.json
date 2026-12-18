@@ -1,0 +1,26 @@
+{
+ "metodo": "emenda ffmpeg: quadros 0–2561 (até o keyframe 42,700 s) por cópia de stream do MP4 do commit 27a1847; cauda 2562–2803 reencodada com os mesmos parâmetros (1080: crf18 slow; 540: lanczos crf21) a partir dos JPGs originais 2562–2729 + 74 quadros re-renderizados 2730–2803 (45,5 s→fim) com o texto novo; áudio = stream original copiado",
+ "texto_fechamento": "COMENTA 1 OU 2 (antes: COMENTA EU QUERO!), entra na palavra \"Comenta\" 45,592 s como antes",
+ "q2730_identico_ao_antigo": true,
+ "audio_md5_pacotes_igual_ao_v1": "MD5=7209048ecee6312bbf478833f7ce1689",
+ "quadros_0_2561_decodificados_identicos": true,
+ "1080": {
+  "w": 1080,
+  "h": 1920,
+  "avg_frame_rate": "60/1",
+  "quadros": 2804,
+  "video_s": 46.733333,
+  "audio_s": 46.727,
+  "dif_s": 0.0063
+ },
+ "540": {
+  "w": 540,
+  "h": 960,
+  "avg_frame_rate": "60/1",
+  "quadros": 2804,
+  "video_s": 46.733333,
+  "audio_s": 46.727,
+  "dif_s": 0.0063
+ },
+ "ok": true
+}

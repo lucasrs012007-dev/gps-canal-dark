@@ -29,4 +29,9 @@ node render.mjs --frames 0 2803 1080 1920 out/frames_1080
 node render.mjs --final 1080 1920        # mux + gates (ffprobe, 60fps real/movimento, versão 540x960) → qa/gate_ffprobe.json
 ```
 Gate de sync do áudio: `qa/gate_sync_legenda.json` (ASR local no master realinhado vs timestamps).
+## Emenda do fechamento ("COMENTA 1 OU 2")
+Só o final foi trocado: quadros 0–2561 copiados do MP4 do commit 27a1847 (cópia de stream até o keyframe 42,700 s),
+cauda reencodada a partir dos JPGs originais + 74 quadros re-renderizados (45,5 s→fim); áudio copiado sem mexer.
+Prova: `qa/gate_emenda.json`, `qa/emenda/`.
+
 Status: **não publicado** (aguarda OK do Lucas + auditoria Gemini).

@@ -1,7 +1,7 @@
 // EP26 COMPLETO v2 (46.733s = 2804 quadros a 60 fps REAIS: tudo é função contínua de t, sem passo de 30 fps nem redesenho a 15 fps)
 // "Esse sofá anda sozinho" — dirigido pelo manifesto S01–S11 sobre audio/master_ep26_nikolas_realinhado.wav (46.727s; MESMA voz Nikolas,
 // atempo 0.95, NÃO regenerada: só os silêncios foram reposicionados nas fronteiras reais — ver realinha_audio.py).
-// Beats presos às palavras reais (timestamps.json ← ASR da fala contínua). CTA1 = selo da maldição; CTA2 = "1 OU 2?" → COMENTA EU QUERO! no fechamento.
+// Beats presos às palavras reais (timestamps.json ← ASR da fala contínua). CTA1 = selo da maldição; CTA2 = "1 OU 2?" → COMENTA 1 OU 2 no fechamento.
 // Molde EP04/Ricks: 2D contorno grosso (personagens em canvas) sobre 3D claro (Three.js). Base: demo v3 (sala única + worldState).
 // Timings obrigatórios: maldição 21.43–26.03 (S08), silêncio da revelação 26.03–29.03 (invasor aparece ANTES de S09), voto 40.68–fim (S11).
 // Regras: UMA sala (roomGroup, nunca espelhada) + worldState = função PURA do tempo; regra dos 180° (toda câmera em +z olhando −z);
@@ -54,7 +54,7 @@ export const PLANOS = [
   ['W1', 40.682, 42.692, 'S11', 'CTA2: "1 OU 2?" — os dois olham pra câmera, amigo abre os braços'],
   ['W2', 42.692, 44.272, 'S11', 'CTA2: amigo aponta o card 1 POLÍCIA na hora da fala'],
   ['W3', 44.272, 45.592, 'S11', 'CTA2: invasor aponta o card 2 CÂMERA na hora da fala'],
-  ['W4', 45.592, DUR, 'S11', 'Fechamento: COMENTA EU QUERO! (assinatura), amigo aponta pra lente, corte seco'],
+  ['W4', 45.592, DUR, 'S11', 'Fechamento: COMENTA 1 OU 2 (assinatura), amigo aponta pra lente, corte seco'],
 ];
 const MATCH = new Set([5.556, 7.351]); // cortes de match (sem flash)
 export const SALTOS_DECLARADOS = [K.fb[0], K.fb[1]]; // únicos cortes em que o mundo muda de tempo (entra/sai do flashback)
@@ -836,7 +836,7 @@ function seloMaldicao(t, ctx) { // entra em "Você" (carimbo); cada ícone acend
   hx.restore();
   ctx.selo = { caixa: [x0 / W, y0 / H, x1 / W, (y0 + h) / H], icones: K.icones.map(ti => t >= ti), ativo: K.icones.findIndex((ti, i) => t >= ti && t < (K.icones[i + 1] ?? K.curteFim + .25)) };
 }
-// ---- CTA2: hierarquia — durante a pergunta só "1 OU 2?" + cards; no fechamento o banner SAI e entra "COMENTA EU QUERO!" (nunca juntos)
+// ---- CTA2: hierarquia — durante a pergunta só "1 OU 2?" + cards; no fechamento o banner SAI e entra "COMENTA 1 OU 2" (nunca juntos)
 function votoLayout() { const x0 = W * (SAFE.l + .025), x1 = W * (SAFE.r - .025), gap = W * .04, cw = (x1 - x0 - gap) / 2, by = H * (SAFE.t + .006), bh = H * .1, cy = by + bh + H * .022, chh = H * .22; return { x0, x1, gap, cw, by, bh, cy, chh }; }
 function votoEstado(t) {
   const L = votoLayout(), c = [];
@@ -861,10 +861,10 @@ function votoHUD(t) {
     const a = t - K.voteIni, sai = sm(K.comenta - .14, K.comenta, t), k = Math.min(back(a / .25), 1.04) * (1 - sai) * (1 + .025 * Math.sin(t * 7));
     if (k > .01) { hx.save(); hx.translate(mx, L.by + L.bh / 2); hx.rotate(-.03); hx.scale(k * .95, k * .95); hx.translate(-mx, -(L.by + L.bh / 2));
       faixaTexto(L, [['1', '#5aa0ff'], ['OU', '#ffffff'], ['2?', '#ff6a4d']], [a, a - .08, a - .16], '#1a1f33'); hx.restore(); }
-  } else { // assinatura do fechamento (aprovada): COMENTA EU QUERO! palavra a palavra, no lugar do banner
+  } else { // assinatura do fechamento: COMENTA 1 OU 2 palavra a palavra, no lugar do banner
     const a = t - K.comenta, k = Math.min(back(a / .2), 1.04) * (1 + .03 * Math.sin(t * 10));
     hx.save(); hx.translate(mx, L.by + L.bh / 2); hx.rotate(-.04); hx.scale(k * .95, k * .95); hx.translate(-mx, -(L.by + L.bh / 2));
-    faixaTexto(L, [['COMENTA', INK], ['EU', INK], ['QUERO!', '#c4161c']], [a, a - .12, a - .24], '#FFC400'); hx.restore();
+    faixaTexto(L, [['COMENTA', INK], ['1', '#2f6fe0'], ['OU', INK], ['2', '#c4161c']], [a, a - .12, a - .18, a - .24], '#FFC400'); hx.restore();
   }
   const fech = t >= K.comenta;
   cartaoVoto(L.x0, L.cy, L.cw, L.chh, 1, 'POLÍCIA', '#2f6fe0', iconeSirene, (t >= K.policia && t < K.camera) || fech, t - (K.policia - .05), t);
@@ -1248,7 +1248,7 @@ export function renderFrame(tIn) {
       }
       break;
     }
-    case 'W1': case 'W2': case 'W3': case 'W4': { // CTA2 (S11): os dois falam COM o público (eyeline na lente); "1 OU 2?" domina a pergunta; COMENTA EU QUERO! só no fechamento
+    case 'W1': case 'W2': case 'W3': case 'W4': { // CTA2 (S11): os dois falam COM o público (eyeline na lente); "1 OU 2?" domina a pergunta; COMENTA 1 OU 2 só no fechamento
       ctx.luz = 'apagao'; const ap = amigoPorta(), n = pl[0];
       if (n === 'W1') { camL([-4.7, 6.5, 15.6, -4.7, 1.7, -2.6, 58], [-4.7, 6.9, 17.4, -4.7, 1.7, -2.6, 60], easeIO(u)); balanco(t, .5); } // leve dolly-out: cabem os dois
       else if (n === 'W2') { camL([ap.x + 2.4, 4.3, ap.z + 8.4, ap.x + 1.0, 4.3, ap.z, 46], [ap.x + 2.3, 4.3, ap.z + 8.0, ap.x + 1.0, 4.3, ap.z, 45], u); balanco(t, .5); }
