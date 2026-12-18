@@ -1405,8 +1405,8 @@
     if (local > 1) return;
     var word = COMIC_WORDS[idx % COMIC_WORDS.length];
     var left = idx % 2 === 0;
-    var x = left ? 132 : 150;
-    var y = left ? 268 : 455;
+    var x = left ? 116 : 122;
+    var y = left ? 262 : 470;
     var pop = reducedMotion ? 1 : easeOutBack(clamp(local / 0.35, 0, 1));
     var fade = local > 0.8 ? 1 - (local - 0.8) / 0.2 : 1;
 
@@ -1422,7 +1422,7 @@
     for (var i = 0; i < n * 2; i++) {
       var a = (i / (n * 2)) * Math.PI * 2;
       var r = i % 2 === 0 ? 96 : 70;
-      var px = Math.cos(a) * r * 1.25;
+      var px = Math.cos(a) * r * 1.12;
       var py = Math.sin(a) * r * 0.78;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
@@ -1433,7 +1433,7 @@
     ctx.strokeStyle = COLORS.ink;
     ctx.stroke();
 
-    ctx.font = '400 46px ' + FONT_CAPTION;
+    ctx.font = '400 42px ' + FONT_CAPTION;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
