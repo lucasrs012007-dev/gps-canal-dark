@@ -30,14 +30,14 @@
       nome: 'Onda de Choque',
       tag: 'Pro',
       pro: true,
-      descricao: 'Camera shake forte, aneis sonoros e cortes rapidos de panico'
+      descricao: 'HQ pop: fundo de reticula, explosao amarela, onomatopeias e camera inclinada'
     },
     {
       id: 'suspense_noir',
       nome: 'Suspense Noir',
       tag: 'Pro',
       pro: true,
-      descricao: 'Spotlight dramatico, cronometro regressivo e clima de tensao'
+      descricao: 'Cinema preto e branco: sombra de persiana, chuva, granulado e faixas de cinema'
     }
   ];
 
@@ -59,6 +59,7 @@
   var FONT_UI = '"Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif';
 
   var RAD = Math.PI / 180;
+  var BG_PAD = 180;
 
   // --------------------------------------------------------------- utilitarios
   function clamp(v, a, b) {
@@ -1214,7 +1215,17 @@
       g.addColorStop(1, pal.bgBottom);
     }
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    // margem extra: a camera inclinada (HQ e Noir) nao pode mostrar canto vazio
+    ctx.fillRect(-BG_PAD, -BG_PAD, W + BG_PAD * 2, H + BG_PAD * 2);
+
+    if (presetId === 'caos_sonoro') {
+      drawComicStage(ctx, t, climaxK, reducedMotion);
+      drawWatermarkText(ctx, showWatermark);
+      return;
+    }
+    if (presetId === 'suspense_noir') {
+      drawNoirRoom(ctx, t, climaxK, reducedMotion);
+    }
 
     // brilho radial central atras do boneco
     var glowR = lerp(240, 360, climaxK);
@@ -1235,7 +1246,7 @@
     fg.addColorStop(0, presetId === 'suspense_noir' ? '#0C101C' : pal.floorTop);
     fg.addColorStop(1, presetId === 'suspense_noir' ? '#04060A' : pal.floorBottom);
     ctx.fillStyle = fg;
-    ctx.fillRect(0, horizonY, W, H - horizonY);
+    ctx.fillRect(-BG_PAD, horizonY, W + BG_PAD * 2, H - horizonY + BG_PAD);
 
     ctx.save();
     ctx.strokeStyle = presetId === 'suspense_noir' ? 'rgba(169, 188, 224, 0.12)' : 'rgba(255, 255, 255, 0.10)';
@@ -1276,23 +1287,252 @@
       ctx.restore();
     }
 
-    // marca dagua diagonal translucida no modo previa gratis
-    if (showWatermark !== false) {
+    drawWatermarkText(ctx, showWatermark);
+  }
+
+  // marca dagua diagonal translucida no modo previa gratis
+  function drawWatermarkText(ctx, showWatermark) {
+    if (showWatermark === false) return;
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-26 * RAD);
+    ctx.font = '800 34px ' + FONT_UI;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
+    for (var row = -3; row <= 3; row++) {
+      var offsetX = (row % 2) * 140;
+      for (var col = -1; col <= 1; col++) {
+        ctx.fillText('STUDIOSTICK IA', col * 340 + offsetX, row * 150);
+      }
+    }
+    ctx.restore();
+  }
+
+  // ------------------------------------------- cenario HQ pop (Onda de Choque)
+  function drawComicStage(ctx, t, climaxK, reducedMotion) {
+    var cx = W * 0.47;
+    var cy = H * 0.45;
+
+    // fundo quente magenta -> laranja
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, climaxK > 0.3 ? '#C2124F' : '#E0297A');
+    g.addColorStop(0.55, '#FF5A36');
+    g.addColorStop(1, '#FF9F1C');
+    ctx.fillStyle = g;
+    ctx.fillRect(-BG_PAD, -BG_PAD, W + BG_PAD * 2, H + BG_PAD * 2);
+
+    // reticula (pontos de impressao de gibi), maiores embaixo
+    ctx.save();
+    ctx.fillStyle = 'rgba(40, 0, 30, 0.22)';
+    ctx.beginPath();
+    var step = 20;
+    for (var y = -BG_PAD; y < H + BG_PAD; y += step) {
+      var rr = lerp(1.4, 5.2, clamp((y + BG_PAD) / (H + BG_PAD * 2), 0, 1));
+      var off = (Math.round(y / step) % 2) * step * 0.5;
+      for (var x = -BG_PAD + off; x < W + BG_PAD; x += step) {
+        ctx.moveTo(x + rr, y);
+        ctx.arc(x, y, rr, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+    ctx.restore();
+
+    // explosao amarela em estrela atras do boneco
+    ctx.save();
+    ctx.translate(cx, cy);
+    var spin = reducedMotion ? 0 : t * (0.18 + climaxK * 0.5);
+    ctx.rotate(spin);
+    var spikes = 18;
+    var rOut = lerp(330, 420, climaxK) + (reducedMotion ? 0 : Math.sin(t * 9) * 8 * climaxK);
+    var rIn = rOut * 0.68;
+    ctx.beginPath();
+    for (var i = 0; i < spikes * 2; i++) {
+      var a = (i / (spikes * 2)) * Math.PI * 2;
+      var r = (i % 2 === 0) ? rOut * (0.9 + hash(i + 3) * 0.18) : rIn;
+      if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#FFE600';
+    ctx.fill();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.stroke();
+    // miolo branco
+    ctx.beginPath();
+    ctx.arc(0, 0, rIn * 0.62, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.fill();
+    ctx.restore();
+
+    // palco: faixa de chao chapada com contorno grosso
+    var floorY = 640;
+    ctx.fillStyle = '#2B0B3D';
+    ctx.fillRect(-BG_PAD, floorY, W + BG_PAD * 2, H - floorY + BG_PAD);
+    ctx.fillStyle = '#4A1666';
+    ctx.fillRect(-BG_PAD, floorY, W + BG_PAD * 2, 22);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.beginPath();
+    ctx.moveTo(-BG_PAD, floorY);
+    ctx.lineTo(W + BG_PAD, floorY);
+    ctx.stroke();
+
+    // linhas de velocidade horizontais no climax
+    if (climaxK > 0.05) {
       ctx.save();
-      ctx.translate(W / 2, H / 2);
-      ctx.rotate(-26 * RAD);
-      ctx.font = '800 34px ' + FONT_UI;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
-      for (var row = -3; row <= 3; row++) {
-        var offsetX = (row % 2) * 140;
-        for (var col = -1; col <= 1; col++) {
-          ctx.fillText('STUDIOSTICK IA', col * 340 + offsetX, row * 150);
-        }
+      ctx.globalAlpha = climaxK * 0.75;
+      ctx.fillStyle = '#FFFFFF';
+      for (var k = 0; k < 14; k++) {
+        var ly = 150 + hash(k + 40) * 460;
+        var len = 80 + hash(k + 70) * 180;
+        var drift = reducedMotion ? 0 : ((t * 900 + hash(k + 90) * W) % (W + len));
+        var lx = W - drift;
+        ctx.fillRect(lx, ly, len, 3 + hash(k + 5) * 4);
       }
       ctx.restore();
     }
+  }
+
+  // onomatopeias de gibi nas batidas (Onda de Choque)
+  var COMIC_WORDS = ['BUM!', 'PA!', 'CRASH!', 'TUM!', 'VUSH!'];
+  function drawComicWords(ctx, t, a1, a3, reducedMotion) {
+    if (t < a1 * 0.6 || t >= a3) return;
+    var beatLen = 1 / 0.9; // uma palavra a cada ~1,1s
+    var idx = Math.floor(t / beatLen);
+    var local = (t - idx * beatLen) / 0.55;
+    if (local > 1) return;
+    var word = COMIC_WORDS[idx % COMIC_WORDS.length];
+    var left = idx % 2 === 0;
+    var x = left ? 132 : 150;
+    var y = left ? 268 : 455;
+    var pop = reducedMotion ? 1 : easeOutBack(clamp(local / 0.35, 0, 1));
+    var fade = local > 0.8 ? 1 - (local - 0.8) / 0.2 : 1;
+
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.translate(x, y);
+    ctx.rotate((left ? -10 : 8) * RAD);
+    ctx.scale(pop, pop);
+
+    // balao serrilhado
+    var n = 14;
+    ctx.beginPath();
+    for (var i = 0; i < n * 2; i++) {
+      var a = (i / (n * 2)) * Math.PI * 2;
+      var r = i % 2 === 0 ? 96 : 70;
+      var px = Math.cos(a) * r * 1.25;
+      var py = Math.sin(a) * r * 0.78;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.stroke();
+
+    ctx.font = '400 46px ' + FONT_CAPTION;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.strokeText(word, 0, 3);
+    ctx.fillStyle = '#FF2E63';
+    ctx.fillText(word, 0, 3);
+    ctx.restore();
+  }
+
+  // moldura de quadrinho por cima de tudo (Onda de Choque)
+  function drawComicFrame(ctx) {
+    ctx.save();
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.strokeRect(7, 7, W - 14, H - 14);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.strokeRect(15.5, 15.5, W - 31, H - 31);
+    ctx.restore();
+  }
+
+  // ------------------------------------------- cenario Noir (sala com persiana)
+  function drawNoirRoom(ctx, t, climaxK, reducedMotion) {
+    // janela com persiana: faixas de luz diagonais na parede
+    ctx.save();
+    var sway = reducedMotion ? 0 : Math.sin(t * 0.7) * 10;
+    ctx.translate(sway, 0);
+    ctx.fillStyle = 'rgba(225, 235, 255, 0.13)';
+    for (var i = 0; i < 9; i++) {
+      var y0 = 40 + i * 62;
+      ctx.beginPath();
+      ctx.moveTo(-BG_PAD, y0 + 120);
+      ctx.lineTo(W + BG_PAD, y0 - 110);
+      ctx.lineTo(W + BG_PAD, y0 - 110 + 26);
+      ctx.lineTo(-BG_PAD, y0 + 120 + 26);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // ventilador de teto girando (sombra)
+    ctx.save();
+    ctx.translate(W * 0.5, 96);
+    ctx.rotate(reducedMotion ? 0.3 : t * 3.2);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    for (var b = 0; b < 4; b++) {
+      ctx.rotate(Math.PI / 2);
+      ctx.beginPath();
+      ctx.ellipse(70, 0, 70, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // pos-processo Noir: preto e branco, chuva, granulado e faixas de cinema
+  function drawNoirPost(ctx, t, climaxK, reducedMotion) {
+    ctx.save();
+    // tira a cor de tudo que ja foi desenhado
+    ctx.globalCompositeOperation = 'saturation';
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, W, H);
+    // contraste mais duro
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgb(200, 200, 205)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+
+    // chuva fina na janela
+    var frame = Math.floor(t * 24);
+    ctx.strokeStyle = 'rgba(210, 225, 255, 0.22)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (var i = 0; i < 46; i++) {
+      var rx = hash(i + 1) * (W + 120) - 60;
+      var fall = reducedMotion ? 0 : (t * 900 + hash(i + 200) * H) % (H + 80);
+      var ry = fall - 40;
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 9, ry + 34);
+    }
+    ctx.stroke();
+
+    // granulado de filme
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+    for (var k = 0; k < 220; k++) {
+      var gx = hash(k * 3.1 + frame * 17.3) * W;
+      var gy = hash(k * 7.7 + frame * 5.9) * H;
+      ctx.fillRect(gx, gy, 1.6, 1.6);
+    }
+
+    // faixas pretas de cinema em cima e embaixo
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, W, 44);
+    ctx.fillRect(0, H - 44, W, 44);
+    ctx.restore();
   }
 
   // ------------------------------------------------ props animados por tema
@@ -2215,6 +2455,11 @@
       zoom = lerp(1.16, 1.04, easeOutCubic(invLerp(a3, a3 + 0.65, t)));
     }
 
+    // Noir: aproximacao lenta e continua, sem pancada de zoom
+    if (presetId === 'suspense_noir') {
+      zoom = lerp(1.06, 1.22, easeInOutCubic(clamp(t / D, 0, 1)));
+    }
+
     // cortes rapidos de zoom no preset Onda de Choque
     if (presetId === 'caos_sonoro' && t < a3 && !reducedMotion) {
       var beat = (t * 1.8) % 1;
@@ -2241,6 +2486,15 @@
     ctx.save();
     ctx.translate(W / 2 + sx, H * 0.48 + sy);
     ctx.scale(zoom, zoom);
+    // camera inclinada: HQ alterna o angulo a cada batida, Noir fica torto e parado
+    if (presetId === 'caos_sonoro' && !reducedMotion) {
+      var tiltBeat = Math.floor(t * 0.9);
+      var tiltK = easeOutCubic(clamp((t * 0.9 - tiltBeat) / 0.25, 0, 1));
+      var fromA = (tiltBeat % 2 === 0 ? 1 : -1) * 4;
+      ctx.rotate(lerp(-fromA, fromA, tiltK) * RAD);
+    } else if (presetId === 'suspense_noir') {
+      ctx.rotate((-5 + (reducedMotion ? 0 : Math.sin(t * 0.6) * 0.8)) * RAD);
+    }
     ctx.translate(-W / 2, -H * 0.48);
 
     drawBackground(ctx, theme, presetId, animT, climaxK, reducedMotion, isPreview);
@@ -2300,6 +2554,8 @@
 
     // atmosfera do preset (spotlight noir, aneis cromaticos, vinheta climax)
     drawPresetAtmosphere(ctx, presetId, animT, climaxK, reducedMotion);
+    if (presetId === 'suspense_noir') drawNoirPost(ctx, animT, climaxK, reducedMotion);
+    if (presetId === 'caos_sonoro') drawComicWords(ctx, t, a1, a3, reducedMotion);
 
     // HUD de 4 lados
     var hudAlpha = easeOutCubic(invLerp(0.05, 0.32, t));
@@ -2355,6 +2611,8 @@
     if (isPreview && t >= a3) {
       drawAct4Overlay(ctx, act4K, D);
     }
+
+    if (presetId === 'caos_sonoro') drawComicFrame(ctx);
 
     // selo PREVIA GRATIS (omitido no modo desbloqueado) + cronometro noir
     drawWatermarkBadge(ctx, presetId, t, isPreview, D);
