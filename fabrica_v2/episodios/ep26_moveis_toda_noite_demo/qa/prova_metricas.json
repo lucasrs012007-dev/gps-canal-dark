@@ -1,187 +1,287 @@
 {
- "gerado_em": "2026-12-18T12:10:12.456Z",
+ "gerado_em": "2026-12-18T13:51:21.928Z",
  "resolucao": [
   540,
   960
  ],
  "fps": 30,
  "total_quadros": 450,
- "safe_area": {
-  "l": 0.06,
-  "r": 0.86,
-  "t": 0.09,
-  "b": 0.8
- },
- "ajuste1_sofa_andando_no_frame0": {
-  "frame0": {
-   "t": 0,
-   "plano": "P0",
-   "velocidade_rel": 1,
-   "sofa_x_mundo": 1
-  },
-  "frame15_0p5s": {
-   "t": 0.5,
-   "velocidade_rel": 1,
-   "sofa_x_mundo": -0.8
-  },
-  "deslocamento_0_a_0p5s": {
-   "mundo": 1.8,
-   "px_540": 75,
-   "largura_sofa_px_frame0": 250
-  },
-  "quadros_0a15_em_movimento": "16/16",
-  "camera": "travada no P0 (tripé), refs fixas: anéis do tapete, rodapé, janela/cortinas, abajur + sombra, poeira parada no mundo",
-  "ok": true
- },
- "ajuste2_corte_reacao": {
-  "primeiro_quadro_P1": 45,
-  "t_s": 1.5,
-  "limite_s": 2.5,
-  "ok": true
- },
- "ajuste3_riso_cetico": {
-  "ini_s": 6.3,
-  "fim_s": 8.3,
-  "dur_s": 2,
-  "contiguo": true,
-  "faixa_pedida_s": [
-   1.5,
-   2.5
+ "P1": {
+  "roomGroup_unico": true,
+  "sala_espelhada": false,
+  "cortes": [
+   {
+    "corte_s": 1.5,
+    "de": "P0",
+    "para": "P1",
+    "salto_sofa": 0.002,
+    "mov_normal_vizinho": 0.005,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 3,
+    "de": "P1",
+    "para": "P2",
+    "salto_sofa": 0,
+    "mov_normal_vizinho": 0,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 5.3,
+    "de": "P2",
+    "para": "P3",
+    "salto_sofa": 0,
+    "mov_normal_vizinho": 0,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 6.6,
+    "de": "P3",
+    "para": "P4",
+    "salto_sofa": 0,
+    "mov_normal_vizinho": 0,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 8.3,
+    "de": "P4",
+    "para": "P5",
+    "salto_sofa": 0,
+    "mov_normal_vizinho": 0,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 9.9,
+    "de": "P5",
+    "para": "P6",
+    "salto_sofa": 0,
+    "mov_normal_vizinho": 0,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 11.5,
+    "de": "P6",
+    "para": "P7",
+    "salto_sofa": 0,
+    "mov_normal_vizinho": 0,
+    "sofa_antes": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "sofa_depois": [
+     -1.9,
+     -3,
+     0.26
+    ],
+    "ok": true
+   },
+   {
+    "corte_s": 13.9,
+    "de": "P7",
+    "para": "P8",
+    "salto_sofa": 0.001,
+    "mov_normal_vizinho": 0.001,
+    "sofa_antes": [
+     -2,
+     -2.54,
+     0.19
+    ],
+    "sofa_depois": [
+     -2,
+     -2.54,
+     0.19
+    ],
+    "ok": true
+   }
   ],
+  "regra_180": {
+   "cameras_do_lado_plus_z_olhando_minus_z": true,
+   "quadros_fora": []
+  },
   "ok": true
  },
- "ajuste4_sem_revelacao": {
-  "criatura_inteira_em_algum_quadro": false,
-  "olhos_acendendo": false,
-  "pista_parcial_dedos": {
-   "ini_s": 13.033,
-   "fim_s": 14.433,
-   "dur_s": 1.4
+ "P2": {
+  "frame0": {
+   "vel_rel": 0.694,
+   "x": 0.936
   },
-  "nota": "código da criatura removido da cena v2; só existe o sprite dos dedos (pata) colado na frente do sofá",
+  "frame1": {
+   "vel_rel": 0.649,
+   "x": 0.661
+  },
+  "desloc_frame0_1_px": 11,
+  "desloc_0_a_0p5s_px": 103,
+  "vel_monotonica_decrescente": true,
+  "parado_em_s": 1,
+  "refs_fixas_frame0": {
+   "tapete": true,
+   "rodape": true,
+   "sombra_contato": true
+  },
+  "refs_imoveis_tela_P0": true,
   "ok": true
  },
- "ajuste5_area_limpa": {
-  "P1/zeca": {
-   "quadros": 45,
-   "cabeca_fora_safe": 0,
-   "corpo_cortado_lados_tela": 0,
-   "corpo_fora_safe_lados": 0,
-   "pior": {
-    "cabeca": [
-     0.188,
-     0.284,
-     0.743,
-     0.565
-    ],
-    "corpo": [
-     0.119,
-     0.292,
-     0.83,
-     0.939
-    ]
+ "P3": {
+  "quadros_bia": 90,
+  "eyeline_erros": 0,
+  "zeca_eyeline_erros": 0,
+  "riso": {
+   "ini_s": 6.3,
+   "fim_s": 8.3,
+   "dur_s": 2,
+   "amp_primeiro": 0,
+   "amp_max": 1,
+   "amp_ultimo": 0.013,
+   "maior_salto_amp_por_quadro": 0.124
+  },
+  "ok": true
+ },
+ "P4": {
+  "corte_s": 11.5,
+  "cam_P6_fim": {
+   "p": [
+    -0.9,
+    5.200002260561343,
+    11.200008138020833
+   ],
+   "alvo": [
+    -1.9,
+    1.5,
+    -3
+   ],
+   "fov": 48.00001808449074,
+   "fwd": [
+    -0.06798942622111995,
+    -0.2515610307124124,
+    -0.9654504056392703
+   ]
+  },
+  "cam_P7_ini": {
+   "p": [
+    -0.9,
+    5.2,
+    11.2
+   ],
+   "alvo": [
+    -1.9,
+    1.5,
+    -3
+   ],
+   "fov": 48,
+   "fwd": [
+    -0.06798946516865297,
+    -0.251561021124016,
+    -0.9654504053948721
+   ]
+  },
+  "dif_posicao": 0,
+  "dif_alvo": 0,
+  "dif_fov": 0,
+  "relogio": [
+   "23:58",
+   "03:00:00"
+  ],
+  "luz": [
+   "noite",
+   "lua"
+  ],
+  "abajur_P7": true,
+  "abajur_P6_aceso": true,
+  "sofa_parado_no_P6": true,
+  "micro_tranco": {
+   "primeiro_mov_s": 11.867,
+   "ultimo_mov_s": 12.467,
+   "desloc_x_11p5_a_12p5": -0.1
+  },
+  "ok": true
+ },
+ "P5": {
+  "garras": {
+   "ini_s": 12.533,
+   "fim_s": 13.9,
+   "menor_base_y": 0.025,
+   "tapete_y": 0.02,
+   "folga_frente_contorno_estofado": 0.03,
+   "pes_sofa_menor_y_15s": 0.025
+  },
+  "causa_efeito": {
+   "contato_s": 12.767,
+   "aperto_total_s": 12.967,
+   "tranco_sofa_s": 12.967
+  },
+  "criatura_inteira": false,
+  "freeze": {
+   "ini_s": 14.467,
+   "quadros": 16,
+   "todos_iguais": true,
+   "zeca": {
+    "expr": "shock",
+    "olha_para": "sofa",
+    "face_ok": true
    }
   },
-  "P2/zeca": {
-   "quadros": 69,
-   "cabeca_fora_safe": 0,
-   "corpo_cortado_lados_tela": 0,
-   "corpo_fora_safe_lados": 0,
-   "pior": {
-    "cabeca": [
-     0.083,
-     0.2,
-     0.793,
-     0.534
-    ],
-    "corpo": [
-     0.083,
-     0.203,
-     0.794,
-     0.966
-    ]
-   }
-  },
-  "P3/zeca": {
-   "quadros": 39,
-   "cabeca_fora_safe": 0,
-   "corpo_cortado_lados_tela": 0,
-   "corpo_fora_safe_lados": 0,
-   "pior": {
-    "cabeca": [
-     0.09,
-     0.381,
-     0.394,
-     0.526
-    ],
-    "corpo": [
-     0.062,
-     0.381,
-     0.425,
-     0.728
-    ]
-   }
-  },
-  "P3/bia": {
-   "quadros": 39,
-   "cabeca_fora_safe": 0,
-   "corpo_cortado_lados_tela": 0,
-   "corpo_fora_safe_lados": 0,
-   "pior": {
-    "cabeca": [
-     0.473,
-     0.4,
-     0.853,
-     0.568
-    ],
-    "corpo": [
-     0.448,
-     0.408,
-     0.837,
-     0.737
-    ]
-   }
-  },
-  "P4/bia": {
-   "quadros": 51,
-   "cabeca_fora_safe": 0,
-   "corpo_cortado_lados_tela": 0,
-   "corpo_fora_safe_lados": 19,
-   "pior": {
-    "cabeca": [
-     0.118,
-     0.346,
-     0.842,
-     0.688
-    ],
-    "corpo": [
-     0.027,
-     0.364,
-     0.808,
-     1.022
-    ]
-   }
-  },
-  "P5/zeca": {
-   "quadros": 48,
-   "cabeca_fora_safe": 0,
-   "corpo_cortado_lados_tela": 0,
-   "corpo_fora_safe_lados": 0,
-   "pior": {
-    "cabeca": [
-     0.188,
-     0.264,
-     0.815,
-     0.574
-    ],
-    "corpo": [
-     0.182,
-     0.267,
-     0.806,
-     0.986
-    ]
-   }
-  }
+  "ok": true
  },
  "planos": [
   {
@@ -236,9 +336,16 @@
   {
    "plano": "P7",
    "ini_s": 11.5,
+   "fim_s": 13.9,
+   "quadros": 72,
+   "dur_s": 2.4
+  },
+  {
+   "plano": "P8",
+   "ini_s": 13.9,
    "fim_s": 15,
-   "quadros": 105,
-   "dur_s": 3.5
+   "quadros": 33,
+   "dur_s": 1.1
   }
  ]
 }

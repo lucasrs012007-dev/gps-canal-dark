@@ -1,4 +1,8 @@
-// EP26 DEMO v2 (15s) — "E se alguém mudasse seus móveis toda noite?"
+// EP26 DEMO v3 (15s) — v3: P1 sala única (roomGroup) + worldState persistente (sofá nunca reseta entre cortes, eixo 180° fixo);
+// P2 gancho easeOutCubic já em movimento no frame 0; P3 Bia com eyeline calculado pro Zeca + riso ~2s amortecido;
+// P4 match cut 23:58→03:00 no MESMO eixo (abajur apagado, só luar) + micro-tranco 11.5–12.5; P5 garras em contato → tranco → freeze chocado.
+// Sem partículas, sem lip-sync, sem textura nova.
+// (histórico v2) — "E se alguém mudasse seus móveis toda noite?"
 // Ajustes Gemini/Lucas v2: sofá JÁ deslizando no frame 0 com referência fixa (tapete, rodapé, janela, sombras);
 // corte pra reação em 1.5s; riso cético curto (6.3–8.3 = 2.0s); nos 15s só SOFÁ + CÉTICA + PISTA PARCIAL
 // (dedos segurando o sofá por baixo) — sem revelação completa (sem criatura inteira, sem olhos acendendo).
@@ -11,7 +15,7 @@ export const SAFE = { l: .06, r: .86, t: .09, b: .80 };
 // Tempos dos planos (s)
 export const T = {
   reacao: 1.5, manha: 3.0, dupla: 5.3, close: 6.6, noite: 8.3, insert: 9.9, nv: 11.5, zoom: 13.2, fim: DUR,
-  risoIni: 6.3, risoFim: 8.3, pataIni: 13.0, pataSome: 14.25,
+  risoIni: 6.3, risoFim: 8.3, zeca2: 13.9, freeze: 14.45,
 };
 export const PLANOS = [
   ['P0', 0, T.reacao, 'Gancho: sofá já deslizando no frame 0, câmera travada, refs fixas'],
@@ -20,8 +24,9 @@ export const PLANOS = [
   ['P3', T.dupla, T.close, '3/4: Zeca explica, Bia cética; explode no riso em 6.3s'],
   ['P4', T.close, T.noite, 'Close do riso cético (riso 6.3–8.3 = 2.0s)'],
   ['P5', T.noite, T.insert, 'Noite: Zeca arma o celular'],
-  ['P6', T.insert, T.nv, 'Insert REC → mergulho na tela'],
-  ['P7', T.nv, T.fim, 'Visão noturna: sofá treme/anda + pista parcial (dedos), zoom digital'],
+  ['P6', T.insert, T.nv, '23:58 plano aberto da sala, abajur aceso (eixo CAMK)'],
+  ['P7', T.nv, T.zeca2, 'MATCH CUT 03:00 mesmo eixo, só luar; micro-tranco 11.85; garras 12.5 → tranco 12.95'],
+  ['P8', T.zeca2, T.fim, 'Zeca na porta (mesmo eixo do P1), olhar chocado pro sofá → freeze 14.45'],
 ];
 let TS = { palavras: [], duracao_s: DUR }; export function definirTimestamps(ts) { if (ts) TS = ts; }
 
@@ -33,6 +38,8 @@ const hud = document.createElement('canvas'); hud.style.cssText = 'position:abso
 document.body.appendChild(hud); const hx = hud.getContext('2d');
 let W = 540, H = 960;
 const scene = new THREE.Scene();
+// P1: UMA sala só. Todo cenário, móveis e personagens moram no roomGroup (escala positiva: a sala nunca é espelhada).
+export const roomGroup = new THREE.Group(); scene.add(roomGroup);
 const camera = new THREE.PerspectiveCamera(42, 540 / 960, 0.1, 200);
 export function ajustarTamanho(w, h) {
   W = w; H = h; renderer.setSize(w, h, false);
@@ -95,6 +102,13 @@ function setLuz(modo) {
     rim.color.set(0x9cc0ff); rim.intensity = 1.7; rim.position.set(4, 9, -14); // luar pela janela = contorno
     if (!lampLight.userData.off) lampLight.intensity = 30; renderer.toneMappingExposure = 1.2;
     windowGlass.material.map = texCeuNoite; tvTela.material.color.set(0x0e1426);
+  } else if (modo === 'lua') { // 03:00: abajur APAGADO, só luar (key fria vinda do lado da janela + rim); azul legível
+    scene.background = new THREE.Color(0x1f2a55); scene.fog = new THREE.Fog(0x1f2a55, 40, 90);
+    hemi.color.set(0x8fa4e8); hemi.groundColor.set(0x2a2850); hemi.intensity = .95;
+    key.color.set(0xaac4ff); key.intensity = 1.9; key.position.set(12, 15, 4);
+    rim.color.set(0xcfe0ff); rim.intensity = 1.6; rim.position.set(4, 9, -14);
+    lampLight.intensity = 0; luzCorredor.intensity = 0; renderer.toneMappingExposure = 1.15;
+    windowGlass.material.map = texCeuNoite; tvTela.material.color.set(0x0e1426);
   } else { // 'nv' visão noturna da câmera do celular (infravermelho)
     scene.background = new THREE.Color(0x0b3a18); scene.fog = new THREE.Fog(0x0b3a18, 14, 40);
     hemi.color.set(0x9dffb0); hemi.groundColor.set(0x145c26); hemi.intensity = 1.7;
@@ -139,7 +153,7 @@ function ceuTex(noite) {
   });
 }
 const texCeuDia = ceuTex(false), texCeuNoite = ceuTex(true);
-const sala = new THREE.Group(); scene.add(sala);
+const sala = new THREE.Group(); roomGroup.add(sala);
 const piso = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), new THREE.MeshStandardMaterial({ map: texPiso, roughness: .75 }));
 piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0, 6); piso.receiveShadow = true; sala.add(piso);
 const matParede = new THREE.MeshStandardMaterial({ map: texParede, roughness: .95 });
@@ -170,7 +184,7 @@ const tapete = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshS
 tapete.rotation.x = -Math.PI / 2; tapete.position.set(0, .02, -1.6); tapete.receiveShadow = true; sala.add(tapete);
 
 // SOFÁ (protagonista dos móveis) — origem no chão, frente = +z
-const sofa = new THREE.Group(); scene.add(sofa);
+const sofa = new THREE.Group(); roomGroup.add(sofa);
 const mSofa = M(0x2fb3a8, .9), mSofaD = M(0x23897f, .9), mAlmof = M(0xffd166, .95);
 box(sofa, 5.0, .9, 2.0, mSofa, 0, .75, 0);           // assento base (fundo em y=.30, frente em z=+1.0)
 box(sofa, 5.0, 1.7, .55, mSofaD, 0, 1.9, -.75);      // encosto
@@ -179,19 +193,20 @@ for (const s of [-1, 1]) box(sofa, 2.2, .38, 1.4, mSofa, s * 1.13, 1.38, .15, .0
 box(sofa, .9, .9, .3, mAlmof, -1.6, 2.0, -.35, .03).rotation.z = .2;
 for (const sx of [-2.2, 2.2]) for (const sz of [-.8, .8]) cyl(sofa, .09, .07, .3, M(0x5a3a1a), sx, .15, sz, 0);
 const sofaSombra = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.6), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .3, depthWrite: false }));
-sofaSombra.rotation.x = -Math.PI / 2; sofaSombra.position.y = .03; scene.add(sofaSombra);
+sofaSombra.rotation.x = -Math.PI / 2; sofaSombra.position.y = .03; roomGroup.add(sofaSombra);
 // PISTA PARCIAL: dedos peludos segurando a borda de baixo do assento (sprite 2D colado na frente do sofá = contato real)
-// O sprite desce .2 abaixo do chão (escondido pelo piso): se o sofá dá um tranco pra cima, o pulso não "flutua".
-const PCW = 512, PCH = 552, PX_U = 512, PATA_W = PCW / PX_U, PATA_H = PCH / PX_U, PATA_BAIXO = .2;
+// v3 (P5 zero clipping): a base do sprite fica EXATAMENTE no pé do sofá (y=0 local, acima do tapete), 0.03 à frente do contorno
+// da face do assento: nada entra no piso nem no estofado. O pulso sai do vão escuro sob o assento.
+export const PCW = 512, PCH = 552, PX_U = 512, PATA_W = PCW / PX_U, PATA_H = PCH / PX_U, PATA_BAIXO = 0, PATA_X = 1.35, PATA_Z = 1.0 + .075;
 const BORDA = PCH - (.30 + PATA_BAIXO) * PX_U; // linha do fundo do assento (y=.30 no sofá) no canvas
 const pataCv = document.createElement('canvas'); pataCv.width = PCW; pataCv.height = PCH; const pataG = pataCv.getContext('2d');
 const pataTex = new THREE.CanvasTexture(pataCv); pataTex.colorSpace = THREE.SRGBColorSpace;
 const pata = new THREE.Mesh(new THREE.PlaneGeometry(PATA_W, PATA_H).translate(0, PATA_H / 2 - PATA_BAIXO, 0),
-  new THREE.MeshStandardMaterial({ map: pataTex, emissive: 0x4a4a4a, emissiveMap: pataTex, alphaTest: .45, roughness: 1 }));
-pata.position.set(1.35, 0, 1.0 + .075); pata.visible = false; sofa.add(pata);
-function desenhaPata(t, k, puxa) {
+  new THREE.MeshStandardMaterial({ map: pataTex, emissive: 0x6a6a78, emissiveMap: pataTex, alphaTest: .45, roughness: 1 }));
+pata.position.set(PATA_X, 0, PATA_Z); pata.visible = false; sofa.add(pata);
+function desenhaPata(t, k, puxa, apertoIn) {
   const g = pataG; g.clearRect(0, 0, PCW, PCH);
-  const aperto = ease(k) * (1 - puxa); // força da pegada: amassa o estofado em volta das garras
+  const aperto = apertoIn ?? ease(k) * (1 - puxa); // força da pegada: amassa o estofado em volta das garras
   // marcas no estofado (ficam no lugar enquanto os dedos apertam)
   if (aperto > .05 && puxa <= 0) { // só durante a pegada (na retração somem junto: nada flutuando)
     g.save(); g.strokeStyle = INK; g.lineCap = 'round'; g.lineWidth = 5;
@@ -229,28 +244,28 @@ function desenhaPata(t, k, puxa) {
   g.restore(); pataTex.needsUpdate = true;
 }
 // poltrona
-const poltrona = new THREE.Group(); scene.add(poltrona);
+const poltrona = new THREE.Group(); roomGroup.add(poltrona);
 box(poltrona, 2.0, .8, 1.8, M(0xe86f4a), 0, .7, 0); box(poltrona, 2.0, 1.4, .45, M(0xc9583a), 0, 1.6, -.7);
 for (const s of [-1, 1]) box(poltrona, .4, 1.1, 1.8, M(0xc9583a), s * 1.0, .95, 0);
 // mesa de centro
-const mesa = new THREE.Group(); scene.add(mesa);
+const mesa = new THREE.Group(); roomGroup.add(mesa);
 box(mesa, 3.0, .2, 1.6, M(0xb5794a), 0, .95, 0); for (const sx of [-1.3, 1.3]) for (const sz of [-.6, .6]) box(mesa, .16, .9, .16, M(0x8a5a2b), sx, .45, sz, .025);
 // rack + TV
-const rack = new THREE.Group(); rack.position.set(7.6, 0, -6.1); scene.add(rack);
+const rack = new THREE.Group(); rack.position.set(7.6, 0, -6.1); roomGroup.add(rack);
 box(rack, 4.2, 1.3, 1.2, M(0xf0f0ea), 0, .65, 0); box(rack, 3.6, 2.1, .18, M(0x1c1f26), 0, 2.45, 0);
 const tvTela = box(rack, 3.3, 1.8, .05, new THREE.MeshBasicMaterial({ color: 0x1a2230 }), 0, 2.45, .1, 0);
 // abajur de pé
-const abajur = new THREE.Group(); scene.add(abajur);
+const abajur = new THREE.Group(); roomGroup.add(abajur);
 cyl(abajur, .5, .6, .15, M(0x2a2f3a), 0, .08, 0); cyl(abajur, .06, .06, 3.8, M(0x2a2f3a), 0, 2.0, 0, .02);
 const cupula = cyl(abajur, .55, .9, 1.0, new THREE.MeshStandardMaterial({ color: 0xfff1c9, emissive: 0xffc46b, emissiveIntensity: 0 }), 0, 4.2, 0);
 const abajurSombra = new THREE.Mesh(new THREE.CircleGeometry(.9, 24), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .3, depthWrite: false }));
 abajurSombra.rotation.x = -Math.PI / 2; abajurSombra.position.y = .035; abajur.add(abajurSombra);
 // planta
-const planta = new THREE.Group(); scene.add(planta);
+const planta = new THREE.Group(); roomGroup.add(planta);
 cyl(planta, .55, .42, 1.0, M(0xd9643a), 0, .5, 0);
 for (let i = 0; i < 7; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.45, 14, 10), M(0x3fae5a, .9)); f.scale.set(1, 1.7, .5); const a = i / 7 * Math.PI * 2; f.position.set(Math.cos(a) * .4, 1.7 + (i % 2) * .4, Math.sin(a) * .4); f.rotation.set(Math.sin(a) * .5, 0, Math.cos(a) * .5); f.castShadow = true; outline(f, .03); planta.add(f); }
 // mesinha lateral + tripé + celular (armadilha)
-const lateral = new THREE.Group(); lateral.position.set(5.4, 0, 1.4); scene.add(lateral);
+const lateral = new THREE.Group(); lateral.position.set(5.4, 0, 1.4); roomGroup.add(lateral);
 box(lateral, 1.6, .14, 1.3, M(0xb5794a), 0, 1.65, 0); for (const sx of [-.65, .65]) for (const sz of [-.5, .5]) box(lateral, .1, 1.6, .1, M(0x8a5a2b), sx, .8, sz, .02);
 const tripe = new THREE.Group(); tripe.position.set(0, 1.72, 0); lateral.add(tripe);
 for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; const l = cyl(tripe, .025, .025, .62, M(0x22252c), Math.cos(a) * .16, .28, Math.sin(a) * .16, .015); l.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); }
@@ -271,35 +286,6 @@ function desenhaTela(t) {
   g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(64, 200, 128, 70); // "sofá" no visor
   telaTex.needsUpdate = true;
 }
-// POEIRA do gancho (InstancedMesh leve, opaca, com contorno): nuvens nascem na traseira do sofá e FICAM paradas no mundo
-const POEIRA = 66, NRASTRO = 48;
-const geoPoeira = new THREE.IcosahedronGeometry(.22, 2);
-const poeira = new THREE.InstancedMesh(geoPoeira, new THREE.MeshStandardMaterial({ color: 0xfbf3e6, emissive: 0x3a3a46, roughness: 1 }), POEIRA);
-const poeiraInk = new THREE.InstancedMesh(geoPoeira, inkMat, POEIRA);
-scene.add(poeira, poeiraInk); poeira.frustumCulled = poeiraInk.frustumCulled = false;
-const dm = new THREE.Object3D();
-function puff(i, x, y, z, r) {
-  dm.position.set(x, y, z); dm.scale.setScalar(Math.max(r, 1e-4) / .22); dm.updateMatrix(); poeira.setMatrixAt(i, dm.matrix);
-  dm.scale.setScalar(r > 1e-3 ? (r + .035) / .22 : 1e-4); dm.updateMatrix(); poeiraInk.setMatrixAt(i, dm.matrix);
-}
-function poeiraTrilha(t, xAt, z0, tPara) {
-  poeira.visible = poeiraInk.visible = true;
-  let i = 0;
-  for (; i < NRASTRO; i++) { // rastro: nascimentos entre -0.9s (antes do frame 0) e o tranco
-    const ts = -0.9 + (i / NRASTRO) * (tPara + .9 - .04), age = t - ts, vida = 1.05 + .3 * hash(i + 3);
-    let r = 0; if (age >= 0 && age <= vida) r = (.1 + .5 * age) * (.7 + .6 * hash(i + 11)) * Math.pow(Math.sin(Math.PI * age / vida), .6);
-    const x = xAt(ts) + 2.55 + (hash(i) - .5) * .5 + age * .3;
-    const z = z0 + ((i % 3) - 1) * .85 + (hash(i + 7) - .5) * .3;
-    puff(i, x, .14 + age * .62 + (i % 2) * .12, z, r);
-  }
-  for (let j = 0; i < POEIRA; i++, j++) { // baforada do tranco na frente (esquerda) do sofá
-    const n = POEIRA - NRASTRO, a = j / n * Math.PI * 2, age = t - tPara;
-    let r = 0; if (age >= 0 && age < 1.1) r = (.22 + .5 * age) * Math.pow(Math.sin(Math.PI * age / 1.1), .5);
-    puff(i, xAt(tPara) - 2.65 - Math.abs(Math.cos(a)) * age * 1.3, .16 + age * .5, z0 + Math.sin(a) * (1.05 + age * .7), r);
-  }
-  poeira.instanceMatrix.needsUpdate = poeiraInk.instanceMatrix.needsUpdate = true;
-}
-
 // ---------------- PERSONAGENS 2D (contorno grosso, canvas -> plano no 3D) ----------------
 const CW = 640, CH = 768;
 function personagem(cfg) {
@@ -308,15 +294,16 @@ function personagem(cfg) {
   const h = cfg.h || 5.4, w = h * CW / CH;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0),
     new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .85, alphaTest: .45, side: THREE.DoubleSide, roughness: .95 }));
-  mesh.castShadow = true; scene.add(mesh);
+  mesh.castShadow = true; roomGroup.add(mesh);
   const sh = new THREE.Mesh(new THREE.CircleGeometry(1.0, 28), new THREE.MeshBasicMaterial({ color: 0x14202f, transparent: true, opacity: .32, depthWrite: false }));
-  sh.rotation.x = -Math.PI / 2; sh.position.y = .04; sh.scale.set(1.15, .55, 1); scene.add(sh);
+  sh.rotation.x = -Math.PI / 2; sh.position.y = .04; sh.scale.set(1.15, .55, 1); roomGroup.add(sh);
   return { cv, ctx: cv.getContext('2d', { willReadFrequently: true }), tex, mesh, sh, cfg, key: '', h, w };
 }
 function limb(x, a, b, c, d, e, f, lw, cor) { x.strokeStyle = cor; x.lineWidth = lw; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(c, d, e, f); x.stroke(); }
 function listras(x, cor) { x.fillStyle = cor; for (let i = -10; i < 30; i++) x.fillRect(0, i * 36, CW, 14); }
 function desenhaPersonagem(p, t, st) {
-  const k = [Math.floor(t * 15), st.pose, st.expr, st.look, st.mouth | 0, st.roupa, st.anda ? 1 : 0].join('|');
+  const ra = st.riso ?? 1, tr = st.trem ?? 1; // envelopes 0..1 (riso / tremor): entram e saem suaves, sem tremida seca
+  const k = [Math.floor(t * 15), st.pose, st.expr, st.look, st.mouth | 0, st.roupa, st.anda ? 1 : 0, Math.round(ra * 40), Math.round(tr * 40)].join('|');
   if (p.key === k) return; p.key = k;
   const x = p.ctx, c = p.cfg, pj = st.roupa === 'pijama';
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.lineJoin = 'round';
@@ -326,9 +313,9 @@ function desenhaPersonagem(p, t, st) {
   const headY = torsoTop - 96, fx = (st.look || 0) * 14;
   const shirt = pj ? c.pijama : c.shirt, pants = pj ? c.pijama : c.pants;
   let lean = walk ? Math.sin(t * 9.5) * .03 : Math.sin(t * 1.7) * .015;
-  if (pose === 'laugh') lean = -.1 + Math.sin(t * 22) * .03;
-  if (pose === 'laughPoint') lean = -.065 + Math.sin(t * 22) * .03; // inclina menos: cabeça não foge pra borda
-  if (pose === 'shock') lean = -.05 + Math.sin(t * 40) * .012;
+  if (pose === 'laugh') lean = (-.1 + Math.sin(t * 13) * .03) * ra;
+  if (pose === 'laughPoint') lean = (-.065 + Math.sin(t * 13) * .03) * ra; // balanço de riso 2 Hz com envelope (damping)
+  if (pose === 'shock') lean = -.05 + Math.sin(t * 24) * .012 * tr;
   p.cabeca = { cx, headY, lean, feetY }; // QA: caixa da cabeça
   x.save(); x.translate(cx, feetY); x.rotate(lean); x.translate(-cx, -feetY);
   // cabelo de trás (Bia)
@@ -353,7 +340,7 @@ function desenhaPersonagem(p, t, st) {
   else { x.fillStyle = 'rgba(255,255,255,.85)'; rr(x, cx + 30, torsoTop + 70, 50, 46, 8); x.fill(); }
   x.restore(); x.strokeStyle = INK; x.lineWidth = 15; rr(x, cx - torsoW / 2, torsoTop, torsoW, torsoH, 74); x.stroke();
   // braços
-  const tremor = st.expr === 'shock' ? Math.sin(t * 46) * 5 : 0, wave = Math.sin(t * 4) * 8;
+  const tremor = st.expr === 'shock' ? Math.sin(t * 24) * 5 * tr : 0, wave = Math.sin(t * 4) * 8;
   const pele = c.pele, antebraco = pj ? shirt : pele;
   function mao(hx2, hy2, r = 21) { x.fillStyle = pele; x.strokeStyle = INK; x.lineWidth = 9; x.beginPath(); x.arc(hx2, hy2, r, 0, 7); x.fill(); x.stroke(); }
   function braco(s, ex, ey, hx2, hy2, semMao) {
@@ -383,7 +370,7 @@ function desenhaPersonagem(p, t, st) {
   } else if (pose === 'explica') { // "eu juro!": duas palmas abertas na altura do peito, balançando
     for (const s of [-1, 1]) { const b = Math.sin(t * 7 + (s > 0 ? 0 : 1.4)) * 7; braco(s, cx + s * 128, shY + 98, cx + s * 158, shY + 58 + b, true); maoAberta(cx + s * 158, shY + 58 + b, s); }
   } else if (pose === 'laughPoint') { // ri apontando pra quem falou (braço da frente) + mão de trás na barriga (silhueta compacta)
-    const sh2 = Math.sin(t * 22) * 7;
+    const sh2 = Math.sin(t * 13) * 7 * ra;
     braco(-1, cx - 126, shY + 118, cx - 26, shY + 152);
     braco(1, cx + 144, shY + 24 + sh2, cx + 188, shY + 2 + sh2); dedoApontando(cx + 188, shY + 2 + sh2);
   } else if (pose === 'cross') { // braços cruzados (cética)
@@ -477,14 +464,14 @@ function desenhaPersonagem(p, t, st) {
   const my = ly + 62, mo = st.mouth | 0;
   x.strokeStyle = INK; x.lineWidth = 9; x.fillStyle = '#5a1418';
   if (ex === 'laugh') {
-    const op = 30 + Math.abs(Math.sin(t * 18)) * 16;
+    const op = 22 + (8 + Math.abs(Math.sin(t * 13)) * 16) * ra;
     x.beginPath(); x.moveTo(cx - 52 + fx, my - 10); x.quadraticCurveTo(cx + fx, my - 16, cx + 52 + fx, my - 10); x.quadraticCurveTo(cx + fx, my + op * 2, cx - 52 + fx, my - 10); x.fill(); x.stroke();
     x.fillStyle = '#fff'; x.fillRect(cx - 40 + fx, my - 10, 80, 12);
     x.fillStyle = '#e5646a'; x.beginPath(); x.ellipse(cx + fx, my + op * .9, 22, 12, 0, 0, 7); x.fill();
   } else if (ex === 'skeptic') { // meio sorriso torto
     x.beginPath(); x.moveTo(cx - 26 + fx, my + 2); x.quadraticCurveTo(cx + 4 + fx, my + 10, cx + 30 + fx, my - 14); x.stroke();
   } else if (ex === 'shock' || mo > 0) {
-    const r = ex === 'shock' ? 24 + Math.sin(t * 30) * 2 : 8 + mo * 7;
+    const r = ex === 'shock' ? 24 + Math.sin(t * 24) * 2 * tr : 8 + mo * 7;
     x.beginPath(); x.ellipse(cx + fx, my, r * .85, r * 1.1, 0, 0, 7); x.fill(); x.stroke();
     x.fillStyle = '#e5646a'; x.beginPath(); x.ellipse(cx + fx, my + r * .5, r * .5, r * .3, 0, 0, 7); x.fill();
   } else if (ex === 'worried') {
@@ -500,15 +487,18 @@ function desenhaPersonagem(p, t, st) {
 const zeca = personagem({ shirt: '#3f7fbf', pants: '#33415e', pele: '#f4c49a', hair: 'curto', hairCor: '#2a2522', pijama: '#7fb2e8', pijamaListra: '#5a8fd0', h: 5.6 });
 const bia = personagem({ shirt: '#ef5b8f', pants: '#2b3648', pele: '#c98d63', hair: 'longo', hairCor: '#4a2a18', estampa: 'estrela', tenis: '#2fb3a8', h: 5.3 });
 const PERS = [zeca, bia];
-// face=+1 olha pra direita da tela; olhar dirigido a quem/que interage
-function poe(p, x0, z0, face, st, t) {
+// P3 EYELINE: o lado pro qual o personagem olha (face) é CALCULADO do alvo no mundo (lookAt em x), nunca digitado.
+// Todas as câmeras ficam do mesmo lado (+z) da linha de ação (regra dos 180°), então +x do mundo = direita da tela em todo plano.
+function poe(p, x0, z0, alvo, st, t) {
+  const face = alvo.x >= x0 ? 1 : -1;
   p.mesh.visible = p.sh.visible = true; p.mesh.position.set(x0, 0, z0); p.sh.position.set(x0, .04, z0);
-  p.mesh.scale.x = face; p.st = st; desenhaPersonagem(p, t, st);
+  p.mesh.scale.x = face; p.st = st; p.alvo = alvo; p.face = face; desenhaPersonagem(p, t, st);
 }
 
 // ---------------- HUD: legenda pop, balão, linhas de velocidade, visor da câmera, glitch, flashes ----------------
 const CHAVES = new Set(['móveis', 'noite', 'manhã', 'lugar', 'riu', 'câmera', 'gravando', 'sofá', 'mexe', 'ninguém', 'espera', 'isso']);
-const CORTES = [T.reacao, T.manha, T.dupla, T.close, T.noite, T.insert, T.nv];
+// 11.5 (T.nv) é MATCH CUT: sem flash/whip, pra ler como o mesmo quadro com o tempo pulando
+const CORTES = [T.reacao, T.manha, T.dupla, T.close, T.noite, T.insert, T.zeca2];
 function proj(v) { const p = v.clone().project(camera); return [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H]; } // só depois do render (câmera do quadro)
 function balao(txt, px, py, cauda, idade, corTxt = INK) {
   if (idade < 0) return;
@@ -572,13 +562,20 @@ function glitch(k, f) { // fatias deslocadas da própria imagem 3D + barras de c
   hx.fillStyle = `rgba(255,0,140,${.16 * k})`; hx.fillRect(0, H * hash(f + 1), W, H * .025);
   hx.fillStyle = `rgba(0,255,120,${.18 * k})`; hx.fillRect(0, H * hash(f + 2), W, H * .02);
 }
+function relogio(txt) { // relógio da noite (23:58 → 03:00): pílula escura + branco = contraste alto, dentro da área limpa
+  hx.save(); hx.font = `900 ${W * .085}px Arial`; hx.textAlign = 'center'; hx.textBaseline = 'middle';
+  const tw = hx.measureText(txt).width, cx = W * (SAFE.l + SAFE.r) / 2, cy = H * (SAFE.t + .05);
+  hx.fillStyle = 'rgba(8,12,22,.78)'; rr(hx, cx - tw / 2 - W * .04, cy - W * .06, tw + W * .08, W * .12, W * .06); hx.fill();
+  hx.strokeStyle = 'rgba(255,255,255,.9)'; hx.lineWidth = W * .006; hx.stroke();
+  hx.fillStyle = '#ffffff'; hx.fillText(txt, cx, cy + 2); hx.restore();
+}
 function hudDraw(t, ctx) {
   hx.clearRect(0, 0, W, H);
   if (ctx.glitch > 0) glitch(ctx.glitch, Math.round(t * FPS));
   // grade de cor por clima
-  const grade = ctx.luz === 'dia' ? ['rgba(255,215,140,.10)', 'rgba(60,30,0,.10)'] : ctx.luz === 'noite' ? ['rgba(50,62,150,.12)', 'rgba(10,10,45,.24)'] : ['rgba(60,255,110,.10)', 'rgba(0,40,10,.25)'];
+  const grade = ctx.luz === 'dia' ? ['rgba(255,215,140,.10)', 'rgba(60,30,0,.10)'] : ctx.luz === 'noite' ? ['rgba(50,62,150,.12)', 'rgba(10,10,45,.24)'] : ctx.luz === 'lua' ? ['rgba(40,60,160,.12)', 'rgba(5,8,35,.28)'] : ['rgba(60,255,110,.10)', 'rgba(0,40,10,.25)'];
   const lg = hx.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, grade[0]); lg.addColorStop(1, grade[1]); hx.fillStyle = lg; hx.fillRect(0, 0, W, H);
-  const vg = hx.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H / 2, H * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, ctx.luz === 'nv' ? 'rgba(0,25,5,.65)' : ctx.luz === 'noite' ? 'rgba(8,12,40,.36)' : 'rgba(10,15,35,.26)');
+  const vg = hx.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H / 2, H * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, ctx.luz === 'nv' ? 'rgba(0,25,5,.65)' : ctx.luz === 'lua' ? 'rgba(5,8,30,.42)' : ctx.luz === 'noite' ? 'rgba(8,12,40,.36)' : 'rgba(10,15,35,.26)');
   hx.fillStyle = vg; hx.fillRect(0, 0, W, H);
   if (ctx.luz === 'nv') visorNV(t, ctx);
   // flash/whip no corte
@@ -590,6 +587,11 @@ function hudDraw(t, ctx) {
     }
   }
   for (const f of ctx.overlays) f();
+  if (ctx.relogio) relogio(ctx.relogio);
+  if (ctx.freeze >= 0) { // FREEZE final: flash curto + leve lavagem fria (o quadro 3D fica parado)
+    const a = ctx.freeze; hx.fillStyle = `rgba(255,255,255,${.55 * Math.max(0, 1 - a / .12)})`; hx.fillRect(0, 0, W, H);
+    hx.fillStyle = 'rgba(200,215,255,.07)'; hx.fillRect(0, 0, W, H);
+  }
   // legenda palavra a palavra (pílula escura + branco/amarelo com contorno = contraste alto)
   const pal = (TS.palavras || []).find(p => t >= p.inicio_s && t < p.fim_s);
   if (pal) {
@@ -608,148 +610,136 @@ function hudDraw(t, ctx) {
   hx.strokeText('DEMO sem voz', W * .03, H * .03); hx.fillText('DEMO sem voz', W * .03, H * .03); hx.restore();
 }
 
-// ---------------- DIREÇÃO v2: 8 planos (cortes 1.3–2.3s), punch-in em impacto ----------------
-const SOFA_CASA = { x: 0, z: -3.4 };
-// Gancho: o sofá JÁ vinha deslizando antes do frame 0 (velocidade constante), freia e dá o tranco em 1.08s
-const G = { x0: 1.0, v: 3.6, tCruz: .6, tPara: 1.0, z: -3.0 };
-function sofaX(t) {
-  if (t <= G.tCruz) return G.x0 - G.v * t; // t<0 extrapola: rastro de poeira já existe no frame 0
-  const d = G.tPara - G.tCruz, u = Math.min(t, G.tPara) - G.tCruz;
-  return G.x0 - G.v * G.tCruz - G.v * u + G.v / (2 * d) * u * u;
+// ---------------- WORLD STATE v3 (P1): estado da sala = função PURA do tempo absoluto ----------------
+// Nenhum plano reposiciona o sofá: todos leem sofaPose(t). Corte não reseta nada; o que o sofá andou, fica.
+const SOFA_Y = .025; // pés do sofá apoiados EM CIMA do tapete (tapete em y=.02): nada atravessa o piso
+const SOFA0 = { x: 3.0, z: -3.0, ry: -.06 }, SOFA_PARA = { x: -1.9, ry: .26 };
+// P2 gancho: easeOutCubic que COMEÇOU antes do frame 0 (tIni<0) → frame 0 e frame 1 já em alta velocidade; freia com peso até 1.0s
+export const G = { tIni: -.2, tPara: 1.0 };
+export const J1 = { t: 11.85, dx: -.10 };                                   // P4 micro-tranco das 03:00 (dentro de 11.5–12.5)
+export const GARRA = { ini: 12.5, contato: 12.75, aperto: 12.95, j2: 12.95, j3: 13.5 }; // P5 causa → efeito
+const slideU = t => clamp((t - G.tIni) / (G.tPara - G.tIni), 0, 1);
+export function sofaVel(t) { const u = slideU(t); return u >= 1 ? 0 : (1 - u) * (1 - u); } // derivada do easeOutCubic (1 = arranque)
+const sofaX = t => lerp(SOFA0.x, SOFA_PARA.x, ease(slideU(t)));
+export function sofaPose(t) {
+  const v = sofaVel(t);
+  let x = sofaX(t), z = SOFA0.z, ry = lerp(SOFA0.ry, SOFA_PARA.ry, ease(slideU(t))), rz = 0, sq = 0, dy = 0;
+  if (t < G.tPara) { rz = -.03 * v; dy = Math.abs(Math.sin(t * 43)) * .012 * v; } // atrito: trepida e "cava" pra frente do movimento
+  const b = t - G.tPara; if (b >= 0) { rz = .05 * Math.exp(-b * 5) * Math.sin(b * 16); sq = .05 * Math.exp(-6 * b) * Math.cos(b * 18); } // peso: balança e assenta
+  const a1 = t - J1.t; if (a1 >= 0) { x += J1.dx * ease(a1 / .16); rz += .022 * Math.exp(-a1 * 9) * Math.sin(a1 * 30); sq += .022 * Math.exp(-a1 * 10) * Math.sin(a1 * 26); }
+  const a2 = t - GARRA.j2; if (a2 >= 0) { const k = ease(a2 / .2); z += .34 * k; ry -= .07 * k; rz -= .035 * Math.exp(-a2 * 7) * Math.sin(a2 * 24); sq += .045 * Math.exp(-a2 * 8) * Math.sin(a2 * 22); }
+  const a3 = t - GARRA.j3; if (a3 >= 0) { z += .12 * ease(a3 / .15); sq += .025 * Math.exp(-a3 * 9) * Math.sin(a3 * 24); }
+  // inclinação em z levanta o lado que sobe em vez de enterrar o outro (pés a ±2.3 do centro): nunca abaixo do tapete
+  return { x, y: SOFA_Y + dy + 2.3 * Math.abs(Math.sin(rz)), z, ry, rz, sq, vel: v };
 }
-function sofaVel(t) { if (t <= G.tCruz) return G.v; if (t >= G.tPara) return 0; return G.v * (1 - (t - G.tCruz) / (G.tPara - G.tCruz)); }
+function aplicaMundo(t) {
+  const s = sofaPose(t);
+  sofa.position.set(s.x, s.y, s.z); sofa.rotation.set(0, s.ry, s.rz); sofa.scale.set(1 + s.sq * .6, 1 - s.sq, 1 + s.sq * .6);
+  const bag = t >= T.manha; // a bagunça aconteceu fora de cena na 1ª noite e FICA (persistente)
+  mesa.position.set(-8.6, 0, 3.2); mesa.rotation.set(0, .3, 0);
+  poltrona.position.set(-7.6, bag ? 1.2 : 0, -4.8); poltrona.rotation.set(0, .6, bag ? Math.PI / 2 : 0); // tombada de lado, apoiada no braço
+  quadro.rotation.z = bag ? Math.PI : 0;
+  abajur.position.set(-4.9, 0, -6.1); abajur.rotation.set(0, 0, 0); abajur.scale.setScalar(1);
+  planta.position.set(-9.6, 0, -5.8); planta.rotation.set(0, 0, 0); planta.scale.setScalar(1);
+  const aceso = t < T.manha || (t >= T.noite && t < T.nv); // 03:00 = abajur APAGADO
+  cupula.material.emissiveIntensity = aceso && t >= 0 ? 1.4 : 0; lampLight.userData.off = !aceso; lampLight.position.set(-4.9, 4.6, -5.7);
+  celular.visible = true; tripe.visible = t >= T.noite; porta.visible = true; corredor.visible = false; luzCorredor.intensity = 0; lampLight.intensity = 0;
+  pata.visible = false;
+  for (const p of PERS) { p.mesh.visible = p.sh.visible = false; p.st = null; p.alvo = null; }
+  return { sofa: s, bag, aceso };
+}
 const P0CAM = { x: .27 };
 const ZECA_PORTA = { x: -9.3, z: -1.0 };
 const ZECA3 = { x: -1.7, z: 3.2 }, BIA = { x: 1.45, z: 3.5 }; // 3/4 e close do riso: mesma marcação (continuidade)
-const INS = { lado0: .95, lado1: .12, alvo: 1.8 }; // insert do celular: tela inteira dentro da área limpa
-const P1CAM = { px: -4.32, py: 3.9, pz: 7.35, lx: -9.32, ly: 3.3, lz: -.99 }; // à noite o Zeca aparece na porta (corredor aceso atrás)
-function resetSala() {
-  sofa.position.set(SOFA_CASA.x, 0, SOFA_CASA.z); sofa.rotation.set(0, 0, 0); sofa.scale.set(1, 1, 1);
-  poltrona.position.set(-7.2, 0, -3.2); poltrona.rotation.set(0, .5, 0);
-  mesa.position.set(0, 0, -.2); mesa.rotation.set(0, 0, 0);
-  abajur.position.set(-7.4, 0, -5.6); abajur.rotation.set(0, 0, 0); abajur.scale.setScalar(1);
-  planta.position.set(-9.6, 0, -5.8); planta.rotation.set(0, 0, 0); planta.scale.setScalar(1);
-  quadro.rotation.z = 0; poeira.visible = poeiraInk.visible = false; celular.visible = true; tripe.visible = false; pata.visible = false;
-  porta.visible = true; corredor.visible = false; cupula.material.emissiveIntensity = 0; lampLight.userData.off = false;
-  luzCorredor.intensity = 0; lampLight.intensity = 0; // determinístico: nada vaza do quadro anterior
-  for (const p of PERS) { p.mesh.visible = p.sh.visible = false; p.st = null; }
-}
-function noiteSala() { // arrumação das noites: mesa encostada (nada na frente do sofá), abajur aceso atrás do sofá
-  mesa.position.set(-8.6, 0, 3.2); mesa.rotation.y = .3; poltrona.position.set(-8.4, 0, -4.9); poltrona.rotation.set(0, .6, 0);
-  abajur.position.set(-4.9, 0, -6.1); cupula.material.emissiveIntensity = 1.4;
-  lampLight.position.set(-4.9, 4.6, -5.7);
-}
-function bagunca() { // "de manhã, tudo fora do lugar"
-  sofa.position.set(.8, 0, -5.6); sofa.rotation.y = Math.PI;           // virado pra parede
-  poltrona.position.set(0, 1.05, -.2); poltrona.rotation.set(0, -.4, 0); // em cima da mesa de centro
-  abajur.position.set(7.6, 1.3, -6.1); abajur.rotation.set(0, 0, 0); abajur.scale.setScalar(.6); // em cima do rack
-  planta.position.set(-6.4, .55, -5.8); planta.rotation.z = Math.PI / 2;  // deitada
-  quadro.rotation.z = Math.PI;                                           // de cabeça pra baixo
-}
+const P1CAM = { px: -4.32, py: 3.9, pz: 7.35, lx: -9.32, ly: 3.3, lz: -.99 };
+export const CAMK = { px: -0.9, py: 5.2, pz: 11.2, lx: -1.9, ly: 1.5, lz: -3.0, fov: 48 }; // eixo da sala à noite: fim do P6 = início do P7
 const camAlvo = new THREE.Vector3();
 function cam(px, py, pz, lx, ly, lz, fov) { camera.position.set(px, py, pz); camAlvo.set(lx, ly, lz); camera.fov = fov; }
 function balanco(t, amp = 1) { camera.position.x += Math.sin(t * 1.3) * .06 * amp; camera.position.y += Math.sin(t * 1.9 + 1) * .04 * amp; }
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const pataMundo = () => sofa.localToWorld(V(PATA_X, .45, PATA_Z));
+export const risoAmp = t => sm(T.risoIni, T.risoIni + .4, t) * (1 - sm(T.risoFim - .5, T.risoFim, t)); // P3 damping de entrada e saída
 let ULT = null; // último quadro (QA)
 
-export function renderFrame(t) {
-  t = clamp(t, 0, DUR - 1e-4);
-  resetSala();
-  const ctx = { luz: 'dia', overlays: [], plano: '', vel: 0, zoom: 1, glitch: 0, pata: 0 };
+export function renderFrame(tIn) {
+  const tReal = clamp(tIn, 0, DUR - 1e-4), t = Math.min(tReal, T.freeze); // freeze final: a cena para em T.freeze, a legenda segue
+  const mundo = aplicaMundo(t), sp = mundo.sofa;
+  const ctx = { luz: 'dia', overlays: [], plano: '', vel: 0, zoom: 1, glitch: 0, pata: 0, k: 0, ap: 0, riso: 0, relogio: '', freeze: tReal >= T.freeze ? tReal - T.freeze : -1 };
   if (t < T.reacao) {
-    // P0 GANCHO (0–1.5s): o sofá JÁ está deslizando sozinho no frame 0; câmera TRAVADA (tripé) pra ler o movimento
-    // contra referências fixas: anéis do tapete, rodapé, janela/cortinas, abajur e sombras de contato paradas.
-    ctx.plano = 'P0'; ctx.luz = 'noite'; noiteSala();
-    const x = sofaX(t), vel = sofaVel(t) / G.v, b = t - G.tPara;
-    sofa.position.set(x, Math.abs(Math.sin(t * 43)) * .025 * vel, G.z);
-    sofa.rotation.set(0, Math.sin(t * 29) * .025 * vel, b < 0 ? -.05 * vel : .09 * Math.exp(-b * 5) * Math.sin(b * 16));
-    if (b >= 0) { const s = .05 * Math.exp(-6 * b) * Math.cos(b * 18); sofa.scale.set(1 + s * .6, 1 - s, 1 + s * .6); }
-    poeiraTrilha(t, sofaX, G.z, G.tPara);
+    // P0 GANCHO: sofá já deslizando (easeOutCubic) no frame 0; câmera travada; refs fixas: anéis do tapete, rodapé, janela, sombras
+    ctx.plano = 'P0'; ctx.luz = 'noite';
     cam(P0CAM.x, 6.9, 21.0, P0CAM.x, 0.6, -3.0, 50);
-    if (b >= 0 && b < .4) { const a = 1 - b / .4; camera.position.x += Math.sin(b * 70) * .07 * a; camera.position.y += Math.sin(b * 55) * .05 * a; }
-    ctx.vel = vel; ctx.overlays.push(() => linhasVelocidade(vel, t));
+    const b = t - G.tPara; if (b >= 0 && b < .4) { const a = 1 - b / .4; camera.position.x += Math.sin(b * 70) * .07 * a; camera.position.y += Math.sin(b * 55) * .05 * a; }
+    ctx.vel = sp.vel; ctx.overlays.push(() => linhasVelocidade(sp.vel, t));
   } else if (t < T.manha) {
-    // P1 REAÇÃO (corte em 1.5s): close do Zeca na porta do corredor, olhando pro sofá (direita da tela); punch-in + !?
-    const bt = t - T.reacao; ctx.plano = 'P1'; ctx.luz = 'noite'; noiteSala();
-    sofa.position.set(sofaX(G.tPara), 0, G.z); poeiraTrilha(t, sofaX, G.z, G.tPara);
+    // P1 REAÇÃO: Zeca na porta olhando PRO SOFÁ (alvo no mundo); sofá segue onde parou (fora de quadro)
+    const bt = t - T.reacao; ctx.plano = 'P1'; ctx.luz = 'noite';
     porta.visible = false; corredor.visible = true; luzCorredor.intensity = 26;
-    poe(zeca, ZECA_PORTA.x, ZECA_PORTA.z, 1, { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama' }, t);
+    poe(zeca, ZECA_PORTA.x, ZECA_PORTA.z, { x: sp.x, z: sp.z, nome: 'sofa' }, { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama', trem: .35 + .65 * Math.exp(-bt * 2.5) }, t);
     const pk = ease(bt / .3);
     cam(P1CAM.px, P1CAM.py, P1CAM.pz, P1CAM.lx, P1CAM.ly, P1CAM.lz, lerp(48, 42, pk)); balanco(t, 1.2);
     if (bt < .35) { const a = 1 - bt / .35; camera.position.x += Math.sin(bt * 60) * .05 * a; }
     ctx.overlays.push(() => { const [px, py] = proj(V(ZECA_PORTA.x + 1.0, 6.15, ZECA_PORTA.z)); estouro('!?', px, py, bt - .04, '#FFC400'); });
   } else if (t < T.dupla) {
-    // P2 MANHÃ: sala toda fora do lugar; Zeca entra com café, vê e derrama. Punch-in rápido (sem corte) em 4.15s.
-    const bt = t - T.manha; ctx.plano = 'P2'; ctx.luz = 'dia'; bagunca();
-    const anda = clamp(bt / 1.0, 0, 1), zx = lerp(-2.3, -1.6, ease(anda)), viu = bt >= 1.05;
-    poe(zeca, zx, 1.6, 1, { pose: 'mug', anda: anda < 1, expr: viu ? 'shock' : 'neutral', look: 1, roupa: 'dia' }, t);
+    // P2 MANHÃ: mesma sala, sofá onde parou (torto no meio do tapete), poltrona tombada, quadro de ponta-cabeça. Zeca vê e derrama.
+    const bt = t - T.manha; ctx.plano = 'P2'; ctx.luz = 'dia';
+    const anda = clamp(bt / 1.0, 0, 1), zx = lerp(-6.0, -5.3, ease(anda)), viu = bt >= 1.05;
+    poe(zeca, zx, 1.8, { x: sp.x, z: sp.z, nome: 'sofa' }, { pose: 'mug', anda: anda < 1, expr: viu ? 'shock' : 'neutral', look: 1, roupa: 'dia', trem: viu ? Math.exp(-(bt - 1.05) * 2) : 0 }, t);
     const zk = ease(sm(1.12, 1.42, bt));
-    cam(lerp(lerp(2.0, 1.5, bt / 1.12), zx + .5, zk), lerp(4.8, 4.0, zk), lerp(12.4, 9.9, zk), lerp(-2.0, zx + .2, zk), lerp(2.4, 3.05, zk), lerp(-2.6, 1.6, zk), lerp(50, 40, zk)); balanco(t);
-    if (viu) ctx.overlays.push(() => { const [px, py] = proj(V(zx + 1.55, 5.2, 1.6)); estouro('!', px, py, bt - 1.12, '#ff5a3c'); });
+    cam(lerp(lerp(-1.2, -1.7, bt / 1.12), zx + .6, zk), lerp(4.6, 4.0, zk), lerp(12.4, 9.9, zk), lerp(-3.6, zx + .3, zk), lerp(2.5, 3.05, zk), lerp(-2.6, 1.8, zk), lerp(52, 40, zk)); balanco(t);
+    if (viu) ctx.overlays.push(() => { const [px, py] = proj(V(zx + 1.55, 5.2, 1.8)); estouro('!', px, py, bt - 1.12, '#ff5a3c'); });
   } else if (t < T.close) {
-    // P3 3/4: Zeca aponta a bagunça explicando (olha pra Bia); Bia de braços cruzados, CÉTICA; explode no riso em 6.3s.
-    const bt = t - T.dupla; ctx.plano = 'P3'; ctx.luz = 'dia'; bagunca();
-    const ri = t >= T.risoIni;
-    poe(zeca, ZECA3.x, ZECA3.z, 1, { pose: ri ? 'idle' : 'explica', expr: 'worried', look: 1, mouth: ri ? 0 : Math.floor(t * 9) % 3 + 1, roupa: 'dia' }, t);
-    poe(bia, BIA.x, BIA.z, -1, { pose: ri ? 'laughPoint' : 'cross', expr: ri ? 'laugh' : 'skeptic', look: 1, roupa: 'dia' }, t);
+    // P3 3/4: Zeca explica olhando pra Bia; Bia (mesma sala) olha pro Zeca, cética; riso amortecido começa 6.3s
+    ctx.plano = 'P3'; ctx.luz = 'dia'; const bt = t - T.dupla, ri = t >= T.risoIni; ctx.riso = risoAmp(t);
+    poe(zeca, ZECA3.x, ZECA3.z, { x: BIA.x, z: BIA.z, nome: 'bia' }, { pose: ri ? 'idle' : 'explica', expr: 'worried', look: 1, mouth: 0, roupa: 'dia' }, t);
+    poe(bia, BIA.x, BIA.z, { x: ZECA3.x, z: ZECA3.z, nome: 'zeca' }, { pose: ri ? 'laughPoint' : 'cross', expr: ri ? 'laugh' : 'skeptic', look: 1, roupa: 'dia', riso: ctx.riso }, t);
     cam(lerp(.5, .2, bt / 1.3), 4.3, lerp(20.2, 19.6, bt / 1.3), .23, 3.0, 0, 45); balanco(t);
     if (ri) ctx.overlays.push(() => { const [px, py] = proj(V(BIA.x - .2, 6.5, BIA.z)); balao('PFFF!', px, py, [W * .06, W * .15], t - T.risoIni); });
   } else if (t < T.noite) {
-    // P4 RISO CÉTICO CURTO: close na Bia rindo e apontando PRO ZECA (fora de quadro à esquerda); acaba no corte de 8.3s.
-    const bt = t - T.close; ctx.plano = 'P4'; ctx.luz = 'dia'; bagunca();
-    poe(bia, BIA.x, BIA.z, -1, { pose: 'laughPoint', expr: 'laugh', look: 1, roupa: 'dia' }, t);
+    // P4 RISO (close): Bia ri apontando pro Zeca (fora de quadro à esquerda, mesma marcação); amortece e assenta até 8.3
+    const bt = t - T.close; ctx.plano = 'P4'; ctx.luz = 'dia'; ctx.riso = risoAmp(t);
+    poe(bia, BIA.x, BIA.z, { x: ZECA3.x, z: ZECA3.z, nome: 'zeca' }, { pose: 'laughPoint', expr: 'laugh', look: 1, roupa: 'dia', riso: ctx.riso }, t);
     const punch = bt > .7 ? ease((bt - .7) / .25) : 0;
     cam(BIA.x + .22, 3.9, BIA.z + 9.7, BIA.x + .17, 3.55, BIA.z, lerp(42, 38, punch)); balanco(t, 1.2);
-    camera.position.y += Math.sin(t * 22) * .03 * punch;
+    camera.position.y += Math.sin(t * 13) * .025 * punch * ctx.riso;
     ctx.overlays.push(() => { const [px, py] = proj(V(BIA.x + .2, 6.2, BIA.z)); balao(bt > .7 ? 'KKKKKK' : 'KKK', px, py, [-W * .08, W * .15], bt - .05); });
   } else if (t < T.insert) {
-    // P5 NOITE: Zeca de pijama arma a câmera do celular (celular NAS mãos; tripé vazio na mesinha).
-    const bt = t - T.noite; ctx.plano = 'P5'; ctx.luz = 'noite'; noiteSala(); tripe.visible = true; celular.visible = false;
-    poe(zeca, 3.4, 2.0, -1, { pose: 'phone', expr: 'worried', look: 1, roupa: 'pijama' }, t);
+    // P5 NOITE: Zeca arma a câmera do celular olhando pro sofá (abajur aceso)
+    const bt = t - T.noite; ctx.plano = 'P5'; ctx.luz = 'noite'; celular.visible = false;
+    poe(zeca, 3.4, 2.0, { x: sp.x, z: sp.z, nome: 'sofa' }, { pose: 'phone', expr: 'worried', look: 1, roupa: 'pijama' }, t);
     cam(lerp(.6, 1.1, bt / 1.6), 4.3, lerp(10.6, 10.0, bt / 1.6), 3.6, 3.25, 1.4, 42); balanco(t);
   } else if (t < T.nv) {
-    // P6 INSERT: celular no tripé gravando -> mergulha na tela (vira a imagem da câmera no próximo plano).
-    const bt = t - T.insert; ctx.plano = 'P6'; ctx.luz = 'noite'; noiteSala(); tripe.visible = true; cupula.material.emissiveIntensity = 0; lampLight.userData.off = true; lampLight.intensity = 0;
-    const dirAway = V(5.4 - SOFA_CASA.x, 0, 1.4 - SOFA_CASA.z).normalize();
-    celular.rotation.y = Math.atan2(dirAway.x, dirAway.z) - lateral.rotation.y; desenhaTela(t);
-    const fonePos = V(5.4, 1.72 + 1.35, 1.4);
-    const k = ease(bt / 1.2), side = V(-dirAway.z, 0, dirAway.x), dive = sm(1.15, 1.6, bt);
-    const from = fonePos.clone().addScaledVector(dirAway, lerp(4.0, 2.7, k) - dive * 1.6).addScaledVector(side, lerp(INS.lado0, INS.lado1, k) * (1 - dive)); from.y += lerp(.7, .35, k) * (1 - dive);
-    const alvo = fonePos.clone().addScaledVector(dirAway, -INS.alvo); alvo.y -= .5 * (1 - dive);
-    cam(from.x, from.y, from.z, lerp(alvo.x, fonePos.x, dive), lerp(alvo.y, fonePos.y, dive), lerp(alvo.z, fonePos.z, dive), lerp(42, 30, dive));
+    // P6 23:58: plano aberto no eixo CAMK, abajur aceso; aproximação lenta que TERMINA exatamente em CAMK
+    const bt = t - T.insert, k = 1 - ease(bt / (T.nv - T.insert)); ctx.plano = 'P6'; ctx.luz = 'noite'; ctx.relogio = '23:58';
+    cam(CAMK.px, CAMK.py + .25 * k, CAMK.pz + .9 * k, CAMK.lx, CAMK.ly, CAMK.lz, CAMK.fov + 2 * k);
+  } else if (t < T.zeca2) {
+    // P7 MATCH CUT 03:00: mesmo eixo/posição/lente do fim do P6; abajur apagado, só luar. Micro-tranco 11.85.
+    // 12.5 garras saem do vão sob o assento → 12.75 CONTATO → 12.95 apertam (marcas no estofado) → tranco do sofá (efeito).
+    ctx.plano = 'P7'; ctx.luz = 'lua';
+    const seg = Math.floor((t - T.nv) * 7); ctx.relogio = '03:' + String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
+    const k = sm(GARRA.ini, GARRA.contato, t), ap = sm(GARRA.contato, GARRA.aperto, t);
+    if (k > 0) { pata.visible = true; desenhaPata(t, k, 0, ap); }
+    ctx.pata = pata.visible ? 1 : 0; ctx.k = k; ctx.ap = ap;
+    const pw = pataMundo(), zk = ease(sm(GARRA.ini, GARRA.ini + .22, t));
+    const dir = V(CAMK.px - CAMK.lx, CAMK.py - CAMK.ly, CAMK.pz - CAMK.lz).normalize(), perto = pw.clone().addScaledVector(dir, 3.0);
+    cam(lerp(CAMK.px, perto.x, zk), lerp(CAMK.py, perto.y, zk), lerp(CAMK.pz, perto.z, zk), lerp(CAMK.lx, pw.x, zk), lerp(CAMK.ly, pw.y, zk), lerp(CAMK.lz, pw.z, zk), lerp(CAMK.fov, 34, zk));
+    for (const tj of [J1.t, GARRA.j2]) { const a = t - tj; if (a >= 0 && a < .35) { const m = (1 - a / .35) * (tj === J1.t ? .5 : 1); camera.position.x += Math.sin(a * 70) * .06 * m; camera.position.y += Math.sin(a * 55) * .045 * m; } }
   } else {
-    // P7 VISÃO NOTURNA (POV do celular): sala parada → sofá treme (12.45) → tranco pra esquerda (12.95) →
-    // zoom digital (13.2) → PISTA PARCIAL: só dedos peludos segurando a borda de baixo do sofá → somem (14.25) → !? → glitch.
-    ctx.plano = 'P7'; ctx.luz = 'nv'; noiteSala(); tripe.visible = true; celular.visible = false; cupula.material.emissiveIntensity = 0;
-    const treme = sm(12.45, 12.6, t) * (1 - sm(12.9, 13.0, t)) + .6 * sm(13.45, 13.55, t) * (1 - sm(14.0, 14.15, t));
-    const desliza = .55 * ease(sm(12.95, 13.15, t)) + .18 * ease(sm(13.55, 14.0, t));
-    // a pegada dá um tranco pra cima no lado dos dedos (alguém tem força ali embaixo); solta e o sofá cai com squash
-    const ergue = .07 * ease(sm(13.02, 13.2, t)) * (1 - sm(14.25, 14.31, t)), q = t - 14.31;
-    sofa.position.set(SOFA_CASA.x - desliza + Math.sin(t * 38) * .05 * treme, ergue, SOFA_CASA.z);
-    sofa.rotation.z = Math.sin(t * 31) * .02 * treme + .35 * ergue;
-    if (q > 0) { const sq = .045 * Math.exp(-q * 9) * Math.cos(q * 22); sofa.scale.set(1 + sq * .6, 1 - sq, 1 + sq * .6); }
-    const k = sm(T.pataIni, T.pataIni + .22, t), puxa = sm(T.pataSome, T.pataSome + .17, t);
-    if (k > 0 && puxa < 1) { pata.visible = true; desenhaPata(t, k, puxa); }
-    ctx.pata = pata.visible ? 1 : 0;
-    const fonePos = V(5.4, 1.72 + 1.35, 1.4), pataW = V(SOFA_CASA.x - desliza + 1.35, .42, SOFA_CASA.z + 1.08); // alvo sem o tremor: o tremor aparece no quadro
-    const zk = ease(sm(T.zoom, T.zoom + .18, t)), base = V(SOFA_CASA.x - .3, 1.3, SOFA_CASA.z);
-    let fov = lerp(66, 15, zk); if (t > T.zoom + .18) fov *= 1 + .05 * Math.exp(-(t - T.zoom - .18) * 6) * Math.sin((t - T.zoom) * 25);
-    cam(fonePos.x, fonePos.y, fonePos.z, lerp(base.x, pataW.x, zk), lerp(base.y, pataW.y, zk), lerp(base.z, pataW.z, zk), fov);
-    camera.position.x += Math.sin(t * 2.1) * .012;
-    ctx.zoom = 66 / fov;
-    if (zk > .5) ctx.overlays.push(() => { const [px, py] = proj(pataW); caixaFoco(px, py, t - T.zoom); });
-    if (t > T.pataSome + .17) ctx.overlays.push(() => { const [px, py] = proj(pataW); estouro('!?', px, clamp(py - H * .17, H * .26, H * .6), t - T.pataSome - .17, '#FFC400'); });
-    ctx.glitch = sm(14.78, 14.9, t);
+    // P8 REAÇÃO FINAL: Zeca volta à MESMA porta (eixo do P1), só luar, olhar chocado PRO SOFÁ; tremor amortecido → FREEZE 14.45
+    const bt = t - T.zeca2; ctx.plano = 'P8'; ctx.luz = 'lua';
+    poe(zeca, ZECA_PORTA.x, ZECA_PORTA.z, { x: sp.x, z: sp.z, nome: 'sofa' }, { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama', trem: Math.exp(-bt * 3) }, t);
+    const pk = ease(bt / .3);
+    cam(P1CAM.px, P1CAM.py, P1CAM.pz, P1CAM.lx, P1CAM.ly, P1CAM.lz, lerp(46, 40, pk)); balanco(t, .8);
+    ctx.overlays.push(() => { const [px, py] = proj(V(ZECA_PORTA.x + 1.0, 6.15, ZECA_PORTA.z)); estouro('!?', px, py, bt - .04, '#FFC400'); });
   }
   sofaSombra.position.set(sofa.position.x, .03, sofa.position.z); sofaSombra.rotation.z = sofa.rotation.y;
-  sofaSombra.material.opacity = .3 * clamp(1 - sofa.position.y * .5, .25, 1);
+  sofaSombra.material.opacity = .3 * clamp(1 - (sofa.position.y - SOFA_Y) * .5, .25, 1);
   camera.updateProjectionMatrix();
-  // personagens viram ~parcialmente pra câmera (nunca de perfil chapado)
   for (const p of PERS) if (p.mesh.visible) p.mesh.rotation.y = Math.atan2(camera.position.x - p.mesh.position.x, camera.position.z - p.mesh.position.z) * .6;
   camera.lookAt(camAlvo);
   setLuz(ctx.luz);
-  renderer.render(scene, camera); hudDraw(t, ctx);
-  ULT = { t, ctx };
+  renderer.render(scene, camera); hudDraw(tReal, ctx);
+  ULT = { t, tReal, ctx };
 }
 
 // ---------------- CAPTURA + QA ----------------
@@ -802,17 +792,30 @@ window.__probe = (f, w, h) => {
   if (w && h) ajustarTamanho(w, h);
   renderFrame(f / FPS);
   const { t, ctx } = ULT, sp = V(sofa.position.x, 1.0, sofa.position.z).project(camera);
+  const tela = v => { const q = v.clone().project(camera); return [q.x * .5 + .5, -q.y * .5 + .5, q.z < 1 ? 1 : 0]; };
   const pers = {};
   for (const [nome, p] of [['zeca', zeca], ['bia', bia]]) if (p.mesh.visible) {
     const [x0, y0, x1, y1] = bboxCanvas(p);
-    pers[nome] = { pose: p.st.pose, expr: p.st.expr, corpo: caixaTela(p, [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]), cabeca: caixaTela(p, caixaCabeca(p)) };
+    pers[nome] = { pose: p.st.pose, expr: p.st.expr, x: p.mesh.position.x, face: p.face, alvo: p.alvo, riso: p.st.riso ?? null, trem: p.st.trem ?? null,
+      corpo: caixaTela(p, [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]), cabeca: caixaTela(p, caixaCabeca(p)) };
   }
-  // caixa do sofá na tela (8 cantos do volume: braços ±2.8, chão→topo do encosto 2.75, fundo→frente ±1.0)
   const cs = []; for (const a of [-2.8, 2.8]) for (const b of [0, 2.75]) for (const c of [-1.0, 1.0]) { const v = V(a, b, c); sofa.localToWorld(v); v.project(camera); cs.push([v.x * .5 + .5, -v.y * .5 + .5]); }
   const sofaCaixa = [Math.min(...cs.map(q => q[0])), Math.min(...cs.map(q => q[1])), Math.max(...cs.map(q => q[0])), Math.max(...cs.map(q => q[1]))];
-  let celCaixa = null;
-  if (celular.visible && ctx.plano === 'P6') { const cc = []; for (const a of [-.31, .31]) for (const b of [-.55, .55]) for (const c of [-.035, .035]) { const v = V(a, b, c); celular.localToWorld(v); v.project(camera); cc.push([v.x * .5 + .5, -v.y * .5 + .5]); } celCaixa = [Math.min(...cc.map(q => q[0])), Math.min(...cc.map(q => q[1])), Math.max(...cc.map(q => q[0])), Math.max(...cc.map(q => q[1]))]; }
-  return { f, t, plano: ctx.plano, luz: ctx.luz, vel: ctx.vel, zoom: ctx.zoom, pata: ctx.pata, criatura: false,
-    sofa: [sofa.position.x, sofa.position.y, sofa.position.z], sofaTela: [sp.x * .5 + .5, -sp.y * .5 + .5], sofaCaixa, celCaixa, pers };
+  // pés do sofá (menor y no mundo) e base/afastamento do sprite das garras (clipping)
+  let pesY = 1e9; for (const sx of [-2.27, 2.27]) for (const sz of [-.87, .87]) pesY = Math.min(pesY, sofa.localToWorld(V(sx, 0, sz)).y);
+  let pataInfo = null;
+  if (pata_vis()) {
+    let baseY = 1e9; for (const dx of [-PATA_W / 2, PATA_W / 2]) baseY = Math.min(baseY, sofa.localToWorld(V(PATA_X + dx, 0, PATA_Z)).y);
+    pataInfo = { k: ctx.k, ap: ctx.ap, baseY, folgaFaceContorno: PATA_Z - (1.0 + .045), largura: PATA_W, tela: tela(pataMundo()) };
+  }
+  const fw = V(); camera.getWorldDirection(fw);
+  return { f, t, plano: ctx.plano, luz: ctx.luz, vel: ctx.vel, riso: ctx.riso, relogio: ctx.relogio, freeze: ctx.freeze >= 0, criatura: false,
+    sofa: { x: sofa.position.x, y: sofa.position.y, z: sofa.position.z, ry: sofa.rotation.y, rz: sofa.rotation.z, sq: sofa.scale.y }, pesY,
+    sofaTela: [sp.x * .5 + .5, -sp.y * .5 + .5], sofaCaixa, pata: pataInfo,
+    cam: { p: camera.position.toArray(), alvo: camAlvo.toArray(), fov: camera.fov, fwd: fw.toArray() },
+    abajur: { emissive: cupula.material.emissiveIntensity, luz: lampLight.intensity }, refs: { tapete: tela(V(0, .02, -1.6)), rodape: tela(V(0, .25, -7.1)), sombra: tela(sofaSombra.position) },
+    room: { espelhado: roomGroup.scale.x < 0, todosNoRoom: [sala, sofa, sofaSombra, poltrona, mesa, rack, abajur, planta, lateral, zeca.mesh, bia.mesh, pata].every(o => { let q = o; while (q && q !== roomGroup) q = q.parent; return q === roomGroup; }) },
+    pers };
 };
+const pata_vis = () => pata.visible;
 window.__meta = () => ({ DUR, FPS, SAFE, T, PLANOS, CORTES });

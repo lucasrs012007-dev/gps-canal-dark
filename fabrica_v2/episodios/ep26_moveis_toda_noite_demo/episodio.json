@@ -1,11 +1,11 @@
 {
  "episodio_id": "ep26_moveis_toda_noite_demo",
  "titulo": "E se alguém mudasse seus móveis toda noite? (DEMO)",
- "versao": "v2 (ajustes Gemini, rodada 2 de 3 com o Lucas)",
+ "versao": "v3 (P1-P5: sala unica/worldState, peso easeOutCubic, eyeline+riso amortecido, match cut 03:00, garras causa-efeito + freeze). Rodada 3 de 3.",
  "scene_module": "./scene_ep26_demo.js",
  "duracao_s": 15.0,
  "fps": 30,
  "total_frames": 450,
- "status": "DEMO v2 15s sem voz, aguardando OK do Lucas. Nao e episodio completo; nao disparar Turbo; nao postar.",
+ "status": "DEMO v3 15s sem voz, aguardando OK do Lucas. Nao e episodio completo; nao disparar Turbo; nao postar.",
  "molde_ref": "REA Ricks Clips (so o molde): gancho de ACAO ja em movimento no frame 0, corte pra reacao ate 2.5s, riso cetico curto (1.5-2.5s). Nos primeiros 15s so sofa + cetica + pista parcial (dedos), sem revelacao completa."
 }
