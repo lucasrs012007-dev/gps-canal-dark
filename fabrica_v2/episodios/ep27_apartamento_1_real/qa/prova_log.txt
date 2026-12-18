@@ -1,0 +1,37 @@
+sonda 0/3141
+sonda 500/3141
+sonda 1000/3141
+sonda 1500/3141
+sonda 2000/3141
+sonda 2500/3141
+sonda 3000/3141
+OK     legenda_1_palavra_sem_caixa
+OK     zero_onomatopeia
+OK     porta_sempre_a_esquerda
+OK     porta_fechada_so_treme
+OK     sem_olhos_amarelos
+OK     regra_180
+OK     cortes_ate_3s
+OK     matheus_sem_teleporte
+OK     contrato_nao_reseta
+OK     contato_mao_papel
+OK     contato_mao_macaneta
+OK     abajur_apagado_fica
+OK     relogio_monotono_0314
+OK     trinco_trancado_ate_o_fim
+OK     maldicao_exata
+OK     selo_icones_na_palavra
+OK     voto_abria_fugia
+OK     brilho_objetos
+OK     reveal_sorriso
+OK     S01 0–4.22 planos A1,A2,B1 | trovao@0:flash_raio kaching_placa@1.11:corte+punch_in+tranco_camera whoosh_regra@2.08:punch_in
+OK     S02 4.22–12.99 planos B1,C1,C2,C3,C4,B2,B3 | papel_contrato@4.44:corte+punch_in+tranco_camera+brilho_muda papel_2@4.58:punch_in papel_3@4.74:punch_in dun_contrato@6.99:punch_in+tranco_camera+ponteiro_tique tictac_relogio@10.01:punch_in risada_cetico@11.85:risada_visual+punch_in
+OK     S03 12.99–20.26 planos B3,D1,D2,E1,E2,E3,E4 | passos_noite@17.1:corte+tranco_camera+ponteiro_tique+brilho_muda toc_1@18.45:corte+punch_in+tranco_camera+brilho_muda+porta_treme+abajur_pisca_ou_apaga toc_2@19.1:corte+punch_in+tranco_camera+brilho_muda+porta_treme+abajur_pisca_ou_apaga toc_3@19.75:corte+tranco_camera+brilho_muda+porta_treme+abajur_pisca_ou_apaga
+OK     S04 20.26–24.01 planos E4,F1,F2 | 
+OK     S05 24.01–33.1 planos F2,G1,G2,G3,H1,H2 | whoosh_maldicao@24.75:corte+punch_in+tranco_camera+brilho_muda pop_a@25.9:punch_in pop_b@27.07:luz_corredor_falha pop_c@28.1:luz_corredor_falha pop_d@29.85:punch_in pop_icone@32.07:punch_in
+OK     S06 33.1–42.33 planos I1,I2,J1,J2,J3,K1 | coracao@33.1:corte+punch_in+tranco_camera+selo_muda+brilho_muda porta_rangendo@34.94:corte+porta_treme+tranco_camera+abajur_pisca_ou_apaga+brilho_muda pancada_2@35.08:vinheta_pulsa+porta_treme+abajur_pisca_ou_apaga pancada_3@35.24:porta_treme+abajur_pisca_ou_apaga+ponteiro_tique pancada_4@36.57:porta_treme+abajur_pisca_ou_apaga sting_sussurro@37.33:corte+punch_in+tranco_camera+brilho_muda trinco_click@38.11:trinco_gira+tranco_camera+punch_in macaneta_tranco@40.67:corte+punch_in+porta_treme+macaneta_sacode+tranco_camera+brilho_muda boom_reveal@42.27:corte+tranco_camera+abajur_pisca_ou_apaga+vinheta_pulsa+brilho_muda boom_cauda@42.27:corte+tranco_camera+abajur_pisca_ou_apaga+vinheta_pulsa+brilho_muda
+OK     S07 42.33–46.6 planos K1,K2,L1 | whoosh_aluguel@45.31:corte+tranco_camera+brilho_muda
+OK     S08 46.6–50.67 planos L1,L2,M1,M2 | whoosh_explicacao@46.6:punch_in+tranco_camera acento_caro@47:corte+tranco_camera+brilho_muda+punch_in whoosh_voto@48.3:corte+tranco_camera+voto_muda+brilho_muda acento_abria@49.69:punch_in+voto_muda
+OK     S09 50.67–52.342 planos M2 | pop_voto@51.48:punch_in tranca_abria@51.65:trinco_gira passos_fugia@51.95:punch_in slam_comenta@52.25:ponteiro_tique+tranco_camera
+erros de console: 0
+EXIT 0

@@ -1,0 +1,30 @@
+{
+ "540": {
+  "w": 540,
+  "h": 960,
+  "avg_frame_rate": "60/1",
+  "quadros": 3141,
+  "video_s": 52.35,
+  "audio_s": 52.342,
+  "dif_s": 0.008,
+  "bytes": 12060605
+ },
+ "1080": {
+  "w": 1080,
+  "h": 1920,
+  "avg_frame_rate": "60/1",
+  "quadros": 3141,
+  "video_s": 52.35,
+  "audio_s": 52.342,
+  "dif_s": 0.008,
+  "bytes": 47669147
+ },
+ "movimento": {
+  "pares": 3140,
+  "identicos": 0,
+  "quase_parados_lt_0_05": 0,
+  "mad_min": 0.125,
+  "mad_med": 3.424
+ },
+ "ok": true
+}

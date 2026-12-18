@@ -1,0 +1,16 @@
+{
+ "episodio": "ep27_apartamento_1_real",
+ "titulo": "Apartamento 1 Real",
+ "tipo": "episódio completo",
+ "base": "demo 'Porta 03:14' (commit 987df49) expandida",
+ "fps": 60,
+ "total_frames": 3141,
+ "duracao_s": 52.35,
+ "resolucao": [1080, 1920],
+ "resolucao_leve": [540, 960],
+ "audio": "audio/master_ep27_apartamento.wav (master como veio: voz + SFX já mixados; nada é mixado por cima)",
+ "voz": "Lax - Funny, Sarcastic and Smooth (do manifesto; não regenerada)",
+ "maldicao": "fixa, no meio (28,95–33,10 s)",
+ "voto": "1 ABRIA x 2 FUGIA, COMENTA 1 OU 2",
+ "status": "não publicado"
+}

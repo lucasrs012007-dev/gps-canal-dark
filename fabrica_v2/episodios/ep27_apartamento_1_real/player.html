@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>ep27 apartamento 1 real (completo)</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../engine/vendor3d/three.module.min.js"}}</script></head>
+<body><script type="module">
+import {renderFrame,ajustarTamanho,definirTimestamps,definirSFX,DUR,FPS,TOTAL} from './scene_ep27.js';
+const ts=await(await fetch('./timestamps.json')).json();definirTimestamps(ts);
+const sfx=await(await fetch('./sfx_map.json')).json();definirSFX(sfx);window.__SFXMAP=sfx;
+window.__fps=FPS;window.__total=TOTAL;
+window.__renderFrame=(f,w,h)=>{if(w&&h)ajustarTamanho(w,h);renderFrame(f/FPS);};
+const q=new URLSearchParams(location.search);
+ajustarTamanho(540,960);renderFrame(q.has('t')?parseFloat(q.get('t')):0);window.__ready=true;
+if(q.has('play')){const t0=performance.now();const loop=()=>{renderFrame(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop);};loop();}
+</script></body></html>

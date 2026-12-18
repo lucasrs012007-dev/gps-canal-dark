@@ -1,0 +1,310 @@
+{
+ "regra": "SFX JÁ ESTÃO NO MASTER: este mapa só diz ONDE estão (a cena sincroniza o visual); o áudio final é o master sem mixagem nova",
+ "master": "audio/master_ep27_apartamento.wav",
+ "cues": [
+  {
+   "id": "trovao",
+   "t": 0.0,
+   "ate": 1.6,
+   "t_manifesto": 0.0,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "chuva/trovao gancho fade"
+  },
+  {
+   "id": "kaching_placa",
+   "t": 1.11,
+   "ate": 1.51,
+   "t_manifesto": 1.0,
+   "fonte": "medido (fluxo 3.9 σ)",
+   "nota": "KA-CHING placa R$1 pop"
+  },
+  {
+   "id": "whoosh_regra",
+   "t": 2.08,
+   "ate": 2.78,
+   "t_manifesto": 2.08,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "whoosh regra"
+  },
+  {
+   "id": "papel_contrato",
+   "t": 4.44,
+   "ate": 5.24,
+   "t_manifesto": 4.22,
+   "fonte": "medido (fluxo 6.7 σ)",
+   "nota": "papel/contrato crec"
+  },
+  {
+   "id": "papel_2",
+   "t": 4.58,
+   "ate": 4.88,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 8.8 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "papel_3",
+   "t": 4.74,
+   "ate": 5.04,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 7.6 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "dun_contrato",
+   "t": 6.99,
+   "ate": 7.59,
+   "t_manifesto": 6.99,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "carimbo/DUN contrato"
+  },
+  {
+   "id": "tictac_relogio",
+   "t": 10.01,
+   "ate": 11.21,
+   "t_manifesto": 10.01,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "tic-tac relogio"
+  },
+  {
+   "id": "risada_cetico",
+   "t": 11.85,
+   "ate": 13.15,
+   "t_manifesto": 11.69,
+   "fonte": "medido (fluxo 2.5 σ)",
+   "nota": "risada humana cetico"
+  },
+  {
+   "id": "passos_noite",
+   "t": 17.1,
+   "ate": 18.0,
+   "t_manifesto": 17.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "passos noite"
+  },
+  {
+   "id": "toc_1",
+   "t": 18.45,
+   "ate": 18.95,
+   "t_manifesto": 18.41,
+   "fonte": "medido (fluxo 7.7 σ)",
+   "nota": "TOC 1"
+  },
+  {
+   "id": "toc_2",
+   "t": 19.1,
+   "ate": 19.6,
+   "t_manifesto": 19.06,
+   "fonte": "medido (fluxo 8.3 σ)",
+   "nota": "TOC 2 mais alto"
+  },
+  {
+   "id": "toc_3",
+   "t": 19.75,
+   "ate": 20.35,
+   "t_manifesto": 19.71,
+   "fonte": "medido (fluxo 9.4 σ)",
+   "nota": "TOC 3 escancarado"
+  },
+  {
+   "id": "whoosh_maldicao",
+   "t": 24.75,
+   "ate": 25.35,
+   "t_manifesto": 24.65,
+   "fonte": "medido (fluxo 2.9 σ)",
+   "nota": "whoosh maldicao"
+  },
+  {
+   "id": "pop_a",
+   "t": 25.9,
+   "ate": 26.25,
+   "t_manifesto": 25.9,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "pop comenta"
+  },
+  {
+   "id": "pop_b",
+   "t": 27.07,
+   "ate": 27.42,
+   "t_manifesto": 27.0,
+   "fonte": "medido (fluxo 3.5 σ)",
+   "nota": "pop segue"
+  },
+  {
+   "id": "pop_c",
+   "t": 28.1,
+   "ate": 28.45,
+   "t_manifesto": 28.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "pop compartilha"
+  },
+  {
+   "id": "pop_d",
+   "t": 29.85,
+   "ate": 30.25,
+   "t_manifesto": 29.7,
+   "fonte": "medido (fluxo 4.0 σ)",
+   "nota": "pop curte"
+  },
+  {
+   "id": "pop_icone",
+   "t": 32.07,
+   "ate": 32.37,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 4.5 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "coracao",
+   "t": 33.1,
+   "ate": 35.6,
+   "t_manifesto": 33.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "heartbeat olho magico"
+  },
+  {
+   "id": "porta_rangendo",
+   "t": 34.94,
+   "ate": 35.64,
+   "t_manifesto": 34.72,
+   "fonte": "medido (fluxo 6.4 σ)",
+   "nota": "porta rangendo"
+  },
+  {
+   "id": "pancada_2",
+   "t": 35.08,
+   "ate": 35.38,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 8.2 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "pancada_3",
+   "t": 35.24,
+   "ate": 35.54,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 6.5 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "pancada_4",
+   "t": 36.57,
+   "ate": 36.87,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.8 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "sting_sussurro",
+   "t": 37.33,
+   "ate": 38.33,
+   "t_manifesto": 37.33,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "sting sussurro"
+  },
+  {
+   "id": "trinco_click",
+   "t": 38.11,
+   "ate": 38.41,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.2 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "macaneta_tranco",
+   "t": 40.67,
+   "ate": 40.97,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.3 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "boom_reveal",
+   "t": 42.27,
+   "ate": 43.47,
+   "t_manifesto": 42.28,
+   "fonte": "medido (fluxo 7.5 σ)",
+   "nota": "BOOM reveal apos silencio"
+  },
+  {
+   "id": "boom_cauda",
+   "t": 42.27,
+   "ate": 44.07,
+   "t_manifesto": 42.28,
+   "fonte": "medido (fluxo 7.5 σ)",
+   "nota": "boom cauda trovao"
+  },
+  {
+   "id": "whoosh_aluguel",
+   "t": 45.31,
+   "ate": 45.61,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.1 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "whoosh_explicacao",
+   "t": 46.6,
+   "ate": 47.3,
+   "t_manifesto": 46.6,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "whoosh explicacao"
+  },
+  {
+   "id": "acento_caro",
+   "t": 47.0,
+   "ate": 47.3,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 5.0 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "whoosh_voto",
+   "t": 48.3,
+   "ate": 48.6,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 6.4 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "acento_abria",
+   "t": 49.69,
+   "ate": 49.99,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.1 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master"
+  },
+  {
+   "id": "pop_voto",
+   "t": 51.48,
+   "ate": 51.88,
+   "t_manifesto": 51.5,
+   "fonte": "medido (fluxo 3.5 σ)",
+   "nota": "pop voto 1 ABRIA"
+  },
+  {
+   "id": "tranca_abria",
+   "t": 51.65,
+   "ate": 52.35,
+   "t_manifesto": 51.7,
+   "fonte": "medido (fluxo 4.4 σ)",
+   "nota": "macaneta/tranca ABRIA"
+  },
+  {
+   "id": "passos_fugia",
+   "t": 51.95,
+   "ate": 52.55,
+   "t_manifesto": 51.9,
+   "fonte": "medido (fluxo 4.2 σ)",
+   "nota": "passos FUGIA"
+  },
+  {
+   "id": "slam_comenta",
+   "t": 52.25,
+   "ate": 52.95,
+   "t_manifesto": 52.25,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "slam COMENTA 1 OU 2"
+  }
+ ]
+}

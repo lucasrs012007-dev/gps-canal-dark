@@ -1,0 +1,1007 @@
+{
+ "quadros": 3141,
+ "fps": 60,
+ "erros_console": 0,
+ "global": {
+  "legenda_1_palavra_sem_caixa": true,
+  "zero_onomatopeia": true,
+  "porta_sempre_a_esquerda": true,
+  "porta_fechada_so_treme": true,
+  "sem_olhos_amarelos": true,
+  "regra_180": true,
+  "cortes_ate_3s": true,
+  "matheus_sem_teleporte": true,
+  "contrato_nao_reseta": true,
+  "contato_mao_papel": true,
+  "contato_mao_macaneta": true,
+  "abajur_apagado_fica": true,
+  "relogio_monotono_0314": true,
+  "trinco_trancado_ate_o_fim": true
+ },
+ "especificos": {
+  "maldicao_exata": {
+   "ok": true,
+   "nota": "as 14 palavras da maldição, na ordem, cada uma na tela no seu tempo",
+   "ini_s": 28.945
+  },
+  "selo_icones_na_palavra": {
+   "ok": true
+  },
+  "voto_abria_fugia": {
+   "ok": true
+  },
+  "brilho_objetos": {
+   "ok": true,
+   "nota": "placa, contrato, porta, relógio, olho mágico, fechadura acendem"
+  },
+  "reveal_sorriso": {
+   "ok": true
+  }
+ },
+ "segmentos": {
+  "S01": {
+   "janela_s": [
+    0,
+    4.22
+   ],
+   "beat": "gancho apartamento R$1",
+   "planos": [
+    "A1",
+    "A2",
+    "B1"
+   ],
+   "quadros": 254,
+   "palavras": 13,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "trovao@0:flash_raio",
+    "kaching_placa@1.11:corte+punch_in+tranco_camera",
+    "whoosh_regra@2.08:punch_in"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S02": {
+   "janela_s": [
+    4.22,
+    12.99
+   ],
+   "beat": "regra contrato nao abra apos 03:00",
+   "planos": [
+    "B1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "B2",
+    "B3"
+   ],
+   "quadros": 526,
+   "palavras": 17,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "papel_contrato@4.44:corte+punch_in+tranco_camera+brilho_muda",
+    "papel_2@4.58:punch_in",
+    "papel_3@4.74:punch_in",
+    "dun_contrato@6.99:punch_in+tranco_camera+ponteiro_tique",
+    "tictac_relogio@10.01:punch_in",
+    "risada_cetico@11.85:risada_visual+punch_in"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S03": {
+   "janela_s": [
+    12.99,
+    20.26
+   ],
+   "beat": "cetico riu + risada humana",
+   "planos": [
+    "B3",
+    "D1",
+    "D2",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "quadros": 436,
+   "palavras": 15,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "passos_noite@17.1:corte+tranco_camera+ponteiro_tique+brilho_muda",
+    "toc_1@18.45:corte+punch_in+tranco_camera+brilho_muda+porta_treme+abajur_pisca_ou_apaga",
+    "toc_2@19.1:corte+punch_in+tranco_camera+brilho_muda+porta_treme+abajur_pisca_ou_apaga",
+    "toc_3@19.75:corte+tranco_camera+brilho_muda+porta_treme+abajur_pisca_ou_apaga"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S04": {
+   "janela_s": [
+    20.26,
+    24.01
+   ],
+   "beat": "03:14 tres batidas escada volume",
+   "planos": [
+    "E4",
+    "F1",
+    "F2"
+   ],
+   "quadros": 225,
+   "palavras": 5,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S05": {
+   "janela_s": [
+    24.01,
+    33.1
+   ],
+   "beat": "MALDICAO EXATA voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+   "planos": [
+    "F2",
+    "G1",
+    "G2",
+    "G3",
+    "H1",
+    "H2"
+   ],
+   "quadros": 545,
+   "palavras": 29,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "whoosh_maldicao@24.75:corte+punch_in+tranco_camera+brilho_muda",
+    "pop_a@25.9:punch_in",
+    "pop_b@27.07:luz_corredor_falha",
+    "pop_c@28.1:luz_corredor_falha",
+    "pop_d@29.85:punch_in",
+    "pop_icone@32.07:punch_in"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S06": {
+   "janela_s": [
+    33.1,
+    42.33
+   ],
+   "beat": "olho magico corredor vazio sussurro",
+   "planos": [
+    "I1",
+    "I2",
+    "J1",
+    "J2",
+    "J3",
+    "K1"
+   ],
+   "quadros": 554,
+   "palavras": 23,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "coracao@33.1:corte+punch_in+tranco_camera+selo_muda+brilho_muda",
+    "porta_rangendo@34.94:corte+porta_treme+tranco_camera+abajur_pisca_ou_apaga+brilho_muda",
+    "pancada_2@35.08:vinheta_pulsa+porta_treme+abajur_pisca_ou_apaga",
+    "pancada_3@35.24:porta_treme+abajur_pisca_ou_apaga+ponteiro_tique",
+    "pancada_4@36.57:porta_treme+abajur_pisca_ou_apaga",
+    "sting_sussurro@37.33:corte+punch_in+tranco_camera+brilho_muda",
+    "trinco_click@38.11:trinco_gira+tranco_camera+punch_in",
+    "macaneta_tranco@40.67:corte+punch_in+porta_treme+macaneta_sacode+tranco_camera+brilho_muda",
+    "boom_reveal@42.27:corte+tranco_camera+abajur_pisca_ou_apaga+vinheta_pulsa+brilho_muda",
+    "boom_cauda@42.27:corte+tranco_camera+abajur_pisca_ou_apaga+vinheta_pulsa+brilho_muda"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S07": {
+   "janela_s": [
+    42.33,
+    46.6
+   ],
+   "beat": "silencio 2.6s + BOOM reveal ele mesmo sorrindo",
+   "planos": [
+    "K1",
+    "K2",
+    "L1"
+   ],
+   "quadros": 256,
+   "palavras": 6,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "whoosh_aluguel@45.31:corte+tranco_camera+brilho_muda"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S08": {
+   "janela_s": [
+    46.6,
+    50.67
+   ],
+   "beat": "explicacao porta trancada pra nao sair",
+   "planos": [
+    "L1",
+    "L2",
+    "M1",
+    "M2"
+   ],
+   "quadros": 245,
+   "palavras": 11,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "whoosh_explicacao@46.6:punch_in+tranco_camera",
+    "acento_caro@47:corte+tranco_camera+brilho_muda+punch_in",
+    "whoosh_voto@48.3:corte+tranco_camera+voto_muda+brilho_muda",
+    "acento_abria@49.69:punch_in+voto_muda"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  },
+  "S09": {
+   "janela_s": [
+    50.67,
+    52.342
+   ],
+   "beat": "voto 1 ABRIA ou 2 FUGIA COMENTA 1 OU 2",
+   "planos": [
+    "M2"
+   ],
+   "quadros": 100,
+   "palavras": 1,
+   "legenda_no_tempo": true,
+   "legenda_1_palavra": true,
+   "sfx": [
+    "pop_voto@51.48:punch_in",
+    "tranca_abria@51.65:trinco_gira",
+    "passos_fugia@51.95:punch_in",
+    "slam_comenta@52.25:ponteiro_tique+tranco_camera"
+   ],
+   "sfx_ok": true,
+   "porta_esquerda": true,
+   "porta_fechada": true,
+   "sem_olhos_amarelos": true,
+   "regra_180": true,
+   "ok": true
+  }
+ },
+ "diag": {
+  "porta_esq_falhas": [],
+  "saltos": [],
+  "maca_erro_max": 0.041,
+  "maca_dy": [
+   {
+    "erro": 0.0005408276008616042,
+    "dy": 0.0005408276008616042,
+    "alvo": [
+     -11.11,
+     2.65,
+     0.20000000000000018
+    ],
+    "mao": [
+     -11.11,
+     2.6505408276008615,
+     0.20000000000000018
+    ]
+   },
+   {
+    "erro": 0.003460263340805181,
+    "dy": 0.003460263340805181,
+    "alvo": [
+     -11.11,
+     2.65,
+     0.20000000000000018
+    ],
+    "mao": [
+     -11.11,
+     2.653460263340805,
+     0.20000000000000018
+    ]
+   },
+   {
+    "erro": 0.002872363732997929,
+    "dy": 0.002872363732997929,
+    "alvo": [
+     -11.11,
+     2.65,
+     0.20000000000000018
+    ],
+    "mao": [
+     -11.11,
+     2.652872363732998,
+     0.20000000000000018
+    ]
+   }
+  ]
+ },
+ "cues": [
+  {
+   "id": "trovao",
+   "t": 0,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "flash_raio"
+   ],
+   "ok": true
+  },
+  {
+   "id": "kaching_placa",
+   "t": 1.11,
+   "fonte": "medido (fluxo 3.9 σ)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera"
+   ],
+   "ok": true
+  },
+  {
+   "id": "whoosh_regra",
+   "t": 2.08,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "papel_contrato",
+   "t": 4.44,
+   "fonte": "medido (fluxo 6.7 σ)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "papel_2",
+   "t": 4.58,
+   "fonte": "medido (fluxo 8.8 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "papel_3",
+   "t": 4.74,
+   "fonte": "medido (fluxo 7.6 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "dun_contrato",
+   "t": 6.99,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "punch_in",
+    "tranco_camera",
+    "ponteiro_tique"
+   ],
+   "ok": true
+  },
+  {
+   "id": "tictac_relogio",
+   "t": 10.01,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "risada_cetico",
+   "t": 11.85,
+   "fonte": "medido (fluxo 2.5 σ)",
+   "eventos": [
+    "risada_visual",
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "passos_noite",
+   "t": 17.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "ponteiro_tique",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "toc_1",
+   "t": 18.45,
+   "fonte": "medido (fluxo 7.7 σ)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera",
+    "brilho_muda",
+    "porta_treme",
+    "abajur_pisca_ou_apaga"
+   ],
+   "ok": true
+  },
+  {
+   "id": "toc_2",
+   "t": 19.1,
+   "fonte": "medido (fluxo 8.3 σ)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera",
+    "brilho_muda",
+    "porta_treme",
+    "abajur_pisca_ou_apaga"
+   ],
+   "ok": true
+  },
+  {
+   "id": "toc_3",
+   "t": 19.75,
+   "fonte": "medido (fluxo 9.4 σ)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "brilho_muda",
+    "porta_treme",
+    "abajur_pisca_ou_apaga"
+   ],
+   "ok": true
+  },
+  {
+   "id": "whoosh_maldicao",
+   "t": 24.75,
+   "fonte": "medido (fluxo 2.9 σ)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pop_a",
+   "t": 25.9,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pop_b",
+   "t": 27.07,
+   "fonte": "medido (fluxo 3.5 σ)",
+   "eventos": [
+    "luz_corredor_falha"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pop_c",
+   "t": 28.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "luz_corredor_falha"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pop_d",
+   "t": 29.85,
+   "fonte": "medido (fluxo 4.0 σ)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pop_icone",
+   "t": 32.07,
+   "fonte": "medido (fluxo 4.5 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "coracao",
+   "t": 33.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera",
+    "selo_muda",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "porta_rangendo",
+   "t": 34.94,
+   "fonte": "medido (fluxo 6.4 σ)",
+   "eventos": [
+    "corte",
+    "porta_treme",
+    "tranco_camera",
+    "abajur_pisca_ou_apaga",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pancada_2",
+   "t": 35.08,
+   "fonte": "medido (fluxo 8.2 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "vinheta_pulsa",
+    "porta_treme",
+    "abajur_pisca_ou_apaga"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pancada_3",
+   "t": 35.24,
+   "fonte": "medido (fluxo 6.5 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "porta_treme",
+    "abajur_pisca_ou_apaga",
+    "ponteiro_tique"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pancada_4",
+   "t": 36.57,
+   "fonte": "medido (fluxo 3.8 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "porta_treme",
+    "abajur_pisca_ou_apaga"
+   ],
+   "ok": true
+  },
+  {
+   "id": "sting_sussurro",
+   "t": 37.33,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "tranco_camera",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "trinco_click",
+   "t": 38.11,
+   "fonte": "medido (fluxo 3.2 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "trinco_gira",
+    "tranco_camera",
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "macaneta_tranco",
+   "t": 40.67,
+   "fonte": "medido (fluxo 3.3 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "corte",
+    "punch_in",
+    "porta_treme",
+    "macaneta_sacode",
+    "tranco_camera",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "boom_reveal",
+   "t": 42.27,
+   "fonte": "medido (fluxo 7.5 σ)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "abajur_pisca_ou_apaga",
+    "vinheta_pulsa",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "boom_cauda",
+   "t": 42.27,
+   "fonte": "medido (fluxo 7.5 σ)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "abajur_pisca_ou_apaga",
+    "vinheta_pulsa",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "whoosh_aluguel",
+   "t": 45.31,
+   "fonte": "medido (fluxo 3.1 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "whoosh_explicacao",
+   "t": 46.6,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "punch_in",
+    "tranco_camera"
+   ],
+   "ok": true
+  },
+  {
+   "id": "acento_caro",
+   "t": 47,
+   "fonte": "medido (fluxo 5.0 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "brilho_muda",
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "whoosh_voto",
+   "t": 48.3,
+   "fonte": "medido (fluxo 6.4 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "corte",
+    "tranco_camera",
+    "voto_muda",
+    "brilho_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "acento_abria",
+   "t": 49.69,
+   "fonte": "medido (fluxo 3.1 σ, fora da fala, não listado no manifesto)",
+   "eventos": [
+    "punch_in",
+    "voto_muda"
+   ],
+   "ok": true
+  },
+  {
+   "id": "pop_voto",
+   "t": 51.48,
+   "fonte": "medido (fluxo 3.5 σ)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "tranca_abria",
+   "t": 51.65,
+   "fonte": "medido (fluxo 4.4 σ)",
+   "eventos": [
+    "trinco_gira"
+   ],
+   "ok": true
+  },
+  {
+   "id": "passos_fugia",
+   "t": 51.95,
+   "fonte": "medido (fluxo 4.2 σ)",
+   "eventos": [
+    "punch_in"
+   ],
+   "ok": true
+  },
+  {
+   "id": "slam_comenta",
+   "t": 52.25,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "eventos": [
+    "ponteiro_tique",
+    "tranco_camera"
+   ],
+   "ok": true
+  }
+ ],
+ "planos": [
+  [
+   "A1",
+   0,
+   1.11,
+   1.11,
+   "S01 GANCHO: fachada na chuva, raio no trovão"
+  ],
+  [
+   "A2",
+   1.11,
+   2.64,
+   1.53,
+   "S01 NÚMERO DIEGÉTICO: placa \"R$ 1,00\" brilhando (corte no KA-CHING; whoosh = punch-in)"
+  ],
+  [
+   "B1",
+   2.64,
+   4.44,
+   1.8,
+   "S01 \"ninguém passava da primeira noite\": a sala vazia à noite, push até a porta"
+  ],
+  [
+   "C1",
+   4.44,
+   5.52,
+   1.08,
+   "S02 Matheus desdobra o contrato (papel no som do papel)"
+  ],
+  [
+   "C2",
+   5.52,
+   7.44,
+   1.92,
+   "S02 contrato: CLÁUSULA 7 acende no \"7\"; DUN = punch"
+  ],
+  [
+   "C3",
+   7.44,
+   9.64,
+   2.2,
+   "S02 a regra: \"ÀS 03:14, NÃO ABRA A PORTA\""
+  ],
+  [
+   "C4",
+   9.64,
+   10.9,
+   1.26,
+   "S02 a PORTA (parede esquerda) brilha; relógio no quadro (tic-tac)"
+  ],
+  [
+   "B2",
+   10.9,
+   12.02,
+   1.12,
+   "S02 Matheus ri (risada no master)"
+  ],
+  [
+   "B3",
+   12.02,
+   14.64,
+   2.62,
+   "S02/S03 \"achou pegadinha\": abana o contrato"
+  ],
+  [
+   "D1",
+   14.64,
+   15.72,
+   1.08,
+   "S03 pega a caneta"
+  ],
+  [
+   "D2",
+   15.72,
+   17.1,
+   1.38,
+   "S03 assina sem ler + \"Li e aceito\" no \"celular\""
+  ],
+  [
+   "E1",
+   17.1,
+   18.45,
+   1.35,
+   "S03 madrugada: relógio 03:13 na parede, Matheus acordado"
+  ],
+  [
+   "E2",
+   18.45,
+   19.1,
+   0.65,
+   "S03 TOC 1: a porta FECHADA treme"
+  ],
+  [
+   "E3",
+   19.1,
+   19.75,
+   0.65,
+   "S03 TOC 2: relógio crava 03:14 no \"3:14\""
+  ],
+  [
+   "E4",
+   19.75,
+   22.44,
+   2.69,
+   "S03/S04 TOC 3: susto; ele vai até a porta"
+  ],
+  [
+   "F1",
+   22.44,
+   23.46,
+   1.02,
+   "S04 \"três batidas\": o contrato na mesa acende a cláusula"
+  ],
+  [
+   "F2",
+   23.46,
+   24.75,
+   1.29,
+   "S04 ele na porta"
+  ],
+  [
+   "G1",
+   24.75,
+   26.18,
+   1.43,
+   "S05 o olho no olho mágico"
+  ],
+  [
+   "G2",
+   26.18,
+   26.74,
+   0.56,
+   "S05 \"gelou\""
+  ],
+  [
+   "G3",
+   26.74,
+   28.945,
+   2.205,
+   "S05 POV do olho mágico: corredor VAZIO (a voz dele chama lá fora)"
+  ],
+  [
+   "H1",
+   28.945,
+   30.56,
+   1.615,
+   "S05 MALDIÇÃO (fixa): selo entra no \"Você\""
+  ],
+  [
+   "H2",
+   30.56,
+   33.1,
+   2.54,
+   "S05 MALDIÇÃO: cada ícone acende na palavra"
+  ],
+  [
+   "I1",
+   33.1,
+   34.94,
+   1.84,
+   "S06 \"não era um invasor\": ele olha de novo (coração)"
+  ],
+  [
+   "I2",
+   34.94,
+   37.33,
+   2.39,
+   "S06 POV: ELE MESMO lá fora, desesperado, batendo"
+  ],
+  [
+   "J1",
+   37.33,
+   39.44,
+   2.11,
+   "S06 a FECHADURA trancada brilha (clique no master)"
+  ],
+  [
+   "J2",
+   39.44,
+   40.67,
+   1.23,
+   "S06 porta + fechadura + maçaneta: a mão vai pra maçaneta"
+  ],
+  [
+   "J3",
+   40.67,
+   42.27,
+   1.6,
+   "S06 \"ela impedia ELE de sair\": a maçaneta não gira"
+  ],
+  [
+   "K1",
+   42.27,
+   43.8,
+   1.53,
+   "S07 BOOM: ele vira pra câmera sorrindo (silêncio)"
+  ],
+  [
+   "K2",
+   43.8,
+   45.31,
+   1.51,
+   "S07 o sorriso (push-in lento no silêncio)"
+  ],
+  [
+   "L1",
+   45.31,
+   47,
+   1.69,
+   "S07 \"e o aluguel de um real?\": a placa brilha na chuva"
+  ],
+  [
+   "L2",
+   47,
+   48.3,
+   1.3,
+   "S08 \"saiu caro demais\": o contrato assinado na mesa"
+  ],
+  [
+   "M1",
+   48.3,
+   50.18,
+   1.88,
+   "S08 VOTO: \"ABRIA OU FUGIA?\" + cartão 1 ABRIA"
+  ],
+  [
+   "M2",
+   50.18,
+   52.35,
+   2.17,
+   "S08/S09 cartão 2 FUGIA; a tranca abre sozinha; COMENTA 1 OU 2"
+  ]
+ ],
+ "salto_max_m_por_quadro": 0.045,
+ "ok": true
+}

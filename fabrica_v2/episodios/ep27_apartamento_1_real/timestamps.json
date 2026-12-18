@@ -1,0 +1,815 @@
+{
+ "fonte": "audio/asr_master.json (faster-whisper local sobre o master) + janelas do audio/audio_manifest.json",
+ "master": "audio/master_ep27_apartamento.wav",
+ "duracao_master_s": 52.342,
+ "estimado": false,
+ "ajustes": [
+  "fim 3:14.: 20.26 -> 19.70",
+  "inicio Você: 28.54 -> 28.95"
+ ],
+ "segmentos": [
+  {
+   "id": "S01",
+   "beat": "gancho apartamento R$1",
+   "start": 0,
+   "end": 4.22,
+   "fala_ini": 0.0,
+   "fala_fim": 4.2,
+   "subtitle": "Esse apê de luxo custava 1 real e ninguém passava da primeira noite."
+  },
+  {
+   "id": "S02",
+   "beat": "regra contrato nao abra apos 03:00",
+   "start": 4.22,
+   "end": 12.99,
+   "fala_ini": 5.04,
+   "fala_fim": 13.06,
+   "subtitle": "A cláusula 7 do contrato dizia às 3:14 nunca abram a porta. Matheus deu risada, achou pegadinha."
+  },
+  {
+   "id": "S03",
+   "beat": "cetico riu + risada humana",
+   "start": 12.99,
+   "end": 20.26,
+   "fala_ini": 14.64,
+   "fala_fim": 19.696,
+   "subtitle": "Pegou a caneta e assinou igual termo de celular. De madrugada o relógio cravou 3:14."
+  },
+  {
+   "id": "S04",
+   "beat": "03:14 tres batidas escada volume",
+   "start": 20.26,
+   "end": 24.01,
+   "fala_ini": 22.44,
+   "fala_fim": 23.94,
+   "subtitle": "Três batidas secas na porta."
+  },
+  {
+   "id": "S05",
+   "beat": "MALDICAO EXATA voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+   "start": 24.01,
+   "end": 33.1,
+   "fala_ini": 24.78,
+   "fala_fim": 33.18,
+   "subtitle": "Ele chegou no olho mágico e gelou. Sua própria voz chamou seu nome lá fora. Você vai virar pai esse ano. Se não quer, comenta, segue, compartilha e curte."
+  },
+  {
+   "id": "S06",
+   "beat": "olho magico corredor vazio sussurro",
+   "start": 33.1,
+   "end": 42.33,
+   "fala_ini": 33.74,
+   "fala_fim": 42.04,
+   "subtitle": "Não era um invasor. Era ele mesmo lá fora, desesperado. A fechadura trancada nunca impediu alguém de entrar. Ela impedia ele de sair."
+  },
+  {
+   "id": "S07",
+   "beat": "silencio 2.6s + BOOM reveal ele mesmo sorrindo",
+   "start": 42.33,
+   "end": 46.6,
+   "fala_ini": 45.38,
+   "fala_fim": 46.4,
+   "subtitle": "E o aluguel de um real?"
+  },
+  {
+   "id": "S08",
+   "beat": "explicacao porta trancada pra nao sair",
+   "start": 46.6,
+   "end": 50.67,
+   "fala_ini": 47.18,
+   "fala_fim": 50.7,
+   "subtitle": "Saiu caro demais. Se fosse você lá dentro, abria ou fugia?"
+  },
+  {
+   "id": "S09",
+   "beat": "voto 1 ABRIA ou 2 FUGIA COMENTA 1 OU 2",
+   "start": 50.67,
+   "end": 52.342,
+   "fala_ini": 51.8,
+   "fala_fim": 52.08,
+   "subtitle": "Comenta."
+  }
+ ],
+ "palavras": [
+  {
+   "seg": "S01",
+   "palavra": "Esse",
+   "inicio_s": 0.0,
+   "fim_s": 0.42
+  },
+  {
+   "seg": "S01",
+   "palavra": "apê",
+   "inicio_s": 0.42,
+   "fim_s": 0.72
+  },
+  {
+   "seg": "S01",
+   "palavra": "de",
+   "inicio_s": 0.72,
+   "fim_s": 0.9
+  },
+  {
+   "seg": "S01",
+   "palavra": "luxo",
+   "inicio_s": 0.9,
+   "fim_s": 1.16
+  },
+  {
+   "seg": "S01",
+   "palavra": "custava",
+   "inicio_s": 1.16,
+   "fim_s": 1.62
+  },
+  {
+   "seg": "S01",
+   "palavra": "1",
+   "inicio_s": 1.62,
+   "fim_s": 1.8
+  },
+  {
+   "seg": "S01",
+   "palavra": "real",
+   "inicio_s": 1.8,
+   "fim_s": 2.12
+  },
+  {
+   "seg": "S01",
+   "palavra": "e",
+   "inicio_s": 2.12,
+   "fim_s": 2.64
+  },
+  {
+   "seg": "S01",
+   "palavra": "ninguém",
+   "inicio_s": 2.64,
+   "fim_s": 2.92
+  },
+  {
+   "seg": "S01",
+   "palavra": "passava",
+   "inicio_s": 2.92,
+   "fim_s": 3.32
+  },
+  {
+   "seg": "S01",
+   "palavra": "da",
+   "inicio_s": 3.32,
+   "fim_s": 3.5
+  },
+  {
+   "seg": "S01",
+   "palavra": "primeira",
+   "inicio_s": 3.5,
+   "fim_s": 3.72
+  },
+  {
+   "seg": "S01",
+   "palavra": "noite.",
+   "inicio_s": 3.72,
+   "fim_s": 4.2
+  },
+  {
+   "seg": "S02",
+   "palavra": "A",
+   "inicio_s": 5.04,
+   "fim_s": 5.1
+  },
+  {
+   "seg": "S02",
+   "palavra": "cláusula",
+   "inicio_s": 5.1,
+   "fim_s": 5.52
+  },
+  {
+   "seg": "S02",
+   "palavra": "7",
+   "inicio_s": 5.52,
+   "fim_s": 5.78
+  },
+  {
+   "seg": "S02",
+   "palavra": "do",
+   "inicio_s": 5.78,
+   "fim_s": 6.04
+  },
+  {
+   "seg": "S02",
+   "palavra": "contrato",
+   "inicio_s": 6.04,
+   "fim_s": 6.42
+  },
+  {
+   "seg": "S02",
+   "palavra": "dizia",
+   "inicio_s": 6.42,
+   "fim_s": 7.44
+  },
+  {
+   "seg": "S02",
+   "palavra": "às",
+   "inicio_s": 7.44,
+   "fim_s": 7.82
+  },
+  {
+   "seg": "S02",
+   "palavra": "3:14",
+   "inicio_s": 7.82,
+   "fim_s": 8.74
+  },
+  {
+   "seg": "S02",
+   "palavra": "nunca",
+   "inicio_s": 8.74,
+   "fim_s": 9.24
+  },
+  {
+   "seg": "S02",
+   "palavra": "abram",
+   "inicio_s": 9.24,
+   "fim_s": 9.5
+  },
+  {
+   "seg": "S02",
+   "palavra": "a",
+   "inicio_s": 9.5,
+   "fim_s": 9.64
+  },
+  {
+   "seg": "S02",
+   "palavra": "porta.",
+   "inicio_s": 9.64,
+   "fim_s": 10.18
+  },
+  {
+   "seg": "S02",
+   "palavra": "Matheus",
+   "inicio_s": 10.9,
+   "fim_s": 11.1
+  },
+  {
+   "seg": "S02",
+   "palavra": "deu",
+   "inicio_s": 11.1,
+   "fim_s": 11.24
+  },
+  {
+   "seg": "S02",
+   "palavra": "risada,",
+   "inicio_s": 11.24,
+   "fim_s": 11.76
+  },
+  {
+   "seg": "S02",
+   "palavra": "achou",
+   "inicio_s": 12.02,
+   "fim_s": 12.24
+  },
+  {
+   "seg": "S02",
+   "palavra": "pegadinha.",
+   "inicio_s": 12.24,
+   "fim_s": 13.06
+  },
+  {
+   "seg": "S03",
+   "palavra": "Pegou",
+   "inicio_s": 14.64,
+   "fim_s": 14.98
+  },
+  {
+   "seg": "S03",
+   "palavra": "a",
+   "inicio_s": 14.98,
+   "fim_s": 15.16
+  },
+  {
+   "seg": "S03",
+   "palavra": "caneta",
+   "inicio_s": 15.16,
+   "fim_s": 15.52
+  },
+  {
+   "seg": "S03",
+   "palavra": "e",
+   "inicio_s": 15.52,
+   "fim_s": 15.72
+  },
+  {
+   "seg": "S03",
+   "palavra": "assinou",
+   "inicio_s": 15.72,
+   "fim_s": 16.0
+  },
+  {
+   "seg": "S03",
+   "palavra": "igual",
+   "inicio_s": 16.0,
+   "fim_s": 16.22
+  },
+  {
+   "seg": "S03",
+   "palavra": "termo",
+   "inicio_s": 16.22,
+   "fim_s": 16.56
+  },
+  {
+   "seg": "S03",
+   "palavra": "de",
+   "inicio_s": 16.56,
+   "fim_s": 16.74
+  },
+  {
+   "seg": "S03",
+   "palavra": "celular.",
+   "inicio_s": 16.74,
+   "fim_s": 17.0
+  },
+  {
+   "seg": "S03",
+   "palavra": "De",
+   "inicio_s": 17.66,
+   "fim_s": 17.82
+  },
+  {
+   "seg": "S03",
+   "palavra": "madrugada",
+   "inicio_s": 17.82,
+   "fim_s": 18.36
+  },
+  {
+   "seg": "S03",
+   "palavra": "o",
+   "inicio_s": 18.36,
+   "fim_s": 18.58
+  },
+  {
+   "seg": "S03",
+   "palavra": "relógio",
+   "inicio_s": 18.58,
+   "fim_s": 18.9
+  },
+  {
+   "seg": "S03",
+   "palavra": "cravou",
+   "inicio_s": 18.9,
+   "fim_s": 19.24
+  },
+  {
+   "seg": "S03",
+   "palavra": "3:14.",
+   "inicio_s": 19.24,
+   "fim_s": 19.696
+  },
+  {
+   "seg": "S04",
+   "palavra": "Três",
+   "inicio_s": 22.44,
+   "fim_s": 22.7
+  },
+  {
+   "seg": "S04",
+   "palavra": "batidas",
+   "inicio_s": 22.7,
+   "fim_s": 23.12
+  },
+  {
+   "seg": "S04",
+   "palavra": "secas",
+   "inicio_s": 23.12,
+   "fim_s": 23.46
+  },
+  {
+   "seg": "S04",
+   "palavra": "na",
+   "inicio_s": 23.46,
+   "fim_s": 23.6
+  },
+  {
+   "seg": "S04",
+   "palavra": "porta.",
+   "inicio_s": 23.6,
+   "fim_s": 23.94
+  },
+  {
+   "seg": "S05",
+   "palavra": "Ele",
+   "inicio_s": 24.78,
+   "fim_s": 25.02
+  },
+  {
+   "seg": "S05",
+   "palavra": "chegou",
+   "inicio_s": 25.02,
+   "fim_s": 25.28
+  },
+  {
+   "seg": "S05",
+   "palavra": "no",
+   "inicio_s": 25.28,
+   "fim_s": 25.42
+  },
+  {
+   "seg": "S05",
+   "palavra": "olho",
+   "inicio_s": 25.42,
+   "fim_s": 25.6
+  },
+  {
+   "seg": "S05",
+   "palavra": "mágico",
+   "inicio_s": 25.6,
+   "fim_s": 26.02
+  },
+  {
+   "seg": "S05",
+   "palavra": "e",
+   "inicio_s": 26.02,
+   "fim_s": 26.18
+  },
+  {
+   "seg": "S05",
+   "palavra": "gelou.",
+   "inicio_s": 26.18,
+   "fim_s": 26.58
+  },
+  {
+   "seg": "S05",
+   "palavra": "Sua",
+   "inicio_s": 26.74,
+   "fim_s": 26.98
+  },
+  {
+   "seg": "S05",
+   "palavra": "própria",
+   "inicio_s": 26.98,
+   "fim_s": 27.24
+  },
+  {
+   "seg": "S05",
+   "palavra": "voz",
+   "inicio_s": 27.24,
+   "fim_s": 27.46
+  },
+  {
+   "seg": "S05",
+   "palavra": "chamou",
+   "inicio_s": 27.46,
+   "fim_s": 27.8
+  },
+  {
+   "seg": "S05",
+   "palavra": "seu",
+   "inicio_s": 27.8,
+   "fim_s": 27.94
+  },
+  {
+   "seg": "S05",
+   "palavra": "nome",
+   "inicio_s": 27.94,
+   "fim_s": 28.08
+  },
+  {
+   "seg": "S05",
+   "palavra": "lá",
+   "inicio_s": 28.08,
+   "fim_s": 28.32
+  },
+  {
+   "seg": "S05",
+   "palavra": "fora.",
+   "inicio_s": 28.32,
+   "fim_s": 28.54
+  },
+  {
+   "seg": "S05",
+   "palavra": "Você",
+   "inicio_s": 28.945,
+   "fim_s": 29.4
+  },
+  {
+   "seg": "S05",
+   "palavra": "vai",
+   "inicio_s": 29.4,
+   "fim_s": 29.56
+  },
+  {
+   "seg": "S05",
+   "palavra": "virar",
+   "inicio_s": 29.56,
+   "fim_s": 29.94
+  },
+  {
+   "seg": "S05",
+   "palavra": "pai",
+   "inicio_s": 29.94,
+   "fim_s": 30.06
+  },
+  {
+   "seg": "S05",
+   "palavra": "esse",
+   "inicio_s": 30.06,
+   "fim_s": 30.32
+  },
+  {
+   "seg": "S05",
+   "palavra": "ano.",
+   "inicio_s": 30.32,
+   "fim_s": 30.5
+  },
+  {
+   "seg": "S05",
+   "palavra": "Se",
+   "inicio_s": 30.56,
+   "fim_s": 30.68
+  },
+  {
+   "seg": "S05",
+   "palavra": "não",
+   "inicio_s": 30.68,
+   "fim_s": 30.9
+  },
+  {
+   "seg": "S05",
+   "palavra": "quer,",
+   "inicio_s": 30.9,
+   "fim_s": 31.08
+  },
+  {
+   "seg": "S05",
+   "palavra": "comenta,",
+   "inicio_s": 31.3,
+   "fim_s": 31.56
+  },
+  {
+   "seg": "S05",
+   "palavra": "segue,",
+   "inicio_s": 31.76,
+   "fim_s": 31.88
+  },
+  {
+   "seg": "S05",
+   "palavra": "compartilha",
+   "inicio_s": 32.3,
+   "fim_s": 32.62
+  },
+  {
+   "seg": "S05",
+   "palavra": "e",
+   "inicio_s": 32.62,
+   "fim_s": 32.76
+  },
+  {
+   "seg": "S05",
+   "palavra": "curte.",
+   "inicio_s": 32.76,
+   "fim_s": 33.18
+  },
+  {
+   "seg": "S06",
+   "palavra": "Não",
+   "inicio_s": 33.74,
+   "fim_s": 33.92
+  },
+  {
+   "seg": "S06",
+   "palavra": "era",
+   "inicio_s": 33.92,
+   "fim_s": 34.08
+  },
+  {
+   "seg": "S06",
+   "palavra": "um",
+   "inicio_s": 34.08,
+   "fim_s": 34.22
+  },
+  {
+   "seg": "S06",
+   "palavra": "invasor.",
+   "inicio_s": 34.22,
+   "fim_s": 34.8
+  },
+  {
+   "seg": "S06",
+   "palavra": "Era",
+   "inicio_s": 35.38,
+   "fim_s": 35.52
+  },
+  {
+   "seg": "S06",
+   "palavra": "ele",
+   "inicio_s": 35.52,
+   "fim_s": 35.78
+  },
+  {
+   "seg": "S06",
+   "palavra": "mesmo",
+   "inicio_s": 35.78,
+   "fim_s": 36.06
+  },
+  {
+   "seg": "S06",
+   "palavra": "lá",
+   "inicio_s": 36.06,
+   "fim_s": 36.28
+  },
+  {
+   "seg": "S06",
+   "palavra": "fora,",
+   "inicio_s": 36.28,
+   "fim_s": 36.52
+  },
+  {
+   "seg": "S06",
+   "palavra": "desesperado.",
+   "inicio_s": 36.74,
+   "fim_s": 37.32
+  },
+  {
+   "seg": "S06",
+   "palavra": "A",
+   "inicio_s": 38.2,
+   "fim_s": 38.34
+  },
+  {
+   "seg": "S06",
+   "palavra": "fechadura",
+   "inicio_s": 38.34,
+   "fim_s": 38.76
+  },
+  {
+   "seg": "S06",
+   "palavra": "trancada",
+   "inicio_s": 38.76,
+   "fim_s": 39.22
+  },
+  {
+   "seg": "S06",
+   "palavra": "nunca",
+   "inicio_s": 39.22,
+   "fim_s": 39.44
+  },
+  {
+   "seg": "S06",
+   "palavra": "impediu",
+   "inicio_s": 39.44,
+   "fim_s": 39.82
+  },
+  {
+   "seg": "S06",
+   "palavra": "alguém",
+   "inicio_s": 39.82,
+   "fim_s": 40.04
+  },
+  {
+   "seg": "S06",
+   "palavra": "de",
+   "inicio_s": 40.04,
+   "fim_s": 40.32
+  },
+  {
+   "seg": "S06",
+   "palavra": "entrar.",
+   "inicio_s": 40.32,
+   "fim_s": 40.5
+  },
+  {
+   "seg": "S06",
+   "palavra": "Ela",
+   "inicio_s": 40.76,
+   "fim_s": 40.96
+  },
+  {
+   "seg": "S06",
+   "palavra": "impedia",
+   "inicio_s": 40.96,
+   "fim_s": 41.4
+  },
+  {
+   "seg": "S06",
+   "palavra": "ele",
+   "inicio_s": 41.4,
+   "fim_s": 41.6
+  },
+  {
+   "seg": "S06",
+   "palavra": "de",
+   "inicio_s": 41.6,
+   "fim_s": 41.8
+  },
+  {
+   "seg": "S06",
+   "palavra": "sair.",
+   "inicio_s": 41.8,
+   "fim_s": 42.04
+  },
+  {
+   "seg": "S07",
+   "palavra": "E",
+   "inicio_s": 45.38,
+   "fim_s": 45.48
+  },
+  {
+   "seg": "S07",
+   "palavra": "o",
+   "inicio_s": 45.48,
+   "fim_s": 45.66
+  },
+  {
+   "seg": "S07",
+   "palavra": "aluguel",
+   "inicio_s": 45.66,
+   "fim_s": 45.92
+  },
+  {
+   "seg": "S07",
+   "palavra": "de",
+   "inicio_s": 45.92,
+   "fim_s": 46.04
+  },
+  {
+   "seg": "S07",
+   "palavra": "um",
+   "inicio_s": 46.04,
+   "fim_s": 46.14
+  },
+  {
+   "seg": "S07",
+   "palavra": "real?",
+   "inicio_s": 46.14,
+   "fim_s": 46.4
+  },
+  {
+   "seg": "S08",
+   "palavra": "Saiu",
+   "inicio_s": 47.18,
+   "fim_s": 47.48
+  },
+  {
+   "seg": "S08",
+   "palavra": "caro",
+   "inicio_s": 47.48,
+   "fim_s": 47.76
+  },
+  {
+   "seg": "S08",
+   "palavra": "demais.",
+   "inicio_s": 47.76,
+   "fim_s": 48.04
+  },
+  {
+   "seg": "S08",
+   "palavra": "Se",
+   "inicio_s": 48.36,
+   "fim_s": 48.54
+  },
+  {
+   "seg": "S08",
+   "palavra": "fosse",
+   "inicio_s": 48.54,
+   "fim_s": 48.8
+  },
+  {
+   "seg": "S08",
+   "palavra": "você",
+   "inicio_s": 48.8,
+   "fim_s": 49.1
+  },
+  {
+   "seg": "S08",
+   "palavra": "lá",
+   "inicio_s": 49.1,
+   "fim_s": 49.28
+  },
+  {
+   "seg": "S08",
+   "palavra": "dentro,",
+   "inicio_s": 49.28,
+   "fim_s": 49.52
+  },
+  {
+   "seg": "S08",
+   "palavra": "abria",
+   "inicio_s": 49.76,
+   "fim_s": 49.94
+  },
+  {
+   "seg": "S08",
+   "palavra": "ou",
+   "inicio_s": 49.94,
+   "fim_s": 50.18
+  },
+  {
+   "seg": "S08",
+   "palavra": "fugia?",
+   "inicio_s": 50.18,
+   "fim_s": 50.7
+  },
+  {
+   "seg": "S09",
+   "palavra": "Comenta.",
+   "inicio_s": 51.8,
+   "fim_s": 52.08
+  }
+ ]
+}

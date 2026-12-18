@@ -1,0 +1,397 @@
+{
+  "episode": "Apartamento 1 Real / Porta 03:14",
+  "voice": "Lax - Funny, Sarcastic and Smooth",
+  "voice_file": "~/workspace/voz-lax-apartamento.mp3",
+  "voice_duration_s": 40.542,
+  "master_duration_s": 52.342,
+  "master_wav": "~/workspace/apartamento-1-real/master-audio.wav",
+  "master_mp3": "~/workspace/apartamento-1-real/master-audio.mp3",
+  "method": "silencedetect -35dB/0.18; pausas inseridas nos silencios reais; SFX reais CC0 samples EP26; loudnorm -14 LUFS TP -1.5; maldicao exata intacta na voz",
+  "inserts": [
+    {
+      "orig_s": 2.08,
+      "extra_s": 0.35,
+      "label": "gancho",
+      "new_start_s": 1.73
+    },
+    {
+      "orig_s": 3.87,
+      "extra_s": 0.45,
+      "label": "regra",
+      "new_start_s": 3.77
+    },
+    {
+      "orig_s": 6.19,
+      "extra_s": 0.4,
+      "label": "contrato",
+      "new_start_s": 6.59
+    },
+    {
+      "orig_s": 8.81,
+      "extra_s": 0.5,
+      "label": "relogio",
+      "new_start_s": 9.51
+    },
+    {
+      "orig_s": 11.29,
+      "extra_s": 1.4,
+      "label": "risada_cetico",
+      "new_start_s": 11.59
+    },
+    {
+      "orig_s": 14.0,
+      "extra_s": 0.4,
+      "label": "noite1",
+      "new_start_s": 16.7
+    },
+    {
+      "orig_s": 16.76,
+      "extra_s": 2.0,
+      "label": "batidas_0314",
+      "new_start_s": 18.26
+    },
+    {
+      "orig_s": 18.51,
+      "extra_s": 0.6,
+      "label": "pre_maldicao",
+      "new_start_s": 23.41
+    },
+    {
+      "orig_s": 22.48,
+      "extra_s": 0.4,
+      "label": "maldicao_meio",
+      "new_start_s": 28.18
+    },
+    {
+      "orig_s": 26.6,
+      "extra_s": 0.5,
+      "label": "pos_maldicao",
+      "new_start_s": 32.6
+    },
+    {
+      "orig_s": 27.72,
+      "extra_s": 0.4,
+      "label": "olho_magico",
+      "new_start_s": 34.32
+    },
+    {
+      "orig_s": 29.93,
+      "extra_s": 0.6,
+      "label": "sussurro",
+      "new_start_s": 36.73
+    },
+    {
+      "orig_s": 34.33,
+      "extra_s": 2.6,
+      "label": "reveal_silencio_boom",
+      "new_start_s": 39.73
+    },
+    {
+      "orig_s": 36.0,
+      "extra_s": 0.4,
+      "label": "explicacao",
+      "new_start_s": 46.2
+    },
+    {
+      "orig_s": 39.67,
+      "extra_s": 0.8,
+      "label": "voto",
+      "new_start_s": 49.87
+    }
+  ],
+  "segments": [
+    {
+      "id": "S01",
+      "beat": "gancho apartamento R$1",
+      "orig": [
+        0,
+        3.87
+      ],
+      "new": [
+        0,
+        4.22
+      ]
+    },
+    {
+      "id": "S02",
+      "beat": "regra contrato nao abra apos 03:00",
+      "orig": [
+        3.87,
+        11.29
+      ],
+      "new": [
+        4.22,
+        12.99
+      ]
+    },
+    {
+      "id": "S03",
+      "beat": "cetico riu + risada humana",
+      "orig": [
+        11.29,
+        16.76
+      ],
+      "new": [
+        12.99,
+        20.26
+      ]
+    },
+    {
+      "id": "S04",
+      "beat": "03:14 tres batidas escada volume",
+      "orig": [
+        16.76,
+        18.51
+      ],
+      "new": [
+        20.26,
+        24.01
+      ]
+    },
+    {
+      "id": "S05",
+      "beat": "MALDICAO EXATA voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+      "orig": [
+        18.51,
+        26.6
+      ],
+      "new": [
+        24.01,
+        33.1
+      ]
+    },
+    {
+      "id": "S06",
+      "beat": "olho magico corredor vazio sussurro",
+      "orig": [
+        26.6,
+        34.33
+      ],
+      "new": [
+        33.1,
+        42.33
+      ]
+    },
+    {
+      "id": "S07",
+      "beat": "silencio 2.6s + BOOM reveal ele mesmo sorrindo",
+      "orig": [
+        34.33,
+        36.0
+      ],
+      "new": [
+        42.33,
+        46.6
+      ]
+    },
+    {
+      "id": "S08",
+      "beat": "explicacao porta trancada pra nao sair",
+      "orig": [
+        36.0,
+        39.67
+      ],
+      "new": [
+        46.6,
+        50.67
+      ]
+    },
+    {
+      "id": "S09",
+      "beat": "voto 1 ABRIA ou 2 FUGIA COMENTA 1 OU 2",
+      "orig": [
+        39.67,
+        40.542
+      ],
+      "new": [
+        50.67,
+        52.342
+      ]
+    }
+  ],
+  "sfx_cues": [
+    {
+      "file": "thunder.mp3",
+      "new_s": 0.0,
+      "gain_db": -4,
+      "dur_s": 1.6,
+      "note": "chuva/trovao gancho fade"
+    },
+    {
+      "file": "pop.mp3",
+      "new_s": 1.0,
+      "gain_db": 2,
+      "dur_s": 0.4,
+      "note": "KA-CHING placa R$1 pop"
+    },
+    {
+      "file": "whoosh.mp3",
+      "new_s": 2.08,
+      "gain_db": -3,
+      "dur_s": 0.7,
+      "note": "whoosh regra"
+    },
+    {
+      "file": "crec.mp3",
+      "new_s": 4.22,
+      "gain_db": 0,
+      "dur_s": 0.8,
+      "note": "papel/contrato crec"
+    },
+    {
+      "file": "desk_slam.mp3",
+      "new_s": 6.99,
+      "gain_db": 2,
+      "dur_s": 0.6,
+      "note": "carimbo/DUN contrato"
+    },
+    {
+      "file": "clock.mp3",
+      "new_s": 10.01,
+      "gain_db": -2,
+      "dur_s": 1.2,
+      "note": "tic-tac relogio"
+    },
+    {
+      "file": "laugh.mp3",
+      "new_s": 11.69,
+      "gain_db": 1,
+      "dur_s": 1.3,
+      "note": "risada humana cetico"
+    },
+    {
+      "file": "steps.mp3",
+      "new_s": 17.1,
+      "gain_db": -3,
+      "dur_s": 0.9,
+      "note": "passos noite"
+    },
+    {
+      "file": "door.mp3",
+      "new_s": 18.41,
+      "gain_db": 3,
+      "dur_s": 0.5,
+      "note": "TOC 1"
+    },
+    {
+      "file": "door.mp3",
+      "new_s": 19.06,
+      "gain_db": 4,
+      "dur_s": 0.5,
+      "note": "TOC 2 mais alto"
+    },
+    {
+      "file": "door.mp3",
+      "new_s": 19.71,
+      "gain_db": 5,
+      "dur_s": 0.6,
+      "note": "TOC 3 escancarado"
+    },
+    {
+      "file": "whoosh.mp3",
+      "new_s": 24.65,
+      "gain_db": -2,
+      "dur_s": 0.6,
+      "note": "whoosh maldicao"
+    },
+    {
+      "file": "pop.mp3",
+      "new_s": 25.9,
+      "gain_db": 1,
+      "dur_s": 0.35,
+      "note": "pop comenta"
+    },
+    {
+      "file": "pop.mp3",
+      "new_s": 27.0,
+      "gain_db": 1,
+      "dur_s": 0.35,
+      "note": "pop segue"
+    },
+    {
+      "file": "pop.mp3",
+      "new_s": 28.1,
+      "gain_db": 1,
+      "dur_s": 0.35,
+      "note": "pop compartilha"
+    },
+    {
+      "file": "pop.mp3",
+      "new_s": 29.7,
+      "gain_db": 2,
+      "dur_s": 0.4,
+      "note": "pop curte"
+    },
+    {
+      "file": "heart.mp3",
+      "new_s": 33.1,
+      "gain_db": -6,
+      "dur_s": 2.5,
+      "note": "heartbeat olho magico"
+    },
+    {
+      "file": "crec.mp3",
+      "new_s": 34.72,
+      "gain_db": 0,
+      "dur_s": 0.7,
+      "note": "porta rangendo"
+    },
+    {
+      "file": "sting.mp3",
+      "new_s": 37.33,
+      "gain_db": 0,
+      "dur_s": 1.0,
+      "note": "sting sussurro"
+    },
+    {
+      "file": "thud.mp3",
+      "new_s": 42.28,
+      "gain_db": 4,
+      "dur_s": 1.2,
+      "note": "BOOM reveal apos silencio"
+    },
+    {
+      "file": "thunder.mp3",
+      "new_s": 42.28,
+      "gain_db": -6,
+      "dur_s": 1.8,
+      "note": "boom cauda trovao"
+    },
+    {
+      "file": "whoosh.mp3",
+      "new_s": 46.6,
+      "gain_db": -3,
+      "dur_s": 0.7,
+      "note": "whoosh explicacao"
+    },
+    {
+      "file": "pop.mp3",
+      "new_s": 51.5,
+      "gain_db": 2,
+      "dur_s": 0.4,
+      "note": "pop voto 1 ABRIA"
+    },
+    {
+      "file": "deadbolt.mp3",
+      "new_s": 51.7,
+      "gain_db": 1,
+      "dur_s": 0.7,
+      "note": "macaneta/tranca ABRIA"
+    },
+    {
+      "file": "steps.mp3",
+      "new_s": 51.9,
+      "gain_db": -1,
+      "dur_s": 0.6,
+      "note": "passos FUGIA"
+    },
+    {
+      "file": "desk_slam.mp3",
+      "new_s": 52.25,
+      "gain_db": 3,
+      "dur_s": 0.7,
+      "note": "slam COMENTA 1 OU 2"
+    }
+  ],
+  "code_notes": "Usar master-audio.wav como relogio unico; legenda 1 palavra sem tarja; porta FECHADA tremendo nas batidas; sem olhos amarelos; SFX ja no master, nao duplicar."
+}
