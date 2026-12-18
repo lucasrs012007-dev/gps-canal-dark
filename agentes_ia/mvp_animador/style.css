@@ -2583,9 +2583,12 @@ svg {
 /* Galeria: 12 animacoes do motor do gerador */
 .galeria-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
   margin-top: 1.1rem;
+}
+@media (min-width: 560px) {
+  .galeria-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 760px) {
   .galeria-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
@@ -2609,11 +2612,10 @@ svg {
 .galeria-canvas { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
 .galeria-play {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
+  right: .5rem;
+  bottom: calc(3rem + .5rem);
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -2625,20 +2627,18 @@ svg {
 .galeria-play svg { width: 18px; height: 18px; margin-left: 3px; }
 .galeria-tile.is-playing .galeria-play { opacity: 0; }
 .galeria-cap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   display: grid;
   gap: .05rem;
-  padding: 1.4rem .55rem .5rem;
-  background: linear-gradient(transparent, rgba(7, 9, 13, .92));
+  min-height: 3rem;
+  align-content: center;
+  padding: .45rem .6rem;
+  background: #0d1118;
+  border-top: 1px solid var(--color-border);
   font-size: .72rem;
   line-height: 1.25;
 }
 .galeria-cap strong { font-size: .8rem; color: #fff; }
 .galeria-cap span { color: #b7c1d1; }
-.galeria-tile.is-playing .galeria-cap { opacity: 0; transition: opacity .3s ease; }
 
 /* Carrossel do canal */
 .canal-carousel { position: relative; margin-top: 1.1rem; }
@@ -2723,3 +2723,11 @@ svg {
   text-underline-offset: 3px;
 }
 .footer-legal a:hover { color: var(--color-accent-hover); }
+
+/* Atalhos do topo (desktop) */
+.header-nav { display: none; }
+@media (min-width: 900px) {
+  .header-nav { display: flex; gap: 1.1rem; margin-left: auto; margin-right: 1rem; }
+  .header-nav a { color: #b7c1d1; font-size: .88rem; text-decoration: none; }
+  .header-nav a:hover, .header-nav a:focus-visible { color: #fff; }
+}
