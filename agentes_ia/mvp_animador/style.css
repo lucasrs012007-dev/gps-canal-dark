@@ -2510,11 +2510,10 @@ svg {
 }
 
 /* ---- Melhorias 18/12: taxa do checkout, fim da prévia, prova do gerador, rodapé legal ---- */
-.plan-price-row { flex-wrap: wrap; }
 .fee-note {
   display: block;
-  flex-basis: 100%;
-  margin-top: 0.2rem;
+  margin-top: 0.1rem;
+  line-height: 1.35;
   font-size: 0.86rem;
   font-weight: 600;
   opacity: 0.8;

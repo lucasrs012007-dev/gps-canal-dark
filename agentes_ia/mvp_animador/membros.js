@@ -257,9 +257,9 @@
   var GUIA_VOZ_STEPS = [
     {
       num: '01',
-      titulo: 'Escolha uma ferramenta 100% gratuita de voz pt-BR',
+      titulo: 'A voz ja vem no video: troque so se quiser',
       texto:
-        'Use o Clipchamp (Microsoft, gratis no navegador com vozes neurais Antonio e Francisca em pt-BR), o CapCut Web/App (Texto para Fala) ou o TTSMaker gratuito. Nao precisa pagar assinatura para comecar.'
+        'O video que voce baixa aqui ja sai narrado em pt-BR. Se preferir outra voz, use o Clipchamp (Microsoft, gratis no navegador com vozes neurais Antonio e Francisca em pt-BR), o CapCut Web/App (Texto para Fala) ou o TTSMaker gratuito. Nao precisa pagar assinatura.'
     },
     {
       num: '02',
@@ -271,19 +271,19 @@
       num: '03',
       titulo: 'Exporte o video limpo no StudioStick IA acima',
       texto:
-        'Escolha o estilo visual (Escala Viral 2D, Onda de Choque ou Suspense Noir), clique em "Gravar e Baixar Video (Limpo)" e aguarde os 10 segundos sem marca dagua salvarem direto no seu celular ou PC.'
+        'Escolha o estilo visual (Escala Viral 2D, Onda de Choque ou Suspense Noir) e a duracao (10s, 30s ou 60s), clique em "Gravar e Baixar Video (Limpo)" e deixe o video tocar ate o fim: ele salva com a narracao, sem marca dagua, direto no seu celular ou PC.'
     },
     {
       num: '04',
-      titulo: 'Junte video + voz + SFX no CapCut e publique em 9:16',
+      titulo: 'Quer outra voz? Troque no CapCut e publique em 9:16',
       texto:
-        'Importe o video exportado, encaixe a narracao na faixa de audio, adicione 2 ou 3 efeitos sonoros curtos (whoosh, pop, boom) nas viradas e exporte em 1080x1920 30fps pronto para Reels, TikTok e Shorts.'
+        'Importe o video exportado, silencie a faixa original se for trocar a voz, encaixe a sua narracao na faixa de audio, adicione 2 ou 3 efeitos sonoros curtos (whoosh, pop, boom) nas viradas e exporte em 1080x1920 30fps pronto para Reels, TikTok e Shorts.'
     }
   ];
 
   var CHECKLIST_VOZ_COPY =
     'CHECKLIST RAPIDO DE VOZ IA GRATIS (STUDIOSTICK IA)\n' +
-    '1. Ferramenta gratis: Clipchamp (AntonioNeural pt-BR) ou CapCut Texto para Fala.\n' +
+    '1. A narracao pt-BR ja vem no video baixado. Pra trocar a voz: Clipchamp (AntonioNeural pt-BR) ou CapCut Texto para Fala.\n' +
     '2. Ritmo obrigatorio: velocidade 1.12x a 1.15x e cortes secos sem silencio inicial.\n' +
     '3. Estrutura do roteiro: Gancho (0-3s) + Escalada Numerica + Virada + CTA de comentarios.\n' +
     '4. Exportacao final: 9:16 (1080x1920), 30fps, volume da voz em destaque acima da trilha.';
@@ -495,7 +495,8 @@
     var temaCounter = document.getElementById('temaCounter');
     var temaError = document.getElementById('temaError');
     var temaErrorText = document.getElementById('temaErrorText');
-    var chipButtons = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+    var chipButtons = Array.prototype.slice.call(document.querySelectorAll('.chip-btn[data-tema]'));
+    var durationButtons = Array.prototype.slice.call(document.querySelectorAll('.dur-chip[data-duracao]'));
     var styleButtons = Array.prototype.slice.call(document.querySelectorAll('.style-card'));
 
     var btnGenerate = document.getElementById('btnGenerate');
@@ -523,11 +524,16 @@
     var isRecording = false;
     var hasStartedOnce = false;
     var currentDuration = 10.0;
+    var selectedDuration = 30;
+    var lastGenerated = null;
+    var lastGeneratedKey = '';
+    var failedNarrationKey = '';
     var player = null;
     var activeRecorder = null;
     var recordedChunks = [];
     var activeExt = 'webm';
     var generateTimerId = null;
+    var recordingMode = null;
 
     function announce(msg) {
       if (!liveRegion) return;
@@ -595,7 +601,7 @@
       );
       if (isRecording) {
         var pct = Math.min(100, Math.round(ratio * 100));
-        setExportMessage('Gravando video limpo sem marca d\'agua: ' + pct + '%...', 'is-recording');
+        setExportMessage((recordingMode === 'silent' ? 'Gravando video sem voz: ' : 'Gravando vídeo com narração: ') + pct + '%...', 'is-recording');
       }
     }
 
@@ -639,6 +645,7 @@
 
       player = root.StudioStickCanvas.createPlayer(stageCanvas, {
         watermark: false,
+        scale: isPro ? 2 : 1,
         onTimeUpdate: function (sec, dur) {
           updateTimeline(sec, dur);
         },
@@ -646,8 +653,10 @@
           updatePlayButton(isPlaying);
         },
         onFinish: function () {
-          if (isRecording) {
+          if (isRecording && recordingMode === 'silent') {
             stopRecordingAndDownload();
+          } else if (isRecording) {
+            setMonitorStatus('Salvando', false);
           } else {
             setMonitorStatus('Concluído', false);
           }
@@ -657,8 +666,8 @@
 
       root.__memberPlayer = player;
       var initialTema = temaInput.value.trim() || 'E se voce ganhasse 1 real dobrado todo dia?';
-      player.setPreviewStatic({ tema: initialTema, presetId: selectedPresetId });
-      updateTimeline(0, 10.0);
+      player.setPreviewStatic({ tema: initialTema, presetId: selectedPresetId, duracao: selectedDuration });
+      updateTimeline(0, selectedDuration);
       updatePlayButton(false);
     }
 
@@ -667,12 +676,72 @@
       if (!st || st.playing) return;
       var tema = temaInput.value.trim();
       if (!tema) return;
-      player.setPreviewStatic({ tema: tema, presetId: selectedPresetId });
-      updateTimeline(0, currentDuration);
+      player.setPreviewStatic({ tema: tema, presetId: selectedPresetId, duracao: selectedDuration });
+      updateTimeline(0, selectedDuration);
       setMonitorStatus('Limpo', false);
     }
 
-    function triggerGeneration(scrollToMonitor) {
+    // ------------------------------------------- roteiro + narracao (mesma API da previa)
+    function generationKey(tema) {
+      return tema + '|' + selectedDuration;
+    }
+
+    function setGeneratingUI(on, label) {
+      isGenerating = on;
+      btnGenerate.disabled = on;
+      btnGenerate.classList.toggle('is-loading', on);
+      btnGenerate.setAttribute('aria-busy', on ? 'true' : 'false');
+      btnGenerateLabel.textContent = on ? (label || 'Criando roteiro e narração...') : 'Gerar Animação Limpa';
+    }
+
+    function readyGeneratedFor(tema) {
+      if (!lastGenerated || lastGeneratedKey !== generationKey(tema)) return null;
+      if (!player || typeof player.isAudioReady !== 'function' || !player.isAudioReady()) return null;
+      return lastGenerated;
+    }
+
+    async function fetchNarratedScript(tema) {
+      var ready = readyGeneratedFor(tema);
+      if (ready) return ready;
+      var res = await fetch('/api/gerar-roteiro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tema: tema, duracao: selectedDuration })
+      });
+      var data = null;
+      try {
+        data = await res.json();
+      } catch (err) {
+        data = null;
+      }
+      if (!res.ok || !data || !data.ok || !Array.isArray(data.blocks)) {
+        var fail = new Error((data && data.error) || 'GEN_FAILED');
+        fail.status = res.status;
+        throw fail;
+      }
+      var audioOk = player && typeof player.loadAudio === 'function' ? await player.loadAudio(data) : false;
+      if (!audioOk) throw new Error('NO_AUDIO');
+      lastGenerated = data;
+      lastGeneratedKey = generationKey(tema);
+      return data;
+    }
+
+    function narrationFailText(err) {
+      if (err && err.status === 429) return 'Muita gente gerando agora e a narração não carregou.';
+      return 'A narração não carregou agora.';
+    }
+
+    function startPlayback(tema) {
+      hasStartedOnce = true;
+      player.start({
+        tema: tema,
+        presetId: selectedPresetId,
+        duracao: selectedDuration,
+        generated: readyGeneratedFor(tema)
+      });
+    }
+
+    async function triggerGeneration(scrollToMonitor) {
       if (isGenerating || isRecording) return;
       var tema = temaInput.value.trim();
       if (!tema) {
@@ -681,33 +750,55 @@
         return;
       }
       clearInputError();
-      isGenerating = true;
-      btnGenerate.disabled = true;
-      btnGenerate.classList.add('is-loading');
-      btnGenerate.setAttribute('aria-busy', 'true');
-      btnGenerateLabel.textContent = 'Gerando cena limpa...';
+      if (player && typeof player.unlockAudio === 'function') player.unlockAudio();
+      setGeneratingUI(true);
+      setMonitorStatus('Preparando', false);
 
-      if (generateTimerId) window.clearTimeout(generateTimerId);
-      generateTimerId = window.setTimeout(function () {
-        isGenerating = false;
-        btnGenerate.disabled = false;
-        btnGenerate.classList.remove('is-loading');
-        btnGenerate.setAttribute('aria-busy', 'false');
-        btnGenerateLabel.textContent = 'Gerar Animação Limpa';
-        hasStartedOnce = true;
+      var failText = '';
+      try {
+        await fetchNarratedScript(tema);
+      } catch (err) {
+        failText = narrationFailText(err);
+      }
+      setGeneratingUI(false);
+      if (!player || typeof player.start !== 'function') return;
+      startPlayback(tema);
 
-        if (player && typeof player.start === 'function') {
-          player.start({ tema: tema, presetId: selectedPresetId });
-        }
-        if (scrollToMonitor && monitorSection && typeof monitorSection.scrollIntoView === 'function') {
-          monitorSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        announce('Animacao limpa iniciada sem marca d\'agua.');
-      }, 220);
+      if (failText) {
+        setExportMessage(failText + ' A animação está tocando sem voz. Espere um minuto e gere de novo pra ter a narração.', 'is-error');
+      } else {
+        setExportMessage('Roteiro e narração prontos. Grave e baixe quando quiser: o vídeo sai com a voz.', 'is-ready');
+      }
+      if (scrollToMonitor && monitorSection && typeof monitorSection.scrollIntoView === 'function') {
+        monitorSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      announce(failText ? 'Animacao iniciada sem narracao.' : 'Animacao com narracao iniciada.');
     }
 
-    function startBrowserVideoExport() {
-      if (isRecording) return;
+    function downloadBlob(blob, ext, tema) {
+      var url = URL.createObjectURL(blob);
+      var fileName = 'studiostick_' + slugify(tema) + '.' + ext;
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 4000);
+      return fileName;
+    }
+
+    function resetExportButton() {
+      isRecording = false;
+      recordingMode = null;
+      btnExportVideo.disabled = false;
+      btnExportLabel.textContent = 'Gravar e Baixar Vídeo (Limpo)';
+    }
+
+    async function startBrowserVideoExport() {
+      if (isRecording || isGenerating) return;
       var tema = temaInput.value.trim();
       if (!tema) {
         showInputError('Digite uma ideia "E se..." antes de gravar o video.');
@@ -715,6 +806,62 @@
         return;
       }
       clearInputError();
+      if (player && typeof player.unlockAudio === 'function') player.unlockAudio();
+
+      var key = generationKey(tema);
+      var generated = null;
+      var failText = '';
+      btnExportVideo.disabled = true;
+      setGeneratingUI(true, 'Preparando a narração...');
+      setExportMessage('Preparando o roteiro e a narração em pt-BR...', 'is-recording');
+      try {
+        generated = await fetchNarratedScript(tema);
+      } catch (err) {
+        failText = narrationFailText(err);
+      }
+      setGeneratingUI(false);
+      btnExportVideo.disabled = false;
+
+      if (!generated || typeof player.record !== 'function') {
+        if (failedNarrationKey !== key) {
+          // 1a falha: nao grava video mudo sem avisar.
+          failedNarrationKey = key;
+          setExportMessage(
+            failText + ' Espere um minuto e toque em Gravar de novo. Se falhar outra vez, eu baixo o vídeo sem voz.',
+            'is-error'
+          );
+          return;
+        }
+        failedNarrationKey = '';
+        startSilentExport(tema);
+        return;
+      }
+      failedNarrationKey = '';
+
+      isRecording = true;
+      recordingMode = 'player';
+      hasStartedOnce = true;
+      btnExportVideo.disabled = true;
+      btnExportLabel.textContent = 'Gravando com voz...';
+      setExportMessage('Gravando vídeo com narração: 0%...', 'is-recording');
+      player.start({ tema: tema, presetId: selectedPresetId, duracao: selectedDuration, generated: generated });
+      try {
+        var result = await player.record();
+        var ext = /mp4/i.test(result.mimeType || '') ? 'mp4' : 'webm';
+        var fileName = downloadBlob(result.blob, ext, tema);
+        resetExportButton();
+        setMonitorStatus('Concluído', false);
+        setExportMessage('Vídeo baixado com narração: ' + fileName + ' (sem marca d\'água).', 'is-ready');
+        announce('Download do video com narracao concluido.');
+      } catch (err) {
+        resetExportButton();
+        setExportMessage('Não consegui gravar com a narração neste navegador. Use Chrome, Edge ou Safari atualizado.', 'is-error');
+      }
+    }
+
+    // Plano B: grava so a imagem quando a narracao falhou duas vezes seguidas.
+    function startSilentExport(tema) {
+      if (isRecording) return;
 
       if (!stageCanvas || typeof stageCanvas.captureStream !== 'function' || typeof root.MediaRecorder === 'undefined') {
         setExportMessage(
@@ -764,21 +911,10 @@
         releaseStreamTracks();
         var blobType = picked.mime || (activeExt === 'mp4' ? 'video/mp4' : 'video/webm');
         var blob = new Blob(recordedChunks, { type: blobType });
-        var url = URL.createObjectURL(blob);
-        var fileName = 'studiostick_' + slugify(tema) + '.' + activeExt;
+        var fileName = downloadBlob(blob, activeExt, tema);
+        recordingMode = null;
 
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        window.setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 4000);
-
-        setExportMessage('Video limpo baixado: ' + fileName + ' (sem marca d\'agua).', 'is-ready');
+        setExportMessage('Vídeo baixado SEM voz (a narração não carregou): ' + fileName + '. Tente de novo mais tarde pra baixar com a voz.', 'is-error');
         announce('Download do video limpo concluido.');
       };
 
@@ -790,13 +926,14 @@
       }, { once: true });
 
       isRecording = true;
+      recordingMode = 'silent';
       hasStartedOnce = true;
       btnExportVideo.disabled = true;
-      btnExportLabel.textContent = 'Gravando 10s...';
-      setExportMessage('Gravando video limpo sem marca d\'agua: 0%...', 'is-recording');
+      btnExportLabel.textContent = 'Gravando sem voz...';
+      setExportMessage('Gravando video sem voz: 0%...', 'is-recording');
 
       activeRecorder.start(250);
-      player.start({ tema: tema, presetId: selectedPresetId });
+      player.start({ tema: tema, presetId: selectedPresetId, duracao: selectedDuration, generated: null });
     }
 
     // Wire Studio Controls
@@ -827,7 +964,7 @@
         refreshStaticIfIdle();
         var st = player && typeof player.getState === 'function' ? player.getState() : null;
         if (st && st.playing && !isRecording) {
-          player.start({ tema: temaInput.value.trim(), presetId: selectedPresetId });
+          startPlayback(temaInput.value.trim());
         }
         announce('Estilo ativado: ' + presetName);
       });
@@ -846,6 +983,25 @@
       });
     });
 
+    durationButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (isRecording || isGenerating) return;
+        var dur = Number(btn.getAttribute('data-duracao')) || 30;
+        selectedDuration = dur;
+        durationButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        failedNarrationKey = '';
+        var st = player && typeof player.getState === 'function' ? player.getState() : null;
+        if (st && st.playing) player.togglePlay();
+        var tema = temaInput.value.trim() || 'E se voce ganhasse 1 real dobrado todo dia?';
+        player.setPreviewStatic({ tema: tema, presetId: selectedPresetId, duracao: selectedDuration });
+        updateTimeline(0, selectedDuration);
+        setMonitorStatus('Limpo', false);
+        announce('Duracao do video: ' + dur + ' segundos.');
+      });
+    });
+
     btnGenerate.addEventListener('click', function () {
       triggerGeneration(true);
     });
@@ -860,8 +1016,7 @@
           return;
         }
         clearInputError();
-        hasStartedOnce = true;
-        player.start({ tema: tema, presetId: selectedPresetId });
+        startPlayback(tema);
         return;
       }
       player.togglePlay();
@@ -876,8 +1031,7 @@
         return;
       }
       clearInputError();
-      hasStartedOnce = true;
-      player.start({ tema: tema, presetId: selectedPresetId });
+      startPlayback(tema);
     });
 
     btnExportVideo.addEventListener('click', startBrowserVideoExport);

@@ -2364,11 +2364,13 @@
   function createPlayer(canvasElement, callbacks) {
     var cb = callbacks || {};
     var showWatermark = cb.watermark !== false;
+    // scale 2 = desenha a mesma cena em 1080x1920 (Full HD) no Plano Pro.
+    var renderScale = cb.scale === 2 ? 2 : 1;
     var ctx = null;
 
     if (canvasElement && typeof canvasElement.getContext === 'function') {
-      if (canvasElement.width !== W) canvasElement.width = W;
-      if (canvasElement.height !== H) canvasElement.height = H;
+      if (canvasElement.width !== W * renderScale) canvasElement.width = W * renderScale;
+      if (canvasElement.height !== H * renderScale) canvasElement.height = H * renderScale;
       ctx = canvasElement.getContext('2d');
       if (ctx) {
         ctx.imageSmoothingEnabled = true;
@@ -2689,7 +2691,7 @@
         rec = new MediaRecorder(
           new MediaStream(tracks),
           mimeType
-            ? { mimeType: mimeType, videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 }
+            ? { mimeType: mimeType, videoBitsPerSecond: renderScale > 1 ? 9000000 : 5000000, audioBitsPerSecond: 128000 }
             : undefined
         );
       } catch (err) {
@@ -2776,6 +2778,7 @@
     function drawNow() {
       if (!ctx || state.destroyed) return;
       if (!compiled) compile(state.tema, state.presetId);
+      ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
       renderFrame(ctx, compiled, state.currentTime, reducedMotion, showWatermark);
     }
 

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>StudioStick IA: Área de Acesso Plano Pro Completo</title>
@@ -39,7 +40,7 @@
             <p class="studio-eyebrow">Acesso Liberado: Plano Pro Completo</p>
             <h1 id="studioTitle" class="studio-title">Estúdio Pro e Fábrica 65s liberados.</h1>
             <p class="studio-subtitle">
-              Gere e grave animações limpas sem marca d'água com todos os 3 estilos desbloqueados e acesse logo abaixo seu Kit Completo da Fábrica 65s Full HD, Prompts Mestres e Pack com 20 Roteiros Virais.
+              Gere e grave animações limpas em Full HD (1080×1920), com narração e sem marca d'água com todos os 3 estilos desbloqueados e acesse logo abaixo seu Kit Completo da Fábrica 65s Full HD, Prompts Mestres e Pack com 20 Roteiros Virais.
             </p>
           </section>
 
@@ -179,6 +180,20 @@
 
             <hr class="panel-divider">
 
+            <div class="panel-section">
+              <div class="section-header-row">
+                <h2 id="duracaoHeading" class="field-label">Duração do vídeo</h2>
+                <span class="field-meta">10s, 30s ou 60s liberados</span>
+              </div>
+              <div id="durationGroup" class="chips-list" role="group" aria-labelledby="duracaoHeading">
+                <button type="button" class="chip-btn dur-chip" data-duracao="10" aria-pressed="false">10s</button>
+                <button type="button" class="chip-btn dur-chip" data-duracao="30" aria-pressed="true">30s</button>
+                <button type="button" class="chip-btn dur-chip" data-duracao="60" aria-pressed="false">60s</button>
+              </div>
+            </div>
+
+            <hr class="panel-divider">
+
             <div class="generate-footer">
               <button
                 type="button"
@@ -194,7 +209,7 @@
                 </svg>
                 <span id="btnGenerateLabel">Gerar Animação Limpa</span>
               </button>
-              <p class="generate-hint">Renderização local 100% no navegador (sem marca d'água e pronta para download).</p>
+              <p class="generate-hint">O roteiro e a narração em pt-BR são criados na hora sobre a sua ideia. O vídeo é gravado no seu navegador, com a voz e sem marca d'água.</p>
             </div>
           </section>
         </div>
@@ -225,7 +240,7 @@
             <div class="timeline-block">
               <div class="timeline-meta">
                 <span>Linha do tempo</span>
-                <span id="timeReadout">0.0s / 10.0s</span>
+                <span id="timeReadout">0.0s / 30.0s</span>
               </div>
               <div
                 id="timelineProgress"
@@ -267,7 +282,7 @@
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
                   <path d="M3 3v5h5"/>
                 </svg>
-                <span>Repetir 10s</span>
+                <span>Repetir</span>
               </button>
 
               <button
@@ -285,7 +300,7 @@
             </div>
 
             <p id="exportStatus" class="export-status" role="status" aria-live="polite">
-              Clique em Gravar e Baixar Vídeo para exportar 10s limpos em WebM/MP4 direto no navegador.
+              Toque em Gravar e Baixar Vídeo: o vídeo toca do começo ao fim e salva com a narração, sem marca d'água (WebM/MP4).
             </p>
           </div>
         </aside>
