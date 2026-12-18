@@ -86,7 +86,23 @@
     @media(min-width:1100px){.video-grid{grid-template-columns:repeat(3,1fr)}}
     @media(min-width:640px){.hero-cta-row{grid-template-columns:1.25fr 1fr}.studio-intro{padding:2rem}}
     @media(max-width:380px){.studio-intro{padding:1.15rem .95rem 1rem;border-radius:20px}.v3-proof-strip{gap:.5rem}.v3-proof-item{padding:.65rem .5rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .v4-marquee{overflow:hidden;background:#ffd400;color:#111;border-block:2px solid #111;margin:1.5rem 0 .5rem}
+    .v4-marquee-track{display:flex;gap:2.2rem;width:max-content;padding:.6rem 0;font-weight:800;font-size:.95rem;white-space:nowrap;animation:v4scroll 28s linear infinite}
+    .v4-marquee-track span::after{content:"✦";margin-left:2.2rem}
+    @keyframes v4scroll{to{transform:translateX(-50%)}}
+    .vz-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-top:1.5rem}
+    .vz-col{border-radius:14px;padding:1rem 1.1rem;border:1px solid rgba(127,127,127,.35)}
+    .vz-col h3{font-size:1.02rem;margin:0 0 .6rem}
+    .vz-col ul{margin:0;padding-left:1.1rem;line-height:1.6}
+    .vz-off{opacity:.75}
+    .vz-off li{text-decoration:line-through;text-decoration-color:rgba(127,127,127,.7)}
+    .vz-on{border:2px solid #7c3aed;background:rgba(124,58,237,.08)}
+    .vz-vs{font-weight:900;font-size:1.1rem}
+    @media(max-width:700px){.vz-grid{grid-template-columns:1fr}.vz-vs{text-align:center}}
+    .plan-off{opacity:.6}
+    .plan-off-mark{display:inline-flex;width:1.4rem;justify-content:center;font-weight:800;flex:none}
+    .plan-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;font-size:.82rem;margin:.7rem 0 0;opacity:.85}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.v4-marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:.4rem 1.4rem}}
   </style>
 </head>
 <body>
@@ -597,6 +613,10 @@
         </aside>
       </div>
 
+      <div class="v4-marquee" aria-label="Gerador no navegador, vídeo vertical 9:16, narração em pt-BR, prévia grátis de 10s, pagamento único, garantia de 7 dias">
+        <div class="v4-marquee-track" aria-hidden="true"><span>Gerador no navegador</span><span>Vídeo vertical 9:16</span><span>Narração em pt-BR</span><span>Prévia grátis de 10s</span><span>Pagamento único</span><span>Garantia de 7 dias</span><span>Gerador no navegador</span><span>Vídeo vertical 9:16</span><span>Narração em pt-BR</span><span>Prévia grátis de 10s</span><span>Pagamento único</span><span>Garantia de 7 dias</span></div>
+      </div>
+
       <div class="landing-sections">
 
         <!-- Galeria: 12 animacoes desenhadas AO VIVO pelo motor do gerador (animacao.js), sem video gravado. -->
@@ -727,17 +747,22 @@
         <section id="dores" class="landing-section" aria-labelledby="doresHeading">
           <div class="landing-heading-group">
             <span class="badge badge-free">Postar todo dia, sem travar</span>
-            <h2 id="doresHeading" class="landing-title">Você se reconhece em alguma destas?</h2>
-            <p class="landing-lead">Com o gerador pronto no navegador, o seu trabalho passa a ser escrever a ideia e postar.</p>
+            <h2 id="doresHeading" class="landing-title">Qual dessas trava o seu canal hoje?</h2>
+            <p class="landing-lead">Aqui a ideia vira vídeo no navegador. Sobra pra você escrever a frase e publicar.</p>
           </div>
           <ul class="pain-grid">
-            <li><strong>Falta de ideia para o próximo vídeo</strong>20 roteiros virais "E se..." prontos para copiar e testar na prévia.</li>
-            <li><strong>Horas editando um vídeo de um minuto</strong>Você testa a prévia em minutos e, nos planos, exporta o 9:16 limpo.</li>
-            <li><strong>Vergonha de aparecer na câmera</strong>Canal sem rosto: o boneco aparece, você não.</li>
-            <li><strong>Perfil parado há semanas</strong>Prévia grátis agora, vídeo novo hoje, sem instalar nada.</li>
-            <li><strong>Roteiro que fica só no papel</strong>Digite a frase e veja a cena ganhar forma no monitor.</li>
-            <li><strong>Pouco tempo depois do trabalho</strong>Funciona no celular: testa a prévia grátis e, nos planos, baixa e posta de onde estiver.</li>
+            <li><strong>Sem ideia do que postar amanhã</strong>20 roteiros virais "E se..." prontos para copiar e testar na prévia.</li>
+            <li><strong>Uma tarde inteira pra editar um minuto</strong>Você testa a prévia em minutos e, nos planos, exporta o 9:16 limpo.</li>
+            <li><strong>Não quer mostrar o rosto</strong>Canal sem rosto: o boneco aparece, você não.</li>
+            <li><strong>Canal parado faz semanas</strong>Prévia grátis agora, vídeo novo hoje, sem instalar nada.</li>
+            <li><strong>Ideia boa que nunca vira vídeo</strong>Digite a frase e veja a cena ganhar forma no monitor.</li>
+            <li><strong>Só sobra a noite pra produzir</strong>Funciona no celular: testa a prévia grátis e, nos planos, baixa e posta de onde estiver.</li>
           </ul>
+          <div class="vz-grid" aria-label="Fazer na mão ou com o StudioStick">
+            <div class="vz-col vz-off"><h3>Fazendo tudo na mão</h3><ul><li>Pensar no tema e escrever o texto</li><li>Desenhar ou montar cada cena</li><li>Gravar ou gerar a voz e sincronizar</li><li>Cortar no 9:16 e exportar</li></ul></div>
+            <div class="vz-vs" aria-hidden="true">VS</div>
+            <div class="vz-col vz-on"><h3>Com o StudioStick</h3><ul><li>Você digita a ideia "E se..."</li><li>O boneco e as cenas saem sozinhos</li><li>A narração em pt-BR entra no download</li><li>O vídeo já sai vertical, pronto pra subir</li></ul></div>
+          </div>
           <div class="v2-cta-row"><a class="btn btn-primary" href="#gerador">Gerar minha prévia grátis agora</a></div>
         </section>
 
@@ -751,13 +776,14 @@
             <table class="vs-table vs-table-3">
               <thead><tr><th scope="col"></th><th scope="col" class="vs-us">StudioStick IA</th><th scope="col">Pack de vídeos prontos</th><th scope="col">Curso pra montar no PC</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Vídeo original seu</th><td class="vs-us">Sim, gerado da sua ideia</td><td>Não, o mesmo arquivo vai pra todo comprador</td><td>Sim, depois de montar tudo</td></tr>
-                <tr><th scope="row">Quantidade</th><td class="vs-us">Ilimitada</td><td>Fechada no tamanho do pack</td><td>Depende do seu tempo</td></tr>
+                <tr><th scope="row">Vídeo original seu</th><td class="vs-us">Sim, gerado da sua ideia</td><td>Não, os mesmos vídeos vão pra todo comprador</td><td>Sim, depois de montar tudo</td></tr>
+                <tr><th scope="row">Quantidade</th><td class="vs-us">Ilimitada</td><td>Fechada no pack, com só uma parte liberada na hora</td><td>Depende do seu tempo</td></tr>
+                <tr><th scope="row">Escolher o tema</th><td class="vs-us">Qualquer ideia que você digitar</td><td>Só os temas que vieram nas pastas</td><td>Você escolhe</td></tr>
                 <tr><th scope="row">Precisa instalar ou programar</th><td class="vs-us">Não, abre no navegador</td><td>Não</td><td>Sim, ferramentas no computador</td></tr>
-                <tr><th scope="row">Narração em pt-BR</th><td class="vs-us">Já vem no vídeo baixado</td><td>Varia de pack pra pack</td><td>Você configura</td></tr>
-                <tr><th scope="row">Testar antes de pagar</th><td class="vs-us">Prévia grátis de 10s, sem cadastro</td><td>Só vê depois de pagar</td><td>Só vê depois de pagar</td></tr>
+                <tr><th scope="row">Narração em pt-BR</th><td class="vs-us">Já vem no vídeo baixado</td><td>Já gravada, igual pra todo comprador</td><td>Você configura</td></tr>
+                <tr><th scope="row">Testar antes de pagar</th><td class="vs-us">Prévia grátis de 10s, sem cadastro</td><td>Mostra amostras, não o vídeo que você vai postar</td><td>Só vê depois de pagar</td></tr>
                 <tr><th scope="row">Risco nas plataformas</th><td class="vs-us">Conteúdo seu, feito pro seu canal</td><td>Pode cair na regra de conteúdo reutilizado</td><td>Baixo, se o conteúdo for seu</td></tr>
-                <tr><th scope="row">Preço</th><td class="vs-us">R$ 37 ou R$ 67, uma vez (+ R$ 0,99 de taxa do checkout)</td><td>Pagamento único</td><td>Pagamento único + ferramentas à parte</td></tr>
+                <tr><th scope="row">Preço</th><td class="vs-us">R$ 37 ou R$ 67, uma vez (+ R$ 0,99 de taxa do checkout)</td><td>Pagamento único, sem mensalidade</td><td>Pagamento único + ferramentas à parte</td></tr>
               </tbody>
             </table>
           </div>
@@ -1104,6 +1130,8 @@
                       </span>
                       <span>Guia Rápido de Voz IA Gratuita passo a passo + Pack com 20 Roteiros Virais "E se..."</span>
                     </li>
+                    <li class="doc-plan-item plan-off"><span class="plan-off-mark" aria-hidden="true">✕</span><span><b>Só no Pro:</b> vídeos de até 65s em Full HD</span></li>
+                    <li class="doc-plan-item plan-off"><span class="plan-off-mark" aria-hidden="true">✕</span><span><b>Só no Pro:</b> 4 prompts de roteiro e novos bonecos sem pagar de novo</span></li>
                   </ul>
                 </div>
 
@@ -1116,6 +1144,7 @@
                 >
                   Quero o Plano Básico (R$ 37)
                 </a>
+                <p class="plan-trust"><span>🔒 Compra segura</span><span>✉️ Acesso por e-mail</span><span>↩️ 7 dias de garantia</span></p>
               </article>
 
               <article class="doc-plan-card doc-plan-card-pro" aria-labelledby="cardProHeading">
@@ -1177,6 +1206,7 @@
                 >
                   Quero o Plano Pro (R$ 67)
                 </a>
+                <p class="plan-trust"><span>🔒 Compra segura</span><span>✉️ Acesso por e-mail</span><span>↩️ 7 dias de garantia</span></p>
               </article>
             </div>
 
