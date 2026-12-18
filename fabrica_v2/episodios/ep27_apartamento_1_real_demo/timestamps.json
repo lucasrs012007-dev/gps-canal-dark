@@ -1,0 +1,205 @@
+{
+ "fonte": "roteiro da demo (SEM voz): tempos ESTIMADOS ~2,7 palavras/s; ao gravar a voz, trocar por ASR do master",
+ "estimado": true,
+ "duracao_s": 10.0,
+ "segmentos": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "end": 2.1,
+   "fala_ini": 0.2,
+   "fala_fim": 1.85,
+   "subtitle": "Esse apê custa 1 real."
+  },
+  {
+   "id": "S02",
+   "start": 2.1,
+   "end": 4.2,
+   "fala_ini": 2.3,
+   "fala_fim": 4.05,
+   "subtitle": "Ninguém passa da primeira noite."
+  },
+  {
+   "id": "S03",
+   "start": 4.2,
+   "end": 6.4,
+   "fala_ini": 4.35,
+   "fala_fim": 6.3,
+   "subtitle": "Cláusula 7: às 3h, não olhe o espelho."
+  },
+  {
+   "id": "S04",
+   "start": 6.4,
+   "end": 8.2,
+   "fala_ini": 6.55,
+   "fala_fim": 8.05,
+   "subtitle": "Ele assinou igual termo de celular."
+  },
+  {
+   "id": "S05",
+   "start": 8.2,
+   "end": 10.0,
+   "fala_ini": 8.6,
+   "fala_fim": 9.25,
+   "subtitle": "Três horas."
+  }
+ ],
+ "palavras": [
+  {
+   "seg": "S01",
+   "palavra": "Esse",
+   "inicio_s": 0.2,
+   "fim_s": 0.42
+  },
+  {
+   "seg": "S01",
+   "palavra": "apê",
+   "inicio_s": 0.42,
+   "fim_s": 0.72
+  },
+  {
+   "seg": "S01",
+   "palavra": "custa",
+   "inicio_s": 0.72,
+   "fim_s": 1.02
+  },
+  {
+   "seg": "S01",
+   "palavra": "1",
+   "inicio_s": 1.02,
+   "fim_s": 1.25
+  },
+  {
+   "seg": "S01",
+   "palavra": "real.",
+   "inicio_s": 1.25,
+   "fim_s": 1.85
+  },
+  {
+   "seg": "S02",
+   "palavra": "Ninguém",
+   "inicio_s": 2.3,
+   "fim_s": 2.7
+  },
+  {
+   "seg": "S02",
+   "palavra": "passa",
+   "inicio_s": 2.7,
+   "fim_s": 3.0
+  },
+  {
+   "seg": "S02",
+   "palavra": "da",
+   "inicio_s": 3.0,
+   "fim_s": 3.12
+  },
+  {
+   "seg": "S02",
+   "palavra": "primeira",
+   "inicio_s": 3.12,
+   "fim_s": 3.55
+  },
+  {
+   "seg": "S02",
+   "palavra": "noite.",
+   "inicio_s": 3.55,
+   "fim_s": 4.05
+  },
+  {
+   "seg": "S03",
+   "palavra": "Cláusula",
+   "inicio_s": 4.35,
+   "fim_s": 4.8
+  },
+  {
+   "seg": "S03",
+   "palavra": "7:",
+   "inicio_s": 4.8,
+   "fim_s": 5.05
+  },
+  {
+   "seg": "S03",
+   "palavra": "às",
+   "inicio_s": 5.05,
+   "fim_s": 5.17
+  },
+  {
+   "seg": "S03",
+   "palavra": "3h,",
+   "inicio_s": 5.17,
+   "fim_s": 5.45
+  },
+  {
+   "seg": "S03",
+   "palavra": "não",
+   "inicio_s": 5.5,
+   "fim_s": 5.65
+  },
+  {
+   "seg": "S03",
+   "palavra": "olhe",
+   "inicio_s": 5.65,
+   "fim_s": 5.85
+  },
+  {
+   "seg": "S03",
+   "palavra": "o",
+   "inicio_s": 5.85,
+   "fim_s": 5.92
+  },
+  {
+   "seg": "S03",
+   "palavra": "espelho.",
+   "inicio_s": 5.92,
+   "fim_s": 6.3
+  },
+  {
+   "seg": "S04",
+   "palavra": "Ele",
+   "inicio_s": 6.55,
+   "fim_s": 6.7
+  },
+  {
+   "seg": "S04",
+   "palavra": "assinou",
+   "inicio_s": 6.7,
+   "fim_s": 7.05
+  },
+  {
+   "seg": "S04",
+   "palavra": "igual",
+   "inicio_s": 7.05,
+   "fim_s": 7.3
+  },
+  {
+   "seg": "S04",
+   "palavra": "termo",
+   "inicio_s": 7.3,
+   "fim_s": 7.55
+  },
+  {
+   "seg": "S04",
+   "palavra": "de",
+   "inicio_s": 7.55,
+   "fim_s": 7.62
+  },
+  {
+   "seg": "S04",
+   "palavra": "celular.",
+   "inicio_s": 7.62,
+   "fim_s": 8.05
+  },
+  {
+   "seg": "S05",
+   "palavra": "Três",
+   "inicio_s": 8.6,
+   "fim_s": 8.85
+  },
+  {
+   "seg": "S05",
+   "palavra": "horas.",
+   "inicio_s": 8.85,
+   "fim_s": 9.25
+  }
+ ]
+}

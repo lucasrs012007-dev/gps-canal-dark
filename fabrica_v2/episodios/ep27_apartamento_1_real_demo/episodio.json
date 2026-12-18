@@ -1,0 +1,19 @@
+{
+ "episodio": "ep27_apartamento_1_real_demo",
+ "titulo": "Apartamento 1 Real",
+ "tipo": "demo de validação (gancho + regra)",
+ "fps": 60,
+ "total_frames": 600,
+ "duracao_s": 10.0,
+ "resolucao": [
+  1080,
+  1920
+ ],
+ "resolucao_leve": [
+  540,
+  960
+ ],
+ "voz": "nenhuma (demo sem voz; não gerar sem OK)",
+ "maldicao": "fica para a versão completa",
+ "status": "não publicado"
+}

@@ -1,0 +1,62 @@
+{
+ "quadros": 600,
+ "fps": 60,
+ "erros_console": 0,
+ "checklist": {
+  "paradoxo_gancho": {
+   "nota": "\"Esse apê custa 1 real\" na fachada sob chuva/raio + \"Ninguém passa da primeira noite\"",
+   "ok": true
+  },
+  "numero_diegetico": {
+   "nota": "R$ 1,00 na placa da janela (A2) e no contrato (B/C) dentro do quadro",
+   "ok": true
+  },
+  "pov_cetico": {
+   "nota": "o cético segura o contrato (mão sobre a borda do papel); C = o que ele vê",
+   "ok": true
+  },
+  "regra": {
+   "nota": "cláusula 7 acende (às 3h, não olhe o espelho) na legenda da regra",
+   "ok": true
+  },
+  "analogia_celular": {
+   "nota": "assina sem ler + \"Li e aceito\" marcado no PLIM, legenda \"termo de celular\"",
+   "ok": true
+  },
+  "relogio_3h": {
+   "nota": "relógio da parede vira 03:00:00 na badalada (8,60 s)",
+   "ok": true
+  },
+  "pista_espelho": {
+   "nota": "ele olha o espelho, vira (face −1) e o reflexo NÃO vira; no VUMP o reflexo olha a câmera",
+   "ok": true
+  },
+  "sem_maldicao": {
+   "nota": "demo de validação: sem maldição/CTA (entra na versão completa)",
+   "ok": true
+  },
+  "regra_180": {
+   "nota": "toda câmera em +z olhando −z",
+   "ok": true
+  },
+  "cortes_2a3s": {
+   "nota": "nenhum plano > 3 s",
+   "duracoes": [
+    1,
+    1.1,
+    2.1,
+    2.2,
+    1.8,
+    0.8,
+    1
+   ],
+   "ok": true
+  },
+  "contato_mao_papel": {
+   "nota": "sobreposição mão×borda do papel (m) sempre > 0",
+   "min": 0.09,
+   "ok": true
+  }
+ },
+ "ok": true
+}

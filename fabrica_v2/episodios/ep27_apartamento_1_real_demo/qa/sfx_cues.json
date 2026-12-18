@@ -1,0 +1,175 @@
+{
+ "nota": "SFX escancarado entra DEPOIS (regra fixa): pontos marcados aqui e como onomatopeia na tela",
+ "cues": [
+  {
+   "t": 0,
+   "id": "trovao",
+   "txt": "CABRUM!",
+   "cor": "#ffffff",
+   "pos": [
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "t": 0,
+   "ate": 10,
+   "id": "chuva_loop",
+   "txt": null,
+   "nota": "cheia em A1/A2, abafada dentro do apê"
+  },
+  {
+   "t": 1.1,
+   "id": "caixa_registradora",
+   "txt": "KA-CHING!",
+   "cor": "#ffd23f",
+   "pos": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "t": 2.1,
+   "id": "whoosh_corte",
+   "txt": null
+  },
+  {
+   "t": 3.55,
+   "id": "risada_debochada",
+   "txt": "PFF!",
+   "cor": "#ffffff",
+   "pos": [
+    0.3,
+    0.26
+   ]
+  },
+  {
+   "t": 4.2,
+   "id": "whoosh_corte",
+   "txt": null
+  },
+  {
+   "t": 5.92,
+   "id": "sting_grave",
+   "txt": "DUN!",
+   "cor": "#ff4d4d",
+   "pos": [
+    0.72,
+    0.24
+   ]
+  },
+  {
+   "t": 6.6,
+   "ate": 7.5,
+   "id": "caneta_rabisco",
+   "txt": "RISC RISC",
+   "cor": "#9fd8f7",
+   "pos": [
+    0.5,
+    0.22
+   ]
+  },
+  {
+   "t": 7.7,
+   "id": "plim_celular",
+   "txt": "PLIM!",
+   "cor": "#7CFF8A",
+   "pos": [
+    0.7,
+    0.3
+   ]
+  },
+  {
+   "t": 8.2,
+   "ate": 8.6,
+   "id": "tic_tac",
+   "txt": "TIC TAC",
+   "cor": "#ffffff",
+   "pos": [
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "t": 8.6,
+   "id": "badalada_3h",
+   "txt": "DONG!",
+   "cor": "#ffd23f",
+   "pos": [
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "t": 9,
+   "id": "luz_apaga",
+   "txt": null
+  },
+  {
+   "t": 9.45,
+   "id": "sting_espelho",
+   "txt": "VUMP!",
+   "cor": "#c77dff",
+   "pos": [
+    0.62,
+    0.22
+   ]
+  },
+  {
+   "t": 10,
+   "id": "corte_seco",
+   "txt": null
+  }
+ ],
+ "planos": [
+  [
+   "A1",
+   0,
+   1,
+   "S01",
+   "GANCHO: fachada do prédio na chuva, raio"
+  ],
+  [
+   "A2",
+   1,
+   2.1,
+   "S01",
+   "NÚMERO DIEGÉTICO: placa \"ALUGA-SE R$ 1,00\" colada na janela acesa"
+  ],
+  [
+   "B",
+   2.1,
+   4.2,
+   "S02",
+   "PARADOXO + POV CÉTICO: o cético segura o contrato e desdenha"
+  ],
+  [
+   "C",
+   4.2,
+   6.4,
+   "S03",
+   "REGRA (POV do cético): contrato, R$ 1,00, cláusula 7 acende"
+  ],
+  [
+   "D",
+   6.4,
+   8.2,
+   "S04",
+   "ANALOGIA CELULAR: assina sem ler, marca \"Li e aceito\""
+  ],
+  [
+   "E1",
+   8.2,
+   9,
+   "S05",
+   "relógio da parede vira 3:00"
+  ],
+  [
+   "E2",
+   9,
+   10,
+   "S05",
+   "PISTA DO ESPELHO: ele vira, o reflexo não"
+  ]
+ ]
+}
