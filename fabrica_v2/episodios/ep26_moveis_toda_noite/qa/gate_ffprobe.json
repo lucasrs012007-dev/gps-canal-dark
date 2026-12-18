@@ -1,0 +1,30 @@
+{
+ "arquivo": "out/ep26_moveis_toda_noite_1080x1920.mp4",
+ "bytes": 29521068,
+ "video": {
+  "codec": "h264",
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "quadros": 1402,
+  "duracao_s": 46.733333
+ },
+ "audio": {
+  "codec": "aac",
+  "hz": 48000,
+  "canais": 2,
+  "duracao_s": 46.727
+ },
+ "master_s": 46.726803,
+ "container_s": 46.733333,
+ "diferenca_video_audio_s": 0.006333000000005029,
+ "diferenca_video_master_s": 0.006530000000005032,
+ "gate_sincronia": true,
+ "gate_formato": true,
+ "freezedetect": {
+  "n": 0.0005,
+  "d_s": 0.25,
+  "trechos": []
+ },
+ "gate_zero_estatua": true
+}

@@ -1,0 +1,14 @@
+{
+ "episodio_id": "ep26_moveis_toda_noite",
+ "titulo": "E se alguém mudasse seus móveis toda noite? (EP26 completo)",
+ "versao": "completo v1 dirigido pelo audio_manifest S01–S11 (base: demo v3 sala única/worldState)",
+ "scene_module": "./scene_ep26.js",
+ "audio_master": "audio/master_ep26_nikolas_atempo095.wav",
+ "audio_manifest": "audio/audio_manifest.json",
+ "duracao_s": 46.733,
+ "fps": 30,
+ "total_frames": 1402,
+ "resolucao_final": [1080, 1920],
+ "timings_obrigatorios": { "maldicao_S08": [21.428, 26.029], "silencio_revelacao": [26.029, 29.029], "voto_S11": [40.682, 46.836] },
+ "status": "MP4 completo fechado com o master (voz Nikolas 1x, não regenerada). NÃO publicado: aguarda OK do Lucas."
+}

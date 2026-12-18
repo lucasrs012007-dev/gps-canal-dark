@@ -1,0 +1,821 @@
+{
+ "fonte": "audio/audio_manifest.json (texto real da voz) + energia do master",
+ "master": "audio/master_ep26_nikolas_atempo095.wav",
+ "duracao_master_s": 46.727,
+ "estimado": false,
+ "metodo": [
+  "S01 0.000-1.374 1 oracoes, 1 trechos -> pausas_do_audio",
+  "S02 1.474-3.087 1 oracoes, 1 trechos -> pausas_do_audio",
+  "S03 3.187-6.832 2 oracoes, 1 trechos -> proporcional",
+  "S04 8.332-9.348 2 oracoes, 1 trechos -> proporcional",
+  "S05 10.148-12.179 1 oracoes, 1 trechos -> pausas_do_audio",
+  "S06 12.979-16.922 2 oracoes, 2 trechos -> pausas_do_audio",
+  "S07 17.472-20.758 3 oracoes, 3 trechos -> pausas_do_audio",
+  "S08 21.428-26.029 2 oracoes, 2 trechos -> pausas_do_audio",
+  "S09 29.029-31.538 2 oracoes, 2 trechos -> pausas_do_audio",
+  "S10 31.838-40.382 2 oracoes, 2 trechos -> pausas_do_audio",
+  "S11 40.682-46.836 3 oracoes, 1 trechos -> proporcional"
+ ],
+ "segmentos": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 1.374,
+   "subtitle": "Esse sofá anda sozinho."
+  },
+  {
+   "id": "S02",
+   "start": 1.474,
+   "end": 3.087,
+   "subtitle": "Toda noite mudava de lugar."
+  },
+  {
+   "id": "S03",
+   "start": 3.187,
+   "end": 6.832,
+   "subtitle": "O amigo riu, culpou o piso torto e dormiu na sala pra provar."
+  },
+  {
+   "id": "S04",
+   "start": 8.332,
+   "end": 9.348,
+   "subtitle": "Às três, estalou."
+  },
+  {
+   "id": "S05",
+   "start": 10.148,
+   "end": 12.179,
+   "subtitle": "Dedos de garra surgiram por baixo."
+  },
+  {
+   "id": "S06",
+   "start": 12.979,
+   "end": 16.922,
+   "subtitle": "Ele recuou pra porta. Tarde demais: a luz apagou e a saída travou."
+  },
+  {
+   "id": "S07",
+   "start": 17.472,
+   "end": 20.758,
+   "subtitle": "O riso morreu. O chão levantou. O sofá abriu um buraco."
+  },
+  {
+   "id": "S08",
+   "start": 21.428,
+   "end": 26.029,
+   "subtitle": "Você vai virar pai esse ano, se não quer comenta, segue, compartilha e curte."
+  },
+  {
+   "id": "S09",
+   "start": 29.029,
+   "end": 31.538,
+   "subtitle": "Não era fantasma. Tinha alguém lá embaixo."
+  },
+  {
+   "id": "S10",
+   "start": 31.838,
+   "end": 40.382,
+   "subtitle": "Existia um vão sob a sala. Um invasor morava ali há meses. Toda madrugada empurrava o sofá pra abrir o alçapão e nunca devolvia no mesmo lugar."
+  },
+  {
+   "id": "S11",
+   "start": 40.682,
+   "end": 46.836,
+   "subtitle": "Se fosse na sua casa, você ligava pra polícia na hora ou escondia uma câmera antes pra provar? Comenta."
+  }
+ ],
+ "palavras": [
+  {
+   "seg": "S01",
+   "palavra": "Esse",
+   "inicio_s": 0.08,
+   "fim_s": 0.352
+  },
+  {
+   "seg": "S01",
+   "palavra": "sofá",
+   "inicio_s": 0.352,
+   "fim_s": 0.623
+  },
+  {
+   "seg": "S01",
+   "palavra": "anda",
+   "inicio_s": 0.623,
+   "fim_s": 0.895
+  },
+  {
+   "seg": "S01",
+   "palavra": "sozinho.",
+   "inicio_s": 0.895,
+   "fim_s": 1.37
+  },
+  {
+   "seg": "S02",
+   "palavra": "Toda",
+   "inicio_s": 1.48,
+   "fim_s": 1.771
+  },
+  {
+   "seg": "S02",
+   "palavra": "noite",
+   "inicio_s": 1.771,
+   "fim_s": 2.135
+  },
+  {
+   "seg": "S02",
+   "palavra": "mudava",
+   "inicio_s": 2.135,
+   "fim_s": 2.571
+  },
+  {
+   "seg": "S02",
+   "palavra": "de",
+   "inicio_s": 2.571,
+   "fim_s": 2.716
+  },
+  {
+   "seg": "S02",
+   "palavra": "lugar.",
+   "inicio_s": 2.716,
+   "fim_s": 3.08
+  },
+  {
+   "seg": "S03",
+   "palavra": "O",
+   "inicio_s": 3.187,
+   "fim_s": 3.265
+  },
+  {
+   "seg": "S03",
+   "palavra": "amigo",
+   "inicio_s": 3.265,
+   "fim_s": 3.652
+  },
+  {
+   "seg": "S03",
+   "palavra": "riu,",
+   "inicio_s": 3.652,
+   "fim_s": 3.885
+  },
+  {
+   "seg": "S03",
+   "palavra": "culpou",
+   "inicio_s": 3.885,
+   "fim_s": 4.35
+  },
+  {
+   "seg": "S03",
+   "palavra": "o",
+   "inicio_s": 4.35,
+   "fim_s": 4.428
+  },
+  {
+   "seg": "S03",
+   "palavra": "piso",
+   "inicio_s": 4.428,
+   "fim_s": 4.738
+  },
+  {
+   "seg": "S03",
+   "palavra": "torto",
+   "inicio_s": 4.738,
+   "fim_s": 5.126
+  },
+  {
+   "seg": "S03",
+   "palavra": "e",
+   "inicio_s": 5.126,
+   "fim_s": 5.203
+  },
+  {
+   "seg": "S03",
+   "palavra": "dormiu",
+   "inicio_s": 5.203,
+   "fim_s": 5.669
+  },
+  {
+   "seg": "S03",
+   "palavra": "na",
+   "inicio_s": 5.669,
+   "fim_s": 5.824
+  },
+  {
+   "seg": "S03",
+   "palavra": "sala",
+   "inicio_s": 5.824,
+   "fim_s": 6.134
+  },
+  {
+   "seg": "S03",
+   "palavra": "pra",
+   "inicio_s": 6.134,
+   "fim_s": 6.367
+  },
+  {
+   "seg": "S03",
+   "palavra": "provar.",
+   "inicio_s": 6.367,
+   "fim_s": 6.832
+  },
+  {
+   "seg": "S04",
+   "palavra": "Às",
+   "inicio_s": 8.332,
+   "fim_s": 8.488
+  },
+  {
+   "seg": "S04",
+   "palavra": "três,",
+   "inicio_s": 8.488,
+   "fim_s": 8.801
+  },
+  {
+   "seg": "S04",
+   "palavra": "estalou.",
+   "inicio_s": 8.801,
+   "fim_s": 9.348
+  },
+  {
+   "seg": "S05",
+   "palavra": "Dedos",
+   "inicio_s": 10.12,
+   "fim_s": 10.481
+  },
+  {
+   "seg": "S05",
+   "palavra": "de",
+   "inicio_s": 10.481,
+   "fim_s": 10.625
+  },
+  {
+   "seg": "S05",
+   "palavra": "garra",
+   "inicio_s": 10.625,
+   "fim_s": 10.986
+  },
+  {
+   "seg": "S05",
+   "palavra": "surgiram",
+   "inicio_s": 10.986,
+   "fim_s": 11.563
+  },
+  {
+   "seg": "S05",
+   "palavra": "por",
+   "inicio_s": 11.563,
+   "fim_s": 11.779
+  },
+  {
+   "seg": "S05",
+   "palavra": "baixo.",
+   "inicio_s": 11.779,
+   "fim_s": 12.14
+  },
+  {
+   "seg": "S06",
+   "palavra": "Ele",
+   "inicio_s": 12.94,
+   "fim_s": 13.153
+  },
+  {
+   "seg": "S06",
+   "palavra": "recuou",
+   "inicio_s": 13.153,
+   "fim_s": 13.579
+  },
+  {
+   "seg": "S06",
+   "palavra": "pra",
+   "inicio_s": 13.579,
+   "fim_s": 13.793
+  },
+  {
+   "seg": "S06",
+   "palavra": "porta.",
+   "inicio_s": 13.793,
+   "fim_s": 14.148
+  },
+  {
+   "seg": "S06",
+   "palavra": "Tarde",
+   "inicio_s": 14.148,
+   "fim_s": 14.503
+  },
+  {
+   "seg": "S06",
+   "palavra": "demais:",
+   "inicio_s": 14.503,
+   "fim_s": 14.929
+  },
+  {
+   "seg": "S06",
+   "palavra": "a",
+   "inicio_s": 14.929,
+   "fim_s": 15.001
+  },
+  {
+   "seg": "S06",
+   "palavra": "luz",
+   "inicio_s": 15.001,
+   "fim_s": 15.214
+  },
+  {
+   "seg": "S06",
+   "palavra": "apagou",
+   "inicio_s": 15.214,
+   "fim_s": 15.64
+  },
+  {
+   "seg": "S06",
+   "palavra": "e",
+   "inicio_s": 15.77,
+   "fim_s": 15.855
+  },
+  {
+   "seg": "S06",
+   "palavra": "a",
+   "inicio_s": 15.855,
+   "fim_s": 15.939
+  },
+  {
+   "seg": "S06",
+   "palavra": "saída",
+   "inicio_s": 15.939,
+   "fim_s": 16.362
+  },
+  {
+   "seg": "S06",
+   "palavra": "travou.",
+   "inicio_s": 16.362,
+   "fim_s": 16.87
+  },
+  {
+   "seg": "S07",
+   "palavra": "O",
+   "inicio_s": 17.43,
+   "fim_s": 17.487
+  },
+  {
+   "seg": "S07",
+   "palavra": "riso",
+   "inicio_s": 17.487,
+   "fim_s": 17.716
+  },
+  {
+   "seg": "S07",
+   "palavra": "morreu.",
+   "inicio_s": 17.716,
+   "fim_s": 18.06
+  },
+  {
+   "seg": "S07",
+   "palavra": "O",
+   "inicio_s": 18.19,
+   "fim_s": 18.248
+  },
+  {
+   "seg": "S07",
+   "palavra": "chão",
+   "inicio_s": 18.248,
+   "fim_s": 18.482
+  },
+  {
+   "seg": "S07",
+   "palavra": "levantou.",
+   "inicio_s": 18.482,
+   "fim_s": 18.95
+  },
+  {
+   "seg": "S07",
+   "palavra": "O",
+   "inicio_s": 19.36,
+   "fim_s": 19.417
+  },
+  {
+   "seg": "S07",
+   "palavra": "sofá",
+   "inicio_s": 19.417,
+   "fim_s": 19.646
+  },
+  {
+   "seg": "S07",
+   "palavra": "abriu",
+   "inicio_s": 19.646,
+   "fim_s": 19.932
+  },
+  {
+   "seg": "S07",
+   "palavra": "um",
+   "inicio_s": 19.932,
+   "fim_s": 20.047
+  },
+  {
+   "seg": "S07",
+   "palavra": "buraco.",
+   "inicio_s": 20.047,
+   "fim_s": 20.39
+  },
+  {
+   "seg": "S08",
+   "palavra": "Você",
+   "inicio_s": 21.57,
+   "fim_s": 21.805
+  },
+  {
+   "seg": "S08",
+   "palavra": "vai",
+   "inicio_s": 21.805,
+   "fim_s": 21.98
+  },
+  {
+   "seg": "S08",
+   "palavra": "virar",
+   "inicio_s": 21.98,
+   "fim_s": 22.274
+  },
+  {
+   "seg": "S08",
+   "palavra": "pai",
+   "inicio_s": 22.274,
+   "fim_s": 22.45
+  },
+  {
+   "seg": "S08",
+   "palavra": "esse",
+   "inicio_s": 22.45,
+   "fim_s": 22.684
+  },
+  {
+   "seg": "S08",
+   "palavra": "ano,",
+   "inicio_s": 22.684,
+   "fim_s": 22.86
+  },
+  {
+   "seg": "S08",
+   "palavra": "se",
+   "inicio_s": 23.62,
+   "fim_s": 23.742
+  },
+  {
+   "seg": "S08",
+   "palavra": "não",
+   "inicio_s": 23.742,
+   "fim_s": 23.925
+  },
+  {
+   "seg": "S08",
+   "palavra": "quer",
+   "inicio_s": 23.925,
+   "fim_s": 24.169
+  },
+  {
+   "seg": "S08",
+   "palavra": "comenta,",
+   "inicio_s": 24.169,
+   "fim_s": 24.597
+  },
+  {
+   "seg": "S08",
+   "palavra": "segue,",
+   "inicio_s": 24.597,
+   "fim_s": 24.902
+  },
+  {
+   "seg": "S08",
+   "palavra": "compartilha",
+   "inicio_s": 24.902,
+   "fim_s": 25.574
+  },
+  {
+   "seg": "S08",
+   "palavra": "e",
+   "inicio_s": 25.574,
+   "fim_s": 25.635
+  },
+  {
+   "seg": "S08",
+   "palavra": "curte.",
+   "inicio_s": 25.635,
+   "fim_s": 25.94
+  },
+  {
+   "seg": "S09",
+   "palavra": "Não",
+   "inicio_s": 28.979,
+   "fim_s": 29.264
+  },
+  {
+   "seg": "S09",
+   "palavra": "era",
+   "inicio_s": 29.264,
+   "fim_s": 29.549
+  },
+  {
+   "seg": "S09",
+   "palavra": "fantasma.",
+   "inicio_s": 29.549,
+   "fim_s": 30.31
+  },
+  {
+   "seg": "S09",
+   "palavra": "Tinha",
+   "inicio_s": 30.46,
+   "fim_s": 30.705
+  },
+  {
+   "seg": "S09",
+   "palavra": "alguém",
+   "inicio_s": 30.705,
+   "fim_s": 30.999
+  },
+  {
+   "seg": "S09",
+   "palavra": "lá",
+   "inicio_s": 30.999,
+   "fim_s": 31.097
+  },
+  {
+   "seg": "S09",
+   "palavra": "embaixo.",
+   "inicio_s": 31.097,
+   "fim_s": 31.44
+  },
+  {
+   "seg": "S10",
+   "palavra": "Existia",
+   "inicio_s": 31.83,
+   "fim_s": 32.359
+  },
+  {
+   "seg": "S10",
+   "palavra": "um",
+   "inicio_s": 32.359,
+   "fim_s": 32.511
+  },
+  {
+   "seg": "S10",
+   "palavra": "vão",
+   "inicio_s": 32.511,
+   "fim_s": 32.738
+  },
+  {
+   "seg": "S10",
+   "palavra": "sob",
+   "inicio_s": 32.738,
+   "fim_s": 32.965
+  },
+  {
+   "seg": "S10",
+   "palavra": "a",
+   "inicio_s": 32.965,
+   "fim_s": 33.04
+  },
+  {
+   "seg": "S10",
+   "palavra": "sala.",
+   "inicio_s": 33.04,
+   "fim_s": 33.343
+  },
+  {
+   "seg": "S10",
+   "palavra": "Um",
+   "inicio_s": 33.343,
+   "fim_s": 33.494
+  },
+  {
+   "seg": "S10",
+   "palavra": "invasor",
+   "inicio_s": 33.494,
+   "fim_s": 34.024
+  },
+  {
+   "seg": "S10",
+   "palavra": "morava",
+   "inicio_s": 34.024,
+   "fim_s": 34.477
+  },
+  {
+   "seg": "S10",
+   "palavra": "ali",
+   "inicio_s": 34.477,
+   "fim_s": 34.704
+  },
+  {
+   "seg": "S10",
+   "palavra": "há",
+   "inicio_s": 34.704,
+   "fim_s": 34.856
+  },
+  {
+   "seg": "S10",
+   "palavra": "meses.",
+   "inicio_s": 34.856,
+   "fim_s": 35.234
+  },
+  {
+   "seg": "S10",
+   "palavra": "Toda",
+   "inicio_s": 35.234,
+   "fim_s": 35.536
+  },
+  {
+   "seg": "S10",
+   "palavra": "madrugada",
+   "inicio_s": 35.536,
+   "fim_s": 36.217
+  },
+  {
+   "seg": "S10",
+   "palavra": "empurrava",
+   "inicio_s": 36.217,
+   "fim_s": 36.898
+  },
+  {
+   "seg": "S10",
+   "palavra": "o",
+   "inicio_s": 36.898,
+   "fim_s": 36.973
+  },
+  {
+   "seg": "S10",
+   "palavra": "sofá",
+   "inicio_s": 36.973,
+   "fim_s": 37.276
+  },
+  {
+   "seg": "S10",
+   "palavra": "pra",
+   "inicio_s": 37.276,
+   "fim_s": 37.503
+  },
+  {
+   "seg": "S10",
+   "palavra": "abrir",
+   "inicio_s": 37.503,
+   "fim_s": 37.881
+  },
+  {
+   "seg": "S10",
+   "palavra": "o",
+   "inicio_s": 37.881,
+   "fim_s": 37.957
+  },
+  {
+   "seg": "S10",
+   "palavra": "alçapão",
+   "inicio_s": 37.957,
+   "fim_s": 38.486
+  },
+  {
+   "seg": "S10",
+   "palavra": "e",
+   "inicio_s": 38.486,
+   "fim_s": 38.562
+  },
+  {
+   "seg": "S10",
+   "palavra": "nunca",
+   "inicio_s": 38.562,
+   "fim_s": 38.94
+  },
+  {
+   "seg": "S10",
+   "palavra": "devolvia",
+   "inicio_s": 39.11,
+   "fim_s": 39.582
+  },
+  {
+   "seg": "S10",
+   "palavra": "no",
+   "inicio_s": 39.582,
+   "fim_s": 39.7
+  },
+  {
+   "seg": "S10",
+   "palavra": "mesmo",
+   "inicio_s": 39.7,
+   "fim_s": 39.995
+  },
+  {
+   "seg": "S10",
+   "palavra": "lugar.",
+   "inicio_s": 39.995,
+   "fim_s": 40.29
+  },
+  {
+   "seg": "S11",
+   "palavra": "Se",
+   "inicio_s": 40.682,
+   "fim_s": 40.832
+  },
+  {
+   "seg": "S11",
+   "palavra": "fosse",
+   "inicio_s": 40.832,
+   "fim_s": 41.207
+  },
+  {
+   "seg": "S11",
+   "palavra": "na",
+   "inicio_s": 41.207,
+   "fim_s": 41.357
+  },
+  {
+   "seg": "S11",
+   "palavra": "sua",
+   "inicio_s": 41.357,
+   "fim_s": 41.583
+  },
+  {
+   "seg": "S11",
+   "palavra": "casa,",
+   "inicio_s": 41.583,
+   "fim_s": 41.883
+  },
+  {
+   "seg": "S11",
+   "palavra": "você",
+   "inicio_s": 41.883,
+   "fim_s": 42.183
+  },
+  {
+   "seg": "S11",
+   "palavra": "ligava",
+   "inicio_s": 42.183,
+   "fim_s": 42.633
+  },
+  {
+   "seg": "S11",
+   "palavra": "pra",
+   "inicio_s": 42.633,
+   "fim_s": 42.858
+  },
+  {
+   "seg": "S11",
+   "palavra": "polícia",
+   "inicio_s": 42.858,
+   "fim_s": 43.384
+  },
+  {
+   "seg": "S11",
+   "palavra": "na",
+   "inicio_s": 43.384,
+   "fim_s": 43.534
+  },
+  {
+   "seg": "S11",
+   "palavra": "hora",
+   "inicio_s": 43.534,
+   "fim_s": 43.834
+  },
+  {
+   "seg": "S11",
+   "palavra": "ou",
+   "inicio_s": 43.834,
+   "fim_s": 43.984
+  },
+  {
+   "seg": "S11",
+   "palavra": "escondia",
+   "inicio_s": 43.984,
+   "fim_s": 44.585
+  },
+  {
+   "seg": "S11",
+   "palavra": "uma",
+   "inicio_s": 44.585,
+   "fim_s": 44.81
+  },
+  {
+   "seg": "S11",
+   "palavra": "câmera",
+   "inicio_s": 44.81,
+   "fim_s": 45.26
+  },
+  {
+   "seg": "S11",
+   "palavra": "antes",
+   "inicio_s": 45.26,
+   "fim_s": 45.635
+  },
+  {
+   "seg": "S11",
+   "palavra": "pra",
+   "inicio_s": 45.635,
+   "fim_s": 45.86
+  },
+  {
+   "seg": "S11",
+   "palavra": "provar?",
+   "inicio_s": 45.86,
+   "fim_s": 46.311
+  },
+  {
+   "seg": "S11",
+   "palavra": "Comenta.",
+   "inicio_s": 46.311,
+   "fim_s": 46.836
+  }
+ ]
+}
