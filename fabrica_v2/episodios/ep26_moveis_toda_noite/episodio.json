@@ -1,14 +1,17 @@
 {
  "episodio_id": "ep26_moveis_toda_noite",
  "titulo": "E se alguém mudasse seus móveis toda noite? (EP26 completo)",
- "versao": "completo v1 dirigido pelo audio_manifest S01–S11 (base: demo v3 sala única/worldState)",
+ "versao": "completo v2: master realinhado (mesma voz, pausas nas fronteiras reais), 60 fps reais, CTA1 selo da maldição, CTA2 '1 OU 2?' → COMENTA EU QUERO! no fechamento",
  "scene_module": "./scene_ep26.js",
- "audio_master": "audio/master_ep26_nikolas_atempo095.wav",
+ "audio_master": "audio/master_ep26_nikolas_realinhado.wav",
+ "audio_master_v1_com_defeito": "audio/master_ep26_nikolas_atempo095.wav",
  "audio_manifest": "audio/audio_manifest.json",
+ "audio_manifest_realinhado": "audio/audio_manifest_realinhado.json",
  "duracao_s": 46.733,
- "fps": 30,
- "total_frames": 1402,
+ "fps": 60,
+ "total_frames": 2804,
  "resolucao_final": [1080, 1920],
+ "resolucao_leve": [540, 960],
  "timings_obrigatorios": { "maldicao_S08": [21.428, 26.029], "silencio_revelacao": [26.029, 29.029], "voto_S11": [40.682, 46.836] },
- "status": "MP4 completo fechado com o master (voz Nikolas 1x, não regenerada). NÃO publicado: aguarda OK do Lucas."
+ "status": "NÃO publicado/agendado: aguarda validação inline do Lucas + auditoria Gemini."
 }

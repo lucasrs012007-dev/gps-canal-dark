@@ -1,5 +1,7 @@
-// EP26 COMPLETO (46.733s = 1402 quadros a 30 fps) — "Esse sofá anda sozinho" — dirigido pelo audio/audio_manifest.json (S01–S11)
-// sobre o master audio/master_ep26_nikolas_atempo095.wav (46.727s, atempo 0.95, voz Nikolas 1x, NÃO regenerar).
+// EP26 COMPLETO v2 (46.733s = 2804 quadros a 60 fps REAIS: tudo é função contínua de t, sem passo de 30 fps nem redesenho a 15 fps)
+// "Esse sofá anda sozinho" — dirigido pelo manifesto S01–S11 sobre audio/master_ep26_nikolas_realinhado.wav (46.727s; MESMA voz Nikolas,
+// atempo 0.95, NÃO regenerada: só os silêncios foram reposicionados nas fronteiras reais — ver realinha_audio.py).
+// Beats presos às palavras reais (timestamps.json ← ASR da fala contínua). CTA1 = selo da maldição; CTA2 = "1 OU 2?" → COMENTA EU QUERO! no fechamento.
 // Molde EP04/Ricks: 2D contorno grosso (personagens em canvas) sobre 3D claro (Three.js). Base: demo v3 (sala única + worldState).
 // Timings obrigatórios: maldição 21.43–26.03 (S08), silêncio da revelação 26.03–29.03 (invasor aparece ANTES de S09), voto 40.68–fim (S11).
 // Regras: UMA sala (roomGroup, nunca espelhada) + worldState = função PURA do tempo; regra dos 180° (toda câmera em +z olhando −z);
@@ -9,56 +11,66 @@
 // Flashback didático (S10, 31.84–40.68) = corte transversal do vão; é o único trecho com outro tempo (madrugada de meses atrás → manhã),
 // por isso o sofá parte de CASA e termina em FORA1 — exatamente a posição da manhã do S02 ("nunca devolvia no mesmo lugar").
 import * as THREE from 'three';
-export const FPS = 30, TOTAL = 1402, DUR = TOTAL / FPS; // 46.7333s (master 46.727s → Δ 0.006s)
+export const FPS = 60, TOTAL = 2804, DUR = TOTAL / FPS; // 46.7333s (master 46.727s → Δ 0.006s)
 export const SAFE = { l: .06, r: .86, t: .09, b: .80 };
 // Tempos-chave (s) — vêm do manifesto/timestamps (palavra real no master)
 export const K = {
   curseIni: 21.428, curseFim: 26.029, revealIni: 26.029, revealFim: 29.029, voteIni: 40.682, voteFim: 46.836,
-  riuIni: 3.187, riuFim: 3.95, push: [4.75, 5.45], estalou: 8.85, garra: { ini: 10.35, contato: 10.62, aperto: 10.80, solta: 11.55, fora: 11.95 },
-  slam: 14.55, apagou: 15.25, macaneta: 15.75, travou: 16.40, levanta: [18.25, 18.95], empurra: 19.40, solta: [19.66, 19.80], abre: [19.75, 20.05],
-  sobe: [26.20, 26.85], fb: [31.838, 40.682], fbLift: [36.95, 37.40], fbShove: 37.50, policia: 42.858, camera: 44.81, comenta: 45.90,
+  riuIni: 3.34, riuFim: 4.234, push: [4.828, 5.459], estalou: 9.049, garra: { ini: 10.566, contato: 10.904, aperto: 11.018, solta: 11.854, fora: 12.242 },
+  slam: 14.455, apagou: 15.354, macaneta: 15.804, travou: 16.333, levanta: [18.507, 19.333], empurra: 19.991, solta: [20.5, 20.647], abre: [20.594, 20.946],
+  sobe: [26.204, 26.869], fb: [31.838, 40.682], fbLift: [36.954, 37.426], fbShove: 37.514, policia: 42.692, camera: 44.272, comenta: 45.063,
 };
 export const PLANOS = [
-  ['A', 0, 1.474, 'S01', 'Gancho: sofá já deslizando no quadro 0 (easeOutCubic), câmera travada, refs fixas'],
-  ['B1', 1.474, 2.35, 'S02', 'Manhã: sofá fora do tapete; amigo cético olha o sofá, Zeca aponta'],
-  ['B2', 2.35, 3.187, 'S02', 'Close do cético olhando o sofá (sem rir)'],
-  ['C', 3.187, 3.95, 'S03', '"O amigo riu": riso curto apontando pro Zeca'],
-  ['D', 3.95, 4.75, 'S03', '"culpou o piso torto": aponta o piso'],
-  ['E', 4.75, 5.60, 'S03', 'Empurra o sofá de volta (mãos no braço do sofá)'],
-  ['F', 5.60, 7.40, 'S03', 'MATCH CUT noite 23:58: vigília no saco de dormir'],
-  ['G', 7.40, 8.332, 'S03', 'MATCH CUT 03:00 (mesmo eixo, só luar): dormindo'],
-  ['H1', 8.332, 9.45, 'S04', '"Às três, estalou": micro-tranco seco'],
-  ['H2', 9.45, 10.12, 'S04', 'Amigo acorda olhando o sofá'],
-  ['I', 10.12, 12.18, 'S05', 'Garras agarram a base → tranco → retraem'],
-  ['J', 12.18, 12.979, 'S05', 'Levanta do saco olhando o sofá'],
-  ['K', 12.979, 14.45, 'S06', '"Ele recuou pra porta"'],
-  ['L', 14.45, 15.25, 'S06', '"Tarde demais": porta bate'],
-  ['M', 15.25, 16.92, 'S06', 'Blecaute + maçaneta travada'],
-  ['N', 16.92, 17.43, 'S07', 'Vira pro sofá'],
-  ['O', 17.43, 18.19, 'S07', '"O riso morreu": close chocado'],
-  ['P', 18.19, 19.36, 'S07', '"O chão levantou": alçapão sobe e inclina o sofá'],
-  ['Q', 19.36, 20.76, 'S07', '"O sofá abriu um buraco"'],
-  ['R', 20.76, 21.428, 'S07', 'Buraco com brilho'],
-  ['S1', 21.428, 23.60, 'S08', 'MALDIÇÃO: push-in no buraco (1/2)'],
-  ['S2', 23.60, 26.029, 'S08', 'MALDIÇÃO: push-in no buraco (2/2)'],
-  ['T1', 26.029, 27.60, 'REV', 'Silêncio: invasor sobe do buraco e agarra a borda'],
-  ['T2', 27.60, 28.30, 'REV', 'Reação do amigo'],
-  ['T3', 28.30, 29.029, 'REV', 'Invasor encara o amigo'],
-  ['U1', 29.029, 30.40, 'S09', '"Não era fantasma": close do invasor'],
-  ['U2', 30.40, 31.838, 'S09', '"Tinha alguém lá embaixo": dois planos'],
-  ['V1', 31.838, 33.34, 'S10', 'Corte transversal: o vão sob a sala'],
-  ['V2', 33.34, 35.23, 'S10', 'Invasor morava ali há meses'],
-  ['V3a', 35.23, 36.85, 'S10', '03:00 sobe a escada'],
-  ['V3b', 36.85, 38.49, 'S10', 'Empurra o alçapão: sofá desliza'],
-  ['V4', 38.49, 40.682, 'S10', 'Manhã: sofá torto onde parou'],
-  ['W1', 40.682, 43.40, 'S11', 'Voto POLÍCIA vs CÂMERA'],
-  ['W2', 43.40, 45.60, 'S11', 'Voto (sofá fora do lugar + buraco)'],
-  ['W3', 45.60, DUR, 'S11', 'COMENTA EU QUERO + corte seco'],
+  ['A', 0, 1.831, 'S01', 'Gancho: sofá já deslizando no quadro 0 (easeOutCubic), câmera travada, refs fixas'],
+  ['B1', 1.831, 2.517, 'S02', 'Manhã: sofá fora do tapete; amigo cético olha o sofá, Zeca aponta'],
+  ['B2', 2.517, 3.34, 'S02', 'Close do cético olhando o sofá (sem rir)'],
+  ['C', 3.34, 4.234, 'S03', '"O amigo riu": riso curto apontando pro Zeca'],
+  ['D', 4.234, 4.828, 'S03', '"culpou o piso torto": aponta o piso'],
+  ['E', 4.828, 5.556, 'S03', 'Empurra o sofá de volta (mãos no braço do sofá)'],
+  ['F', 5.556, 7.351, 'S03', 'MATCH CUT noite 23:58: vigília no saco de dormir'],
+  ['G', 7.351, 8.3, 'S03', 'MATCH CUT 03:00 (mesmo eixo, só luar): dormindo'],
+  ['H1', 8.3, 9.645, 'S04', '"Às três, estalou": micro-tranco seco'],
+  ['H2', 9.645, 10.311, 'S04', 'Amigo acorda olhando o sofá'],
+  ['I', 10.311, 12.39, 'S05', 'Garras agarram a base → tranco → retraem'],
+  ['J', 12.39, 12.926, 'S05', 'Levanta do saco olhando o sofá'],
+  ['K', 12.926, 14.34, 'S06', '"Ele recuou pra porta"'],
+  ['L', 14.34, 15.354, 'S06', '"Tarde demais": porta bate'],
+  ['M', 15.354, 16.763, 'S06', 'Blecaute + maçaneta travada'],
+  ['N', 16.763, 17.185, 'S07', 'Vira pro sofá'],
+  ['O', 17.185, 18.325, 'S07', '"O riso morreu": close chocado'],
+  ['P', 18.325, 19.865, 'S07', '"O chão levantou": alçapão sobe e inclina o sofá'],
+  ['Q', 19.865, 21.428, 'S07', '"O sofá abriu um buraco"'],
+  ['S1', 21.428, 26.029, 'S08', 'CTA1 MALDIÇÃO: push-in contínuo, luz vinho, garras na borda, amigo aponta pra lente, selo com ícones por palavra'],
+  ['T1', 26.029, 27.637, 'REV', 'Silêncio: invasor sobe do buraco e agarra a borda'],
+  ['T2', 27.637, 28.354, 'REV', 'Reação do amigo'],
+  ['T3', 28.354, 29.029, 'REV', 'Invasor encara o amigo'],
+  ['U1', 29.029, 30.126, 'S09', '"Não era fantasma": close do invasor'],
+  ['U2', 30.126, 31.838, 'S09', '"Tinha alguém lá embaixo": dois planos'],
+  ['V1', 31.838, 33.509, 'S10', 'Corte transversal: o vão sob a sala'],
+  ['V2', 33.509, 35.149, 'S10', 'Invasor morava ali há meses'],
+  ['V3a', 35.149, 36.823, 'S10', '03:00 sobe a escada'],
+  ['V3b', 36.823, 38.405, 'S10', 'Empurra o alçapão: sofá desliza'],
+  ['V4', 38.405, 40.682, 'S10', 'Manhã: sofá torto onde parou'],
+  ['W1', 40.682, 42.692, 'S11', 'CTA2: "1 OU 2?" — os dois olham pra câmera, amigo abre os braços'],
+  ['W2', 42.692, 44.272, 'S11', 'CTA2: amigo aponta o card 1 POLÍCIA na hora da fala'],
+  ['W3', 44.272, 45.592, 'S11', 'CTA2: invasor aponta o card 2 CÂMERA na hora da fala'],
+  ['W4', 45.592, DUR, 'S11', 'Fechamento: COMENTA EU QUERO! (assinatura), amigo aponta pra lente, corte seco'],
 ];
-const MATCH = new Set([5.60, 7.40]); // cortes de match (sem flash)
+const MATCH = new Set([5.556, 7.351]); // cortes de match (sem flash)
 export const SALTOS_DECLARADOS = [K.fb[0], K.fb[1]]; // únicos cortes em que o mundo muda de tempo (entra/sai do flashback)
 let TS = { palavras: [], segmentos: [] }, GRUPOS = [];
-export function definirTimestamps(ts) { if (ts) { TS = ts; GRUPOS = agrupa(ts.palavras || [], ts.segmentos || []); } }
+export function definirTimestamps(ts) { if (ts) { TS = ts; GRUPOS = agrupa(ts.palavras || [], ts.segmentos || []); amarraPalavras(); } }
+const normP = s => s.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, '');
+function palavra(seg, txt) { const q = TS.palavras.find(p => p.seg === seg && normP(p.palavra) === txt); if (!q) throw new Error(`palavra ${seg}/${txt} ausente no timestamps.json`); return q; }
+function amarraPalavras() { // CTA1/CTA2 dirigidos pelas palavras reais do master
+  K.voce = palavra('S08', 'você').inicio_s; K.esseAno = palavra('S08', 'esse').inicio_s; K.seNao = palavra('S08', 'se').inicio_s;
+  K.icones = ['comenta', 'segue', 'compartilha', 'curte'].map(w => palavra('S08', w).inicio_s); K.curteFim = palavra('S08', 'curte').fim_s;
+  K.policia = palavra('S11', 'polícia').inicio_s; K.camera = palavra('S11', 'câmera').inicio_s; K.provar = palavra('S11', 'provar').inicio_s; K.comenta = palavra('S11', 'comenta').inicio_s;
+  K.garraB = { ini: K.curseIni, contato: K.curseIni + .22, aperto: K.curseIni + .34, reaperta: K.seNao, solta: K.curteFim - .15, fora: K.curseFim - .02 };
+  const pl = n => PLANOS.find(p => p[0] === n);
+  pl('W1')[2] = pl('W2')[1] = K.policia; pl('W2')[2] = pl('W3')[1] = K.camera; pl('W3')[2] = pl('W4')[1] = K.comenta;
+  CORTES = PLANOS.slice(1).map(p => p[1]).filter(c => !MATCH.has(c));
+}
 function agrupa(pal, segs = []) { // grupos de até 3 palavras / 17 letras, quebrando na pontuação; nunca cruza segmento
   const g = []; let cur = null;
   for (const p of pal) {
@@ -66,8 +78,8 @@ function agrupa(pal, segs = []) { // grupos de até 3 palavras / 17 letras, queb
     cur.w.push(p); cur.txt = cur.w.map(q => q.palavra).join(' ');
   }
   g.forEach(q => { q.ini = q.w[0].inicio_s; }); g.forEach((q, i) => { const nx = g[i + 1]; q.fim = Math.min(q.w[q.w.length - 1].fim_s + .25, nx ? nx.ini : 1e9); });
-  const jan = Object.fromEntries(segs.map(q => [q.id, q])); // legenda nunca sai da janela do próprio segmento (silêncio da revelação fica limpo)
-  g.forEach(q => { const j = jan[q.seg]; if (j) { q.ini = Math.max(q.ini, j.start); q.fim = Math.min(q.fim, j.end); } });
+  const jan = Object.fromEntries(segs.map(q => [q.id, q])); // legenda segue a FALA real; só não passa do fim do segmento (silêncio da revelação fica limpo)
+  g.forEach(q => { const j = jan[q.seg]; if (j) q.fim = Math.min(q.fim, j.fala_fim != null && j.fala_fim > j.end ? j.fala_fim + .1 : j.end); });
   return g;
 }
 
@@ -90,6 +102,8 @@ export function ajustarTamanho(w, h) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * clamp(k, 0, 1);
 const sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 const ease = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
+const easeIO = k => { k = clamp(k, 0, 1); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }; // push-in (easeInOutCubic)
+const back = k => { k = clamp(k, 0, 1); const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); }; // pop (easeOutBack)
 const frac = v => v - Math.floor(v);
 const hash = n => frac(Math.sin(n * 91.7 + 13.1) * 43758.5453);
 const INK = '#0b0f19';
@@ -127,6 +141,7 @@ const lampLight = new THREE.PointLight(0xffb45e, 0, 12, 1.6); lampLight.position
 const luzCorredor = new THREE.PointLight(0xffc27a, 0, 12, 1.4); luzCorredor.position.set(-10.2, 4.6, -1.3); scene.add(luzCorredor);
 const luzVao = new THREE.PointLight(0xffa040, 0, 9, 1.5); luzVao.position.set(-1.2, -3.2, -5.9); scene.add(luzVao); // lampião do vão
 const luzBuraco = new THREE.PointLight(0xffa040, 0, 7, 1.6); luzBuraco.position.set(.8, .6, -5.1); scene.add(luzBuraco);
+const VINHO = { bg: new THREE.Color(0x2c0812), hemi: new THREE.Color(0xff7a88), chao: new THREE.Color(0x46101e), key: new THREE.Color(0xffa0aa), rim: new THREE.Color(0xff3d58) }; // maldição: vermelho-vinho
 function setLuz(modo) {
   key.position.set(9, 16, 12); scene.fog = null;
   if (modo === 'dia') {
@@ -311,6 +326,7 @@ const pataTex = new THREE.CanvasTexture(pataCv); pataTex.colorSpace = THREE.SRGB
 const pata = new THREE.Mesh(new THREE.PlaneGeometry(PATA_W, PATA_H).translate(0, PATA_H / 2, 0),
   new THREE.MeshStandardMaterial({ map: pataTex, emissive: 0x6a6a78, emissiveMap: pataTex, alphaTest: .45, roughness: 1 }));
 pata.position.set(PATA_X, 0, PATA_Z); pata.visible = false; sofa.add(pata);
+const pataBuraco = [-1, 1].map(() => { const m = new THREE.Mesh(pata.geometry, pata.material); m.visible = false; roomGroup.add(m); return m; }); // CTA1: garras na borda do buraco
 const FUR = '#4a4360', FUR_D = '#2b2636', FUR_L = '#6b6285';
 function desenhaPata(t, k, puxa, aperto) {
   const g = pataG; g.clearRect(0, 0, PCW, PCH);
@@ -382,7 +398,7 @@ function limb(x, a, b, c, d, e, f, lw, cor) { x.strokeStyle = cor; x.lineWidth =
 function listras(x, cor) { x.fillStyle = cor; for (let i = -10; i < 30; i++) x.fillRect(0, i * 36, CW, 14); }
 function desenhaPersonagem(p, t, st) {
   const ra = st.riso ?? 1, tr = st.trem ?? 1, corte = st.corte ?? 0;
-  const k = [Math.floor(t * 15), st.pose, st.expr, st.look, st.roupa, st.anda ? 1 : 0, st.re ? 1 : 0, Math.round(ra * 40), Math.round(tr * 40), Math.round(corte), (st.corteX || []).map(Math.round).join(':'), Math.round((st.inclina || 0) * 100), Math.round((st.olhos ?? 1) * 10), Math.round((st.maoY ?? -1) * 4)].join('|');
+  const k = [Math.round(t * 1000), st.pose, st.expr, st.look, st.roupa, st.anda ? 1 : 0, st.re ? 1 : 0, Math.round(ra * 40), Math.round(tr * 40), Math.round(corte), (st.corteX || []).map(Math.round).join(':'), Math.round((st.inclina || 0) * 100), Math.round((st.olhos ?? 1) * 10), Math.round((st.maoY ?? -1) * 4)].join('|');
   if (p.key === k) return; p.key = k;
   const x = p.ctx, c = p.cfg, pj = st.roupa === 'pijama';
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.lineJoin = 'round';
@@ -456,6 +472,24 @@ function desenhaPersonagem(p, t, st) {
     mao(cx + 92, shY + 92, 19);
     limb(x, cx + 112, shY + 112, cx + 14, shY + 146, cx - 86, shY + 110, 38, INK); limb(x, cx + 112, shY + 112, cx + 14, shY + 146, cx - 86, shY + 110, 26, antebraco);
     mao(cx - 94, shY + 106, 19);
+  } else if (pose === 'pointLens') { // QUEBRA A 4ª PAREDE: braço levantado pra frente, dedo apontado pra lente AO LADO do rosto (punho grande = escorço)
+    const pu = st.pulso ?? 0, hxL = cx + 150, hyL = shY - 96 + wave * .15, r = 40 * (1 + .22 * pu);
+    braco(-1, cx - 112, shY + 92, cx - 116, shY + 176 + wave * .3);
+    braco(1, cx + 168, shY + 20, hxL + 4, hyL + 14, true);
+    depoisCabeca.push(() => { // o punho fica NA FRENTE do rosto/cabelo (eixo z: mão mais perto da câmera)
+      x.fillStyle = pele; x.strokeStyle = INK; x.lineWidth = 10; x.beginPath(); x.arc(hxL, hyL, r, 0, 7); x.fill(); x.stroke();
+      x.lineWidth = 6; for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(hxL - r * .75, hyL + r * .25 + k * r * .24); x.lineTo(hxL - r * .2, hyL + r * .25 + k * r * .24); x.stroke(); }
+      x.fillStyle = pele; x.lineWidth = 9; x.beginPath(); x.arc(hxL + r * .08, hyL - r * .2, r * .44, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = '#f7d9c4'; x.beginPath(); x.ellipse(hxL + r * .08, hyL - r * .26, r * .22, r * .15, 0, 0, 7); x.fill();
+    });
+  } else if (pose === 'pointUp') { // aponta pra CIMA (card logo acima dele)
+    braco(-1, cx - 112, shY + 92, cx - 116, shY + 176 + wave * .3);
+    braco(1, cx + 128, shY - 78, cx + 156, shY - 176 + wave * .3); dedo(cx + 156, shY - 176 + wave * .3, 8, -54);
+  } else if (pose === 'pointUpR') { // aponta pro alto e pro lado (card do outro lado da tela)
+    braco(-1, cx - 112, shY + 92, cx - 116, shY + 176 + wave * .3);
+    braco(1, cx + 162, shY - 34, cx + 222, shY - 122 + wave * .3); dedo(cx + 222, shY - 122 + wave * .3, 44, -40);
+  } else if (pose === 'abre') { // "se fosse na sua casa…?": braços abertos, palmas pra cima, falando com o público
+    for (const s of [-1, 1]) { const yy = shY + 34 + wave * .3 * s; braco(s, cx + s * 160, shY + 74, cx + s * 212, yy, true); maoAberta(cx + s * 212, yy, s); }
   } else if (pose === 'push') { // empurra com as DUAS mãos na altura do braço do sofá (mão de trás atrás da da frente)
     const alvoY = st.maoY ?? 590;
     braco(-1, cx + 70, shY + 110, cx + 168, alvoY + 8);
@@ -548,10 +582,11 @@ const amigo = personagem({ shirt: '#4fae6a', pants: '#2b3648', pele: '#d9a273', 
 const invasor = personagem({ h: 4.9 }); invasor.cfg.invasor = true;
 function desenhaInvasor(p, t, st) {
   const pis = (Math.floor(t * 10) % 37 === 0) ? .1 : 1; // pisca (vida)
-  const k = [Math.floor(t * 15), st.pose, st.look, pis].join('|'); if (p.key === k) return; p.key = k;
+  const k = [Math.round(t * 1000), st.pose, st.look, pis, st.pulso ?? 0].join('|'); if (p.key === k) return; p.key = k;
   const x = p.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CW, CH); x.lineJoin = 'round'; x.lineCap = 'round';
   const cx = 320, pose = st.pose, resp = Math.sin(t * 3.4) * 5, lx = st.look || 0;
-  const rimY = st.rimY ?? 470, headY = pose === 'senta' || pose === 'sono' ? 300 + resp : pose === 'espia' || pose === 'sobe' ? rimY - 150 + resp : 190 + resp;
+  const naBorda = pose === 'espia' || pose === 'sobe' || pose === 'apontaCima';
+  const rimY = st.rimY ?? 470, headY = pose === 'senta' || pose === 'sono' ? 300 + resp : naBorda ? rimY - 150 + resp : 190 + resp;
   // corpo
   const corpoTop = headY + 90;
   x.fillStyle = FUR; x.strokeStyle = INK; x.lineWidth = 14;
@@ -560,7 +595,7 @@ function desenhaInvasor(p, t, st) {
     for (const s of [-1, 1]) { x.fillStyle = FUR_D; x.beginPath(); x.ellipse(cx + s * 80, 690, 95, 52, s * .2, 0, 7); x.fill(); x.stroke(); x.fillStyle = '#fffbea'; for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(cx + s * (140 + i * 14), 712); x.lineTo(cx + s * (150 + i * 14), 740); x.lineTo(cx + s * (128 + i * 14), 722); x.closePath(); x.fill(); x.stroke(); } }
   } else {
     rr(x, cx - 105, corpoTop - 10, 210, 330, 90); x.fill(); x.stroke();
-    if (pose !== 'espia' && pose !== 'sobe') for (const s of [-1, 1]) { x.fillStyle = FUR_D; rr(x, cx + s * 60 - 34, corpoTop + 300, 68, 150, 30); x.fill(); x.stroke(); }
+    if (!naBorda) for (const s of [-1, 1]) { x.fillStyle = FUR_D; rr(x, cx + s * 60 - 34, corpoTop + 300, 68, 150, 30); x.fill(); x.stroke(); }
   }
   x.fillStyle = '#8b5e3c'; x.strokeStyle = INK; x.lineWidth = 9; // camisa velha remendada
   x.beginPath(); x.moveTo(cx - 100, corpoTop + 40); x.lineTo(cx + 100, corpoTop + 40); x.lineTo(cx + 92, corpoTop + 170); x.lineTo(cx + 40, corpoTop + 150); x.lineTo(cx, corpoTop + 178); x.lineTo(cx - 50, corpoTop + 152); x.lineTo(cx - 92, corpoTop + 172); x.closePath(); x.fill(); x.stroke();
@@ -576,6 +611,10 @@ function desenhaInvasor(p, t, st) {
   if (pose === 'espia') { // mãos agarradas na BORDA do buraco (rimY), dedos dobrados por cima
     for (const s of [-1, 1]) { bracoI(cx + s * 90, corpoTop + 40, cx + s * 170, rimY - 60, cx + s * 175, rimY - 14); maoI(cx + s * 175, rimY - 20, 1); }
     p.maos = [[cx - 175, rimY], [cx + 175, rimY]];
+  } else if (pose === 'apontaCima') { // CTA2: uma mão AGARRADA na borda, a outra garra apontando pro card de cima
+    bracoI(cx + 90, corpoTop + 40, cx + 170, rimY - 60, cx + 175, rimY - 14); maoI(cx + 175, rimY - 20, 1);
+    const ay = Math.sin(t * 5) * 8; bracoI(cx - 90, corpoTop + 40, cx - 176, corpoTop - 50, cx - 150, headY - 118 + ay); maoI(cx - 150, headY - 128 + ay, -1);
+    p.maos = [[cx + 175, rimY]];
   } else if (pose === 'empurra') { // braços pra cima, palmas na tampa (topo do canvas)
     for (const s of [-1, 1]) { bracoI(cx + s * 90, corpoTop + 40, cx + s * 130, corpoTop - 80, cx + s * 70, 62); maoI(cx + s * 70, 62, -1); }
     p.maos = [[cx - 70, 40], [cx + 70, 40]];
@@ -749,16 +788,101 @@ function legenda(t) { // legenda = TEXTO REAL da voz (timestamps.json ← manife
     x0 += hx.measureText(p).width + esp;
   });
   hx.restore();
-  const meia = (tw / 2 + fs * .35) * pop; return { txt: g.txt, seg: g.seg, caixa: [(LCX - meia) / W, LEG_Y - fs * .72 * pop / H, (LCX + meia) / W, LEG_Y + fs * .72 * pop / H] };
+  const meia = (tw / 2 + fs * .35) * pop; return { ativa: ativa >= 0 ? { palavra: g.w[ativa].palavra, inicio_s: g.w[ativa].inicio_s, seg: g.w[ativa].seg } : null, txt: g.txt, seg: g.seg, caixa: [(LCX - meia) / W, LEG_Y - fs * .72 * pop / H, (LCX + meia) / W, LEG_Y + fs * .72 * pop / H] };
 }
 export const LEG_Y = .735;
-const CORTES = PLANOS.slice(1).map(p => p[1]).filter(c => !MATCH.has(c) && c !== 23.60);
+// ---- CTA1: selo da maldição com ícones desenhados à mão (contorno grosso, mesmo traço dos personagens)
+function icone(tipo, s) {
+  hx.lineJoin = 'round'; hx.lineCap = 'round'; hx.strokeStyle = INK; hx.lineWidth = s * .13;
+  if (tipo === 0) { // comentário
+    hx.fillStyle = '#ffffff'; hx.beginPath(); hx.moveTo(-s * .26, s * .3); hx.lineTo(-s * .46, s * .64); hx.lineTo(-s * .02, s * .36); hx.closePath(); hx.fill(); hx.stroke();
+    hx.beginPath(); hx.ellipse(0, -s * .05, s * .64, s * .47, 0, 0, 7); hx.fill(); hx.stroke();
+    hx.fillStyle = INK; for (const k of [-1, 0, 1]) { hx.beginPath(); hx.arc(k * s * .25, -s * .05, s * .085, 0, 7); hx.fill(); }
+  } else if (tipo === 1) { // seguir: bonequinho + "+"
+    hx.fillStyle = '#7fd3ff'; hx.beginPath(); hx.arc(-s * .14, -s * .26, s * .25, 0, 7); hx.fill(); hx.stroke();
+    hx.beginPath(); hx.moveTo(-s * .62, s * .58); hx.quadraticCurveTo(-s * .62, s * .04, -s * .14, s * .04); hx.quadraticCurveTo(s * .34, s * .04, s * .34, s * .58); hx.closePath(); hx.fill(); hx.stroke();
+    hx.fillStyle = '#3ddc84'; hx.beginPath(); hx.arc(s * .44, -s * .3, s * .26, 0, 7); hx.fill(); hx.stroke();
+    hx.strokeStyle = '#ffffff'; hx.lineWidth = s * .1; hx.beginPath(); hx.moveTo(s * .44, -s * .44); hx.lineTo(s * .44, -s * .16); hx.moveTo(s * .3, -s * .3); hx.lineTo(s * .58, -s * .3); hx.stroke();
+  } else if (tipo === 2) { // compartilhar: seta curva
+    hx.fillStyle = '#ffd166'; hx.beginPath(); hx.moveTo(-s * .6, s * .52); hx.quadraticCurveTo(-s * .52, -s * .16, s * .08, -s * .18); hx.lineTo(s * .08, -s * .5); hx.lineTo(s * .64, -s * .02);
+    hx.lineTo(s * .08, s * .44); hx.lineTo(s * .08, s * .12); hx.quadraticCurveTo(-s * .32, s * .1, -s * .6, s * .52); hx.closePath(); hx.fill(); hx.stroke();
+  } else { // curtir: coração
+    hx.fillStyle = '#ff3b5c'; hx.beginPath(); hx.moveTo(0, s * .58); hx.bezierCurveTo(-s * .8, 0, -s * .62, -s * .66, 0, -s * .26); hx.bezierCurveTo(s * .62, -s * .66, s * .8, 0, 0, s * .58); hx.closePath(); hx.fill(); hx.stroke();
+    hx.fillStyle = 'rgba(255,255,255,.75)'; hx.beginPath(); hx.ellipse(-s * .3, -s * .22, s * .11, s * .065, -.6, 0, 7); hx.fill();
+  }
+}
+const ROT_ICONE = ['COMENTA', 'SEGUE', 'COMPARTILHA', 'CURTE'];
+function seloMaldicao(t, ctx) { // entra em "Você" (carimbo); cada ícone acende NA palavra falada; em "curte" todos quicam juntos
+  const a = t - (K.voce - .06); if (a < 0) return;
+  const x0 = W * (SAFE.l + .02), x1 = W * (SAFE.r - .02), y0 = H * (SAFE.t + .012), h = H * .17, cx = (x0 + x1) / 2, cy = y0 + h / 2;
+  const pop = Math.min(back(a / .24), 1.06), rot = -.04 + .05 * Math.exp(-a * 5) * Math.sin(a * 22) + Math.sin(t * 2.1) * .006;
+  hx.save(); hx.translate(cx, cy); hx.rotate(rot); hx.scale(pop * .94, pop * .94); hx.translate(-cx, -cy);
+  hx.fillStyle = 'rgba(0,0,0,.42)'; rr(hx, x0 + 6, y0 + 9, x1 - x0, h, W * .045); hx.fill();
+  hx.fillStyle = '#6e0f24'; hx.strokeStyle = INK; hx.lineWidth = W * .014; rr(hx, x0, y0, x1 - x0, h, W * .045); hx.fill(); hx.stroke();
+  hx.strokeStyle = '#FFC400'; hx.lineWidth = W * .006; hx.setLineDash([W * .02, W * .012]); rr(hx, x0 + W * .018, y0 + W * .018, x1 - x0 - W * .036, h - W * .036, W * .03); hx.stroke(); hx.setLineDash([]);
+  hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.lineJoin = 'round'; hx.font = `900 ${W * .052}px Arial`; hx.lineWidth = W * .013; hx.strokeStyle = INK;
+  hx.strokeText('MALDIÇÃO', cx, y0 + h * .2); hx.fillStyle = '#FFC400'; hx.fillText('MALDIÇÃO', cx, y0 + h * .2);
+  const n = 4, sw = (x1 - x0) / n, sy = y0 + h * .55, sz = Math.min(sw * .33, h * .25), tq = K.icones[3];
+  const quica = t >= tq ? .14 * Math.exp(-(t - tq) * 4) * Math.abs(Math.sin((t - tq) * 14)) : 0;
+  for (let i = 0; i < n; i++) {
+    const sx = x0 + (i + .5) * sw, ti = K.icones[i], ai = t - ti, ativo = ai >= 0 && t < (K.icones[i + 1] ?? K.curteFim + .25);
+    if (ai < 0) { hx.strokeStyle = 'rgba(255,255,255,.35)'; hx.lineWidth = W * .006; hx.setLineDash([W * .012, W * .01]); hx.beginPath(); hx.arc(sx, sy, sz * .8, 0, 7); hx.stroke(); hx.setLineDash([]); continue; }
+    const sc = back(ai / .2) * (ativo ? 1.14 + .04 * Math.sin(t * 16) : 1) * (1 + quica), fl = Math.sin(t * 3.2 + i * 1.3) * H * .0035;
+    hx.save(); hx.translate(sx, sy + fl);
+    if (ativo) { hx.fillStyle = 'rgba(255,196,0,.9)'; hx.beginPath(); hx.arc(0, 0, sz * .98 * sc, 0, 7); hx.fill(); }
+    hx.scale(sc, sc); icone(i, sz); hx.restore();
+    hx.font = `900 ${W * .026}px Arial`; hx.lineWidth = W * .008; hx.strokeStyle = INK; hx.strokeText(ROT_ICONE[i], sx, y0 + h * .88); hx.fillStyle = ativo ? '#FFC400' : '#ffffff'; hx.fillText(ROT_ICONE[i], sx, y0 + h * .88);
+  }
+  hx.restore();
+  ctx.selo = { caixa: [x0 / W, y0 / H, x1 / W, (y0 + h) / H], icones: K.icones.map(ti => t >= ti), ativo: K.icones.findIndex((ti, i) => t >= ti && t < (K.icones[i + 1] ?? K.curteFim + .25)) };
+}
+// ---- CTA2: hierarquia — durante a pergunta só "1 OU 2?" + cards; no fechamento o banner SAI e entra "COMENTA EU QUERO!" (nunca juntos)
+function votoLayout() { const x0 = W * (SAFE.l + .025), x1 = W * (SAFE.r - .025), gap = W * .04, cw = (x1 - x0 - gap) / 2, by = H * (SAFE.t + .006), bh = H * .1, cy = by + bh + H * .022, chh = H * .22; return { x0, x1, gap, cw, by, bh, cy, chh }; }
+function votoEstado(t) {
+  const L = votoLayout(), c = [];
+  if (t >= K.policia - .05) c.push([L.x0 / W, L.cy / H, (L.x0 + L.cw) / W, (L.cy + L.chh) / H]);
+  if (t >= K.camera - .05) c.push([(L.x0 + L.cw + L.gap) / W, L.cy / H, L.x1 / W, (L.cy + L.chh) / H]);
+  const faixa = [L.x0 / W, L.by / H, L.x1 / W, (L.by + L.bh) / H];
+  return { banner: t < K.comenta ? faixa : null, cartoes: c, comenta: t >= K.comenta, comentaCaixa: t >= K.comenta ? faixa : null };
+}
+function faixaTexto(L, partes, idades, cor) { // faixa grossa com contorno + palavras que entram com pop
+  const mx = (L.x0 + L.x1) / 2, my = L.by + L.bh / 2;
+  hx.fillStyle = 'rgba(0,0,0,.4)'; rr(hx, L.x0 + 6, L.by + 9, L.x1 - L.x0, L.bh, W * .05); hx.fill();
+  hx.fillStyle = cor; hx.strokeStyle = INK; hx.lineWidth = W * .016; rr(hx, L.x0, L.by, L.x1 - L.x0, L.bh, W * .05); hx.fill(); hx.stroke();
+  let fs = L.bh * .62; hx.font = `900 ${fs}px Arial`; const esp = fs * .28; let tw = partes.reduce((a, p) => a + hx.measureText(p[0]).width, 0) + esp * (partes.length - 1);
+  if (tw > (L.x1 - L.x0) * .86) { fs *= (L.x1 - L.x0) * .86 / tw; hx.font = `900 ${fs}px Arial`; tw = partes.reduce((a, p) => a + hx.measureText(p[0]).width, 0) + esp * (partes.length - 1); }
+  hx.textBaseline = 'middle'; hx.textAlign = 'left'; hx.lineJoin = 'round'; let xx = mx - tw / 2;
+  partes.forEach(([txt, c], i) => { const w = hx.measureText(txt).width, k = back(idades[i] / .18); if (idades[i] >= 0) { hx.save(); hx.translate(xx + w / 2, my + 2); hx.scale(k, k);
+    hx.lineWidth = fs * .16; hx.strokeStyle = INK; hx.strokeText(txt, -w / 2, 0); hx.fillStyle = c; hx.fillText(txt, -w / 2, 0); hx.restore(); } xx += w + esp; });
+}
+function votoHUD(t) {
+  const L = votoLayout(), mx = (L.x0 + L.x1) / 2;
+  if (t < K.comenta) { // "1 OU 2?" DOMINANTE durante toda a pergunta; encolhe e some antes do fechamento
+    const a = t - K.voteIni, sai = sm(K.comenta - .14, K.comenta, t), k = Math.min(back(a / .25), 1.04) * (1 - sai) * (1 + .025 * Math.sin(t * 7));
+    if (k > .01) { hx.save(); hx.translate(mx, L.by + L.bh / 2); hx.rotate(-.03); hx.scale(k * .95, k * .95); hx.translate(-mx, -(L.by + L.bh / 2));
+      faixaTexto(L, [['1', '#5aa0ff'], ['OU', '#ffffff'], ['2?', '#ff6a4d']], [a, a - .08, a - .16], '#1a1f33'); hx.restore(); }
+  } else { // assinatura do fechamento (aprovada): COMENTA EU QUERO! palavra a palavra, no lugar do banner
+    const a = t - K.comenta, k = Math.min(back(a / .2), 1.04) * (1 + .03 * Math.sin(t * 10));
+    hx.save(); hx.translate(mx, L.by + L.bh / 2); hx.rotate(-.04); hx.scale(k * .95, k * .95); hx.translate(-mx, -(L.by + L.bh / 2));
+    faixaTexto(L, [['COMENTA', INK], ['EU', INK], ['QUERO!', '#c4161c']], [a, a - .12, a - .24], '#FFC400'); hx.restore();
+  }
+  const fech = t >= K.comenta;
+  cartaoVoto(L.x0, L.cy, L.cw, L.chh, 1, 'POLÍCIA', '#2f6fe0', iconeSirene, (t >= K.policia && t < K.camera) || fech, t - (K.policia - .05), t);
+  cartaoVoto(L.x0 + L.cw + L.gap, L.cy, L.cw, L.chh, 2, 'CÂMERA', '#e0442f', iconeCamera, (t >= K.camera && t < K.comenta) || fech, t - (K.camera - .05), t);
+  if (t >= K.camera && !fech) { hx.save(); hx.font = `900 ${W * .065}px Arial`; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.lineWidth = W * .018; hx.strokeStyle = INK; hx.lineJoin = 'round';
+    const pv = back((t - K.camera - .1) / .2); hx.translate(mx, L.cy + L.chh + H * .03); hx.scale(pv, pv); hx.strokeText('VS', 0, 0); hx.fillStyle = '#FFC400'; hx.fillText('VS', 0, 0); hx.restore(); }
+}
+let CORTES = PLANOS.slice(1).map(p => p[1]).filter(c => !MATCH.has(c));
 function hudDraw(t, ctx) {
   hx.clearRect(0, 0, W, H);
   const grade = { dia: ['rgba(255,215,140,.10)', 'rgba(60,30,0,.10)'], noite: ['rgba(50,62,150,.12)', 'rgba(10,10,45,.24)'], lua: ['rgba(40,60,160,.12)', 'rgba(5,8,35,.28)'], apagao: ['rgba(10,14,40,.12)', 'rgba(0,0,10,.22)'] }[ctx.luz];
   const lg = hx.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, grade[0]); lg.addColorStop(1, grade[1]); hx.fillStyle = lg; hx.fillRect(0, 0, W, H);
   const vg = hx.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H / 2, H * .8); vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(1, { dia: 'rgba(10,15,35,.26)', noite: 'rgba(8,12,40,.36)', lua: 'rgba(5,8,30,.42)', apagao: 'rgba(0,0,8,.48)' }[ctx.luz]); hx.fillStyle = vg; hx.fillRect(0, 0, W, H);
+  if (ctx.vinho > 0) { // vinheta vinho que FECHA com o push-in
+    const v = ctx.vinho, f = ctx.vinhoFecha ?? 0, g2 = hx.createRadialGradient(W / 2, H * .44, H * (.36 - .12 * f), W / 2, H * .46, H * .8);
+    g2.addColorStop(0, 'rgba(90,0,20,0)'); g2.addColorStop(1, `rgba(64,0,14,${.85 * v})`); hx.fillStyle = g2; hx.fillRect(0, 0, W, H); hx.fillStyle = `rgba(130,10,34,${.10 * v})`; hx.fillRect(0, 0, W, H);
+  }
   if (ctx.flashFb > 0) { hx.fillStyle = `rgba(255,236,200,${ctx.flashFb})`; hx.fillRect(0, 0, W, H); }
   for (const c of CORTES) {
     const a = t - c; if (a >= 0 && a < .14) {
@@ -783,7 +907,7 @@ const desl = (a, b, k) => ({ x: lerp(a.x, b.x, k), z: lerp(a.z, b.z, k), ry: ler
 export function emFlashback(t) { return t >= K.fb[0] && t < K.fb[1]; }
 function alcapaoEstado(t) { // {H: subida da tampa, phi: abertura (rad), py: altura da dobradiça}
   if (emFlashback(t)) {
-    if (t >= 38.49) return { H: 0, phi: 0, py: 0 };
+    if (t >= 38.405) return { H: 0, phi: 0, py: 0 };
     const H = H_MAX * ease(sm(K.fbLift[0], K.fbLift[1], t)) + (t > K.fbLift[0] && t < K.fbLift[1] + .3 ? Math.sin(t * 60) * .015 : 0);
     return { H: Math.max(0, H), phi: 0, py: 0 };
   }
@@ -806,20 +930,20 @@ function inclinacaoMin(p, rz, sq, dy, H) { // menor inclinação (pivô nos pés
   if (H <= 0) return 0; const ok = th => folgaTampaSofa(p, SOFA_Y + dy + liftPes(p.ry, th, rz, sq), th, rz, sq, H) >= .01;
   if (ok(0)) return 0; let a = 0, b = .7; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (ok(m)) b = m; else a = m; } return b;
 }
-export function sofaVel(t) { if (emFlashback(t)) return 0; const u = clamp((t - G.tIni) / (G.tPara - G.tIni), 0, 1); return u >= 1 ? 0 : (1 - u) * (1 - u); }
+export function sofaVel(t) { if (emFlashback(t)) return 0; const u = clamp((t - G.tIni) / (G.tPara - G.tIni), 0, 1); return u >= 1 ? 0 : 1 - u; } // atrito constante: freia linear e PARA (sem rastejar)
 export function sofaPose(t) {
   let p, rx = 0, rz = 0, sq = 0, dy = 0;
   const vel = sofaVel(t);
   if (emFlashback(t)) { // flashback (meses atrás): CASA → empurrado pelo alçapão → FORA1 (a posição da manhã do S02)
     const hs = alcapaoEstado(t), th0 = inclinacao(t, Math.min(hs.H, H_MAX));
     const k = slide(t, K.fbShove, K.fbShove + .75); p = desl(CASA, FORA1, k);
-    const solta = sm(K.fbShove + .22, K.fbShove + .37, t); rx = t < 38.49 ? th0 * (1 - solta) : 0;
-    const b = t - (K.fbShove + .37); if (b >= 0 && t < 38.49) { sq = .04 * Math.exp(-6 * b) * Math.cos(b * 18); }
-    if (t >= 38.49) p = { ...FORA1 };
+    const solta = sm(K.fbShove + .22, K.fbShove + .37, t); rx = t < 38.405 ? th0 * (1 - solta) : 0;
+    const b = t - (K.fbShove + .37); if (b >= 0 && t < 38.405) { sq = .04 * Math.exp(-6 * b) * Math.cos(b * 18); }
+    if (t >= 38.405) p = { ...FORA1 };
     if (k > 0 && k < 1) { rz = -.025 * (1 - k); dy = Math.abs(Math.sin(t * 43)) * .01 * (1 - k); }
   } else {
     // 1) gancho: CASA → FORA1 (easeOutCubic começou antes do quadro 0)
-    const u = clamp((t - G.tIni) / (G.tPara - G.tIni), 0, 1); p = desl(CASA, FORA1, ease(u));
+    const u = clamp((t - G.tIni) / (G.tPara - G.tIni), 0, 1); p = desl(CASA, FORA1, 1 - (1 - u) * (1 - u));
     if (t < G.tPara) { rz = -.03 * vel; dy = Math.abs(Math.sin(t * 43)) * .012 * vel; }
     const b = t - G.tPara; if (b >= 0) { rz = .05 * Math.exp(-b * 5) * Math.sin(b * 16); sq = .05 * Math.exp(-6 * b) * Math.cos(b * 18); }
     // 2) amigo empurra de volta: FORA1 → CASA (peso: easeOutCubic + assentada)
@@ -848,22 +972,22 @@ function mundo(t) {
   alcapao.position.set(HATCH.x, hs.H + hs.py, HZ0); alcapao.rotation.set(hs.phi, 0, 0);
   const aberto = !fb && t >= K.empurra, temVao = fb || hs.H > .01 || aberto;
   marcas.visible = fb || t >= G.tPara;
-  saco.visible = !fb && t >= 5.60; // vigília: o saco aparece na noite 2 e fica
+  saco.visible = !fb && t >= 5.556; // vigília: o saco aparece na noite 2 e fica
   // porta: aberta (corredor aceso) na vigília até bater em "tarde demais"; fechada no resto
-  const abertaPorta = !fb && t >= 5.60 && t < K.slam;
+  const abertaPorta = !fb && t >= 5.556 && t < K.slam;
   const fecha = !fb ? sm(K.slam, K.slam + .22, t) : 1;
-  const ang = !fb && t >= 5.60 ? 1.3 * (1 - fecha) + (t >= K.slam + .22 && t < K.slam + .7 ? Math.sin((t - K.slam - .22) * 40) * .02 * Math.exp(-(t - K.slam - .22) * 6) : 0) : 0;
+  const ang = !fb && t >= 5.556 ? 1.3 * (1 - fecha) + (t >= K.slam + .22 && t < K.slam + .7 ? Math.sin((t - K.slam - .22) * 40) * .02 * Math.exp(-(t - K.slam - .22) * 6) : 0) : 0;
   const sacode = !fb && t >= K.macaneta && t < K.travou + 1.0 ? Math.sin(t * 38) * .012 * (t > K.travou ? Math.exp(-(t - K.travou) * 3) : 1) : 0;
   portaPivo.rotation.set(0, ang + sacode, 0);
   corredor.visible = abertaPorta || (ang > .05 && t < K.slam + .3); corredorEscuro.visible = !corredor.visible;
   luzCorredor.intensity = corredor.visible ? 26 * (1 - fecha) : 0;
-  const aceso = (!fb && t < 1.474) || (!fb && t >= 5.60 && t < 7.40);
+  const aceso = (!fb && t < 1.831) || (!fb && t >= 5.556 && t < 7.351);
   cupula.material.emissiveIntensity = aceso ? 1.4 : 0; lampLight.intensity = aceso ? 30 : 0;
   // lampião do vão: só quando dá pra ver o vão; brilho vivo (oscila), mais forte no buraco aberto
   luzVao.intensity = temVao ? (fb ? 26 : 22 + 18 * sm(K.abre[0], K.abre[1], t)) * (1 + .08 * Math.sin(t * 11) + .05 * Math.sin(t * 23)) : 0;
   chama.material.emissiveIntensity = 1.6 + .4 * Math.sin(t * 13);
   luzBuraco.intensity = !fb && temVao ? (4 + 10 * sm(K.levanta[0], K.abre[1], t)) * (1 + .1 * Math.sin(t * 11)) : 0;
-  vao.visible = temVao; corte.visible = false; pata.visible = false;
+  vao.visible = temVao; corte.visible = false; pata.visible = false; pataBuraco.forEach(m => { m.visible = false; });
   for (const p of PERS) { p.mesh.visible = p.sh.visible = false; p.st = null; p.alvo = null; p.contato = null; }
   return { sofa: s, hatch: hs, aberto, fb };
 }
@@ -902,7 +1026,7 @@ function amigoNoSaco(t, st, alvo, levanta = 0) {
 }
 function invasorNoBuraco(t, st, sobe = 1) { // invasor espiando: mãos na borda da frente do furo (contato), corpo some no piso
   const rimY = 470, yFinal = .03 - (1 - rimY / CH) * invasor.h, y0 = lerp(yFinal - 2.2, yFinal, ease(sobe));
-  poe(invasor, HATCH.x, INV_RIM, ALVO_AMIGO_PORTA(), { pose: sobe >= 1 ? 'espia' : 'sobe', look: st.look ?? -1, rimY }, t, y0);
+  poe(invasor, HATCH.x, INV_RIM, st.alvo ?? ALVO_AMIGO_PORTA(), { pose: sobe >= 1 ? (st.pose ?? 'espia') : 'sobe', look: st.look ?? -1, rimY }, t, y0);
   if (sobe >= 1) invasor.contato = invasor.maos.map(m => canvasMundo(invasor, ...m).y); // y das mãos (deve ≈ topo do piso)
 }
 const ALVO_AMIGO_PORTA = () => ({ ...amigoPorta(), nome: 'amigo' });
@@ -910,7 +1034,7 @@ const ALVO_AMIGO_PORTA = () => ({ ...amigoPorta(), nome: 'amigo' });
 export function renderFrame(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4);
   const w = mundo(t), sp = w.sofa;
-  const ctx = { luz: 'dia', overlays: [], plano: '', seg: '', vel: 0, k: 0, ap: 0, puxa: 0, riso: 0, relogio: '', flashFb: 0, piscaLuz: 0, secao: false, pushDist: null, voto: null };
+  const ctx = { luz: 'dia', overlays: [], plano: '', seg: '', vel: 0, k: 0, ap: 0, puxa: 0, riso: 0, relogio: '', flashFb: 0, piscaLuz: 0, secao: false, pushDist: null, voto: null, vinho: 0, selo: null, garraBuraco: null };
   const pl = PLANOS.find(p => t >= p[1] && t < p[2]) || PLANOS[PLANOS.length - 1]; ctx.plano = pl[0]; ctx.seg = pl[3];
   const bt = t - pl[1], dur = pl[2] - pl[1], u = bt / dur;
   const sofaW = (x, y, z) => sofa.localToWorld(V(x, y, z));
@@ -962,7 +1086,7 @@ export function renderFrame(tIn) {
       break;
     }
     case 'G': { // MATCH CUT 03:00 (mesmo eixo do fim do F): abajur apagado, só luar; dormindo (ronco)
-      ctx.luz = 'lua'; const seg = Math.floor((t - 7.40) * 7); ctx.relogio = '03:' + String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
+      ctx.luz = 'lua'; const seg = Math.floor((t - 7.351) * 7); ctx.relogio = '03:' + String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
       cam(...CAMK); camera.position.z -= .3 + .4 * ease(u); camera.fov -= 1.5 + 1.5 * u;
       amigoNoSaco(t, { pose: 'saco', expr: 'sleepy', look: 1, roupa: 'pijama', inclina: -.06 }, ALVO_SOFA(sp));
       break;
@@ -1044,12 +1168,27 @@ export function renderFrame(tIn) {
       poe(amigo, amigoPorta().x, amigoPorta().z, ALVO_BURACO, { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama', trem: .8 }, t);
       break;
     }
-    case 'S1': case 'S2': { // MALDIÇÃO: push-in tenso e contínuo no buraco (distância só diminui)
-      ctx.luz = 'apagao'; const kk = (t - K.curseIni) / (K.curseFim - K.curseIni), e = sm(0, 1, kk) * .7 + kk * .3;
-      const hole = V(HATCH.x, -.4, HATCH.z), a = [hole.x + 1.0, 7.6, 9.0], b = [hole.x + .15, 3.0, -1.6];
-      cam(lerp(a[0], b[0], e), lerp(a[1], b[1], e), lerp(a[2], b[2], e), hole.x, lerp(.4, -.8, e), hole.z, lerp(46, 40, e));
-      camera.position.x += Math.sin(t * 1.1) * .04; camera.position.y += Math.sin(t * 1.7) * .03;
-      ctx.pushDist = camera.position.distanceTo(hole);
+    case 'S1': { // CTA1 MALDIÇÃO (S08 inteiro, UM plano): push-in easeInOutCubic do aberto (amigo + buraco com garras) ao amigo apontando pra lente
+      ctx.luz = 'apagao'; ctx.vinho = ease(sm(K.curseIni, K.curseIni + .6, t));
+      const e = easeIO((t - K.curseIni) / (K.curseFim - K.curseIni)); ctx.vinhoFecha = e;
+      const ap = amigoPorta(), A0 = [-4.9, 6.6, 17.4, -4.9, 1.8, -2.4, 60], A1 = [ap.x + 1.5, 3.95, ap.z + 7.7, ap.x + .1, 4.1, ap.z, 40];
+      cam(...A0.map((v, i) => lerp(v, A1[i], e)));
+      ctx.pushDist = camera.position.distanceTo(V(ap.x, 3.7, ap.z)); // dolly (antes do tremor de mão): só diminui
+      for (const ti of K.icones) { const a = t - ti; if (a >= 0 && a < .3) camera.fov -= Math.sin(a / .3 * Math.PI) * 2.0; } // micro punch-in em cada ícone
+      camera.position.x += Math.sin(t * 23) * .01 + Math.sin(t * 1.1) * .025; camera.position.y += Math.sin(t * 19 + 1) * .008; // mão tremendo
+      tranco(t, K.garraB.aperto, .9); tranco(t, K.garraB.reaperta + .1, .5);
+      // garras agarram a BORDA do buraco (causa) → tranco (efeito) → reapertam em "se não quer" → recolhem antes do reveal
+      const G2 = K.garraB, kg = sm(G2.ini, G2.contato, t), pux = sm(G2.solta, G2.fora, t);
+      const apg = clamp(sm(G2.contato, G2.aperto, t) - .35 * sm(G2.reaperta - .25, G2.reaperta - .1, t) + .35 * sm(G2.reaperta - .1, G2.reaperta + .05, t), 0, 1);
+      if (pux < 1) { desenhaPata(t, kg, pux, apg); pataBuraco.forEach((m, i) => { m.visible = true; m.scale.setScalar(1.05); m.position.set(HATCH.x + (i ? .42 : -.42), -.30 * 1.05, HZ1 + .04); }); }
+      ctx.garraBuraco = pux < 1 ? { k: kg, aperto: apg, puxa: pux } : null;
+      // amigo: congelado olhando o buraco → em "Você" vira pra LENTE e aponta (eyeline = câmera), pulsa em "esse ano", nega em "se não quer"
+      const vira = t >= K.voce - .1, alvoCam = { x: camera.position.x, z: camera.position.z, nome: 'camera' };
+      const pulso = t >= K.esseAno && t < K.seNao ? Math.max(0, Math.sin((t - K.esseAno) / (K.seNao - K.esseAno) * Math.PI * 4)) : 0;
+      const nega = t >= K.seNao && t < K.icones[0] ? Math.sin((t - K.seNao) * 9) * .035 : 0;
+      poe(amigo, ap.x, ap.z, vira ? alvoCam : { x: HATCH.x, z: INV_RIM, nome: 'buraco' },
+        vira ? { pose: 'pointLens', expr: 'shock', look: 0, roupa: 'pijama', trem: .25, pulso, inclina: nega } : { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama', trem: 1 }, t);
+      ctx.overlays.push(() => seloMaldicao(t, ctx));
       break;
     }
     case 'T1': { // SILÊNCIO: o invasor sobe do buraco (cabeça → olhos → mãos agarram a borda) ANTES da fala
@@ -1109,29 +1248,18 @@ export function renderFrame(tIn) {
       }
       break;
     }
-    case 'W1': case 'W2': case 'W3': { // S11 VOTO no presente (blecaute, buraco aberto, invasor espiando, amigo encurralado)
-      ctx.luz = 'apagao';
-      if (pl[0] === 'W1') { camL([-4.4, 7.4, 18.2, -4.4, 1.2, -2.6, 60], [-4.2, 7.2, 17.2, -4.2, 1.2, -2.6, 58], u); balanco(t, .5); }
-      else if (pl[0] === 'W2') { camL([-1.2, 4.2, 7.6, -1.6, 1.2, -3.0, 48], [-1.0, 4.1, 7.0, -1.4, 1.2, -3.0, 46], u); balanco(t, .6); }
-      else { camL([HATCH.x + .5, 2.4, -.4, HATCH.x, 1.2, HATCH.z, 40], [HATCH.x + .45, 2.3, -.9, HATCH.x, 1.2, HATCH.z, 38], u); balanco(t, .6); }
-      if (pl[0] !== 'W3') poe(amigo, amigoPorta().x, amigoPorta().z, { x: HATCH.x, z: INV_RIM, nome: 'invasor' }, { pose: 'shock', expr: 'shock', look: 1, roupa: 'pijama', trem: .5 }, t);
-      invasorNoBuraco(t, { look: pl[0] === 'W3' ? 0 : -1 });
-      const pol = t >= K.policia && t < K.camera, cmr = t >= K.camera && t < K.comenta;
-      const x0 = W * (SAFE.l + .025), x1 = W * (SAFE.r - .025), gap = W * .04, cw = (x1 - x0 - gap) / 2, cy = H * (SAFE.t + .08), chh = H * .25;
-      ctx.voto = { cartoes: [[x0 / W, cy / H, (x0 + cw) / W, (cy + chh) / H], [(x0 + cw + gap) / W, cy / H, x1 / W, (cy + chh) / H]], comenta: t >= K.comenta };
-      ctx.overlays.push(() => {
-        cartaoVoto(x0, cy, cw, chh, 1, 'POLÍCIA', '#2f6fe0', iconeSirene, pol || t >= K.comenta, t - (K.voteIni + .05), t);
-        cartaoVoto(x0 + cw + gap, cy, cw, chh, 2, 'CÂMERA', '#e0442f', iconeCamera, cmr || t >= K.comenta, t - (K.voteIni + .2), t);
-        hx.save(); hx.font = `900 ${W * .07}px Arial`; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.lineWidth = W * .02; hx.strokeStyle = INK; hx.lineJoin = 'round';
-        const vy = cy + chh + H * .035, pv = .6 + .4 * ease(sm(0, .2, t - K.voteIni - .35)); hx.translate(W * (SAFE.l + SAFE.r) / 2, vy); hx.scale(pv, pv); hx.strokeText('VS', 0, 0); hx.fillStyle = '#FFC400'; hx.fillText('VS', 0, 0); hx.restore();
-        if (t >= K.comenta) { // COMENTA EU QUERO (dentro da área limpa), pulsando até o corte seco final
-          const a = t - K.comenta, pop = (.5 + .5 * ease(sm(0, .2, a)) + .1 * Math.exp(-a * 6) * Math.sin(a * 30)) * (1 + .03 * Math.sin(t * 10));
-          const ccx = W * (SAFE.l + SAFE.r) / 2; hx.save(); hx.translate(ccx, H * .56); hx.rotate(-.05); hx.scale(pop, pop); hx.font = `900 ${W * .085}px Arial`; hx.textAlign = 'center'; hx.textBaseline = 'middle';
-          let tw = hx.measureText('COMENTA EU QUERO!').width; if (tw + W * .08 > W * .66) { hx.font = `900 ${W * .085 * (W * .58) / tw}px Arial`; tw = hx.measureText('COMENTA EU QUERO!').width; } hx.fillStyle = '#FFC400'; hx.strokeStyle = INK; hx.lineWidth = W * .014; rr(hx, -tw / 2 - W * .04, -W * .07, tw + W * .08, W * .14, W * .05); hx.fill(); hx.stroke();
-          hx.fillStyle = INK; hx.fillText('COMENTA EU QUERO!', 0, 3); hx.restore();
-          ctx.voto.comentaCaixa = [(ccx - (tw / 2 + W * .04) * 1.13) / W, (H * .56 - W * .07 * 1.13) / H, (ccx + (tw / 2 + W * .04) * 1.13) / W, (H * .56 + W * .07 * 1.13) / H];
-        }
-      });
+    case 'W1': case 'W2': case 'W3': case 'W4': { // CTA2 (S11): os dois falam COM o público (eyeline na lente); "1 OU 2?" domina a pergunta; COMENTA EU QUERO! só no fechamento
+      ctx.luz = 'apagao'; const ap = amigoPorta(), n = pl[0];
+      if (n === 'W1') { camL([-4.7, 6.5, 15.6, -4.7, 1.7, -2.6, 58], [-4.7, 6.9, 17.4, -4.7, 1.7, -2.6, 60], easeIO(u)); balanco(t, .5); } // leve dolly-out: cabem os dois
+      else if (n === 'W2') { camL([ap.x + 2.4, 4.3, ap.z + 8.4, ap.x + 1.0, 4.3, ap.z, 46], [ap.x + 2.3, 4.3, ap.z + 8.0, ap.x + 1.0, 4.3, ap.z, 45], u); balanco(t, .5); }
+      else if (n === 'W3') { camL([HATCH.x - 1.4, 2.5, 3.6, HATCH.x - .2, 1.9, HATCH.z, 46], [HATCH.x - 1.3, 2.5, 3.2, HATCH.x - .2, 1.9, HATCH.z, 45], u); balanco(t, .5); }
+      else { const k = ease(sm(0, .45, bt)); camL([ap.x + 2.0, 4.3, ap.z + 10.0, ap.x + .1, 4.45, ap.z, 44], [ap.x + 1.5, 4.3, ap.z + 8.0, ap.x + .1, 4.45, ap.z, 40], k); balanco(t, .35); } // push-in rápido final
+      for (const ti of [K.policia, K.camera]) { const a = t - ti; if (a >= 0 && a < .3) camera.fov -= Math.sin(a / .3 * Math.PI) * 2.5; } // punch-in no card citado
+      const alvoCam = { x: camera.position.x, z: camera.position.z, nome: 'camera' };
+      const poseA = t < K.policia ? 'abre' : t < K.camera ? 'pointUp' : t < K.provar ? 'pointUpR' : t < K.comenta ? 'abre' : 'pointLens';
+      poe(amigo, ap.x, ap.z, alvoCam, { pose: poseA, expr: 'worried', look: 0, roupa: 'pijama', trem: .3 }, t);
+      invasorNoBuraco(t, { look: 0, alvo: alvoCam, pose: t >= K.camera && t < K.comenta ? 'apontaCima' : 'espia' });
+      ctx.voto = votoEstado(t); ctx.overlays.push(() => votoHUD(t));
       break;
     }
   }
@@ -1139,6 +1267,7 @@ export function renderFrame(tIn) {
   sofaSombra.material.opacity = .3 * clamp(1 - (sofa.position.y - SOFA_Y) * .8, .2, 1);
   camera.updateProjectionMatrix(); camera.lookAt(camAlvo);
   setLuz(ctx.luz);
+  if (ctx.vinho > 0) { const v = ctx.vinho; scene.background.lerp(VINHO.bg, v); hemi.color.lerp(VINHO.hemi, v); hemi.groundColor.lerp(VINHO.chao, v); key.color.lerp(VINHO.key, v); rim.color.lerp(VINHO.rim, v); rim.intensity += .9 * v; }
   renderer.render(scene, camera); hudDraw(t, ctx);
   ULT = { t, ctx, w };
 }
@@ -1186,12 +1315,12 @@ window.__probe = (f, w, h) => {
   const hs = ULT.w.hatch; let folgaTampa = null;
   if (hs.H > 0 && hs.phi === 0) { folgaTampa = 1e9; for (const ax of [-.85, 0, .85]) for (const az of [-.55, 0, .55]) { const pW = V(HATCH.x + ax, hs.H, HATCH.z + az), loc = sofa.worldToLocal(pW.clone()); if (Math.abs(loc.x) < 2.5 && Math.abs(loc.z) < 1.0) { const fundo = sofa.localToWorld(V(loc.x, .30, loc.z)).y; folgaTampa = Math.min(folgaTampa, fundo - hs.H); } } if (folgaTampa === 1e9) folgaTampa = null; }
   const fw = V(); camera.getWorldDirection(fw);
-  return { f, t, plano: ctx.plano, seg: ctx.seg, luz: ctx.luz, vel: ctx.vel, relogio: ctx.relogio, secao: ctx.secao, pushDist: ctx.pushDist, voto: ctx.voto, leg: ctx.leg ?? null,
+  return { f, t, plano: ctx.plano, seg: ctx.seg, luz: ctx.luz, vel: ctx.vel, relogio: ctx.relogio, secao: ctx.secao, pushDist: ctx.pushDist, voto: ctx.voto, leg: ctx.leg ?? null, selo: ctx.selo, garraBuraco: ctx.garraBuraco, vinho: ctx.vinho,
     sofa: { x: sofa.position.x, y: sofa.position.y, z: sofa.position.z, ry: sofa.rotation.y, rx: sofa.rotation.x, rz: sofa.rotation.z, sq: sofa.scale.y }, pesY, pata: pataInfo, folgaTampa,
     alcapao: { H: hs.H, phi: hs.phi }, porta: portaPivo.rotation.y, corredor: corredor.visible, flashback: ULT.w.fb,
     cam: { p: camera.position.toArray(), alvo: camAlvo.toArray(), fov: camera.fov, fwd: fw.toArray() },
     refs: { tapete: tela(V(TAPETE.x, .02, TAPETE.z)), rodape: tela(V(0, .25, -7.1)), sombra: tela(sofaSombra.position) },
-    room: { espelhado: roomGroup.scale.x < 0 || roomGroup.scale.y < 0 || roomGroup.scale.z < 0, todosNoRoom: [sala, sofa, sofaSombra, mesa, rack, abajur, planta, saco, vao, corte, alcapao, zeca.mesh, amigo.mesh, invasor.mesh, pata].every(o => { let q = o; while (q && q !== roomGroup) q = q.parent; return q === roomGroup; }) },
+    room: { espelhado: roomGroup.scale.x < 0 || roomGroup.scale.y < 0 || roomGroup.scale.z < 0, todosNoRoom: [sala, sofa, sofaSombra, mesa, rack, abajur, planta, saco, vao, corte, alcapao, zeca.mesh, amigo.mesh, invasor.mesh, pata, ...pataBuraco].every(o => { let q = o; while (q && q !== roomGroup) q = q.parent; return q === roomGroup; }) },
     pers };
 };
 window.__meta = () => ({ DUR, FPS, TOTAL, SAFE, K, PLANOS, LEG_Y, SALTOS_DECLARADOS });

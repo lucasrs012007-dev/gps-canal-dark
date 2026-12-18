@@ -1,13 +1,14 @@
 {
  "arquivo": "out/ep26_moveis_toda_noite_1080x1920.mp4",
- "bytes": 29521068,
+ "bytes": 36425665,
  "video": {
   "codec": "h264",
   "w": 1080,
   "h": 1920,
-  "fps": "30/1",
-  "quadros": 1402,
-  "duracao_s": 46.733333
+  "fps": "60/1",
+  "quadros": 2804,
+  "duracao_s": 46.733333,
+  "avg_frame_rate": "60/1"
  },
  "audio": {
   "codec": "aac",
@@ -15,10 +16,10 @@
   "canais": 2,
   "duracao_s": 46.727
  },
- "master_s": 46.726803,
+ "master_s": 46.727007,
  "container_s": 46.733333,
  "diferenca_video_audio_s": 0.006333000000005029,
- "diferenca_video_master_s": 0.006530000000005032,
+ "diferenca_video_master_s": 0.006326000000001386,
  "gate_sincronia": true,
  "gate_formato": true,
  "freezedetect": {
@@ -26,5 +27,79 @@
   "d_s": 0.25,
   "trechos": []
  },
- "gate_zero_estatua": true
+ "gate_zero_estatua": true,
+ "movimento": {
+  "pares": 2803,
+  "pares_identicos": 0,
+  "pares_quase_parados_lt_0_05": 20,
+  "beats": {
+   "gancho_sofa": {
+    "pares": 60,
+    "mad_min": 0.167,
+    "mad_med": 0.786,
+    "pares_parados": 0
+   },
+   "estalou": {
+    "pares": 24,
+    "mad_min": 0.282,
+    "mad_med": 3.067,
+    "pares_parados": 0
+   },
+   "garras_tranco": {
+    "pares": 30,
+    "mad_min": 0.055,
+    "mad_med": 1.391,
+    "pares_parados": 0
+   },
+   "porta_bate": {
+    "pares": 36,
+    "mad_min": 1.682,
+    "mad_med": 7.702,
+    "pares_parados": 0
+   },
+   "chao_levanta": {
+    "pares": 54,
+    "mad_min": 0.415,
+    "mad_med": 1.496,
+    "pares_parados": 0
+   },
+   "cta1_push_in": {
+    "pares": 275,
+    "mad_min": 0.304,
+    "mad_med": 2.761,
+    "pares_parados": 0
+   },
+   "invasor_sobe": {
+    "pares": 42,
+    "mad_min": 0.512,
+    "mad_med": 4.802,
+    "pares_parados": 0
+   },
+   "alcapao_flashback": {
+    "pares": 60,
+    "mad_min": 0.889,
+    "mad_med": 2.082,
+    "pares_parados": 0
+   },
+   "cta2_fechamento": {
+    "pares": 66,
+    "mad_min": 0.458,
+    "mad_med": 2.65,
+    "pares_parados": 0
+   }
+  }
+ },
+ "gate_60fps_real": true,
+ "leve": {
+  "arquivo": "out/ep26_moveis_toda_noite_540x960.mp4",
+  "bytes": 8982211,
+  "w": 540,
+  "h": 960,
+  "fps": "60/1",
+  "quadros": 2804,
+  "video_s": 46.733333,
+  "audio_s": 46.727,
+  "dif_s": 0.006333000000005029
+ },
+ "gate_leve": true
 }
