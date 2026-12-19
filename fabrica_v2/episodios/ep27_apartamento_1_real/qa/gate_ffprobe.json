@@ -3,28 +3,28 @@
   "w": 540,
   "h": 960,
   "avg_frame_rate": "60/1",
-  "quadros": 3141,
-  "video_s": 52.35,
-  "audio_s": 52.342,
+  "quadros": 3315,
+  "video_s": 55.25,
+  "audio_s": 55.242,
   "dif_s": 0.008,
-  "bytes": 12060605
+  "bytes": 12018358
  },
  "1080": {
   "w": 1080,
   "h": 1920,
   "avg_frame_rate": "60/1",
-  "quadros": 3141,
-  "video_s": 52.35,
-  "audio_s": 52.342,
+  "quadros": 3315,
+  "video_s": 55.25,
+  "audio_s": 55.242,
   "dif_s": 0.008,
-  "bytes": 47669147
+  "bytes": 47939870
  },
  "movimento": {
-  "pares": 3140,
+  "pares": 3314,
   "identicos": 0,
   "quase_parados_lt_0_05": 0,
-  "mad_min": 0.125,
-  "mad_med": 3.424
+  "mad_min": 0.106,
+  "mad_med": 3.477
  },
  "ok": true
 }

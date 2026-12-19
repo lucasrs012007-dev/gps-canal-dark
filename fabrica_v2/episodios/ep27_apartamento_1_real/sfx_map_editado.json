@@ -1,0 +1,356 @@
+{
+ "regra": "tempos no master EDITADO (audio/master_ep27_editado.wav); visual sincroniza com estes tempos; nada é mixado na hora do MP4",
+ "master": "master_ep27_editado.wav",
+ "cues": [
+  {
+   "id": "trovao",
+   "t": 0.0,
+   "ate": 1.6,
+   "t_manifesto": 0.0,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "chuva/trovao gancho fade",
+   "t_original": 0.0
+  },
+  {
+   "id": "kaching_placa",
+   "t": 1.015,
+   "ate": 1.415,
+   "t_manifesto": 1.0,
+   "fonte": "medido (ataque, envelope 1 ms) + reforçado com o pop limpo",
+   "nota": "KA-CHING placa R$1 pop",
+   "t_original": 1.11
+  },
+  {
+   "id": "whoosh_regra",
+   "t": 2.08,
+   "ate": 2.78,
+   "t_manifesto": 2.08,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "whoosh regra",
+   "t_original": 2.08
+  },
+  {
+   "id": "papel_contrato",
+   "t": 4.44,
+   "ate": 5.24,
+   "t_manifesto": 4.22,
+   "fonte": "medido (fluxo 6.7 σ)",
+   "nota": "papel/contrato crec",
+   "t_original": 4.44
+  },
+  {
+   "id": "papel_2",
+   "t": 4.58,
+   "ate": 4.88,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 8.8 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 4.58
+  },
+  {
+   "id": "papel_3",
+   "t": 4.74,
+   "ate": 5.04,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 7.6 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 4.74
+  },
+  {
+   "id": "dun_contrato",
+   "t": 6.99,
+   "ate": 7.59,
+   "t_manifesto": 6.99,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "carimbo/DUN contrato",
+   "t_original": 6.99
+  },
+  {
+   "id": "tictac_relogio",
+   "t": 10.01,
+   "ate": 11.21,
+   "t_manifesto": 10.01,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "tic-tac relogio",
+   "t_original": 10.01
+  },
+  {
+   "id": "risada_cetico",
+   "t": 11.85,
+   "ate": 13.15,
+   "t_manifesto": 11.69,
+   "fonte": "medido (fluxo 2.5 σ)",
+   "nota": "risada humana cetico",
+   "t_original": 11.85
+  },
+  {
+   "id": "passos_noite",
+   "t": 17.1,
+   "ate": 18.0,
+   "t_manifesto": 17.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "passos noite",
+   "t_original": 17.1
+  },
+  {
+   "id": "toc_1",
+   "t": 22.04,
+   "ate": 22.2,
+   "fonte": "master: batida (door.mp3) recortada e reposicionada",
+   "t_original": 18.474,
+   "nota": "batida seca na porta, com \"Três batidas secas\""
+  },
+  {
+   "id": "toc_2",
+   "t": 22.62,
+   "ate": 22.78,
+   "fonte": "master: batida (door.mp3) recortada e reposicionada",
+   "t_original": 19.124,
+   "nota": "batida seca na porta, com \"Três batidas secas\""
+  },
+  {
+   "id": "toc_3",
+   "t": 23.12,
+   "ate": 23.28,
+   "fonte": "master: batida (door.mp3) recortada e reposicionada",
+   "t_original": 19.774,
+   "nota": "batida seca na porta, com \"Três batidas secas\""
+  },
+  {
+   "id": "whoosh_maldicao",
+   "t": 24.75,
+   "ate": 25.35,
+   "t_manifesto": 24.65,
+   "fonte": "medido (fluxo 2.9 σ)",
+   "nota": "whoosh maldicao",
+   "t_original": 24.75
+  },
+  {
+   "id": "pop_a",
+   "t": 25.9,
+   "ate": 26.25,
+   "t_manifesto": 25.9,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "pop comenta",
+   "t_original": 25.9
+  },
+  {
+   "id": "pop_b",
+   "t": 27.07,
+   "ate": 27.42,
+   "t_manifesto": 27.0,
+   "fonte": "medido (fluxo 3.5 σ)",
+   "nota": "pop segue",
+   "t_original": 27.07
+  },
+  {
+   "id": "pop_c",
+   "t": 28.1,
+   "ate": 28.45,
+   "t_manifesto": 28.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "pop compartilha",
+   "t_original": 28.1
+  },
+  {
+   "id": "pop_d",
+   "t": 29.85,
+   "ate": 30.25,
+   "t_manifesto": 29.7,
+   "fonte": "medido (fluxo 4.0 σ)",
+   "nota": "pop curte",
+   "t_original": 29.85
+  },
+  {
+   "id": "pop_icone",
+   "t": 32.07,
+   "ate": 32.37,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 4.5 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 32.07
+  },
+  {
+   "id": "silencio_1",
+   "t": 33.085,
+   "ate": 34.635,
+   "fonte": "edição: silêncio digital inserido",
+   "t_original": null,
+   "nota": "maldição completa → silêncio (sem música/SFX) → BOOM 1"
+  },
+  {
+   "id": "boom_1",
+   "t": 34.635,
+   "ate": 36.835,
+   "fonte": "master: baque (thud.mp3) reforçado",
+   "t_original": null,
+   "nota": "BOOM depois do silêncio da maldição → reveal: ele mesmo lá fora"
+  },
+  {
+   "id": "coracao",
+   "t": 35.1,
+   "ate": 37.6,
+   "t_manifesto": 33.1,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "heartbeat olho magico",
+   "t_original": 33.1
+  },
+  {
+   "id": "murro_1",
+   "t": 36.92,
+   "ate": 37.08,
+   "fonte": "master: batida abafada",
+   "t_original": null,
+   "nota": "o \"outro ele\" esmurra a porta"
+  },
+  {
+   "id": "porta_rangendo",
+   "t": 36.94,
+   "ate": 37.64,
+   "t_manifesto": 34.72,
+   "fonte": "medido (fluxo 6.4 σ)",
+   "nota": "porta rangendo",
+   "t_original": 34.94
+  },
+  {
+   "id": "murro_2",
+   "t": 37.17,
+   "ate": 37.33,
+   "fonte": "master: batida abafada",
+   "t_original": null,
+   "nota": "o \"outro ele\" esmurra a porta"
+  },
+  {
+   "id": "murro_3",
+   "t": 38.58,
+   "ate": 38.74,
+   "fonte": "master: batida abafada",
+   "t_original": null,
+   "nota": "o \"outro ele\" esmurra a porta"
+  },
+  {
+   "id": "sting_sussurro",
+   "t": 39.33,
+   "ate": 40.33,
+   "t_manifesto": 37.33,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "sting sussurro",
+   "t_original": 37.33
+  },
+  {
+   "id": "trinco_click",
+   "t": 40.11,
+   "ate": 40.41,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.2 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 38.11
+  },
+  {
+   "id": "macaneta_tranco",
+   "t": 42.67,
+   "ate": 42.97,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.3 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 40.67
+  },
+  {
+   "id": "silencio_2",
+   "t": 43.95,
+   "ate": 45.196,
+   "fonte": "edição: silêncio estendido",
+   "t_original": 41.95,
+   "nota": "\"sair.\" → silêncio → BOOM 2"
+  },
+  {
+   "id": "boom_2",
+   "t": 45.196,
+   "ate": 48.046,
+   "fonte": "master: baque reforçado",
+   "t_original": 42.296,
+   "nota": "BOOM depois do silêncio → reveal: ele (o de dentro) sorrindo"
+  },
+  {
+   "id": "whoosh_aluguel",
+   "t": 48.21,
+   "ate": 48.51,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.1 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 45.31
+  },
+  {
+   "id": "whoosh_explicacao",
+   "t": 49.5,
+   "ate": 50.2,
+   "t_manifesto": 46.6,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "whoosh explicacao",
+   "t_original": 46.6
+  },
+  {
+   "id": "acento_caro",
+   "t": 49.9,
+   "ate": 50.2,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 5.0 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 47.0
+  },
+  {
+   "id": "whoosh_voto",
+   "t": 51.2,
+   "ate": 51.5,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 6.4 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 48.3
+  },
+  {
+   "id": "acento_abria",
+   "t": 52.59,
+   "ate": 52.89,
+   "t_manifesto": null,
+   "fonte": "medido (fluxo 3.1 σ, fora da fala, não listado no manifesto)",
+   "nota": "ataque forte no master",
+   "t_original": 49.69
+  },
+  {
+   "id": "pop_voto",
+   "t": 54.38,
+   "ate": 54.78,
+   "t_manifesto": 51.5,
+   "fonte": "medido (fluxo 3.5 σ)",
+   "nota": "pop voto 1 ABRIA",
+   "t_original": 51.48
+  },
+  {
+   "id": "tranca_abria",
+   "t": 54.55,
+   "ate": 55.25,
+   "t_manifesto": 51.7,
+   "fonte": "medido (fluxo 4.4 σ)",
+   "nota": "macaneta/tranca ABRIA",
+   "t_original": 51.65
+  },
+  {
+   "id": "passos_fugia",
+   "t": 54.85,
+   "ate": 55.45,
+   "t_manifesto": 51.9,
+   "fonte": "medido (fluxo 4.2 σ)",
+   "nota": "passos FUGIA",
+   "t_original": 51.95
+  },
+  {
+   "id": "slam_comenta",
+   "t": 55.15,
+   "ate": 55.85,
+   "t_manifesto": 52.25,
+   "fonte": "manifesto (sem ataque: som contínuo/suave)",
+   "nota": "slam COMENTA 1 OU 2",
+   "t_original": 52.25
+  }
+ ]
+}

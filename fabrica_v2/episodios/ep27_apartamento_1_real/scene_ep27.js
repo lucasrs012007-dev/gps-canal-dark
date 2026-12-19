@@ -3,7 +3,7 @@
 // worldState = função pura do tempo, regra dos 180°: toda câmera em +z olhando −z). O bloco "EP27 COMPLETO" no fim substitui o roteiro do EP26.
 // Tempos: voz/legenda ← audio/voice_manifest.json (via timestamps.json); efeitos ← sfx_map.json (mesmo arquivo que o mixer usa).
 import * as THREE from 'three';
-export const FPS = 60, TOTAL = 3141, DUR = TOTAL / FPS; // 52.35s (master_ep27_apartamento.wav 52.342s → Δ 0.008s)
+export const FPS = 60, TOTAL = 3315, DUR = TOTAL / FPS; // 55.25s (audio/master_ep27_editado.wav 55.242s → Δ 0.008s)
 export const SAFE = { l: .06, r: .86, t: .09, b: .80 };
 // Tempos-chave (s) — vêm do manifesto/timestamps (palavra real no master)
 export const K = {
@@ -553,10 +553,10 @@ function desenhaPersonagem(p, t, st) {
   const my = ly + 62;
   x.strokeStyle = INK; x.lineWidth = 9; x.fillStyle = '#5a1418';
   if (ex === 'laugh') {
-    const op = 22 + (8 + Math.abs(Math.sin(t * 13)) * 16) * ra;
+    const op = st.boca != null ? 2 + 40 * st.boca : 22 + (8 + Math.abs(Math.sin(t * 13)) * 16) * ra; // st.boca = envelope do som da risada (master)
     x.beginPath(); x.moveTo(cx - 52 + fx, my - 10); x.quadraticCurveTo(cx + fx, my - 16, cx + 52 + fx, my - 10); x.quadraticCurveTo(cx + fx, my + op * 2, cx - 52 + fx, my - 10); x.fill(); x.stroke();
     x.fillStyle = '#fff'; x.fillRect(cx - 40 + fx, my - 10, 80, 12);
-    x.fillStyle = '#e5646a'; x.beginPath(); x.ellipse(cx + fx, my + op * .9, 22, 12, 0, 0, 7); x.fill();
+    if (op > 10) { x.fillStyle = '#e5646a'; x.beginPath(); x.ellipse(cx + fx, my + op * .9, 22 * Math.min(1, op / 30), 12 * Math.min(1, op / 30), 0, 0, 7); x.fill(); }
   } else if (ex === 'skeptic') {
     x.beginPath(); x.moveTo(cx - 26 + fx, my + 2); x.quadraticCurveTo(cx + 4 + fx, my + 10, cx + 30 + fx, my - 14); x.stroke();
   } else if (ex === 'shock') {
@@ -1039,15 +1039,19 @@ function invasorNoBuraco(t, st, sobe = 1) { // invasor espiando: mãos na borda 
 const ALVO_AMIGO_PORTA = () => ({ ...amigoPorta(), nome: 'amigo' });
 
 // ================= EP27 "Apartamento 1 Real" — EPISÓDIO COMPLETO (52,35 s), DIRIGIDO PELO MASTER =================
-// RELÓGIO ÚNICO = audio/master_ep27_apartamento.wav. Fala: timestamps.json (ASR local do master). SFX: sfx_map.json (MEDIDO no
-// master — os efeitos JÁ estão no áudio; aqui só se sincroniza o visual com eles, nada é mixado).
+// RELÓGIO ÚNICO = audio/master_ep27_editado.wav (edita_master.py: a voz original copiada amostra a amostra; batidas movidas pra
+// 22–24 s, silêncio + BOOM antes de cada reveal). Fala: timestamps_editado.json. SFX: sfx_map_editado.json (tempos no master
+// editado — os efeitos JÁ estão no áudio; aqui só se sincroniza o visual com eles, nada é mixado).
 // SALA ÚNICA (roomGroup) com worldState = função pura do tempo; câmeras da sala em +z olhando −z (regra dos 180°): a PORTA é
 // sempre a da parede ESQUERDA (sempre à esquerda da tela). O POV do olho mágico é desenhado em 2D (lente) — é o que ele vê.
 // Legenda: 1 palavra por vez, sem caixa. Zero onomatopeia na tela. Brilho ("como o Eli disse"): placa, contrato, porta,
 // relógio, olho mágico e fechadura acendem com halo nos momentos-chave.
 export const EP = { titulo: 'Apartamento 1 Real', fps: FPS, total: TOTAL };
 let SFXMAP = [];
-const ev = id => { const c = SFXMAP.find(q => q.id === id); if (!c) throw new Error(`SFX ${id} ausente no sfx_map.json`); return c; };
+const ev = id => { const c = SFXMAP.find(q => q.id === id); if (!c) throw new Error(`SFX ${id} ausente no sfx_map_editado.json`); return c; };
+let RIS = null; // envelope do som da risada (audio/risada_env.json): a BOCA abre e fecha com ele
+export function definirRisada(r) { RIS = r; }
+function risadaEnv(t) { if (!RIS) return null; const f = (t - RIS.t0) * RIS.fps, k = Math.floor(f); if (k < 0 || k >= RIS.v.length - 1) return null; return lerp(RIS.v[k], RIS.v[k + 1], f - k); }
 const norm = s => s.toLowerCase().replace(/[^a-zà-ÿ0-9:]/gi, '');
 function pw(txt, depois = 0) { const p = TS.palavras.find(q => norm(q.palavra) === norm(txt) && q.inicio_s >= depois - 1e-6); if (!p) throw new Error(`palavra ${txt} ausente`); return p; }
 export let PL = []; // [id, ini, fim, nota]
@@ -1060,16 +1064,19 @@ export function definirSFX(m) {
     sete: pw('7').inicio_s, dun: e('dun_contrato'), as314: pw('às').inicio_s, h314a: pw('3:14').inicio_s, porta1: pw('porta.').inicio_s,
     tictac: e('tictac_relogio'), matheus: pw('Matheus').inicio_s, risada: e('risada_cetico'), achou: pw('achou').inicio_s,
     pegou: pw('Pegou').inicio_s, assinou: pw('assinou').inicio_s, termo: pw('termo').inicio_s, celular: pw('celular.').inicio_s,
-    passos: e('passos_noite'), toc: [e('toc_1'), e('toc_2'), e('toc_3')], h314b: pw('3:14', 19).inicio_s,
+    passos: e('passos_noite'), toc: [e('toc_1'), e('toc_2'), e('toc_3')], h314b: pw('3:14', 19).inicio_s, relogioW: pw('relógio').inicio_s,
     tres: pw('Três').inicio_s, naPorta: pw('na', 23).inicio_s, whooshOlho: e('whoosh_maldicao'), gelou: pw('gelou.').inicio_s,
     sua: pw('Sua').inicio_s, pops: [e('pop_a'), e('pop_b'), e('pop_c'), e('pop_d'), e('pop_icone')],
     voce: pw('Você').inicio_s, icones: [pw('comenta,').inicio_s, pw('segue,').inicio_s, pw('compartilha').inicio_s, pw('curte.').inicio_s], curteFim: pw('curte.').fim_s,
-    coracao: e('coracao'), naoEra: pw('Não', 33.5).inicio_s, pancadas: [e('porta_rangendo'), e('pancada_2'), e('pancada_3'), e('pancada_4')],
+    coracao: e('coracao'), naoEra: pw('Não', 33.5).inicio_s, sil: e('silencio_1'), boom1: e('boom_1'), murros: [e('murro_1'), e('murro_2'), e('murro_3')],
+    sil2: e('silencio_2'), era: pw('Era').inicio_s,
     sting: e('sting_sussurro'), fechadura: pw('fechadura').inicio_s, clique: e('trinco_click'), impediu: pw('impediu').inicio_s,
-    ela: pw('Ela').inicio_s, tranco: e('macaneta_tranco'), boom: e('boom_reveal'), aluguel: e('whoosh_aluguel'), caro: e('acento_caro'),
+    ela: pw('Ela').inicio_s, tranco: e('macaneta_tranco'), boom: e('boom_2'), aluguel: e('whoosh_aluguel'), caro: e('acento_caro'),
     whooshExp: e('whoosh_explicacao'), voto: e('whoosh_voto'), se: pw('Se', 48).inicio_s, abria: pw('abria').inicio_s, fugia: pw('fugia?').inicio_s,
     acentoAbria: e('acento_abria'), popVoto: e('pop_voto'), tranca: e('tranca_abria'), comenta: pw('Comenta.', 51).inicio_s, passosFugia: e('passos_fugia'), slam: e('slam_comenta'),
   };
+  T.pancadas = [T.boom1, ...T.murros]; // a porta treme: BOOM 1 + murros do "outro ele"
+  if (RIS) { const k = RIS.v.findIndex(v => v > .5); T.risada = RIS.t0 + Math.max(0, k) / RIS.fps; }
   PL = [
     ['A1', 0, T.kaching, 'S01 GANCHO: fachada na chuva, raio no trovão'],
     ['A2', T.kaching, 2.64, 'S01 NÚMERO DIEGÉTICO: placa "R$ 1,00" brilhando (corte no KA-CHING; whoosh = punch-in)'],
@@ -1082,24 +1089,29 @@ export function definirSFX(m) {
     ['B3', T.achou, T.pegou, 'S02/S03 "achou pegadinha": abana o contrato'],
     ['D1', T.pegou, T.assinou, 'S03 pega a caneta'],
     ['D2', T.assinou, T.passos, 'S03 assina sem ler + "Li e aceito" no "celular"'],
-    ['E1', T.passos, T.toc[0], 'S03 madrugada: relógio 03:13 na parede, Matheus acordado'],
-    ['E2', T.toc[0], T.toc[1], 'S03 TOC 1: a porta FECHADA treme'],
-    ['E3', T.toc[1], T.toc[2], 'S03 TOC 2: relógio crava 03:14 no "3:14"'],
-    ['E4', T.toc[2], T.tres, 'S03/S04 TOC 3: susto; ele vai até a porta'],
-    ['F1', T.tres, T.naPorta, 'S04 "três batidas": o contrato na mesa acende a cláusula'],
-    ['F2', T.naPorta, T.whooshOlho, 'S04 ele na porta'],
+    ['E1', T.passos, T.relogioW, 'S03 madrugada: Matheus acordado no escuro'],
+    ['E3', T.relogioW, T.h314b + 1.06, 'S03 relógio crava 03:14 no "3:14"'],
+    ['E4', T.h314b + 1.06, 21.40, 'S03 silêncio da madrugada: ele encara a porta'],
+    ['E5', 21.40, T.toc[0], 'S03/S04 push lento na porta fechada'],
+    ['F0', T.toc[0], T.toc[1], 'S04 TOC 1 (master 22,04): a porta treme + maçaneta'],
+    ['F1', T.toc[1], T.toc[2], 'S04 TOC 2 ("batidas"): porta + Matheus no mesmo quadro'],
+    ['F2', T.toc[2], T.toc[2] + .82, 'S04 TOC 3 ("secas"): close porta/maçaneta'],
+    ['F3', T.toc[2] + .82, T.whooshOlho, 'S04 "na porta": ele vai até a porta'],
     ['G1', T.whooshOlho, T.gelou, 'S05 o olho no olho mágico'],
     ['G2', T.gelou, T.sua, 'S05 "gelou"'],
     ['G3', T.sua, T.voce, 'S05 POV do olho mágico: corredor VAZIO (a voz dele chama lá fora)'],
     ['H1', T.voce, 30.56, 'S05 MALDIÇÃO (fixa): selo entra no "Você"'],
-    ['H2', 30.56, T.coracao, 'S05 MALDIÇÃO: cada ícone acende na palavra'],
-    ['I1', T.coracao, T.pancadas[0], 'S06 "não era um invasor": ele olha de novo (coração)'],
-    ['I2', T.pancadas[0], T.sting, 'S06 POV: ELE MESMO lá fora, desesperado, batendo'],
+    ['H2', 30.56, T.sil, 'S05 MALDIÇÃO: cada ícone acende na palavra'],
+    ['I0', T.sil, T.boom1, 'SILÊNCIO (master editado): ele colado no olho mágico, push lento'],
+    ['I2', T.boom1, T.murros[0] - .07, 'BOOM 1 → REVEAL: POV, ELE MESMO lá fora ("não era um invasor")'],
+    ['I3', T.murros[0] - .07, 37.9, 'S06 murros: a porta treme por dentro ("era ele mesmo")'],
+    ['I4', 37.9, T.sting, 'S06 POV: "lá fora, desesperado"'],
     ['J1', T.sting, T.impediu, 'S06 a FECHADURA trancada brilha (clique no master)'],
     ['J2', T.impediu, T.tranco, 'S06 porta + fechadura + maçaneta: a mão vai pra maçaneta'],
-    ['J3', T.tranco, T.boom, 'S06 "ela impedia ELE de sair": a maçaneta não gira'],
-    ['K1', T.boom, 43.8, 'S07 BOOM: ele vira pra câmera sorrindo (silêncio)'],
-    ['K2', 43.8, T.aluguel, 'S07 o sorriso (push-in lento no silêncio)'],
+    ['J3', T.tranco, T.sil2, 'S06 "ela impedia ELE de sair": a maçaneta não gira'],
+    ['K0', T.sil2, T.boom, 'SILÊNCIO: mão na maçaneta, push lento'],
+    ['K1', T.boom, T.boom + 1.5, 'S07 BOOM 2: ele vira pra câmera sorrindo'],
+    ['K2', T.boom + 1.5, T.aluguel, 'S07 o sorriso (push-in lento)'],
     ['L1', T.aluguel, T.caro, 'S07 "e o aluguel de um real?": a placa brilha na chuva'],
     ['L2', T.caro, T.voto, 'S08 "saiu caro demais": o contrato assinado na mesa'],
     ['M1', T.voto, T.fugia, 'S08 VOTO: "ABRIA OU FUGIA?" + cartão 1 ABRIA'],
@@ -1251,8 +1263,9 @@ const TRINCO_W = () => { const v = V(); trinco.getWorldPosition(v); return v; };
 const PORTA_C = V(-11.3, 3.2, -1.3);
 function portaEstado(t) { // tremor da porta FECHADA nas batidas/pancadas do master; maçaneta sacode no tranco; trinco abre no fim
   let ang = 0;
-  for (const [t0, a0] of [[T.toc[0], .022], [T.toc[1], .03], [T.toc[2], .045], ...T.pancadas.map(p => [p, .028])]) { const a = t - t0; if (a >= 0 && a < .4) ang += a0 * Math.sin(a * 62) * Math.exp(-a * 11); }
-  const at = t - T.tranco; let mac = 0; if (at >= 0 && at < 1.5) mac = .32 * Math.sin(at * 34) * Math.exp(-at * 2.2);
+  let mac = 0;
+  for (const [t0, a0] of [[T.toc[0], .045], [T.toc[1], .055], [T.toc[2], .07], [T.boom1, .07], ...T.murros.map(p => [p, .045])]) { const a = t - t0; if (a >= 0 && a < .45) { ang += a0 * Math.sin(a * 62) * Math.exp(-a * 10); mac += a0 * 5 * Math.sin(a * 48) * Math.exp(-a * 9); } }
+  const at = t - T.tranco; if (at >= 0 && at < 1.5) mac += .32 * Math.sin(at * 34) * Math.exp(-at * 2.2);
   if (at >= 0 && at < .5) ang += .012 * Math.sin(at * 50) * Math.exp(-at * 8);
   const ac = t - T.clique; let tr = 0; if (ac >= 0 && ac < .6) tr = .5 * Math.sin(ac * 30) * Math.exp(-ac * 7); // tenta girar e VOLTA (trancada)
   const ab = t - T.tranca; if (ab >= 0) tr = Math.PI / 2 * clamp(back(ab / .16), 0, 1.15);
@@ -1277,8 +1290,9 @@ for (const w of ['apê', 'luxo', 'matheus', 'risada', 'pegadinha', 'caneta', 'ma
   'ele', 'mesmo', 'desesperado', 'fechadura', 'trancada', 'sair', 'aluguel', 'caro', 'abria', 'fugia', 'cláusula', '7', 'nunca', 'contrato']) CHAVES.add(w);
 
 // ---------- HUD: chuva, raio, mão com caneta ----------
+let CHUVA_N = 0; // QA: quantas vezes a chuva foi desenhada neste quadro (só pode na fachada)
 function chuva(t, dens = 1, alpha = .5) {
-  hx.save(); hx.strokeStyle = `rgba(205,220,255,${alpha})`; hx.lineWidth = Math.max(1.2, W * .0035); hx.lineCap = 'round';
+  CHUVA_N++; hx.save(); hx.strokeStyle = `rgba(205,220,255,${alpha})`; hx.lineWidth = Math.max(1.2, W * .0035); hx.lineCap = 'round';
   const n = Math.round(110 * dens);
   for (let i = 0; i < n; i++) { const sp = 1.5 + hash(i) * .9, x0 = hash(i * 3.1 + 2) * W * 1.25, y = ((hash(i * 7.7) + t * sp) % 1) * H * 1.15 - H * .1, len = H * (.035 + hash(i * 1.9) * .03);
     hx.beginPath(); hx.moveTo(x0 - y * .14, y); hx.lineTo(x0 - (y + len) * .14, y + len); hx.stroke(); }
@@ -1350,8 +1364,8 @@ function povOlhoMagico(t, fora) { // fora = null (corredor vazio) ou { a: idade 
 // ---------- CTA 1: MALDIÇÃO (fixa) — selo com ícones que acendem na palavra falada ----------
 const ROT_ICONE27 = ['COMENTA', 'SEGUE', 'COMPARTILHA', 'CURTE'];
 function seloMaldicao27(t, ctx) {
-  const a = t - (T.voce - .06); if (a < 0 || t > T.coracao + .05) return;
-  const sai = sm(T.coracao - .2, T.coracao, t);
+  const a = t - (T.voce - .06); if (a < 0 || t > T.sil + .4) return;
+  const sai = sm(T.sil + .05, T.sil + .4, t);
   const x0 = W * (SAFE.l + .02), x1 = W * (SAFE.r - .02), y0 = H * (SAFE.t + .012), h = H * .17, cx = (x0 + x1) / 2, cy = y0 + h / 2;
   const pop = Math.min(back(a / .24), 1.06) * (1 - sai) * (1 + .05 * pulso(t, T.pops[3], .25)), rot = -.04 + .05 * Math.exp(-a * 5) * Math.sin(a * 22) + Math.sin(t * 2.1) * .006;
   if (pop < .01) return;
@@ -1373,6 +1387,7 @@ function seloMaldicao27(t, ctx) {
     hx.font = `900 ${W * .026}px Arial`; hx.lineWidth = W * .008; hx.strokeStyle = INK; hx.strokeText(ROT_ICONE27[i], sx, y0 + h * .88); hx.fillStyle = ativo ? '#FFC400' : '#ffffff'; hx.fillText(ROT_ICONE27[i], sx, y0 + h * .88);
   }
   hx.restore();
+  ctx.seloBase = (y0 + h) / H;
   ctx.selo = { icones: T.icones.map(ti => t >= ti), ativo: T.icones.findIndex((ti, i) => t >= ti && t < (T.icones[i + 1] ?? T.curteFim + .25)) };
 }
 
@@ -1390,7 +1405,7 @@ function iconeFuga(cx, cy, s) { // bonequinho correndo (placa de saída), traço
   tr(s * .34, INK); tr(s * .2, '#ffffff');
   hx.fillStyle = '#ffffff'; hx.strokeStyle = INK; hx.lineWidth = s * .1; hx.beginPath(); hx.arc(s * .2, -s * .62, s * .2, 0, 7); hx.fill(); hx.stroke(); hx.restore();
 }
-function votoLayout27() { const x0 = W * (SAFE.l + .025), x1 = W * (SAFE.r - .025), gap = W * .04, cw = (x1 - x0 - gap) / 2, by = H * (SAFE.t + .006), bh = H * .1, cy = by + bh + H * .022, chh = H * .22; return { x0, x1, gap, cw, by, bh, cy, chh }; }
+function votoLayout27() { const x0 = W * (SAFE.l + .06), x1 = W * (SAFE.r - .06), gap = W * .04, cw = (x1 - x0 - gap) / 2, by = H * (SAFE.t + .006), bh = H * .075, cy = by + bh + H * .018, chh = H * .16; return { x0, x1, gap, cw, by, bh, cy, chh }; }
 function votoHUD27(t, ctx) {
   if (t < T.voto) return;
   const L = votoLayout27(), mx = (L.x0 + L.x1) / 2, fech = t >= T.comenta;
@@ -1410,40 +1425,43 @@ function votoHUD27(t, ctx) {
   if (t >= T.fugia && !fech) { hx.save(); hx.font = `900 ${W * .065}px Arial`; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.lineWidth = W * .018; hx.strokeStyle = INK; hx.lineJoin = 'round';
     const pv = back((t - T.fugia - .1) / .2); hx.translate(mx, L.cy + L.chh + H * .03); hx.scale(pv, pv); hx.strokeText('VS', 0, 0); hx.fillStyle = '#FFC400'; hx.fillText('VS', 0, 0); hx.restore(); }
   ctx.voto = { pergunta: !fech, abria: t >= T.abria - .05, fugia: t >= T.fugia - .05, comenta: fech };
+  ctx.votoTopo = L.by / H; ctx.votoBase = (L.cy + L.chh) / H + (t >= T.fugia && !fech ? .03 + .065 * W / H * .6 : 0);
 }
 
 // ---------- WORLD STATE (sala única; nada reseta entre cortes) ----------
 export const AM = { x: -3.6, z: -1.0 };     // fim de tarde, com o contrato (longe do abajur: o pé dele não vira "suporte" do papel)
-export const AM2 = { x: -6.4, z: -1.0 };    // madrugada (corte de tempo 20:14 → 03:13 no relógio): acordado no meio da sala     // onde Matheus fica com o contrato (e acordado na madrugada)
+export const AM2 = { x: -7.4, z: -1.0 };    // madrugada (corte de tempo 20:14 → 03:13 no relógio): acordado no meio da sala     // onde Matheus fica com o contrato (e acordado na madrugada)
 export const PORTA_P = { x: -10.0, z: -.7 }; // na porta, de frente pro olho mágico
 export const MACANETA_P = { x: -9.62, z: .3 }; // mão na maçaneta (ajustado pelo contato real com colaMao)
 const ALVO_PORTA27 = { x: -11.4, z: -1.0, nome: 'porta' };
 function matheusEstado(t) {
   if (t < T.papel[0]) return null; // ainda não chegou (sala vazia no B1)
-  let x = AM.x, z = AM.z, pose = 'idle', expr = 'skeptic', alvo = { x: AM.x + 1.5, z: AM.z, nome: 'contrato' }, anda = false, riso = 0, trem = .3, inclina = 0, look = 0;
+  let x = AM.x, z = AM.z, pose = 'idle', expr = 'skeptic', alvo = { x: AM.x + 1.5, z: AM.z, nome: 'contrato' }, anda = false, riso = 0, trem = .3, inclina = 0, look = 0, boca = null;
   if (t < T.passos) { // fim de tarde: segura o contrato
     pose = 'segura';
-    const ri = sm(T.risada - .03, T.risada + .12, t) * (1 - sm(T.pegou - .5, T.pegou, t)); riso = ri; if (ri > .05) expr = 'laugh';
-    
-  } else if (t < T.toc[0]) { x = AM2.x; z = AM2.z; expr = 'sleepy'; alvo = { x: REL.x, z: -6.9, nome: 'relogio' }; }
-  else if (t < T.toc[2]) { x = AM2.x; z = AM2.z; expr = 'worried'; alvo = ALVO_PORTA27; trem = .8; }
+    const env = risadaEnv(t); // RISADA NA BOCA: a boca abre/fecha com o som real da risada no master
+    if (env != null) { expr = 'laugh'; riso = 1; boca = env; }
+  } else if (t < T.toc[0]) { x = AM2.x; z = AM2.z; expr = 'sleepy'; alvo = t < T.h314b + 1.06 ? { x: REL.x, z: -6.9, nome: 'relogio' } : ALVO_PORTA27; }
+  else if (t < T.toc[2]) { x = AM2.x; z = AM2.z; expr = T.toc.some(k => t >= k && t < k + .3) ? 'shock' : 'worried'; alvo = ALVO_PORTA27; trem = .8; }
   else if (t < T.toc[2] + .45) { x = AM2.x; z = AM2.z; expr = 'shock'; alvo = ALVO_PORTA27; trem = 1; }
   else if (t < T.voto) {
     alvo = ALVO_PORTA27; expr = 'worried';
-    const k = sm(T.toc[2] + .45, T.tres - .05, t); x = lerp(AM2.x, PORTA_P.x, k); z = lerp(AM2.z, PORTA_P.z, k); anda = k > 0 && k < 1;
+    const k = sm(T.toc[2] + .45, T.whooshOlho - .05, t); x = lerp(AM2.x, PORTA_P.x, k); z = lerp(AM2.z, PORTA_P.z, k); anda = k > 0 && k < 1;
     if (t >= T.whooshOlho && t < T.gelou) { inclina = -.09 * ease(sm(T.whooshOlho, T.whooshOlho + .5, t)); look = -1; }
     if (t >= T.gelou) { expr = 'shock'; trem = 1; }
     if (t >= T.voce) { expr = 'worried'; trem = .9; }
-    if (t >= T.coracao && t < T.sting) { inclina = -.09 * ease(sm(T.coracao, T.coracao + .5, t)); look = -1; expr = t >= T.pancadas[0] ? 'shock' : 'worried'; }
+    if (t >= T.sil && t < T.sting) { // silêncio: colado no olho mágico; no BOOM 1 → choque
+      inclina = -.09 * ease(sm(T.sil, T.sil + .5, t)); look = -1; expr = t >= T.boom1 ? 'shock' : 'worried'; trem = t >= T.boom1 ? 1 : .6;
+    }
     if (t >= T.sting) { // vai pra maçaneta (fora de quadro no J1) e segura
       const k2 = easeIO(sm(T.sting + .2, T.impediu - .15, t)); x = lerp(PORTA_P.x, MACANETA_P.x, k2); z = lerp(PORTA_P.z, MACANETA_P.z, k2); anda = k2 > 0 && k2 < 1;
       expr = 'worried'; if (t >= T.impediu - .15) pose = 'knob'; trem = t >= T.tranco ? 1 : .5;
     }
-    if (t >= T.boom) { // REVEAL: ele (o de dentro) vira pra câmera e SORRI
+    if (t >= T.boom) { // REVEAL 2 (depois do BOOM 2): ele (o de dentro) vira pra câmera e SORRI
       pose = 'idle'; expr = 'sorriso'; alvo = { x: 99, z: 9, nome: 'camera' }; trem = 0; look = 0; x = MACANETA_P.x; z = MACANETA_P.z;
     }
   } else { x = MACANETA_P.x; z = MACANETA_P.z; pose = t >= T.se ? 'abre' : 'idle'; expr = 'sorriso'; alvo = { x: 99, z: 9, nome: 'camera' }; trem = 0; }
-  return { x, z, pose, expr, alvo, anda, riso, trem, inclina, look };
+  return { x, z, pose, expr, alvo, anda, riso, trem, inclina, look, boca };
 }
 function mundoEp(t) {
   sofa.position.set(CASA.x, SOFA_Y, CASA.z); sofa.rotation.set(0, CASA.ry, 0); sofa.scale.set(1, 1, 1); sofa.updateMatrixWorld();
@@ -1465,9 +1483,15 @@ function mundoEp(t) {
 // ---------------- RENDER ----------------
 let QAD = null;
 const fovPunch = (t, ts, amp = 3, dur = .25) => { camera.fov -= amp * somaPulsos(t, ts, dur); };
+// PLACAS NO TOPO: sobe/desce câmera+alvo juntos até o ponto (placa/cláusula/preço) cair na altura yAlvo da tela (0 = topo)
+function alinhaTela(pt, yAlvo) {
+  for (let i = 0; i < 3; i++) { camera.updateProjectionMatrix(); camera.lookAt(camAlvo); camera.updateMatrixWorld();
+    const q = pt.clone().project(camera), e = q.y - (1 - 2 * yAlvo), d = camera.position.distanceTo(pt) * Math.tan(camera.fov * Math.PI / 360) * Math.min(1, 1 / Math.max(.2, Math.cos(Math.atan2(camAlvo.y - camera.position.y, Math.hypot(camAlvo.x - camera.position.x, camAlvo.z - camera.position.z)))));
+    camera.position.y += e * d; camAlvo.y += e * d; }
+}
 export function renderFrame(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4);
-  const w = mundoEp(t); brilhosTela.length = 0;
+  const w = mundoEp(t); brilhosTela.length = 0; CHUVA_N = 0;
   const ctx = { luz: 'noite', overlays: [], plano: '', seg: segDe(t), vel: 0, relogio: '', flashFb: 0, piscaLuz: 0, voto: null, vinho: 0, selo: null };
   const pl = PL.find(p => t >= p[1] && t < p[2]) || PL[PL.length - 1]; ctx.plano = pl[0];
   const P = pl[0], bt = t - pl[1], u = clamp(bt / (pl[2] - pl[1]), 0, 1);
@@ -1484,19 +1508,20 @@ export function renderFrame(tIn) {
     luzPoste.intensity = 40; luzJanela.intensity = 14 * (1 + 1.2 * kch);
     const placaW = V(); placa.getWorldPosition(placaW); const atras = placaW.clone().add(V(0, 0, -.015));
     if (P === 'A1') { camL([FX0 + .8, 3.4, 25, FX0, 8.2, 0, 52], [FX0 + .6, 3.6, 21.5, FX0, 8.4, 0, 50], easeIO(u)); tranco(t, T.raio, 1.2, .45); halo('placa', atras, 2.2, 0xffd27a, .35); }
-    else if (P === 'A2') { camL([JANELA.x + .35, JANELA.y - .1, JANELA.z + 4.4, JANELA.x, JANELA.y - .2, JANELA.z, 38], [JANELA.x + .2, JANELA.y - .15, JANELA.z + 3.1, JANELA.x, JANELA.y - .22, JANELA.z, 36], easeIO(u)); balanco(t, .3);
-      camera.fov -= 4 * kch + 5 * pulso(t, T.whoosh1, .35); halo('placa', atras, 2.6 + .6 * kch, 0xffd27a, .55 + .4 * kch + .1 * Math.sin(t * 6)); brilhos(t, placaW, W * .3, .9, 1); }
-    else { camL([JANELA.x + .5, JANELA.y - .3, JANELA.z + 6.0, JANELA.x, JANELA.y - .2, JANELA.z, 44], [JANELA.x + .25, JANELA.y - .2, JANELA.z + 4.2, JANELA.x, JANELA.y - .22, JANELA.z, 40], easeIO(u)); balanco(t, .3); camera.fov -= 4 * pulso(t, T.whooshExp, .35); tranco(t, T.whooshExp, .6, .3);
+    else if (P === 'A2') { camL([JANELA.x + .35, JANELA.y - .1, JANELA.z + 5.0, JANELA.x, JANELA.y - .2, JANELA.z, 38], [JANELA.x + .2, JANELA.y - .15, JANELA.z + 4.1, JANELA.x, JANELA.y - .22, JANELA.z, 37], easeIO(u)); balanco(t, .3);
+      camera.fov -= 4 * kch + 5 * pulso(t, T.whoosh1, .35); alinhaTela(placaW, .27); halo('placa', atras, 2.6 + .6 * kch, 0xffd27a, .55 + .4 * kch + .1 * Math.sin(t * 6)); brilhos(t, placaW, W * .3, .9, 1); }
+    else { camL([JANELA.x + .5, JANELA.y - .3, JANELA.z + 6.0, JANELA.x, JANELA.y - .2, JANELA.z, 44], [JANELA.x + .25, JANELA.y - .2, JANELA.z + 4.2, JANELA.x, JANELA.y - .22, JANELA.z, 40], easeIO(u)); balanco(t, .3); camera.fov -= 4 * pulso(t, T.whooshExp, .35); tranco(t, T.whooshExp, .6, .3); alinhaTela(placaW, .27);
       halo('placa', atras, 2.6, 0xff6a5a, .6 + .2 * Math.sin(t * 5)); brilhos(t, placaW, W * .26, .8, 4); }
     ctx.flashFb = P === 'A1' ? (tTrov < 0 ? 0 : tTrov < .08 ? .45 : tTrov > .16 && tTrov < .24 ? .35 : tTrov < .38 ? .12 * (1 - tTrov / .38) : 0) : 0; qa.flash = ctx.flashFb;
     ctx.overlays.push(() => { chuva(t, 1.1, .55); if (P === 'A1') raio(tTrov); });
     qa.preco = proj(placa.localToWorld(V(0, -.05, 0)));
+    if (P === 'A2' || P === 'L1') { qa.placaW = [placaW, placa.localToWorld(V(0, .49, 0)), placa.localToWorld(V(0, -.49, 0))]; qa.placaTipo = 'placa R$ 1,00'; }
   } else {
     ctx.luz = w.apagado ? 'apagao' : t >= T.passos ? 'lua' : 'noite'; // fim de tarde → madrugada (luar) → blecaute no BOOM
     // câmera provisória antes de pôr o personagem (poe gira o plano dele pra câmera)
     camera.position.set(-6, 4, 10);
     if (M8) {
-      poe(amigo, M8.x, M8.z, M8.alvo, { pose: M8.pose === 'idle' ? undefined : M8.pose, expr: M8.expr, riso: M8.riso, trem: M8.trem, look: M8.look, anda: M8.anda, inclina: M8.inclina, roupa: 'dia', maoY: M8.pose === 'knob' ? maoYCanvas(amigo, MACANETA.y - .072) : undefined }, t);
+      poe(amigo, M8.x, M8.z, M8.alvo, { pose: M8.pose === 'idle' ? undefined : M8.pose, expr: M8.expr, riso: M8.riso, trem: M8.trem, look: M8.look, anda: M8.anda, inclina: M8.inclina, roupa: 'dia', boca: M8.boca, maoY: M8.pose === 'knob' ? maoYCanvas(amigo, MACANETA.y - .072) : undefined }, t);
       if (M8.pose === 'segura') { const abre = t < T.papel[0] ? 0 : clamp(sm(T.papel[0], T.papel[2] + .05, t) + .06 * (pulso(t, T.papel[1], .12) - pulso(t, T.papel[2], .12)), .18, 1); qa.contato = seguraContrato(amigo, abre); }
       else if (t >= T.passos) contratoNaMesa();
       if (M8.pose === 'knob') { const bw = V(); bola.getWorldPosition(bw); amigo.contato = colaMao(amigo, bw); qa.contato = { maca: amigo.contato }; }
@@ -1507,8 +1532,8 @@ export function renderFrame(tIn) {
     // ---- câmeras por plano (todas em +z olhando −z)
     if (P === 'B1') { camL([-2.4, 4.9, 13.2, -6.8, 3.1, -2.2, 56], [-4.6, 4.4, 10.2, -8.2, 3.0, -1.8, 52], easeIO(u)); balanco(t, .4); }
     else if (P === 'C1') { camL([-1.9, 4.1, 7.9, -2.7, 3.2, -1.0, 46], [-2.0, 4.0, 7.0, -2.7, 3.2, -1.0, 45], easeIO(u)); balanco(t, .5); for (const p of T.papel) tranco(t, p, .35, .15); fovPunch(t, T.papel.slice(1), 2.5, .12); }
-    else if (P === 'C2') { const k = easeIO(sm(0, 1.4, bt)); camL([cc.x - .3, cc.y + .3, cc.z + 3.3, cc.x - .02, cc.y + .1, cc.z, 44], [cc.x - .25, cc.y + .05, cc.z + 2.6, cc.x, cc.y - .1, cc.z, 44], k); balanco(t, .15); fovPunch(t, [T.dun], 5, .3); tranco(t, T.dun, .5, .25); }
-    else if (P === 'C3') { const k = easeIO(sm(0, 1.6, bt)); camL([cc.x - .22, cc.y - .05, cc.z + 2.4, cc.x, cc.y - .16, cc.z, 44], [cc.x - .16, cc.y - .18, cc.z + 1.8, cc.x, cc.y - .2, cc.z, 44], k); balanco(t, .12); fovPunch(t, [T.h314a], 3, .3); }
+    else if (P === 'C2') { const k = easeIO(sm(0, 1.4, bt)); camL([cc.x - .3, cc.y + .3, cc.z + 4.0, cc.x - .02, cc.y + .1, cc.z, 44], [cc.x - .25, cc.y + .05, cc.z + 3.4, cc.x, cc.y - .1, cc.z, 44], k); balanco(t, .15); fovPunch(t, [T.dun], 5, .3); tranco(t, T.dun, .5, .25); alinhaTela(ctMundo(...CT_CLAUS), .33); }
+    else if (P === 'C3') { const k = easeIO(sm(0, 1.6, bt)); camL([cc.x - .22, cc.y - .05, cc.z + 3.4, cc.x, cc.y - .16, cc.z, 44], [cc.x - .16, cc.y - .18, cc.z + 2.9, cc.x, cc.y - .2, cc.z, 44], k); balanco(t, .12); fovPunch(t, [T.h314a], 3, .3); alinhaTela(ctMundo(...CT_CLAUS), .32); }
     else if (P === 'C4') { camL([-8.0, 4.4, 6.4, -10.6, 3.6, -1.6, 44], [-8.3, 4.3, 5.4, -10.7, 3.6, -1.7, 42], easeIO(u)); balanco(t, .3); fovPunch(t, [T.tictac], 2, .25); }
     else if (P === 'B2') { camL([-1.8, 4.1, 7.2, -2.8, 3.4, -1.0, 44], [-2.0, 4.0, 6.4, -2.9, 3.5, -1.0, 42], easeIO(u)); balanco(t, .7); fovPunch(t, [T.risada], 3, .3); }
     else if (P === 'B3') { camL([-2.6, 3.9, 5.2, -3.4, 3.7, -1.0, 38], [-2.7, 3.9, 4.7, -3.4, 3.75, -1.0, 37], easeIO(u)); balanco(t, .5); }
@@ -1517,27 +1542,32 @@ export function renderFrame(tIn) {
       fovPunch(t, [T.celular], 3, .3);
     }
     else if (P === 'E1') { camL([-4.6, 4.6, 11.8, -6.8, 3.6, -3.0, 54], [-4.9, 4.5, 10.8, -7.0, 3.7, -3.2, 52], easeIO(u)); balanco(t, .35); }
-    else if (P === 'E2') { camL([-7.6, 4.0, 7.8, -10.0, 3.2, -1.4, 48], [-7.8, 4.0, 7.3, -10.2, 3.2, -1.4, 47], u); tranco(t, T.toc[0], 1, .35); }
-    else if (P === 'E3') { camL([REL.x + .15, REL.y - .1, -4.2, REL.x, REL.y, -7.15, 40], [REL.x + .1, REL.y - .05, -4.6, REL.x, REL.y, -7.15, 40], u); tranco(t, T.toc[1], 1, .35); fovPunch(t, [T.h314b], 7, .35); }
-    else if (P === 'E4') { camL([-7.9, 4.1, 11.6, -8.1, 2.9, -1.0, 57], [-8.2, 4.0, 10.6, -8.5, 2.9, -1.0, 54], easeIO(u)); tranco(t, T.toc[2], 1.4, .45); balanco(t, .3); }
-    else if (P === 'F1') { camL([cc.x - .2, cc.y + 2.2, cc.z + 1.9, cc.x, cc.y, cc.z - .1, 40], [cc.x - .15, cc.y + 1.8, cc.z + 1.5, cc.x, cc.y, cc.z - .1, 38], easeIO(u)); balanco(t, .2); }
-    else if (P === 'F2') { camL([-7.4, 4.0, 6.6, -10.2, 3.3, -1.0, 46], [-7.7, 3.9, 5.8, -10.3, 3.4, -1.0, 44], easeIO(u)); balanco(t, .35); }
+    else if (P === 'E3') { camL([REL.x + .15, REL.y - .1, -4.2, REL.x, REL.y, -7.15, 40], [REL.x + .1, REL.y - .05, -4.6, REL.x, REL.y, -7.15, 40], u); balanco(t, .1); fovPunch(t, [T.h314b], 7, .35); }
+    else if (P === 'E4') { camL([-7.9, 4.1, 11.6, -8.1, 2.9, -1.0, 57], [-8.2, 4.0, 10.6, -8.5, 2.9, -1.0, 54], easeIO(u)); balanco(t, .3); }
+    else if (P === 'E5') { camL([-7.6, 4.0, 7.8, -10.0, 3.2, -1.4, 48], [-7.9, 3.95, 6.6, -10.2, 3.2, -1.4, 45], easeIO(u)); balanco(t, .15); }
+    else if (P === 'F0') { camL([-8.4, 3.7, 5.6, -11.0, 3.0, -1.0, 44], [-8.5, 3.7, 5.2, -11.0, 3.0, -1.0, 42], u); tranco(t, T.toc[0], 1.4, .35); fovPunch(t, [T.toc[0]], 5, .25); }
+    else if (P === 'F1') { camL([-7.6, 4.1, 11.0, -8.4, 3.0, -1.0, 55], [-7.8, 4.05, 10.4, -8.6, 3.0, -1.0, 53], u); tranco(t, T.toc[1], 1.5, .35); fovPunch(t, [T.toc[1]], 5, .25); }
+    else if (P === 'F2') { const bw = V(); bola.getWorldPosition(bw); camL([bw.x + 2.5, bw.y + .7, bw.z + 3.8, bw.x + .1, bw.y + .45, bw.z - .2, 42], [bw.x + 2.3, bw.y + .65, bw.z + 3.3, bw.x + .1, bw.y + .45, bw.z - .2, 40], u); tranco(t, T.toc[2], 1.7, .4); fovPunch(t, [T.toc[2]], 6, .3); }
+    else if (P === 'F3') { camL([-6.4, 4.2, 9.8, -8.4, 3.2, -1.0, 50], [-6.9, 4.1, 8.8, -9.0, 3.2, -1.0, 48], easeIO(u)); balanco(t, .35); }
     else if (P === 'G1') { camL([-8.4, 3.9, 4.4, -10.6, 3.55, -.9, 40], [-8.7, 3.85, 3.6, -10.7, 3.6, -.9, 38], easeIO(u)); balanco(t, .25); fovPunch(t, [T.pops[0]], 2, .25); }
     else if (P === 'G2') { camL([-9.2, 3.5, 3.1, -10.0, 3.1, -.7, 38], [-9.25, 3.5, 2.8, -10.0, 3.1, -.7, 36], u); tranco(t, T.gelou, .6, .3); }
     else if (P === 'H1') { camL([-8.6, 3.9, 5.6, -10.2, 3.45, -.8, 50], [-8.8, 3.85, 5.0, -10.2, 3.5, -.8, 48], easeIO(u)); balanco(t, .2); fovPunch(t, [T.pops[3]], 3, .25); }
     else if (P === 'H2') { camL([-7.0, 4.6, 12.2, -9.0, 3.0, -1.2, 54], [-7.4, 4.4, 10.2, -9.3, 3.1, -1.2, 50], easeIO(u)); balanco(t, .3); fovPunch(t, [T.pops[4], ...T.icones], 1.5, .22); }
-    else if (P === 'I1') { camL([-8.3, 3.6, 3.6, -10.7, 3.6, -1.0, 38], [-8.5, 3.6, 3.1, -10.75, 3.6, -1.0, 36], easeIO(u)); balanco(t, .2); }
+    else if (P === 'I0') { camL([-7.4, 3.9, 7.2, -10.3, 3.35, -1.0, 46], [-7.8, 3.8, 5.6, -10.4, 3.4, -1.0, 41], easeIO(u)); balanco(t, .12); }
+    else if (P === 'I2' || P === 'I4') { camL([-8.6, 3.6, 3.0, -10.75, 3.6, -1.0, 35], [-8.6, 3.6, 2.9, -10.75, 3.6, -1.0, 35], u); }
+    else if (P === 'I3') { camL([-7.0, 3.9, 8.0, -9.9, 3.1, -.8, 48], [-7.2, 3.85, 7.3, -10.0, 3.1, -.8, 46], easeIO(u)); for (const m of T.murros) tranco(t, m, 1.3, .35); fovPunch(t, T.murros, 4, .22); }
     else if (P === 'J1') { const tw = TRINCO_W(); camL([tw.x + 2.2, tw.y + .1, tw.z + 4.2, tw.x + .3, tw.y - .3, tw.z, 34], [tw.x + 2.0, tw.y + .05, tw.z + 3.6, tw.x + .3, tw.y - .3, tw.z, 32], easeIO(u)); balanco(t, .1); tranco(t, T.clique, .5, .3); fovPunch(t, [T.clique], 2, .25); }
     else if (P === 'J2') { camL([-8.0, 3.5, 5.0, -11.0, 2.9, -.3, 44], [-8.3, 3.45, 4.5, -11.0, 2.9, -.2, 42], easeIO(u)); balanco(t, .25); }
     else if (P === 'J3') { const bw = V(); bola.getWorldPosition(bw); camL([bw.x + 1.6, bw.y + .35, bw.z + 2.3, bw.x + .2, bw.y + .05, bw.z, 36], [bw.x + 1.45, bw.y + .3, bw.z + 1.9, bw.x + .2, bw.y + .05, bw.z, 34], easeIO(u)); tranco(t, T.tranco, .8, .4); }
+    else if (P === 'K0') { camL([-7.9, 3.8, 6.2, -9.9, 3.3, -.2, 42], [-8.3, 3.75, 5.0, -9.8, 3.35, -.1, 38], easeIO(u)); balanco(t, .08); }
     else if (P === 'K1') { camL([-7.6, 3.9, 7.8, -9.8, 3.4, -.2, 42], [-8.0, 3.85, 6.6, -9.7, 3.45, -.1, 40], easeIO(u)); tranco(t, T.boom, 1.6, .5); }
     else if (P === 'K2') { camL([-8.9, 3.75, 3.6, -9.65, 3.62, .3, 34], [-9.15, 3.7, 2.7, -9.65, 3.64, .3, 30], easeIO(u)); balanco(t, .08); }
-    else if (P === 'L2') { camL([cc.x - .2, cc.y + 2.0, cc.z + 1.6, cc.x, cc.y, cc.z - .25, 40], [cc.x - .15, cc.y + 1.6, cc.z + 1.25, cc.x, cc.y, cc.z - .25, 36], easeIO(u)); balanco(t, .15); fovPunch(t, [T.caro], 3, .3); }
-    else if (P === 'M1' || P === 'M2') { const k = easeIO((t - T.voto) / (DUR - T.voto)); camL([-6.9, 4.6, 12.8, -8.7, 4.9, -1.0, 57], [-7.4, 4.5, 10.8, -8.9, 4.8, -1.0, 52], k); balanco(t, .3);
+    else if (P === 'L2') { camL([cc.x - .2, cc.y + 2.3, cc.z + 1.9, cc.x, cc.y, cc.z - .25, 42], [cc.x - .15, cc.y + 2.0, cc.z + 1.6, cc.x, cc.y, cc.z - .25, 40], easeIO(u)); balanco(t, .15); fovPunch(t, [T.caro], 3, .3); alinhaTela(ctMundo(...CT_PRECO), .25); }
+    else if (P === 'M1' || P === 'M2') { const k = easeIO((t - T.voto) / (DUR - T.voto)); camL([-6.9, 4.6, 12.8, -8.7, 4.9, -1.0, 57], [-7.2, 4.55, 11.8, -8.8, 4.85, -1.0, 55], k); balanco(t, .3); alinhaTela(PORTA_C, .64);
       fovPunch(t, [T.acentoAbria, T.popVoto, T.passosFugia], 1.5, .22); tranco(t, T.slam, 1.0, .3); }
     // reposiciona com a câmera final do plano (o plano 2D gira 60% pra câmera; contato refeito)
     if (M8) {
-      poe(amigo, M8.x, M8.z, M8.alvo, { pose: M8.pose === 'idle' ? undefined : M8.pose, expr: M8.expr, riso: M8.riso, trem: M8.trem, look: M8.look, anda: M8.anda, inclina: M8.inclina, roupa: 'dia', maoY: M8.pose === 'knob' ? maoYCanvas(amigo, MACANETA.y - .072) : undefined }, t);
+      poe(amigo, M8.x, M8.z, M8.alvo, { pose: M8.pose === 'idle' ? undefined : M8.pose, expr: M8.expr, riso: M8.riso, trem: M8.trem, look: M8.look, anda: M8.anda, inclina: M8.inclina, roupa: 'dia', boca: M8.boca, maoY: M8.pose === 'knob' ? maoYCanvas(amigo, MACANETA.y - .072) : undefined }, t);
       if (M8.pose === 'segura') { const abre = clamp(sm(T.papel[0], T.papel[2] + .05, t), .18, 1); qa.contato = seguraContrato(amigo, abre); }
       if (M8.pose === 'knob') { const bw = V(); bola.getWorldPosition(bw); amigo.contato = colaMao(amigo, bw); qa.contato = { maca: amigo.contato }; }
     }
@@ -1551,26 +1581,34 @@ export function renderFrame(tIn) {
     // ---- BRILHO nos objetos-chave
     const ctAtras = cc.clone().addScaledVector(ctN, -.05), ctFrente = cc.clone().addScaledVector(ctN, .3);
     if (contrato.visible && ['C1', 'C2', 'C3', 'D1', 'D2'].includes(P)) { const ie = P === 'C1' ? .35 : .45 + .35 * pulso(t, T.dun, .4) + .25 * Math.sin(t * 5) ** 2; halo('contrato', ctAtras, 2.2, 0xffe08a, ie); if (P === 'C2' || P === 'C3') brilhos(t, ctMundo(...CT_CLAUS), W * .32, .8, 2); }
-    if (P === 'F1' || P === 'L2') { halo('contrato', ctFrente, 2.0, P === 'L2' ? 0xff5a4a : 0xffd23f, .5 + .25 * Math.sin(t * 6)); brilhos(t, ctMundo(...(P === 'L2' ? CT_PRECO : CT_CLAUS)), W * .3, .9, 3); }
+    if (P === 'L2') { halo('contrato', ctFrente, 2.0, P === 'L2' ? 0xff5a4a : 0xffd23f, .5 + .25 * Math.sin(t * 6)); brilhos(t, ctMundo(...(P === 'L2' ? CT_PRECO : CT_CLAUS)), W * .3, .9, 3); }
     const portaPulsa = somaPulsos(t, T.toc, .35) + somaPulsos(t, T.pancadas, .3);
-    if (['C4', 'E2', 'E4', 'F2', 'H2', 'I1', 'J2', 'M1', 'M2'].includes(P)) { const ip = (P === 'C4' ? .55 + .25 * Math.sin(t * 5) : .18) + .55 * portaPulsa; halo('porta', PORTA_C.clone().add(V(.25, 0, 0)), 6.5, 0xffd9a0, ip); if (P === 'C4') brilhos(t, PORTA_C, W * .22, .8, 5); }
+    if (['C4', 'E5', 'F0', 'F1', 'F2', 'F3', 'H2', 'I0', 'I3', 'J2', 'M1', 'M2'].includes(P)) { const ip = (P === 'C4' ? .55 + .25 * Math.sin(t * 5) : .18) + .55 * portaPulsa; halo('porta', PORTA_C.clone().add(V(.25, 0, 0)), 6.5, 0xffd9a0, ip); if (P === 'C4') brilhos(t, PORTA_C, W * .22, .8, 5); }
     const rw = V(); relogioParede.getWorldPosition(rw);
     if (['C4', 'E1', 'E3', 'E4'].includes(P)) { const ir = P === 'E3' ? .5 + .5 * pulso(t, T.h314b, .6) : P === 'C4' ? .3 * (1 + Math.sin(t * 6.28)) : .25; halo('relogio', rw.clone().add(V(0, 0, .05)), 2.2, 0xffe08a, ir); if (P === 'E3') brilhos(t, rw, W * .4, 1, 6); }
-    if (['G1', 'I1'].includes(P)) { halo('olho', OLHO.clone().add(V(.06, 0, 0)), .9, 0xfff0b0, .6 + .3 * Math.sin(t * 8)); }
+    if (['G1', 'I0'].includes(P)) { halo('olho', OLHO.clone().add(V(.06, 0, 0)), .9, 0xfff0b0, .6 + .3 * Math.sin(t * 8)); }
     const tw = TRINCO_W();
     if (['J1', 'J2', 'J3', 'M2'].includes(P)) { const it = P === 'M2' ? .2 + .8 * pulso(t, T.tranca, .6) + (t > T.tranca ? .35 : 0) : .55 + .3 * Math.sin(t * 6) + .4 * pulso(t, T.clique, .4); halo('trinco', tw.clone().add(V(.08, 0, 0)), 1.4, 0xffd27a, it); if (P === 'J1') brilhos(t, tw, W * .3, .9, 7); }
     // ---- clima por bloco
     if (P === 'B1') ctx.piscaLuz = .25 * Math.max(0, Math.sin(t * 9)) * sm(3.2, 3.6, t);
-    if (t >= T.voce - .05 && t < T.coracao) ctx.vinho = sm(T.voce - .05, T.voce + .25, t) * (1 - sm(T.coracao - .25, T.coracao, t)) * .85;
-    if (t >= T.coracao && t < T.pancadas[0] + .6) ctx.vinho = .35 * Math.pow(Math.max(0, Math.sin((t - T.coracao) * Math.PI * 2.2)), 6); // batimento
+    if (t >= T.voce - .05 && t < T.boom1) { ctx.vinho = sm(T.voce - .05, T.voce + .25, t) * .85; ctx.vinhoFecha = sm(T.sil, T.boom1, t); } // no silêncio a vinheta fecha devagar
+    if (t >= T.coracao && t < T.sting) { const ph = ((t - T.coracao) * 1.1) % 1; ctx.vinho = .5 * (Math.exp(-ph * 9) + .6 * Math.exp(-Math.max(0, ph - .2) * 11) * (ph > .2 ? 1 : 0)); } // batimento (tum-tum) no coração do master
+    if (P === 'K0') { ctx.vinho = .4; ctx.vinhoFecha = sm(T.sil2, T.boom, t); }
+    if (P === 'K1') { const fb = t - T.boom; ctx.flashFb = fb >= 0 && fb < .22 ? .7 * (1 - fb / .22) : 0; }
     if (P === 'K1' || P === 'K2') { ctx.vinho = .55 + .15 * Math.sin(t * 2); ctx.vinhoFecha = sm(T.boom, T.aluguel, t); }
     ctx.piscaLuz += .3 * somaPulsos(t, T.toc, .15);
-    ctx.overlays.push(() => chuva(t, .22, .12));
+    // (chuva SÓ na fachada: dentro da sala, zero chuva na tela)
     if (P === 'G3') { qa.pov = true; ctx.overlays.push(() => povOlhoMagico(t, null)); }
-    if (P === 'I2') { qa.pov = true; const bate = somaPulsos(t, T.pancadas, .2); ctx.overlays.push(() => povOlhoMagico(t, { a: t - T.pancadas[0], bate })); }
+    if (P === 'I2' || P === 'I4') { qa.pov = true; qa.povFora = true; const bate = somaPulsos(t, T.pancadas, .2), fb = t - T.boom1;
+      ctx.overlays.push(() => { povOlhoMagico(t, { a: t - T.boom1, bate });
+        if (ctx.vinho > 0) { const g3 = hx.createRadialGradient(W / 2, H * .43, W * .3, W / 2, H * .43, H * .7); g3.addColorStop(0, 'rgba(120,0,20,0)'); g3.addColorStop(1, `rgba(120,0,24,${.8 * ctx.vinho})`); hx.fillStyle = g3; hx.fillRect(0, 0, W, H); } // batimento por cima da lente
+        if (fb >= 0 && fb < .25) { hx.fillStyle = `rgba(255,245,230,${.85 * (1 - fb / .25)})`; hx.fillRect(0, 0, W, H); } }); }
     qa.preco = proj(ctMundo(...CT_PRECO)); qa.clausulaTela = proj(ctMundo(...CT_CLAUS));
+    if (P === 'C2' || P === 'C3') { qa.placaW = [ctMundo(...CT_CLAUS), ctMundo(256, 404), ctMundo(256, 534)]; qa.placaTipo = 'cláusula 7'; }
+    if (P === 'L2') { qa.placaW = [ctMundo(...CT_PRECO), ctMundo(256, 150), ctMundo(256, 290)]; qa.placaTipo = 'preço R$ 1,00'; }
   }
   ctx.overlays.push(() => { for (const f of brilhosTela) f(); seloMaldicao27(t, ctx); votoHUD27(t, ctx); });
+  ctx.chuva = fachada.visible;
   relogioParede.visible = true; desenhaRelogio(relogioSeg(t)); qa.relogio = hhmm(relogioSeg(t)); qa.relogio_s = relogioSeg(t);
   sofaSombra.position.set(sofa.position.x, .03, sofa.position.z); sofaSombra.rotation.z = sofa.rotation.y; sofaSombra.material.opacity = .3;
   camera.updateProjectionMatrix(); camera.lookAt(camAlvo);
@@ -1583,12 +1621,16 @@ export function renderFrame(tIn) {
   const mx = amigo.mesh.visible ? { x: amigo.mesh.position.x, z: amigo.mesh.position.z, face: amigo.face, alvo: amigo.alvo.nome, pose: amigo.st.pose ?? 'idle', expr: amigo.st.expr, tela: tela(V(amigo.mesh.position.x, 3, amigo.mesh.position.z)) } : null;
   const est = M8 ? { x: M8.x, z: M8.z, alvo: M8.alvo.nome, pose: M8.pose, expr: M8.expr } : null;
   ULT = { t, ctx, w }; POV_LUZ = qa.pov ? (hudPovLuz(t)) : null;
-  QAD = { t, plano: P, cam: camera.position.toArray(), pov_luz: POV_LUZ, ocultos: { zeca: zeca.mesh.visible, invasor: invasor.mesh.visible, fora_na_sala: mFora.mesh.visible }, riso: M8 ? M8.riso : 0, seg: ctx.seg, cam_dir_z: fw.z, fov: camera.fov, pov: qa.pov, fachada: fachada.visible,
+  QAD = { t, plano: P, cam: camera.position.toArray(), pov_luz: POV_LUZ, ocultos: { zeca: zeca.mesh.visible, invasor: invasor.mesh.visible, fora_na_sala: mFora.mesh.visible }, riso: M8 ? M8.riso : 0, boca: M8 ? M8.boca : null, expr: M8 ? M8.expr : null, pov_fora: !!qa.povFora, seg: ctx.seg, cam_dir_z: fw.z, fov: camera.fov, pov: qa.pov, fachada: fachada.visible,
     porta: { ang: w.porta.ang, mac: w.porta.mac, trinco: w.porta.trinco, trancada: w.porta.trancada, tela: tela(PORTA_C) },
     amigo: mx, matheus: est, contrato: { visivel: contrato.visible, mesa: contrato.visible && contrato.position.distanceTo(MESA_CT) < 1e-3, segurado: !!(qa.contato && qa.contato.sobreposicao != null) },
     contato: qa.contato, clausula: qa.clausula, ass: qa.ass, check: qa.check, preco: qa.preco, relogio: qa.relogio, relogio_s: qa.relogio_s, flash: qa.flash ?? 0,
     halos: qa.halos, luz_abajur: lampLight.intensity, vinho: ctx.vinho, selo: ctx.selo, voto: ctx.voto, caneta: qa.caneta ?? null,
-    leg: ctx.leg ? { txt: ctx.leg.txt, n: ctx.leg.palavras_na_tela, fundo: ctx.leg.caixa_de_fundo, inicio: ctx.leg.ativa.inicio_s } : null };
+    leg: ctx.leg ? { txt: ctx.leg.txt, n: ctx.leg.palavras_na_tela, fundo: ctx.leg.caixa_de_fundo, inicio: ctx.leg.ativa.inicio_s, caixa: ctx.leg.caixa } : null,
+    chuva_desenhada: CHUVA_N > 0,
+    placa: qa.placaW ? (() => { const ys = qa.placaW.map(v => tela(v)[1]); return { tipo: qa.placaTipo, y: ys[0], y0: Math.min(...ys), y1: Math.max(...ys) }; })() : null,
+    porta_topo: tela(V(-11.3, 6.4, -1.3)), rosto_topo: amigo.mesh.visible && !qa.pov ? tela(V(amigo.mesh.position.x, 4.5, amigo.mesh.position.z)) : null,
+    hud_topo: { selo_base: ctx.selo ? ctx.seloBase : null, voto_topo: ctx.voto ? ctx.votoTopo : null, voto_base: ctx.voto ? ctx.votoBase : null } };
 }
 window.__epProbe = (f, w, h) => { if (w && h) ajustarTamanho(w, h); renderFrame(f / FPS); return JSON.parse(JSON.stringify(QAD)); };
 

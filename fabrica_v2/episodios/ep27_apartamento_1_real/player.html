@@ -1,10 +1,11 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>ep27 apartamento 1 real (completo)</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>ep27 apartamento 1 real (completo, master editado)</title>
 <style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"../../engine/vendor3d/three.module.min.js"}}</script></head>
 <body><script type="module">
-import {renderFrame,ajustarTamanho,definirTimestamps,definirSFX,DUR,FPS,TOTAL} from './scene_ep27.js';
-const ts=await(await fetch('./timestamps.json')).json();definirTimestamps(ts);
-const sfx=await(await fetch('./sfx_map.json')).json();definirSFX(sfx);window.__SFXMAP=sfx;
+import {renderFrame,ajustarTamanho,definirTimestamps,definirSFX,definirRisada,DUR,FPS,TOTAL} from './scene_ep27.js';
+const ts=await(await fetch('./timestamps_editado.json')).json();definirTimestamps(ts);
+definirRisada(await(await fetch('./audio/risada_env.json')).json());
+const sfx=await(await fetch('./sfx_map_editado.json')).json();definirSFX(sfx);window.__SFXMAP=sfx;
 window.__fps=FPS;window.__total=TOTAL;
 window.__renderFrame=(f,w,h)=>{if(w&&h)ajustarTamanho(w,h);renderFrame(f/FPS);};
 const q=new URLSearchParams(location.search);

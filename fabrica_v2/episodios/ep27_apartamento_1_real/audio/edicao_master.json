@@ -1,0 +1,264 @@
+{
+ "origem": "master_ep27_apartamento.wav",
+ "saida": "master_ep27_editado.wav",
+ "duracao_antiga_s": 52.342,
+ "duracao_nova_s": 55.242,
+ "cortes": {
+  "C1": 33.085,
+  "insercao1_s": 2.0,
+  "silencio1_s": [
+   33.085,
+   34.635
+  ],
+  "C2": 42.12,
+  "insercao2_s": 0.9
+ },
+ "voz": {
+  "palavras_identicas_amostra_a_amostra": 116,
+  "diferentes": 0,
+  "sob_abafamento_das_batidas_antigas": [
+   "o",
+   "relógio",
+   "cravou",
+   "3:14."
+  ],
+  "regra": "a voz é copiada; efeitos entram por cima; o limitador age só sobre os efeitos"
+ },
+ "pico_final_dbfs": -0.45,
+ "limitador_ativo_amostras": 242,
+ "chuva_audio": {
+  "regra": "nível > 5 kHz (onde mora o chiado de chuva) nos vãos sem fala",
+  "fachada_0_1s_db": -29.5,
+  "sala_vaos_db": {
+   "20.2-21.9 (madrugada, antes das batidas)": -66.9,
+   "33.1-34.6 (silêncio 1)": -240.0,
+   "43.97-45.18 (silêncio 2)": -96.7,
+   "13.1-14.6 (vão \"pegadinha\"→\"Pegou\")": -74.2
+  },
+  "nota": "o master original não tem cama de chuva dentro da sala (vãos internos a −60/−75 dB acima de 5 kHz); a chuva/trovão só existe no gancho da fachada; nada foi adicionado dentro"
+ },
+ "edicoes": [
+  {
+   "acao": "batida abafada (máscara espectral, só após o ataque)",
+   "sfx": "toc_1 (door.mp3)",
+   "t_antigo": 18.474,
+   "t_novo": null,
+   "janela_s": [
+    18.39,
+    18.89
+   ],
+   "pico_dbfs_antes": -2.0,
+   "pico_dbfs_depois": -12.5
+  },
+  {
+   "acao": "batida abafada (máscara espectral, só após o ataque)",
+   "sfx": "toc_2 (door.mp3)",
+   "t_antigo": 19.124,
+   "t_novo": null,
+   "janela_s": [
+    19.04,
+    19.54
+   ],
+   "pico_dbfs_antes": -2.0,
+   "pico_dbfs_depois": -14.2
+  },
+  {
+   "acao": "batida abafada (máscara espectral, só após o ataque)",
+   "sfx": "toc_3 (door.mp3)",
+   "t_antigo": 19.774,
+   "t_novo": null,
+   "janela_s": [
+    19.69,
+    20.19
+   ],
+   "pico_dbfs_antes": -2.0,
+   "pico_dbfs_depois": -11.4
+  },
+  {
+   "acao": "batida seca reposicionada (som de batida do próprio master, encurtado)",
+   "sfx": "toc_1",
+   "t_antigo": 18.474,
+   "t_novo": 22.04
+  },
+  {
+   "acao": "batida seca reposicionada (som de batida do próprio master, encurtado)",
+   "sfx": "toc_2",
+   "t_antigo": 19.124,
+   "t_novo": 22.62
+  },
+  {
+   "acao": "batida seca reposicionada (som de batida do próprio master, encurtado)",
+   "sfx": "toc_3",
+   "t_antigo": 19.774,
+   "t_novo": 23.12
+  },
+  {
+   "acao": "BOOM reforçado (baque do master + grave sintetizado + cauda seca; cauda de trovão removida)",
+   "sfx": "boom_2 (thud.mp3)",
+   "t_antigo": 42.296,
+   "t_novo": 45.196,
+   "silencio_antes_s": [
+    43.95,
+    45.196
+   ]
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "whoosh_regra",
+   "t_antigo": 2.02,
+   "t_novo": 2.02,
+   "janela_s": [
+    2.02,
+    2.55
+   ],
+   "faixa_voz_max_db_no_original": -42.9
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "papel_contrato",
+   "t_antigo": 4.22,
+   "t_novo": 4.22,
+   "janela_s": [
+    4.22,
+    4.98
+   ],
+   "faixa_voz_max_db_no_original": -14.6
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "dun_contrato",
+   "t_antigo": 6.93,
+   "t_novo": 6.93,
+   "janela_s": [
+    6.93,
+    7.38
+   ],
+   "faixa_voz_max_db_no_original": -34.2
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "tictac_relogio",
+   "t_antigo": 10.18,
+   "t_novo": 10.18,
+   "janela_s": [
+    10.18,
+    10.7
+   ],
+   "faixa_voz_max_db_no_original": -36.4
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "passos_noite",
+   "t_antigo": 17.04,
+   "t_novo": 17.04,
+   "janela_s": [
+    17.04,
+    17.55
+   ],
+   "faixa_voz_max_db_no_original": -39.8
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "whoosh_maldicao",
+   "t_antigo": 24.4,
+   "t_novo": 24.4,
+   "janela_s": [
+    24.4,
+    24.73
+   ],
+   "faixa_voz_max_db_no_original": -37.9
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "sting_sussurro",
+   "t_antigo": 37.36,
+   "t_novo": 39.36,
+   "janela_s": [
+    37.36,
+    38.0
+   ],
+   "faixa_voz_max_db_no_original": -27.5
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "whoosh_explicacao",
+   "t_antigo": 46.45,
+   "t_novo": 49.35,
+   "janela_s": [
+    46.45,
+    46.98
+   ],
+   "faixa_voz_max_db_no_original": -63.1
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "pop_voto",
+   "t_antigo": 51.46,
+   "t_novo": 54.36,
+   "janela_s": [
+    51.46,
+    51.655
+   ],
+   "faixa_voz_max_db_no_original": -12.4
+  },
+  {
+   "acao": "+4 dB no efeito (janela sem voz, acima de 150 Hz)",
+   "sfx": "slam_comenta",
+   "t_antigo": 52.2,
+   "t_novo": 55.1,
+   "janela_s": [
+    52.2,
+    52.342
+   ],
+   "faixa_voz_max_db_no_original": -63.6
+  },
+  {
+   "acao": "ka-ching reforçado com o pop limpo do master (alinhado pelo ataque)",
+   "sfx": "kaching_placa (pop.mp3)",
+   "t_antigo": 1.015,
+   "t_novo": 1.015
+  },
+  {
+   "acao": "trovão da fachada reforçado (grave sintetizado < 160 Hz)",
+   "sfx": "trovao",
+   "t_antigo": 0.0,
+   "t_novo": 0.0
+  },
+  {
+   "acao": "SILÊNCIO digital após a maldição + BOOM (reforçado) e só então o reveal",
+   "sfx": "boom_1",
+   "t_antigo": null,
+   "t_novo": 34.635,
+   "silencio_s": [
+    33.085,
+    34.635
+   ],
+   "tempo_inserido_s": 2.0
+  },
+  {
+   "acao": "murro na porta (batida do master, abafada) no vão da fala",
+   "sfx": "murro_1",
+   "t_antigo": null,
+   "t_novo": 36.92
+  },
+  {
+   "acao": "murro na porta (batida do master, abafada) no vão da fala",
+   "sfx": "murro_2",
+   "t_antigo": null,
+   "t_novo": 37.17
+  },
+  {
+   "acao": "murro na porta (batida do master, abafada) no vão da fala",
+   "sfx": "murro_3",
+   "t_antigo": null,
+   "t_novo": 38.58
+  },
+  {
+   "acao": "silêncio estendido antes do BOOM do sorriso",
+   "sfx": "-",
+   "t_antigo": 42.12,
+   "t_novo": 45.02,
+   "tempo_inserido_s": 0.9
+  }
+ ]
+}

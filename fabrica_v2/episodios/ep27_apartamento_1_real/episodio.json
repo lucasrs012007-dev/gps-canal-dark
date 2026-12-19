@@ -4,13 +4,20 @@
  "tipo": "episódio completo",
  "base": "demo 'Porta 03:14' (commit 987df49) expandida",
  "fps": 60,
- "total_frames": 3141,
- "duracao_s": 52.35,
- "resolucao": [1080, 1920],
- "resolucao_leve": [540, 960],
- "audio": "audio/master_ep27_apartamento.wav (master como veio: voz + SFX já mixados; nada é mixado por cima)",
+ "total_frames": 3315,
+ "duracao_s": 55.25,
+ "resolucao": [
+  1080,
+  1920
+ ],
+ "resolucao_leve": [
+  540,
+  960
+ ],
+ "audio": "audio/master_ep27_editado.wav (edita_master.py a partir de audio/master_ep27_apartamento.wav: voz original copiada amostra a amostra; batidas movidas pra 22–24 s; silêncio + BOOM antes de cada reveal; SFX +4 dB nas janelas sem fala)",
  "voz": "Lax - Funny, Sarcastic and Smooth (do manifesto; não regenerada)",
- "maldicao": "fixa, no meio (28,95–33,10 s)",
+ "maldicao": "fixa, no meio (28,95–33,09 s) → silêncio 33,09–34,64 → BOOM 34,64 → reveal",
  "voto": "1 ABRIA x 2 FUGIA, COMENTA 1 OU 2",
- "status": "não publicado"
+ "status": "não publicado",
+ "correcao": "Gemini 5,8 → correção (batidas 22–24 s, silêncio/BOOM/reveal, SFX, risada na boca, chuva só na fachada, ABRA, placas no topo)"
 }
