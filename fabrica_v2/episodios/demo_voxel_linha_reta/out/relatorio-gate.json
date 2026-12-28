@@ -1,0 +1,151 @@
+{
+ "resultado": "PASS",
+ "sha256_1080": "1ae8799c77e018472c923b6ce207af1be72dfe19e6c737f80eaab8269c2aaed2",
+ "gates": [
+  {
+   "gate": "540: formato",
+   "ok": true,
+   "detalhe": "540x960 h264 30/1fps, aac 210k 48000Hz"
+  },
+  {
+   "gate": "540: video x audio <= 0,2s",
+   "ok": true,
+   "detalhe": "video 22.833s, audio 22.833s, dif 0.000s"
+  },
+  {
+   "gate": "540: duracao = voz real (+-0,2s)",
+   "ok": true,
+   "detalhe": "arquivo 22.833s, voz 22.831s"
+  },
+  {
+   "gate": "540: todos os quadros",
+   "ok": true,
+   "detalhe": "685 de 685"
+  },
+  {
+   "gate": "1080: formato",
+   "ok": true,
+   "detalhe": "1080x1920 h264 30/1fps, aac 210k 48000Hz"
+  },
+  {
+   "gate": "1080: video x audio <= 0,2s",
+   "ok": true,
+   "detalhe": "video 22.833s, audio 22.833s, dif 0.000s"
+  },
+  {
+   "gate": "1080: duracao = voz real (+-0,2s)",
+   "ok": true,
+   "detalhe": "arquivo 22.833s, voz 22.831s"
+  },
+  {
+   "gate": "1080: todos os quadros",
+   "ok": true,
+   "detalhe": "685 de 685"
+  },
+  {
+   "gate": "nenhum trecho > 2,5s sem voz",
+   "ok": true,
+   "detalhe": "maior intervalo 0.50s (em 9.70s)"
+  },
+  {
+   "gate": "voz do 0 ao fim",
+   "ok": true,
+   "detalhe": "1a palavra 0s, ultima termina 22.58s de 22.831s"
+  },
+  {
+   "gate": "voz inteligivel no MP4 final (Whisper)",
+   "ok": true,
+   "detalhe": "88/88 palavras iguais ao roteiro"
+  },
+  {
+   "gate": "maldicao: 14 palavras continuas",
+   "ok": true,
+   "detalhe": "10.2s a 13.86s, maior pausa 0.38s"
+  },
+  {
+   "gate": "maldicao: 4 botoes acendem na palavra",
+   "ok": true,
+   "detalhe": "COMENTA 12.10s (voz 12.1s), SEGUE 12.53s (voz 12.52s), COMPARTILHA 13.07s (voz 13.04s), CURTE 13.53s (voz 13.52s)"
+  },
+  {
+   "gate": "maldicao: 4 pops ascendentes",
+   "ok": true,
+   "detalhe": "12.1s x1, 12.52s x1.26, 13.04s x1.587, 13.52s x2"
+  },
+  {
+   "gate": "zero colisao de texto",
+   "ok": true,
+   "detalhe": "685 quadros auditados (textos entre si e legenda x rosto)"
+  },
+  {
+   "gate": "legenda na zona segura",
+   "ok": true,
+   "detalhe": "margem lateral min 115px, inferior min 417px"
+  },
+  {
+   "gate": "legenda ativa = palavra falada; 1-2 palavras",
+   "ok": true,
+   "detalhe": "88 palavras conferidas"
+  },
+  {
+   "gate": "voto: cards 1 e 2 legiveis >= 2,5s",
+   "ok": true,
+   "detalhe": "4.33s inteiros na tela"
+  },
+  {
+   "gate": "voto: banner COMENTA 1 OU 2 legivel >= 2,5s",
+   "ok": true,
+   "detalhe": "3.03s inteiro na tela"
+  },
+  {
+   "gate": "shadowMap ativo em todos os quadros",
+   "ok": true,
+   "detalhe": "min 426 cubos com cast+receive"
+  },
+  {
+   "gate": "camera move em todos os beats/planos",
+   "ok": true,
+   "detalhe": "1a:1.7u 1b:2.0u 2a:3.7u 2b:4.8u 3a:1.0u 3b:3.3u 4a:2.6u 4b:5.6u 5a:2.8u 5b:2.7u 6a:1.6u 6b:2.2u 7a:3.1u 7b:20.9u 8:4.0u"
+  },
+  {
+   "gate": "cenario novo a cada beat",
+   "ok": true,
+   "detalhe": "poste > quarto > cafe > ideia > faixa > alerta > escada > mundo > voto"
+  },
+  {
+   "gate": "nenhum quadro 2D chapado",
+   "ok": true,
+   "detalhe": "maior area de cor unica 23% (16.9s), min 1167 tons, min 495 cubos em cena"
+  },
+  {
+   "gate": "sem quadro preto/congelado",
+   "ok": true,
+   "detalhe": "nenhum"
+  },
+  {
+   "gate": "voz -14 LUFS, picos -3",
+   "ok": true,
+   "detalhe": "-14 LUFS, pico -3.1 dBTP"
+  },
+  {
+   "gate": "teto do MP4 <= -1 dBTP",
+   "ok": true,
+   "detalhe": "-1.5 dBTP, master -13.5 LUFS"
+  },
+  {
+   "gate": "cama de rua sem buraco",
+   "ok": true,
+   "detalhe": "sem silencio; cama -29.5 LUFS apos ducking"
+  },
+  {
+   "gate": "SFX reais CC0",
+   "ok": true,
+   "detalhe": "27 gravacoes, 161 disparos"
+  },
+  {
+   "gate": "SFX em todos os planos",
+   "ok": true,
+   "detalhe": "1a:13 1b:13 2a:4 2b:13 3a:15 3b:16 4a:3 4b:26 5a:8 5b:13 6a:11 6b:14 7a:5 7b:5 8:13"
+  }
+ ]
+}

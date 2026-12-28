@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>demo voxel linha reta</title>
+<style>@font-face{font-family:Pop;src:url(../../engine/fonts/Poppins-ExtraBold.ttf);font-weight:800}html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../engine/vendor3d/three.module.min.js"}}</script></head>
+<body><script type="module">
+await document.fonts.load('800 80px Pop');
+const S = await import('./scene.js');
+window.S = S; window.__info = S.info;
+window.__frame = (f, q = .95) => { S.renderAt(f / S.info.fps); return S.canvas.toDataURL('image/jpeg', q); };
+S.resize(+(new URLSearchParams(location.search).get('w') || 540), +(new URLSearchParams(location.search).get('h') || 960));
+S.renderAt(0); window.__ready = true;
+</script></body></html>

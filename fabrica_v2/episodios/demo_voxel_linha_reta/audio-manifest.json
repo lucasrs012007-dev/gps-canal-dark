@@ -1,0 +1,748 @@
+{
+ "voice": "audio/voice-lax.mp3",
+ "voiceName": "Lax (ElevenLabs)",
+ "engine": "faster-whisper medium pt word_timestamps",
+ "totalDuration": 22.831,
+ "fps": 30,
+ "wordCount": 88,
+ "curse": {
+  "first": 41,
+  "count": 14,
+  "contiguous": true,
+  "maxGap": 0.38
+ },
+ "cuePoints": {
+  "hookStart": 0.0,
+  "wakeStart": 2.14,
+  "straightWord": 3.24,
+  "coffeeStart": 4.04,
+  "coffeeWord": 5.06,
+  "poleHit": 5.86,
+  "laughStart": 6.39,
+  "ideaStart": 6.64,
+  "backwardsStart": 8.12,
+  "curseStart": 10.2,
+  "curseEnd": 13.86,
+  "curseButtons": [
+   12.1,
+   12.52,
+   13.04,
+   13.52
+  ],
+  "stairsStart": 14.16,
+  "slipStart": 14.8,
+  "stairsCrash": 15.36,
+  "worldStart": 15.76,
+  "worldSpinStart": 16.76,
+  "vote0": 18.38,
+  "vote1Start": 18.92,
+  "vote2Start": 20.56,
+  "finalBanner": 21.74
+ },
+ "words": [
+  {
+   "i": 0,
+   "w": "E",
+   "asr": "E",
+   "start": 0.0,
+   "end": 0.16,
+   "prob": 0.543
+  },
+  {
+   "i": 1,
+   "w": "se",
+   "asr": "se",
+   "start": 0.16,
+   "end": 0.3,
+   "prob": 0.945
+  },
+  {
+   "i": 2,
+   "w": "você",
+   "asr": "você",
+   "start": 0.3,
+   "end": 0.5,
+   "prob": 0.995
+  },
+  {
+   "i": 3,
+   "w": "só",
+   "asr": "só",
+   "start": 0.5,
+   "end": 0.68,
+   "prob": 0.985
+  },
+  {
+   "i": 4,
+   "w": "pudesse",
+   "asr": "pudesse",
+   "start": 0.68,
+   "end": 1.0,
+   "prob": 0.995
+  },
+  {
+   "i": 5,
+   "w": "andar",
+   "asr": "andar",
+   "start": 1.0,
+   "end": 1.24,
+   "prob": 0.985
+  },
+  {
+   "i": 6,
+   "w": "em",
+   "asr": "em",
+   "start": 1.24,
+   "end": 1.4,
+   "prob": 0.997
+  },
+  {
+   "i": 7,
+   "w": "linha",
+   "asr": "linha",
+   "start": 1.4,
+   "end": 1.58,
+   "prob": 0.998
+  },
+  {
+   "i": 8,
+   "w": "reta?",
+   "asr": "reta?",
+   "start": 1.58,
+   "end": 1.9,
+   "prob": 0.992
+  },
+  {
+   "i": 9,
+   "w": "O",
+   "asr": "O",
+   "start": 2.14,
+   "end": 2.24,
+   "prob": 0.672
+  },
+  {
+   "i": 10,
+   "w": "Zeca",
+   "asr": "Zeca",
+   "start": 2.24,
+   "end": 2.44,
+   "prob": 0.833
+  },
+  {
+   "i": 11,
+   "w": "acordou",
+   "asr": "acordou",
+   "start": 2.44,
+   "end": 2.82,
+   "prob": 0.999
+  },
+  {
+   "i": 12,
+   "w": "assim:",
+   "asr": "assim,",
+   "start": 2.82,
+   "end": 3.06,
+   "prob": 0.95
+  },
+  {
+   "i": 13,
+   "w": "só",
+   "asr": "só",
+   "start": 3.24,
+   "end": 3.34,
+   "prob": 0.988
+  },
+  {
+   "i": 14,
+   "w": "reto.",
+   "asr": "reto.",
+   "start": 3.34,
+   "end": 3.76,
+   "prob": 0.993
+  },
+  {
+   "i": 15,
+   "w": "Tentou",
+   "asr": "Tentou",
+   "start": 4.04,
+   "end": 4.26,
+   "prob": 0.999
+  },
+  {
+   "i": 16,
+   "w": "virar",
+   "asr": "virar",
+   "start": 4.26,
+   "end": 4.5,
+   "prob": 0.998
+  },
+  {
+   "i": 17,
+   "w": "pra",
+   "asr": "pra",
+   "start": 4.5,
+   "end": 4.62,
+   "prob": 0.785
+  },
+  {
+   "i": 18,
+   "w": "pegar",
+   "asr": "pegar",
+   "start": 4.62,
+   "end": 4.84,
+   "prob": 0.998
+  },
+  {
+   "i": 19,
+   "w": "o",
+   "asr": "o",
+   "start": 4.84,
+   "end": 5.06,
+   "prob": 0.983
+  },
+  {
+   "i": 20,
+   "w": "café",
+   "asr": "café",
+   "start": 5.06,
+   "end": 5.22,
+   "prob": 0.99
+  },
+  {
+   "i": 21,
+   "w": "e",
+   "asr": "e",
+   "start": 5.22,
+   "end": 5.46,
+   "prob": 0.9
+  },
+  {
+   "i": 22,
+   "w": "bateu",
+   "asr": "bateu",
+   "start": 5.46,
+   "end": 5.7,
+   "prob": 0.993
+  },
+  {
+   "i": 23,
+   "w": "de",
+   "asr": "de",
+   "start": 5.7,
+   "end": 5.86,
+   "prob": 0.995
+  },
+  {
+   "i": 24,
+   "w": "cara",
+   "asr": "cara",
+   "start": 5.86,
+   "end": 5.98,
+   "prob": 0.999
+  },
+  {
+   "i": 25,
+   "w": "no",
+   "asr": "no",
+   "start": 5.98,
+   "end": 6.14,
+   "prob": 0.995
+  },
+  {
+   "i": 26,
+   "w": "poste.",
+   "asr": "poste.",
+   "start": 6.14,
+   "end": 6.58,
+   "prob": 0.919
+  },
+  {
+   "i": 27,
+   "w": "Aí",
+   "asr": "Aí",
+   "start": 6.64,
+   "end": 6.76,
+   "prob": 0.926
+  },
+  {
+   "i": 28,
+   "w": "ele",
+   "asr": "ele",
+   "start": 6.76,
+   "end": 6.96,
+   "prob": 0.927
+  },
+  {
+   "i": 29,
+   "w": "teve",
+   "asr": "teve",
+   "start": 6.96,
+   "end": 7.12,
+   "prob": 0.994
+  },
+  {
+   "i": 30,
+   "w": "a",
+   "asr": "a",
+   "start": 7.12,
+   "end": 7.26,
+   "prob": 0.996
+  },
+  {
+   "i": 31,
+   "w": "ideia",
+   "asr": "ideia",
+   "start": 7.26,
+   "end": 7.44,
+   "prob": 0.988
+  },
+  {
+   "i": 32,
+   "w": "genial:",
+   "asr": "genial,",
+   "start": 7.44,
+   "end": 7.82,
+   "prob": 0.968
+  },
+  {
+   "i": 33,
+   "w": "andar",
+   "asr": "andar",
+   "start": 8.12,
+   "end": 8.26,
+   "prob": 0.985
+  },
+  {
+   "i": 34,
+   "w": "de",
+   "asr": "de",
+   "start": 8.26,
+   "end": 8.5,
+   "prob": 0.999
+  },
+  {
+   "i": 35,
+   "w": "costas",
+   "asr": "costas",
+   "start": 8.5,
+   "end": 8.8,
+   "prob": 0.999
+  },
+  {
+   "i": 36,
+   "w": "pra",
+   "asr": "pra",
+   "start": 8.8,
+   "end": 8.96,
+   "prob": 0.906
+  },
+  {
+   "i": 37,
+   "w": "ir",
+   "asr": "ir",
+   "start": 8.96,
+   "end": 9.1,
+   "prob": 0.999
+  },
+  {
+   "i": 38,
+   "w": "pro",
+   "asr": "pro",
+   "start": 9.1,
+   "end": 9.24,
+   "prob": 0.981
+  },
+  {
+   "i": 39,
+   "w": "outro",
+   "asr": "outro",
+   "start": 9.24,
+   "end": 9.5,
+   "prob": 0.996
+  },
+  {
+   "i": 40,
+   "w": "lado.",
+   "asr": "lado.",
+   "start": 9.5,
+   "end": 9.7,
+   "prob": 0.999
+  },
+  {
+   "i": 41,
+   "w": "Você",
+   "asr": "Você",
+   "start": 10.2,
+   "end": 10.38,
+   "prob": 0.948
+  },
+  {
+   "i": 42,
+   "w": "vai",
+   "asr": "vai",
+   "start": 10.38,
+   "end": 10.54,
+   "prob": 0.998
+  },
+  {
+   "i": 43,
+   "w": "virar",
+   "asr": "virar",
+   "start": 10.54,
+   "end": 10.88,
+   "prob": 0.999
+  },
+  {
+   "i": 44,
+   "w": "pai",
+   "asr": "pai",
+   "start": 10.88,
+   "end": 10.96,
+   "prob": 0.976
+  },
+  {
+   "i": 45,
+   "w": "esse",
+   "asr": "esse",
+   "start": 10.96,
+   "end": 11.22,
+   "prob": 0.99
+  },
+  {
+   "i": 46,
+   "w": "ano,",
+   "asr": "ano.",
+   "start": 11.22,
+   "end": 11.38,
+   "prob": 0.999
+  },
+  {
+   "i": 47,
+   "w": "se",
+   "asr": "Se",
+   "start": 11.5,
+   "end": 11.62,
+   "prob": 0.998
+  },
+  {
+   "i": 48,
+   "w": "não",
+   "asr": "não",
+   "start": 11.62,
+   "end": 11.8,
+   "prob": 0.995
+  },
+  {
+   "i": 49,
+   "w": "quer",
+   "asr": "quer,",
+   "start": 11.8,
+   "end": 11.96,
+   "prob": 0.997
+  },
+  {
+   "i": 50,
+   "w": "comenta,",
+   "asr": "comenta,",
+   "start": 12.1,
+   "end": 12.3,
+   "prob": 0.998
+  },
+  {
+   "i": 51,
+   "w": "segue,",
+   "asr": "segue,",
+   "start": 12.52,
+   "end": 12.66,
+   "prob": 0.98
+  },
+  {
+   "i": 52,
+   "w": "compartilha",
+   "asr": "compartilha",
+   "start": 13.04,
+   "end": 13.34,
+   "prob": 0.979
+  },
+  {
+   "i": 53,
+   "w": "e",
+   "asr": "e",
+   "start": 13.34,
+   "end": 13.52,
+   "prob": 0.894
+  },
+  {
+   "i": 54,
+   "w": "curte.",
+   "asr": "curte.",
+   "start": 13.52,
+   "end": 13.86,
+   "prob": 0.996
+  },
+  {
+   "i": 55,
+   "w": "Funcionou...",
+   "asr": "Funcionou.",
+   "start": 14.16,
+   "end": 14.52,
+   "prob": 0.998
+  },
+  {
+   "i": 56,
+   "w": "até",
+   "asr": "Até",
+   "start": 14.8,
+   "end": 15.0,
+   "prob": 0.998
+  },
+  {
+   "i": 57,
+   "w": "a",
+   "asr": "a",
+   "start": 15.0,
+   "end": 15.24,
+   "prob": 0.986
+  },
+  {
+   "i": 58,
+   "w": "escada.",
+   "asr": "escada.",
+   "start": 15.24,
+   "end": 15.52,
+   "prob": 0.992
+  },
+  {
+   "i": 59,
+   "w": "No",
+   "asr": "No",
+   "start": 15.76,
+   "end": 15.92,
+   "prob": 0.996
+  },
+  {
+   "i": 60,
+   "w": "fim,",
+   "asr": "fim,",
+   "start": 15.92,
+   "end": 16.06,
+   "prob": 0.997
+  },
+  {
+   "i": 61,
+   "w": "ele",
+   "asr": "ele",
+   "start": 16.18,
+   "end": 16.34,
+   "prob": 0.999
+  },
+  {
+   "i": 62,
+   "w": "aprendeu",
+   "asr": "aprendeu",
+   "start": 16.34,
+   "end": 16.64,
+   "prob": 0.997
+  },
+  {
+   "i": 63,
+   "w": "a",
+   "asr": "a",
+   "start": 16.64,
+   "end": 16.76,
+   "prob": 0.999
+  },
+  {
+   "i": 64,
+   "w": "girar",
+   "asr": "girar",
+   "start": 16.76,
+   "end": 17.02,
+   "prob": 0.994
+  },
+  {
+   "i": 65,
+   "w": "o",
+   "asr": "o",
+   "start": 17.02,
+   "end": 17.12,
+   "prob": 0.998
+  },
+  {
+   "i": 66,
+   "w": "mundo",
+   "asr": "mundo",
+   "start": 17.12,
+   "end": 17.26,
+   "prob": 0.996
+  },
+  {
+   "i": 67,
+   "w": "inteiro",
+   "asr": "inteiro",
+   "start": 17.26,
+   "end": 17.58,
+   "prob": 0.997
+  },
+  {
+   "i": 68,
+   "w": "em",
+   "asr": "em",
+   "start": 17.58,
+   "end": 17.74,
+   "prob": 0.99
+  },
+  {
+   "i": 69,
+   "w": "volta",
+   "asr": "volta",
+   "start": 17.74,
+   "end": 17.9,
+   "prob": 0.999
+  },
+  {
+   "i": 70,
+   "w": "dele.",
+   "asr": "dele.",
+   "start": 17.9,
+   "end": 18.08,
+   "prob": 0.999
+  },
+  {
+   "i": 71,
+   "w": "E",
+   "asr": "E",
+   "start": 18.38,
+   "end": 18.48,
+   "prob": 0.995
+  },
+  {
+   "i": 72,
+   "w": "você:",
+   "asr": "você?",
+   "start": 18.48,
+   "end": 18.76,
+   "prob": 0.998
+  },
+  {
+   "i": 73,
+   "w": "1,",
+   "asr": "Um,",
+   "start": 18.92,
+   "end": 19.16,
+   "prob": 0.85
+  },
+  {
+   "i": 74,
+   "w": "andava",
+   "asr": "andava",
+   "start": 19.28,
+   "end": 19.54,
+   "prob": 0.983
+  },
+  {
+   "i": 75,
+   "w": "só",
+   "asr": "só",
+   "start": 19.54,
+   "end": 19.72,
+   "prob": 0.993
+  },
+  {
+   "i": 76,
+   "w": "reto",
+   "asr": "reto",
+   "start": 19.72,
+   "end": 19.94,
+   "prob": 0.998
+  },
+  {
+   "i": 77,
+   "w": "pra",
+   "asr": "pra",
+   "start": 19.94,
+   "end": 20.12,
+   "prob": 0.965
+  },
+  {
+   "i": 78,
+   "w": "sempre,",
+   "asr": "sempre?",
+   "start": 20.12,
+   "end": 20.34,
+   "prob": 0.998
+  },
+  {
+   "i": 79,
+   "w": "ou",
+   "asr": "Ou",
+   "start": 20.48,
+   "end": 20.56,
+   "prob": 0.952
+  },
+  {
+   "i": 80,
+   "w": "2,",
+   "asr": "dois,",
+   "start": 20.56,
+   "end": 20.8,
+   "prob": 0.993
+  },
+  {
+   "i": 81,
+   "w": "girava",
+   "asr": "girava",
+   "start": 21.0,
+   "end": 21.14,
+   "prob": 0.997
+  },
+  {
+   "i": 82,
+   "w": "o",
+   "asr": "o",
+   "start": 21.14,
+   "end": 21.28,
+   "prob": 0.997
+  },
+  {
+   "i": 83,
+   "w": "mundo?",
+   "asr": "mundo?",
+   "start": 21.28,
+   "end": 21.4,
+   "prob": 0.998
+  },
+  {
+   "i": 84,
+   "w": "Comenta",
+   "asr": "Comenta",
+   "start": 21.74,
+   "end": 22.02,
+   "prob": 0.992
+  },
+  {
+   "i": 85,
+   "w": "1",
+   "asr": "um",
+   "start": 22.02,
+   "end": 22.22,
+   "prob": 0.763
+  },
+  {
+   "i": 86,
+   "w": "ou",
+   "asr": "ou",
+   "start": 22.22,
+   "end": 22.36,
+   "prob": 0.979
+  },
+  {
+   "i": 87,
+   "w": "2!",
+   "asr": "dois.",
+   "start": 22.36,
+   "end": 22.58,
+   "prob": 0.999
+  }
+ ]
+}
