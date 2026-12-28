@@ -1,0 +1,336 @@
+{
+ "resultado": "PASS",
+ "sha256_1080": "1c7323a0365b7c27e5e57d29bda06053472ddf670415ab6353f3ead547ec2ee8",
+ "gates": [
+  {
+   "gate": "auditoria e desta versao da cena",
+   "ok": true,
+   "detalhe": "3381 de 3381 quadros auditados; hash da cena, da biblioteca e do manifest confere"
+  },
+  {
+   "gate": "540: formato",
+   "ok": true,
+   "detalhe": "540x960 h264 60/1fps, aac 205k 48000Hz"
+  },
+  {
+   "gate": "540: FPS = 60 constante",
+   "ok": true,
+   "detalhe": "declarado 60/1, medio 60/1, contado 3381 quadros / 56.350s = 60.00 fps"
+  },
+  {
+   "gate": "duracao entre 50 e 59,8s",
+   "ok": true,
+   "detalhe": "56.351s (voz enviada de 45,40s + 23 respiros)"
+  },
+  {
+   "gate": "540: video x audio <= 0,2s",
+   "ok": true,
+   "detalhe": "video 56.350s, audio 56.350s, dif 0.000s"
+  },
+  {
+   "gate": "540: duracao = voz real (+-0,2s)",
+   "ok": true,
+   "detalhe": "arquivo 56.350s, voz 56.351s"
+  },
+  {
+   "gate": "540: todos os quadros",
+   "ok": true,
+   "detalhe": "3381 de 3381"
+  },
+  {
+   "gate": "1080: formato",
+   "ok": true,
+   "detalhe": "1080x1920 h264 60/1fps, aac 205k 48000Hz"
+  },
+  {
+   "gate": "1080: FPS = 60 constante",
+   "ok": true,
+   "detalhe": "declarado 60/1, medio 60/1, contado 3381 quadros / 56.350s = 60.00 fps"
+  },
+  {
+   "gate": "duracao entre 50 e 59,8s",
+   "ok": true,
+   "detalhe": "56.351s (voz enviada de 45,40s + 23 respiros)"
+  },
+  {
+   "gate": "1080: video x audio <= 0,2s",
+   "ok": true,
+   "detalhe": "video 56.350s, audio 56.350s, dif 0.000s"
+  },
+  {
+   "gate": "1080: duracao = voz real (+-0,2s)",
+   "ok": true,
+   "detalhe": "arquivo 56.350s, voz 56.351s"
+  },
+  {
+   "gate": "1080: todos os quadros",
+   "ok": true,
+   "detalhe": "3381 de 3381"
+  },
+  {
+   "gate": "nenhum trecho > 2,5s sem voz",
+   "ok": true,
+   "detalhe": "maior intervalo 1.20s (em 49.60s)"
+  },
+  {
+   "gate": "voz do 0 ao fim",
+   "ok": true,
+   "detalhe": "1a palavra 0s, ultima termina 56.165s de 56.350833s"
+  },
+  {
+   "gate": "voz inteligivel no MP4 final (Whisper)",
+   "ok": true,
+   "detalhe": "148/148 palavras iguais ao roteiro"
+  },
+  {
+   "gate": "maldicao: 14 palavras continuas",
+   "ok": true,
+   "detalhe": "23.405s a 27.157s, maior pausa 0.42s"
+  },
+  {
+   "gate": "maldicao: 4 botoes acendem na palavra",
+   "ok": true,
+   "detalhe": "COMENTA 25.45s (voz 25.45s), SEGUE 25.92s (voz 25.91s), COMPARTILHA 26.48s (voz 26.47s), CURTE 26.90s (voz 26.89s)"
+  },
+  {
+   "gate": "maldicao: 4 pops ascendentes",
+   "ok": true,
+   "detalhe": "25.45s x1, 25.91s x1.26, 26.47s x1.587, 26.89s x2"
+  },
+  {
+   "gate": "maldicao entre 23 e 28s, com mini-Zeca",
+   "ok": true,
+   "detalhe": "23.405s a 27.157s; mini-Zeca em 45 quadros, pousa em 24.21s (\"pai\")"
+  },
+  {
+   "gate": "zero colisao de texto",
+   "ok": true,
+   "detalhe": "3381 quadros auditados (textos entre si e legenda x rosto)"
+  },
+  {
+   "gate": "numero nunca solto na legenda",
+   "ok": true,
+   "detalhe": "200 METROS | 1 ANDAVA | OU 2 | COMENTA 1 | OU 2!"
+  },
+  {
+   "gate": "legenda na zona segura",
+   "ok": true,
+   "detalhe": "margem lateral min 115px, inferior min 409px"
+  },
+  {
+   "gate": "legenda x rosto da formiga (so passagem rapida)",
+   "ok": true,
+   "detalhe": "S06c: 0.02s, S09a: 0.20s, S09c: 0.05s (camera ou formiga cruzando a faixa da legenda). Fora da conta, declarado: S10b (formiga de costas, sem rosto visivel) e S06c ate 21.94s (rosto ainda atras da duna)"
+  },
+  {
+   "gate": "legenda ativa = palavra falada; 1-2 palavras",
+   "ok": true,
+   "detalhe": "148 palavras conferidas"
+  },
+  {
+   "gate": "voto: cards 1 e 2 legiveis >= 2,5s",
+   "ok": true,
+   "detalhe": "5.85s inteiros na tela"
+  },
+  {
+   "gate": "voto: banner COMENTA 1 OU 2 legivel >= 2,5s",
+   "ok": true,
+   "detalhe": "3.92s inteiro na tela"
+  },
+  {
+   "gate": "cena do voto com cerca de 6s",
+   "ok": true,
+   "detalhe": "5.96s"
+  },
+  {
+   "gate": "shadowMap ativo em todos os quadros",
+   "ok": true,
+   "detalhe": "min 425 cubos com cast+receive"
+  },
+  {
+   "gate": "camera move em todos os beats/planos",
+   "ok": true,
+   "detalhe": "S01:7.8u S02a:3.1u S02b:5.0u S02c:1.2u S03a:1.9u S03b:0.6u S04a:1.3u S04b:7.5u S04c:3.0u S05:6.3u S06a:0.7u S06b:2.9u S06c:1.7u S07a:2.9u S07b:3.1u S08a:1.7u S08b:1.1u S08c:9.7u S09a:1.0u S09b:1.4u S09c:3.4u S10a:0.9u S10b:0.9u S10c:9.4u S11a:3.7u S11b:1.6u S11c:11.3u S12:4.0u"
+  },
+  {
+   "gate": "12 cenas S01 a S12, cenario novo a cada beat",
+   "ok": true,
+   "detalhe": "S01 trilha, S02 quarto+cafe, S03 cafe, S04 ideia+faixa, S05 escada, S06 virada+duna, S07 alerta, S08 formiga+busca, S09 calor+busca, S10 placa+bussola+marcha, S11 marcha+mundo, S12 voto"
+  },
+  {
+   "gate": "nenhum plano parado: corte a cada ~3s",
+   "ok": true,
+   "detalhe": "28 planos; o mais longo tem 3.19s (fora o voto)"
+  },
+  {
+   "gate": "nenhum quadro 2D chapado",
+   "ok": true,
+   "detalhe": "maior area de cor unica 20% (33.5s), min 383 tons, min 488 cubos em cena"
+  },
+  {
+   "gate": "sem quadro preto/congelado",
+   "ok": true,
+   "detalhe": "nenhum"
+  },
+  {
+   "gate": "clipping: bone/corpo x poste",
+   "ok": true,
+   "detalhe": "196 quadros com poste, 55+ pecas do Zeca testadas (SAT); menor folga 0.0000u"
+  },
+  {
+   "gate": "bone amassa no BONK e volta com overshoot",
+   "ok": true,
+   "detalhe": "copa 34% mais baixa e aba dobrada 101 graus em 6.76s; rebote: copa -40%, aba -46 graus"
+  },
+  {
+   "gate": "clipping: cabeca x edredom",
+   "ok": true,
+   "detalhe": "155 quadros por SAT; menor folga 0.078u"
+  },
+  {
+   "gate": "clipping: corpo x barreira",
+   "ok": true,
+   "detalhe": "137 quadros por SAT; menor folga 0.001u"
+  },
+  {
+   "gate": "clipping: corpo x cone",
+   "ok": true,
+   "detalhe": "240 quadros por SAT; menor folga 0.031u"
+  },
+  {
+   "gate": "clipping: Zeca x formiga",
+   "ok": true,
+   "detalhe": "464 quadros por SAT; menor folga 0.023u"
+  },
+  {
+   "gate": "clipping: personagens x placa",
+   "ok": true,
+   "detalhe": "128 quadros por SAT; menor folga 0.728u"
+  },
+  {
+   "gate": "apoio: pes e assento na cama e nos degraus",
+   "ok": true,
+   "detalhe": "contato max cama 0.035u, degrau 0.035u (Zeca tem 2,2u; poses aprovadas na v3)"
+  },
+  {
+   "gate": "formiga: patas nunca abaixo da areia",
+   "ok": true,
+   "detalhe": "1032 quadros; pata mais baixa a 0.034u (fora entrar e sair do ninho)"
+  },
+  {
+   "gate": "sem teleporte em nenhuma acao",
+   "ok": true,
+   "detalhe": "maior passo por quadro 0.40u (S04a, 10.02s), dentro dos planos e nos cortes de acao continua (S02a>S02b 0.10u, S03a>S03b 0.02u, S04b>S04c 0.26u, S06a>S06b 0.19u, S11a>S11b 0.15u); limite 0,45u. Fora da conta, como na v3: cortes que mudam de lugar no mesmo cenario (S02c>S03a 2.33u, S07a>S07b 1.01u) e trocas de cenario"
+  },
+  {
+   "gate": "sem T-pose no giro do mundo",
+   "ok": true,
+   "detalhe": "0 quadros em T (na altura do ombro e abertura > 110 graus; maior abertura no giro 56); bracos variam 0.25u"
+  },
+  {
+   "gate": "personagem nunca congela (respiracao)",
+   "ok": true,
+   "detalhe": "maior pausa 0 quadros (0.00s)"
+  },
+  {
+   "gate": "risada humana apos o poste e apos a escada",
+   "ok": true,
+   "detalhe": "poste 8.624s (1s), escada 17.375s (0.92s), nos respiros da voz"
+  },
+  {
+   "gate": "punch +2,5 dB em poste/escada/cone",
+   "ok": true,
+   "detalhe": "23 disparos com +2,5 dB"
+  },
+  {
+   "gate": "voz Lax v4 original, sem regenerar (so respiros)",
+   "ok": true,
+   "detalhe": "amostra a amostra igual ao voice-lax-v4.mp3 enviado (dif max 1/32768); 23 respiros, +10.95s, nenhum dentro da maldicao"
+  },
+  {
+   "gate": "S01: gancho da v3 (barreira em 0,55s, sem pancada de poste)",
+   "ok": true,
+   "detalhe": "volta ao trilho; sons: whoosh_curto, passo, toc, boing, bip_re, whoosh"
+  },
+  {
+   "gate": "S03: impacto na palavra PA",
+   "ok": true,
+   "detalhe": "6.76s"
+  },
+  {
+   "gate": "S04: pula o cone de costas, na linha",
+   "ok": true,
+   "detalhe": "pes a 1.47u sobre um cone de 0,66u; nao sai do eixo"
+  },
+  {
+   "gate": "S05: 3 degraus inteiros + calcada, em perfil",
+   "ok": true,
+   "detalhe": "batidas em 16.48s, 16.77s, 16.98s, 17.255s, nas palavras \"degrau por degrau\"; assentos em 1.15 > 0.78 > 0.39 > 0.03u"
+  },
+  {
+   "gate": "S06: praca vira areia antes da maldicao",
+   "ok": true,
+   "detalhe": "onda em 19.81s, formiga surge em 21.94s"
+  },
+  {
+   "gate": "S08/S10: placas e bussola inteiras e legiveis >= 1s",
+   "ok": true,
+   "detalhe": "200 METROS 1.73s, INTEGRACAO DE CAMINHO 1.18s, bussola 1.58s"
+  },
+  {
+   "gate": "S08/S09: vai em zigue-zague, volta em linha reta",
+   "ok": true,
+   "detalhe": "ida: 4 viradas, 3.5u de largura; volta: desvio max 0.000u"
+  },
+  {
+   "gate": "S09: calor apaga o rastro na palavra",
+   "ok": true,
+   "detalhe": "some de 34.64s a 35.66s (\"apaga\" em 34.562s), com chiado real"
+  },
+  {
+   "gate": "S10/S11: contador anda de 1 em 1",
+   "ok": true,
+   "detalhe": "formiga 195 a 204 (200 em \"passos\"), Zeca 1 a 4"
+  },
+  {
+   "gate": "camera: eixo <= 40 graus por plano",
+   "ok": true,
+   "detalhe": "S01:23 S02a:20 S02b:41 S02c:1 S03a:2 S03b:1 S04a:1 S04b:1 S04c:4 S05:6 S06a:2 S06b:8 S06c:4 S07a:10 S07b:4 S08a:2 S08b:1 S08c:12 S09a:31 S09b:4 S09c:1 S10a:2 S10b:2 S10c:2 S11a:8 S11b:2 S11c:38 S12:5 (S02b = cama da v3, mantida)"
+  },
+  {
+   "gate": "biblioteca P1 exportada e usada na cena",
+   "ok": true,
+   "detalhe": "buildRua, buildQuarto, buildCafe, buildEscadaria, buildDeserto em fabrica_v2/engine/voxel/cenarios.js; sem Math.random/Date.now"
+  },
+  {
+   "gate": "v3 intacta como referencia",
+   "ok": true,
+   "detalhe": "pasta demo_voxel_linha_reta identica ao commit 3359959"
+  },
+  {
+   "gate": "voz -14 LUFS, picos -3",
+   "ok": true,
+   "detalhe": "-14 LUFS, pico -3.1 dBTP"
+  },
+  {
+   "gate": "teto do MP4 <= -1 dBTP",
+   "ok": true,
+   "detalhe": "-1.5 dBTP, master -14 LUFS"
+  },
+  {
+   "gate": "cama continua (rua e vento) sem buraco",
+   "ok": true,
+   "detalhe": "sem silencio; cama -28.4 LUFS apos ducking"
+  },
+  {
+   "gate": "SFX todos CC0",
+   "ok": true,
+   "detalhe": "32 gravacoes, 391 disparos"
+  },
+  {
+   "gate": "SFX em todos os planos",
+   "ok": true,
+   "detalhe": "S01:18 S02a:7 S02b:11 S02c:9 S03a:19 S03b:3 S04a:5 S04b:19 S04c:16 S05:19 S06a:3 S06b:6 S06c:10 S07a:8 S07b:13 S08a:15 S08b:6 S08c:34 S09a:6 S09b:20 S09c:24 S10a:11 S10b:4 S10c:36 S11a:26 S11b:12 S11c:23 S12:15"
+  }
+ ]
+}
