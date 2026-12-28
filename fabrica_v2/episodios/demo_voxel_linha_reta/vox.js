@@ -126,6 +126,31 @@ export function arrow3D(color, len = 2.4) {
 export function star(color = 0xffd21f, s = .1) { const g = new THREE.Group(); const E = { emissive: color, ei: .6, recv: false }; for (const [x, y] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) g.add(vox(s, s, s, color, x * s, y * s - s / 2, 0, E)); return g; }
 export function bird(color) { const g = new THREE.Group(); g.add(vox(.16, .14, .22, color, 0, -.07, 0)); g.add(vox(.13, .12, .12, color, 0, .04, .12)); g.add(vox(.06, .04, .08, 0xff9a1f, 0, .06, .21)); const w1 = vox(.18, .03, .12, 0xffffff, .16, 0, 0), w2 = vox(.18, .03, .12, 0xffffff, -.16, 0, 0); g.add(w1, w2); g.userData = { w1, w2 }; return g; }
 
+// letra Z de cantos vivos (barras cheias + diagonal grossa): nao se confunde com 2 nem com ?
+export function zMark(w, h, t, d, color) {
+  const x = w / 2, y = h / 2, k = t * 1.35, S = new THREE.Shape();
+  [[-x, y], [x, y], [x, y - t], [-x + k, -y + t], [x, -y + t], [x, -y], [-x, -y], [-x, -y + t], [x - k, y - t], [-x, y - t]].forEach(([a, b], i) => i ? S.lineTo(a, b) : S.moveTo(a, b)); S.closePath();
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(S, { depth: d, bevelEnabled: false }), new THREE.MeshLambertMaterial({ color })); m.castShadow = m.receiveShadow = true; return m;
+}
+// ---------- colisao exata (SAT) entre pecas do Zeca e caixas alinhadas do mundo ----------
+const _v = new THREE.Vector3(), _bb = new THREE.Vector3();
+export function solid(m) { // paralelepipedo da malha no mundo: centro + 3 semi-arestas
+  if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, e = m.matrixWorld.elements; b.getSize(_bb).multiplyScalar(.5); b.getCenter(_v).applyMatrix4(m.matrixWorld);
+  return { c: _v.toArray(), a: [[e[0] * _bb.x, e[1] * _bb.x, e[2] * _bb.x], [e[4] * _bb.y, e[5] * _bb.y, e[6] * _bb.y], [e[8] * _bb.z, e[9] * _bb.z, e[10] * _bb.z]] };
+}
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const EX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+// quanto A precisa andar em -dir (0=x, 2=z) para encostar em B; <= 0 = nao se tocam. dir null = profundidade minima
+export function pen(A, B, dir = 2) {
+  const ax = [...EX, cross(A.a[1], A.a[2]), cross(A.a[2], A.a[0]), cross(A.a[0], A.a[1])]; for (const e of A.a) for (const x of EX) ax.push(cross(e, x)); let best = Infinity; const d = [0, 1, 2].map((i) => B.c[i] - A.c[i]);
+  for (let L of ax) { const n = Math.hypot(...L); if (n < 1e-7) continue; L = L.map((v) => v / n); const r = Math.abs(dot(A.a[0], L)) + Math.abs(dot(A.a[1], L)) + Math.abs(dot(A.a[2], L)) + Math.abs(L[0]) * B.h[0] + Math.abs(L[1]) * B.h[1] + Math.abs(L[2]) * B.h[2]; const g = dot(d, L);
+    if (dir === null) { best = Math.min(best, r - Math.abs(g)); continue; } const s = Math.sign(L[dir]) || 1; if (Math.abs(L[dir]) < 1e-5) { if (Math.abs(g) >= r) return -Infinity; continue; } best = Math.min(best, (r - g * s) / Math.abs(L[dir])); }
+  return best;
+}
+export const boxAt = (x, y, z, w, h, d) => ({ c: [x, y + h / 2, z], h: [w / 2, h / 2, d / 2] });
+export const meshes = (o) => { const L = []; o.traverseVisible((m) => m.isMesh && L.push(m)); return L; };
+export const spring = (u, f = 14, d = 6) => u <= 0 ? 0 : 1 - Math.exp(-d * u) * Math.cos(f * u); // chega com overshoot e assenta
+
 // ---------- Zeca voxel (personagem original do canal) ----------
 const SK = 0xf2b27a, SK2 = 0xe39a62, YL = 0xffc91f, BL = 0x2f6fde, BL2 = 0x2558b5, RD = 0xe5262f, WH = 0xffffff, HR = 0x5b3320;
 export function makeZeca() {
@@ -133,8 +158,8 @@ export function makeZeca() {
   const piv = (p, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
   const hip = piv(body, 0, .78, 0);
   const torso = piv(hip, 0, 0, 0);
-  torso.add(vox(.62, .16, .38, BL, 0, 0, 0), vox(.66, .58, .42, YL, 0, .14, 0), vox(.68, .1, .44, 0xffe27a, 0, .3, 0), vox(.3, .08, .3, SK2, 0, .7, 0));
-  torso.add(vox(.25, .05, .02, RD, 0, .64, .215), vox(.08, .05, .02, RD, .085, .59, .215), vox(.08, .05, .02, RD, 0, .54, .215), vox(.08, .05, .02, RD, -.085, .49, .215), vox(.25, .05, .02, RD, 0, .44, .215)); // Z do peito
+  torso.add(vox(.62, .16, .38, BL, 0, 0, 0), vox(.66, .58, .42, YL, 0, .14, 0), vox(.68, .07, .44, 0xffe27a, 0, .2, 0), vox(.3, .08, .3, SK2, 0, .7, 0));
+  const zc = zMark(.36, .32, .085, .03, RD); zc.position.set(0, .49, .205); torso.add(zc); // Z do peito
   const arm = (sx) => { const s = piv(torso, sx * .43, .66, 0); s.add(vox(.22, .3, .24, YL, 0, -.26, 0), vox(.17, .12, .18, SK, 0, -.36, 0)); const e = piv(s, 0, -.36, 0); e.add(vox(.17, .24, .18, SK, 0, -.24, 0)); const h = piv(e, 0, -.24, 0); h.add(vox(.21, .17, .21, SK, 0, -.16, 0), vox(.07, .1, .08, SK2, -sx * .12, -.1, .05)); const fi = vox(.08, .2, .08, SK, 0, -.34, .02); fi.visible = false; h.add(fi); return { s, e, h, fi }; };
   const leg = (sx) => { const s = piv(hip, sx * .17, .02, 0); s.add(vox(.27, .38, .31, BL, 0, -.36, 0)); const k = piv(s, 0, -.36, 0); k.add(vox(.25, .28, .29, BL2, 0, -.27, 0)); const f = piv(k, 0, -.27, 0); f.add(vox(.29, .1, .44, WH, 0, -.09, .06), vox(.27, .07, .28, WH, 0, 0, -.01), vox(.3, .05, .46, RD, 0, -.15, .06), vox(.18, .03, .06, 0xb9c4d0, 0, .03, .16)); return { s, k, f }; };
   const aL = arm(1), aR = arm(-1), lL = leg(1), lR = leg(-1);
@@ -142,15 +167,19 @@ export function makeZeca() {
   head.add(vox(.8, .74, .74, SK, 0, 0, 0), vox(.84, .34, .4, HR, 0, .3, -.2), vox(.84, .3, .1, HR, 0, .12, -.36), vox(.09, .2, .18, SK2, .43, .26, 0), vox(.09, .2, .18, SK2, -.43, .26, 0), vox(.06, .2, .12, HR, .41, .42, .12), vox(.06, .2, .12, HR, -.41, .42, .12));
   const nose = vox(.14, .12, .12, SK2, 0, .28, .41); head.add(nose);
   head.add(vox(.13, .07, .02, 0xff8f7a, .28, .19, .372), vox(.13, .07, .02, 0xff8f7a, -.28, .19, .372));
-  const cap = new THREE.Group(); cap.add(vox(.88, .16, .84, RD, 0, .64, -.01), vox(.78, .14, .74, RD, 0, .8, -.03), vox(.14, .06, .14, 0xb81820, 0, .94, -.03), vox(.8, .06, .36, 0xb81820, 0, .645, .54), vox(.3, .2, .03, WH, 0, .7, .42), vox(.17, .034, .02, RD, 0, .85, .43), vox(.06, .034, .02, RD, .055, .816, .43), vox(.06, .034, .02, RD, 0, .782, .43), vox(.06, .034, .02, RD, -.055, .748, .43), vox(.17, .034, .02, RD, 0, .714, .43)); head.add(cap);
+  // bone: copa amassavel (faixa + topo) e aba em 2 segmentos com dobradica
+  const cap = piv(head, 0, .64, 0), band = piv(cap, 0, 0, 0), top = piv(cap, 0, .16, 0), brim = piv(band, 0, .035, .4), brim2 = piv(brim, 0, 0, .16);
+  band.add(vox(.88, .16, .84, RD, 0, 0, -.01)); top.add(vox(.78, .14, .74, RD, 0, 0, -.03), vox(.14, .06, .14, 0xb81820, 0, .14, -.03)); const bad = vox(.36, .29, .03, WH, 0, .045, .418); const zb = zMark(.23, .18, .046, .02, RD); zb.position.set(0, .2, .432); band.add(bad, zb);
+  brim.add(vox(.8, .06, .17, 0xb81820, 0, -.03, .08)); brim2.add(vox(.76, .055, .16, 0xc41d26, 0, -.0275, .08));
   const eye = (sx) => { const g = piv(head, sx * .19, .43, .375); const w = vox(.22, .22, .03, WH, 0, -.11, 0, { emissive: 0xffffff, ei: .38 }), p = vox(.1, .13, .03, 0x1c1410, 0, -.065, .02), gl = vox(.035, .04, .02, WH, .025, .015, .04), lid = vox(.24, .24, .05, SK, 0, -.12, .012); const x1 = vox(.26, .06, .04, 0x1c1410, 0, -.03, .02), x2 = x1.clone(); x1.rotation.z = .78; x2.rotation.z = -.78; x1.position.y = x2.position.y = 0; g.add(w, p, gl, lid, x1, x2); return { g, w, p, gl, lid, x1, x2 }; };
   const eL = eye(1), eR = eye(-1);
   const bL = vox(.24, .055, .06, HR, .19, .57, .385), bR = vox(.24, .055, .06, HR, -.19, .57, .385); head.add(bL, bR);
   const mouth = new THREE.Group(); mouth.position.set(0, .12, .375); head.add(mouth); const mIn = vox(1, 1, .03, 0x6b1420, 0, -.5, 0), mT = vox(1, 1, .02, WH, 0, 0, .012), mTg = vox(1, 1, .02, 0xff6b7d, 0, 0, .012); mouth.add(mIn, mT, mTg);
   const cL = vox(.06, .06, .03, 0x6b1420, 0, 0, 0), cR = cL.clone(); mouth.add(cL, cR);
   const bip = vox(.16, .14, .16, 0xff8a00, 0, 1.0, -.03, { emissive: 0xff7a00, ei: 1 }); bip.visible = false; head.add(bip);
-  const Z = { root, body, hip, torso, head, aL, aR, lL, lR, bip, mouth };
-  Z.reset = () => { root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.scale.set(1, 1, 1); for (const g of [body, hip, torso, head, aL.s, aL.e, aL.h, aR.s, aR.e, aR.h, lL.s, lL.k, lL.f, lR.s, lR.k, lR.f]) g.rotation.set(0, 0, 0); body.position.set(0, 0, 0); hip.position.set(0, .78, 0); head.scale.set(1, 1, 1); head.position.set(0, .78, 0); bip.visible = false; aL.fi.visible = aR.fi.visible = false; };
+  const Z = { root, body, hip, torso, head, aL, aR, lL, lR, bip, mouth, cap, band, top, brim, brim2, nose, bad };
+  for (const [n, o] of Object.entries({ quadril: hip, tronco: torso, cabeca: head, bracoE: aL.s, antebracoE: aL.e, maoE: aL.h, bracoD: aR.s, antebracoD: aR.e, maoD: aR.h, coxaE: lL.s, canelaE: lL.k, peE: lL.f, coxaD: lR.s, canelaD: lR.k, peD: lR.f })) o.name = n;
+  Z.reset = () => { root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.scale.set(1, 1, 1); for (const g of [body, hip, torso, head, aL.s, aL.e, aL.h, aR.s, aR.e, aR.h, lL.s, lL.k, lL.f, lR.s, lR.k, lR.f]) g.rotation.set(0, 0, 0); body.position.set(0, 0, 0); hip.position.set(0, .755, 0); head.scale.set(1, 1, 1); head.position.set(0, .78, 0); bip.visible = false; aL.fi.visible = aR.fi.visible = false; torso.scale.set(1, 1, 1); Z.ph = null; Z.crush(0, 0); };
   // expressao: olho aberto (0..1), px/py olhar, sobrancelha, boca (tipo)
   Z.face = ({ open = 1, px = 0, py = 0, brow = 0, browA = 0, mouth: m = 'smile', mo = .5, dizzy = false, t = 0 }) => {
     const ph = t % 2.7; const bl = ph < .12 ? Math.sin(ph / .12 * Math.PI) : 0; const o = clamp(open * (1 - bl));
@@ -160,13 +189,31 @@ export function makeZeca() {
     mIn.scale.set(S[0], S[1], .03); mIn.position.set(0, 0, 0); mT.visible = m === 'grin' || m === 'scream'; mT.scale.set(S[0] * .86, S[1] * .3, .02); mT.position.set(0, S[1] * .33, .012); mTg.visible = m === 'scream' || m === 'grin' || m === 'o'; mTg.scale.set(S[0] * .5, S[1] * .28, .02); mTg.position.set(0, -S[1] * .32, .012);
     cL.visible = cR.visible = S[2] !== 0; const cy = S[2] * (S[1] / 2 + .015); cL.position.set(S[0] / 2 + .02, cy, 0); cR.position.set(-S[0] / 2 - .02, cy, 0);
   };
-  // passo: fase em ciclos, amplitude; dir -1 = de costas
-  Z.walk = (ph, amp = 1, dir = 1) => {
-    const s = Math.sin(ph * Math.PI * 2) * dir, c = Math.cos(ph * Math.PI * 2) * dir;
-    lL.s.rotation.x = -s * .75 * amp; lR.s.rotation.x = s * .75 * amp; lL.k.rotation.x = Math.max(0, c) * 1.0 * amp; lR.k.rotation.x = Math.max(0, -c) * 1.0 * amp; lL.f.rotation.x = s * .25 * amp; lR.f.rotation.x = -s * .25 * amp;
-    aL.s.rotation.x = s * .8 * amp; aR.s.rotation.x = -s * .8 * amp; aL.e.rotation.x = aR.e.rotation.x = -.5 * amp;
-    hip.position.y = .78 - Math.abs(s) * .07 * amp + .02; torso.rotation.y = s * .1 * amp; torso.rotation.z = c * .03 * amp;
-  };
-  Z.idle = (t) => { const b = Math.sin(t * 3.4); torso.scale.set(1, 1 + b * .012, 1); aL.s.rotation.z = .1 + b * .025; aR.s.rotation.z = -.1 - b * .025; aL.e.rotation.x = aR.e.rotation.x = -.18; head.rotation.x = b * .02; };
+  // bone: q = amassado da copa (negativo = estica no rebote), f = aba (1 dobrada p/ cima, negativo = cai no olho)
+  Z.crush = (q, f) => { Z.q = q; Z.f = f; band.scale.set(1 + .13 * q, 1 - .34 * q, 1 - .2 * q); band.rotation.x = -.1 * q; top.position.set(0, .16 - .085 * q, -.09 * q); top.scale.set(1 + .2 * q, 1 - .5 * q, 1 - .24 * q); top.rotation.set(-.42 * q, 0, .2 * q); brim.rotation.x = -1.2 * f; brim2.rotation.x = -.85 * f; nose.scale.z = .12 * (1 - .7 * clamp(q)); };
+  // encosta no obstaculo sem atravessar: a aba dobra primeiro, depois o corpo para. Devolve a folga pedida.
+  Z.block = (Bs, dir = 2) => {
+    const M = meshes(head), worst = () => { root.updateWorldMatrix(true, true); let w = -Infinity; for (const m of M) { const a = solid(m); for (const B of Bs) w = Math.max(w, pen(a, B, dir)); } return w; };
+    if (worst() <= 0) return 0; const q = Z.q; let lo = Z.f, hi = 1; if (hi > lo) { Z.crush(q, 1); if (worst() <= 0) { for (let i = 0; i < 9; i++) { const c = (lo + hi) / 2; Z.crush(q, c); if (worst() <= 0) hi = c; else lo = c; } Z.crush(q, hi); return 0; } }
+    const w = worst(); if (dir === 2) root.position.z -= w + .002; else root.position.x -= w + .002; root.updateWorldMatrix(true, true); return w; };
+  // ---------- pose por numeros: tudo interpola, nada salta ----------
+  // hy/hz quadril; t* tronco; h* cabeca; l/r + y,z,p = sola do pe (altura, avanco, inclinacao); L/R + x,z(abre p/ fora),y,e(cotovelo),k(cotovelo lateral)
+  const REST = { hy: .755, hz: 0, hx: 0, tx: 0, ty: 0, tz: 0, cx: 0, cy: 0, cz: 0, ly: 0, lz: .02, lp: 0, ry: 0, rz: -.02, rp: 0, lo: 0, ro: 0, Lx: 0, Ly: 0, Lz: .12, Le: -.2, Lk: 0, Rx: 0, Ry: 0, Rz: .12, Re: -.2, Rk: 0 };
+  Z.P = (o = {}) => ({ ...REST, ...o }); Z.mix = (a, b, k) => { const o = {}; for (const n in REST) o[n] = lerp(a[n], b[n], k); return o; };
+  // chaves: [[t, pose, ease?], ...]; ease 'back' passa do ponto e volta
+  Z.keys = (t, K) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const u = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]), e = K[i][2]; return Z.mix(K[i - 1][1], K[i][1], e === 'back' ? outBack(Math.pow(u, 1.6) * (1.6 - .6 * u)) : e === 'in' ? u * u : e === 'out' ? 1 - (1 - u) * (1 - u) : u * u * (3 - 2 * u)); } return K.at(-1)[1]; };
+  const ik = (L, sx, y, z, p, o, hy, hz) => { // 2 ossos: coxa .36, canela .27, sola .15 abaixo do tornozelo
+    const dy = y + .15 - (hy + .02), dz = z - hz, D = clamp(Math.hypot(dy, dz), .16, .6295), fi = Math.atan2(dz, -dy), al = Math.acos(clamp((.1296 + D * D - .0729) / (.72 * D), -1, 1)), kn = Math.PI - Math.acos(clamp((.1296 + .0729 - D * D) / .1944, -1, 1));
+    const a = -(fi + al); L.s.rotation.set(a, 0, sx * o); L.k.rotation.set(kn, 0, 0); L.f.rotation.set(p - a - kn, 0, 0); };
+  Z.pose = (P) => { hip.position.set(P.hx, P.hy, P.hz); torso.rotation.set(P.tx, P.ty, P.tz); head.rotation.set(P.cx, P.cy, P.cz); ik(lL, 1, P.ly, P.lz, P.lp, P.lo, P.hy, P.hz); ik(lR, -1, P.ry, P.rz, P.rp, P.ro, P.hy, P.hz);
+    aL.s.rotation.set(P.Lx, P.Ly, P.Lz); aL.e.rotation.set(P.Le, 0, P.Lk); aR.s.rotation.set(P.Rx, -P.Ry, -P.Rz); aR.e.rotation.set(P.Re, 0, -P.Rk); Z.p = P; return P; };
+  // ciclo de andar por distancia: pe de apoio fica parado no chao; ph = distancia / (4 S); pisada em ph multiplo de .5
+  Z.gait = (ph, S = .3, o = {}) => {
+    const T = Math.PI * 2, foot = (u) => { u -= Math.floor(u); if (u < .5) return [0, S * (1 - 4 * u), 0]; const v = (u - .5) * 2, e = v - Math.sin(v * T) / T * 2; return [Math.sin(v * Math.PI) ** 1.5 * (.08 + S * .3), S * (2 * e - 1), .95 * Math.sin(v * T) * Math.sin(v * Math.PI) * (v < .5 ? 1 : .6)]; };
+    const l = foot(ph), r = foot(ph + .5), c = Math.cos(ph * T), c2 = Math.cos(ph * T * 2), lag = Math.cos(ph * T - .35), el = Math.cos(ph * T - .8), A = o.arm ?? S * 2.5, lo = .13 + Math.sqrt(.612 * .612 - S * S), hi = .742; Z.ph = ph;
+    return Z.P({ hy: lerp(lo, hi, .5 - c2 * .5) - .004, hx: -.02 * Math.sin(ph * T), ly: l[0], lz: l[1], lp: l[2], ry: r[0], rz: r[1], rp: r[2], Lx: A * lag, Rx: -A * lag, Le: -.45 + .32 * el, Re: -.45 - .32 * el, Lz: .1, Rz: .1, ty: .13 * lag, tz: .035 * Math.sin(ph * T), tx: (o.lean ?? .05) + .025 * Math.cos(ph * T * 2 - .7), cy: -.09 * lag, cx: -(o.lean ?? .05) * .8 + .035 * Math.cos(ph * T * 2 - 1.4), cz: -.03 * Math.sin(ph * T - .5) }); };
+  // parado: respira (peito, ombros, cabeca com atraso) e troca o peso de perna
+  Z.breath = (t, o = {}) => { const b = Math.sin(t * 3.3), b2 = Math.sin(t * 3.3 - .7), w = Math.sin(t * 1.25); torso.scale.set(1 + .008 * b, 1 + .02 * b, 1 + .03 * b); return Z.P({ hy: .745 + .006 * b, hx: .022 * w, tz: -.022 * w, tx: -.012 * b, cx: .03 * b2, cz: .025 * w, Lz: .13 + .035 * b, Rz: .13 + .035 * b, Lx: .03 * b2, Rx: .03 * b2, Le: -.22 - .05 * b2, Re: -.22 - .05 * b2, ...o }); };
+  Z.idle = (t) => Z.pose(Z.breath(t));
   return Z;
 }

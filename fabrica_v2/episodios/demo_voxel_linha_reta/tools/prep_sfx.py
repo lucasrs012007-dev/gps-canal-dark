@@ -13,7 +13,7 @@ CORTE = {"whoosh": ("whoosh", None, .7), "whoosh_curto": ("whoosh2", None, .45),
  "risada": ("risada", .32, 1.3), "bip_re": ("bip_re", 0, 2.6), "pop": ("pop", None, .3), "pop_seco": ("pop2", None, .12),
  "slide": ("slide", 0, 1.15), "baque": ("baque", None, .8), "pilha": ("pilha", None, 1.2), "engrenagem": ("engrenagem", 0, 2.0),
  "plim": ("plim", None, 1.7), "buzina": ("buzina", .55, .6), "bocejo": ("bocejo", None, 1.0), "porta": ("bsb0538", None, .9),
- "rua": ("bsb1713", 5, 30)}
+ "rua": ("bsb1713", 5, 30), "risada_tombo": ("risada2", None, .92)}
 OUT.mkdir(parents=True, exist_ok=True)
 for n, (src, ini, d) in CORTE.items():
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(RAW / f"{src}.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Alinha a voz oficial (audio/voice-lax.mp3) e grava audio-manifest.json.
+"""Alinha a voz oficial (audio/voice-lax.mp3) e grava audio/alinhamento-base.json (respiros.py gera o audio-manifest.json).
 
 Whisper da o tempo; o texto exibido vem SEMPRE do roteiro aprovado (o ASR nunca
 muda palavra). Falha se a contagem nao bater ou se a maldicao nao for continua.
@@ -72,5 +72,5 @@ assert all(b > a for a, b in zip(cue["curseButtons"], cue["curseButtons"][1:]))
 out = {"voice": "audio/voice-lax.mp3", "voiceName": "Lax (ElevenLabs)", "engine": "faster-whisper medium pt word_timestamps",
        "totalDuration": round(dur, 3), "fps": 30, "wordCount": len(words), "curse": {"first": c0, "count": 14,
        "contiguous": True, "maxGap": round(gap_m, 3)}, "cuePoints": cue, "words": words}
-(EP / "audio-manifest.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+(EP / "audio" / "alinhamento-base.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(cue, indent=1)); print("OK", len(words), "palavras; maldicao", c0, "gap", round(gap_m, 3), "dur", dur)

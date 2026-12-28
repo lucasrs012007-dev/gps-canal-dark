@@ -24,6 +24,8 @@ Dono: Lucas. Maestro: tomilho. Roteiro/retenção: Gemini. Você: código/motor.
 - Sem A-pose congelada; figurino certo, um acessório por vez.
 - Balão/legenda legível: contraste alto, nunca escuro sobre escuro.
 - Câmera viva: corte a cada 2–3s, punch-in em impacto, balanço sutil.
+- SEMPRE 60fps no render e no export (540 e 1080); o gate confere e imprime
+  o fps dos dois arquivos. Regra do Lucas (demo voxel v2).
 - Luz padrão: Key + Hemisphere + Rim + sombra de contato no chão.
 
 ## Fluxo de episódio
