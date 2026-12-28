@@ -1,0 +1,1423 @@
+{
+ "voice": "audio/voice-lucas-v4-respiros.wav",
+ "voiceOriginal": "audio/voice-lucas-v4.mp3",
+ "voiceName": "Lucas",
+ "engine": "faster-whisper medium pt word_timestamps + bordas conferidas na forma de onda",
+ "totalDuration": 55.411,
+ "fps": 60,
+ "wordCount": 147,
+ "curse": {
+  "first": 60,
+  "count": 14,
+  "contiguous": true,
+  "maxGap": 0.105
+ },
+ "cuePoints": {
+  "hookStart": 0.0,
+  "wakeStart": 2.138,
+  "straightWord": 3.495,
+  "coffeeStart": 4.715,
+  "coffeeWord": 5.794,
+  "wVirar": 4.955,
+  "poleHit": 6.594,
+  "dizzyCut": 7.425,
+  "laughStart": 8.405,
+  "ideaStart": 9.415,
+  "wIdeia": 9.955,
+  "backwardsStart": 11.073,
+  "coneCut": 13.375,
+  "coneHit": 14.115,
+  "stairsStart": 15.057,
+  "heelVoid": 15.625,
+  "slipStart": 16.145,
+  "bumps": [
+   16.46,
+   16.72,
+   16.96,
+   17.218
+  ],
+  "stairsLaugh": 17.388,
+  "sandStart": 18.028,
+  "sandWave": 19.544,
+  "sandAnt": 20.59,
+  "curseStart": 23.136,
+  "curseEnd": 26.893,
+  "curseButtons": [
+   24.795,
+   25.19,
+   25.675,
+   26.585
+  ],
+  "curseWords": {
+   "pai": 23.75,
+   "se": 24.405
+  },
+  "antStart": 27.522,
+  "antName": 29.083,
+  "zigStart": 30.53,
+  "w200": 31.65,
+  "wMetros": 31.995,
+  "heatStart": 33.494,
+  "wApaga": 34.38,
+  "backStart": 36.455,
+  "wLinha": 37.275,
+  "signStart": 38.606,
+  "wInteg": 38.995,
+  "wCaminho": 39.595,
+  "compStart": 40.591,
+  "wBussola": 41.735,
+  "countStart": 42.045,
+  "copyStart": 43.601,
+  "copyCount": 45.354,
+  "worldStart": 46.38,
+  "wCeu": 47.03,
+  "worldSpinStart": 47.4,
+  "vote0": 49.046,
+  "vote1Start": 50.509,
+  "vote2Start": 52.13,
+  "finalBanner": 53.686
+ },
+ "respiros": [
+  {
+   "i": 8,
+   "apos": "reta?",
+   "corte": 2.19781,
+   "respiro": 0.15,
+   "nivel_db": -72.3
+  },
+  {
+   "i": 21,
+   "apos": "PÁ,",
+   "corte": 6.95754,
+   "respiro": 0.15,
+   "nivel_db": -67.8
+  },
+  {
+   "i": 26,
+   "apos": "poste.",
+   "corte": 8.75323,
+   "respiro": 0.15,
+   "nivel_db": -76.0
+  },
+  {
+   "i": 31,
+   "apos": "genial,",
+   "corte": 10.45673,
+   "respiro": 0.15,
+   "nivel_db": -65.5
+  },
+  {
+   "i": 34,
+   "apos": "costas.",
+   "corte": 11.7839,
+   "respiro": 0.15,
+   "nivel_db": -70.8
+  },
+  {
+   "i": 39,
+   "apos": "cone,",
+   "corte": 14.09558,
+   "respiro": 0.15,
+   "nivel_db": -69.9
+  },
+  {
+   "i": 47,
+   "apos": "degrau.",
+   "corte": 16.53185,
+   "respiro": 0.7,
+   "nivel_db": -67.4
+  },
+  {
+   "i": 50,
+   "apos": "né?",
+   "corte": 17.77977,
+   "respiro": 0.4,
+   "nivel_db": -77.1
+  },
+  {
+   "i": 53,
+   "apos": "natureza,",
+   "corte": 18.54,
+   "respiro": 0.4,
+   "nivel_db": -39.7
+  },
+  {
+   "i": 59,
+   "apos": "dia.",
+   "corte": 20.30377,
+   "respiro": 0.4,
+   "nivel_db": -75.6
+  },
+  {
+   "i": 73,
+   "apos": "curte.",
+   "corte": 24.41542,
+   "respiro": 0.4,
+   "nivel_db": -73.5
+  },
+  {
+   "i": 78,
+   "apos": "deserto,",
+   "corte": 25.70721,
+   "respiro": 0.15,
+   "nivel_db": -73.3
+  },
+  {
+   "i": 79,
+   "apos": "Cataglyphis.",
+   "corte": 26.79446,
+   "respiro": 0.7,
+   "nivel_db": -76.4
+  },
+  {
+   "i": 86,
+   "apos": "ninho.",
+   "corte": 28.93235,
+   "respiro": 0.7,
+   "nivel_db": -66.9
+  },
+  {
+   "i": 95,
+   "apos": "cheiro,",
+   "corte": 31.05319,
+   "respiro": 0.7,
+   "nivel_db": -52.5
+  },
+  {
+   "i": 101,
+   "apos": "reta.",
+   "corte": 32.53044,
+   "respiro": 0.7,
+   "nivel_db": -70.8
+  },
+  {
+   "i": 106,
+   "apos": "caminho.",
+   "corte": 33.8554,
+   "respiro": 0.7,
+   "nivel_db": -55.0
+  },
+  {
+   "i": 117,
+   "apos": "passos.",
+   "corte": 36.42546,
+   "respiro": 0.4,
+   "nivel_db": -70.6
+  },
+  {
+   "i": 121,
+   "apos": "hora,",
+   "corte": 37.76067,
+   "respiro": 0.7,
+   "nivel_db": -72.5
+  },
+  {
+   "i": 131,
+   "apos": "inteiro.",
+   "corte": 40.80894,
+   "respiro": 0.7,
+   "nivel_db": -69.6
+  },
+  {
+   "i": 133,
+   "apos": "você,",
+   "corte": 41.68333,
+   "respiro": 0.15,
+   "nivel_db": -77.1
+  },
+  {
+   "i": 142,
+   "apos": "mundo?",
+   "corte": 44.57231,
+   "respiro": 0.4,
+   "nivel_db": -74.9
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "E",
+   "asr": "E",
+   "start": 0.0,
+   "end": 0.17,
+   "prob": 0.46
+  },
+  {
+   "i": 1,
+   "w": "se",
+   "asr": "se",
+   "start": 0.17,
+   "end": 0.265,
+   "prob": 0.9
+  },
+  {
+   "i": 2,
+   "w": "você",
+   "asr": "você",
+   "start": 0.265,
+   "end": 0.485,
+   "prob": 0.99
+  },
+  {
+   "i": 3,
+   "w": "só",
+   "asr": "só",
+   "start": 0.485,
+   "end": 0.685,
+   "prob": 0.98
+  },
+  {
+   "i": 4,
+   "w": "pudesse",
+   "asr": "pudesse",
+   "start": 0.685,
+   "end": 1.005,
+   "prob": 0.99
+  },
+  {
+   "i": 5,
+   "w": "andar",
+   "asr": "andar",
+   "start": 1.005,
+   "end": 1.185,
+   "prob": 0.95
+  },
+  {
+   "i": 6,
+   "w": "em",
+   "asr": "em",
+   "start": 1.185,
+   "end": 1.325,
+   "prob": 1.0
+  },
+  {
+   "i": 7,
+   "w": "linha",
+   "asr": "linha",
+   "start": 1.325,
+   "end": 1.505,
+   "prob": 1.0
+  },
+  {
+   "i": 8,
+   "w": "reta?",
+   "asr": "reta?",
+   "start": 1.505,
+   "end": 1.888,
+   "prob": 1.0
+  },
+  {
+   "i": 9,
+   "w": "Zeca",
+   "asr": "Zeca",
+   "start": 2.423,
+   "end": 2.735,
+   "prob": 0.66
+  },
+  {
+   "i": 10,
+   "w": "acordou",
+   "asr": "acordou",
+   "start": 2.735,
+   "end": 3.075,
+   "prob": 1.0
+  },
+  {
+   "i": 11,
+   "w": "preso",
+   "asr": "preso",
+   "start": 3.075,
+   "end": 3.315,
+   "prob": 1.0
+  },
+  {
+   "i": 12,
+   "w": "na",
+   "asr": "na",
+   "start": 3.315,
+   "end": 3.495,
+   "prob": 0.99
+  },
+  {
+   "i": 13,
+   "w": "regra,",
+   "asr": "regra,",
+   "start": 3.495,
+   "end": 3.788,
+   "prob": 0.99
+  },
+  {
+   "i": 14,
+   "w": "saiu",
+   "asr": "saiu",
+   "start": 3.975,
+   "end": 4.135,
+   "prob": 0.99
+  },
+  {
+   "i": 15,
+   "w": "da",
+   "asr": "da",
+   "start": 4.135,
+   "end": 4.355,
+   "prob": 0.99
+  },
+  {
+   "i": 16,
+   "w": "cama,",
+   "asr": "cama,",
+   "start": 4.355,
+   "end": 4.715,
+   "prob": 1.0
+  },
+  {
+   "i": 17,
+   "w": "tentou",
+   "asr": "tentou",
+   "start": 4.715,
+   "end": 4.895,
+   "prob": 1.0
+  },
+  {
+   "i": 18,
+   "w": "pegar",
+   "asr": "pegar",
+   "start": 4.895,
+   "end": 5.155,
+   "prob": 0.99
+  },
+  {
+   "i": 19,
+   "w": "café",
+   "asr": "café",
+   "start": 5.155,
+   "end": 5.56,
+   "prob": 0.98
+  },
+  {
+   "i": 20,
+   "w": "e",
+   "asr": "e,",
+   "start": 6.085,
+   "end": 6.217,
+   "prob": 0.59
+  },
+  {
+   "i": 21,
+   "w": "PÁ,",
+   "asr": "pá,",
+   "start": 6.594,
+   "end": 6.782,
+   "prob": 0.94
+  },
+  {
+   "i": 22,
+   "w": "deu",
+   "asr": "deu",
+   "start": 7.282,
+   "end": 7.425,
+   "prob": 0.99
+  },
+  {
+   "i": 23,
+   "w": "de",
+   "asr": "de",
+   "start": 7.425,
+   "end": 7.665,
+   "prob": 0.99
+  },
+  {
+   "i": 24,
+   "w": "cara",
+   "asr": "cara",
+   "start": 7.665,
+   "end": 7.785,
+   "prob": 1.0
+  },
+  {
+   "i": 25,
+   "w": "no",
+   "asr": "no",
+   "start": 7.785,
+   "end": 7.985,
+   "prob": 0.99
+  },
+  {
+   "i": 26,
+   "w": "poste.",
+   "asr": "poste.",
+   "start": 7.985,
+   "end": 8.355,
+   "prob": 0.96
+  },
+  {
+   "i": 27,
+   "w": "Aí",
+   "asr": "Aí",
+   "start": 9.435,
+   "end": 9.555,
+   "prob": 0.94
+  },
+  {
+   "i": 28,
+   "w": "teve",
+   "asr": "teve",
+   "start": 9.555,
+   "end": 9.775,
+   "prob": 0.94
+  },
+  {
+   "i": 29,
+   "w": "uma",
+   "asr": "uma",
+   "start": 9.775,
+   "end": 9.955,
+   "prob": 1.0
+  },
+  {
+   "i": 30,
+   "w": "ideia",
+   "asr": "ideia",
+   "start": 9.955,
+   "end": 10.155,
+   "prob": 0.95
+  },
+  {
+   "i": 31,
+   "w": "genial,",
+   "asr": "genial,",
+   "start": 10.155,
+   "end": 10.744,
+   "prob": 1.0
+  },
+  {
+   "i": 32,
+   "w": "andar",
+   "asr": "andar",
+   "start": 11.103,
+   "end": 11.465,
+   "prob": 0.99
+  },
+  {
+   "i": 33,
+   "w": "de",
+   "asr": "de",
+   "start": 11.465,
+   "end": 11.745,
+   "prob": 1.0
+  },
+  {
+   "i": 34,
+   "w": "costas.",
+   "asr": "costas.",
+   "start": 11.745,
+   "end": 12.192,
+   "prob": 1.0
+  },
+  {
+   "i": 35,
+   "w": "Funcionou,",
+   "asr": "Funcionou,",
+   "start": 12.739,
+   "end": 13.259,
+   "prob": 0.99
+  },
+  {
+   "i": 36,
+   "w": "desviou",
+   "asr": "desviou",
+   "start": 13.415,
+   "end": 13.855,
+   "prob": 0.99
+  },
+  {
+   "i": 37,
+   "w": "até",
+   "asr": "até",
+   "start": 13.855,
+   "end": 14.015,
+   "prob": 0.99
+  },
+  {
+   "i": 38,
+   "w": "de",
+   "asr": "de",
+   "start": 14.015,
+   "end": 14.215,
+   "prob": 0.89
+  },
+  {
+   "i": 39,
+   "w": "cone,",
+   "asr": "cone,",
+   "start": 14.215,
+   "end": 14.509,
+   "prob": 0.7
+  },
+  {
+   "i": 40,
+   "w": "até",
+   "asr": "até",
+   "start": 15.117,
+   "end": 15.325,
+   "prob": 0.98
+  },
+  {
+   "i": 41,
+   "w": "a",
+   "asr": "a",
+   "start": 15.325,
+   "end": 15.525,
+   "prob": 0.99
+  },
+  {
+   "i": 42,
+   "w": "escada",
+   "asr": "escada",
+   "start": 15.525,
+   "end": 15.745,
+   "prob": 1.0
+  },
+  {
+   "i": 43,
+   "w": "derrubar",
+   "asr": "derrubar",
+   "start": 15.745,
+   "end": 16.105,
+   "prob": 0.99
+  },
+  {
+   "i": 44,
+   "w": "Zeca",
+   "asr": "Zeca",
+   "start": 16.105,
+   "end": 16.46,
+   "prob": 0.96
+  },
+  {
+   "i": 45,
+   "w": "degrau",
+   "asr": "degrau",
+   "start": 16.46,
+   "end": 16.775,
+   "prob": 0.85
+  },
+  {
+   "i": 46,
+   "w": "por",
+   "asr": "por",
+   "start": 16.775,
+   "end": 16.86,
+   "prob": 0.73
+  },
+  {
+   "i": 47,
+   "w": "degrau.",
+   "asr": "degrau.",
+   "start": 16.86,
+   "end": 17.268,
+   "prob": 0.99
+  },
+  {
+   "i": 48,
+   "w": "Parece",
+   "asr": "Parece",
+   "start": 18.148,
+   "end": 18.325,
+   "prob": 0.99
+  },
+  {
+   "i": 49,
+   "w": "impossível,",
+   "asr": "impossível,",
+   "start": 18.325,
+   "end": 19.005,
+   "prob": 0.99
+  },
+  {
+   "i": 50,
+   "w": "né?",
+   "asr": "né?",
+   "start": 19.005,
+   "end": 19.157,
+   "prob": 0.98
+  },
+  {
+   "i": 51,
+   "w": "Mas",
+   "asr": "Mas",
+   "start": 19.794,
+   "end": 19.925,
+   "prob": 0.99
+  },
+  {
+   "i": 52,
+   "w": "na",
+   "asr": "na",
+   "start": 19.925,
+   "end": 20.125,
+   "prob": 0.82
+  },
+  {
+   "i": 53,
+   "w": "natureza,",
+   "asr": "natureza,",
+   "start": 20.125,
+   "end": 20.54,
+   "prob": 1.0
+  },
+  {
+   "i": 54,
+   "w": "um",
+   "asr": "um",
+   "start": 20.94,
+   "end": 21.11,
+   "prob": 0.97
+  },
+  {
+   "i": 55,
+   "w": "bicho",
+   "asr": "bicho",
+   "start": 21.11,
+   "end": 21.325,
+   "prob": 1.0
+  },
+  {
+   "i": 56,
+   "w": "vence",
+   "asr": "vence",
+   "start": 21.325,
+   "end": 21.625,
+   "prob": 0.99
+  },
+  {
+   "i": 57,
+   "w": "isso",
+   "asr": "isso",
+   "start": 21.625,
+   "end": 21.88,
+   "prob": 0.99
+  },
+  {
+   "i": 58,
+   "w": "todo",
+   "asr": "todo",
+   "start": 21.88,
+   "end": 22.145,
+   "prob": 0.99
+  },
+  {
+   "i": 59,
+   "w": "dia.",
+   "asr": "dia.",
+   "start": 22.145,
+   "end": 22.372,
+   "prob": 0.98
+  },
+  {
+   "i": 60,
+   "w": "Você",
+   "asr": "Você",
+   "start": 23.136,
+   "end": 23.305,
+   "prob": 0.96
+  },
+  {
+   "i": 61,
+   "w": "vai",
+   "asr": "vai",
+   "start": 23.305,
+   "end": 23.465,
+   "prob": 1.0
+  },
+  {
+   "i": 62,
+   "w": "virar",
+   "asr": "virar",
+   "start": 23.465,
+   "end": 23.75,
+   "prob": 1.0
+  },
+  {
+   "i": 63,
+   "w": "pai",
+   "asr": "pá",
+   "start": 23.75,
+   "end": 23.845,
+   "prob": 0.91
+  },
+  {
+   "i": 64,
+   "w": "esse",
+   "asr": "esse",
+   "start": 23.845,
+   "end": 24.185,
+   "prob": 0.96
+  },
+  {
+   "i": 65,
+   "w": "ano.",
+   "asr": "ano,",
+   "start": 24.185,
+   "end": 24.405,
+   "prob": 1.0
+  },
+  {
+   "i": 66,
+   "w": "Se",
+   "asr": "se",
+   "start": 24.405,
+   "end": 24.505,
+   "prob": 0.98
+  },
+  {
+   "i": 67,
+   "w": "não",
+   "asr": "não",
+   "start": 24.505,
+   "end": 24.645,
+   "prob": 0.99
+  },
+  {
+   "i": 68,
+   "w": "quer,",
+   "asr": "quer",
+   "start": 24.645,
+   "end": 24.735,
+   "prob": 0.99
+  },
+  {
+   "i": 69,
+   "w": "comenta,",
+   "asr": "comenta,",
+   "start": 24.795,
+   "end": 25.19,
+   "prob": 0.85
+  },
+  {
+   "i": 70,
+   "w": "segue,",
+   "asr": "segue,",
+   "start": 25.19,
+   "end": 25.59,
+   "prob": 0.98
+  },
+  {
+   "i": 71,
+   "w": "compartilha",
+   "asr": "compartilha",
+   "start": 25.675,
+   "end": 26.35,
+   "prob": 0.99
+  },
+  {
+   "i": 72,
+   "w": "e",
+   "asr": "e",
+   "start": 26.415,
+   "end": 26.48,
+   "prob": 0.97
+  },
+  {
+   "i": 73,
+   "w": "curte.",
+   "asr": "curte.",
+   "start": 26.585,
+   "end": 26.893,
+   "prob": 1.0
+  },
+  {
+   "i": 74,
+   "w": "É",
+   "asr": "É",
+   "start": 27.672,
+   "end": 27.765,
+   "prob": 0.92
+  },
+  {
+   "i": 75,
+   "w": "a",
+   "asr": "a",
+   "start": 27.765,
+   "end": 27.945,
+   "prob": 0.98
+  },
+  {
+   "i": 76,
+   "w": "formiga",
+   "asr": "formiga",
+   "start": 27.945,
+   "end": 28.205,
+   "prob": 0.94
+  },
+  {
+   "i": 77,
+   "w": "do",
+   "asr": "do",
+   "start": 28.205,
+   "end": 28.405,
+   "prob": 1.0
+  },
+  {
+   "i": 78,
+   "w": "deserto,",
+   "asr": "deserto,",
+   "start": 28.405,
+   "end": 28.767,
+   "prob": 0.99
+  },
+  {
+   "i": 79,
+   "w": "Cataglyphis.",
+   "asr": "Cataglyphis.",
+   "start": 29.123,
+   "end": 29.902,
+   "prob": 0.76
+  },
+  {
+   "i": 80,
+   "w": "Ela",
+   "asr": "Ela",
+   "start": 30.87,
+   "end": 31.055,
+   "prob": 0.99
+  },
+  {
+   "i": 81,
+   "w": "sai",
+   "asr": "sai",
+   "start": 31.055,
+   "end": 31.4,
+   "prob": 0.98
+  },
+  {
+   "i": 82,
+   "w": "até,",
+   "asr": "até",
+   "start": 31.4,
+   "end": 31.65,
+   "prob": 0.95
+  },
+  {
+   "i": 83,
+   "w": "200",
+   "asr": "200",
+   "start": 31.65,
+   "end": 31.995,
+   "prob": 0.93
+  },
+  {
+   "i": 84,
+   "w": "metros",
+   "asr": "metros",
+   "start": 31.995,
+   "end": 32.355,
+   "prob": 0.95
+  },
+  {
+   "i": 85,
+   "w": "do",
+   "asr": "do",
+   "start": 32.355,
+   "end": 32.555,
+   "prob": 0.99
+  },
+  {
+   "i": 86,
+   "w": "ninho.",
+   "asr": "ninho.",
+   "start": 32.555,
+   "end": 32.827,
+   "prob": 0.98
+  },
+  {
+   "i": 87,
+   "w": "O",
+   "asr": "O",
+   "start": 33.694,
+   "end": 33.755,
+   "prob": 0.59
+  },
+  {
+   "i": 88,
+   "w": "calor",
+   "asr": "calor",
+   "start": 33.755,
+   "end": 33.995,
+   "prob": 1.0
+  },
+  {
+   "i": 89,
+   "w": "da",
+   "asr": "da",
+   "start": 33.995,
+   "end": 34.175,
+   "prob": 0.99
+  },
+  {
+   "i": 90,
+   "w": "areia",
+   "asr": "areia",
+   "start": 34.175,
+   "end": 34.38,
+   "prob": 1.0
+  },
+  {
+   "i": 91,
+   "w": "apaga",
+   "asr": "apaga",
+   "start": 34.38,
+   "end": 34.715,
+   "prob": 0.98
+  },
+  {
+   "i": 92,
+   "w": "qualquer",
+   "asr": "qualquer",
+   "start": 34.715,
+   "end": 34.975,
+   "prob": 0.99
+  },
+  {
+   "i": 93,
+   "w": "rastro",
+   "asr": "rastro",
+   "start": 34.975,
+   "end": 35.355,
+   "prob": 1.0
+  },
+  {
+   "i": 94,
+   "w": "de",
+   "asr": "de",
+   "start": 35.355,
+   "end": 35.575,
+   "prob": 1.0
+  },
+  {
+   "i": 95,
+   "w": "cheiro,",
+   "asr": "cheiro,",
+   "start": 35.575,
+   "end": 35.789,
+   "prob": 1.0
+  },
+  {
+   "i": 96,
+   "w": "mas",
+   "asr": "mas",
+   "start": 36.515,
+   "end": 36.675,
+   "prob": 0.98
+  },
+  {
+   "i": 97,
+   "w": "ela",
+   "asr": "ela",
+   "start": 36.675,
+   "end": 36.895,
+   "prob": 0.98
+  },
+  {
+   "i": 98,
+   "w": "volta",
+   "asr": "volta",
+   "start": 36.895,
+   "end": 37.095,
+   "prob": 1.0
+  },
+  {
+   "i": 99,
+   "w": "em",
+   "asr": "em",
+   "start": 37.095,
+   "end": 37.275,
+   "prob": 1.0
+  },
+  {
+   "i": 100,
+   "w": "linha",
+   "asr": "linha",
+   "start": 37.275,
+   "end": 37.435,
+   "prob": 1.0
+  },
+  {
+   "i": 101,
+   "w": "reta.",
+   "asr": "reta.",
+   "start": 37.435,
+   "end": 37.878,
+   "prob": 0.99
+  },
+  {
+   "i": 102,
+   "w": "É",
+   "asr": "É",
+   "start": 38.726,
+   "end": 38.855,
+   "prob": 0.28
+  },
+  {
+   "i": 103,
+   "w": "a",
+   "asr": "a",
+   "start": 38.855,
+   "end": 38.995,
+   "prob": 0.99
+  },
+  {
+   "i": 104,
+   "w": "integração",
+   "asr": "integração",
+   "start": 38.995,
+   "end": 39.375,
+   "prob": 1.0
+  },
+  {
+   "i": 105,
+   "w": "de",
+   "asr": "de",
+   "start": 39.375,
+   "end": 39.595,
+   "prob": 1.0
+  },
+  {
+   "i": 106,
+   "w": "caminho.",
+   "asr": "caminho,",
+   "start": 39.595,
+   "end": 39.964,
+   "prob": 0.97
+  },
+  {
+   "i": 107,
+   "w": ".",
+   "asr": "",
+   "start": 40.71,
+   "end": 40.71,
+   "prob": 1,
+   "marcador": true
+  },
+  {
+   "i": 108,
+   "w": "Usa",
+   "asr": "usa",
+   "start": 40.711,
+   "end": 40.995,
+   "prob": 0.99
+  },
+  {
+   "i": 109,
+   "w": "a",
+   "asr": "a",
+   "start": 40.995,
+   "end": 41.095,
+   "prob": 0.98
+  },
+  {
+   "i": 110,
+   "w": "luz",
+   "asr": "luz",
+   "start": 41.095,
+   "end": 41.195,
+   "prob": 0.97
+  },
+  {
+   "i": 111,
+   "w": "do",
+   "asr": "do",
+   "start": 41.195,
+   "end": 41.375,
+   "prob": 0.99
+  },
+  {
+   "i": 112,
+   "w": "céu",
+   "asr": "céu",
+   "start": 41.375,
+   "end": 41.535,
+   "prob": 0.99
+  },
+  {
+   "i": 113,
+   "w": "de",
+   "asr": "de",
+   "start": 41.535,
+   "end": 41.735,
+   "prob": 0.99
+  },
+  {
+   "i": 114,
+   "w": "bússola",
+   "asr": "bússola",
+   "start": 41.735,
+   "end": 42.075,
+   "prob": 0.96
+  },
+  {
+   "i": 115,
+   "w": "e",
+   "asr": "e",
+   "start": 42.075,
+   "end": 42.175,
+   "prob": 0.97
+  },
+  {
+   "i": 116,
+   "w": "conta",
+   "asr": "conta",
+   "start": 42.175,
+   "end": 42.415,
+   "prob": 1.0
+  },
+  {
+   "i": 117,
+   "w": "os",
+   "asr": "os",
+   "start": 42.415,
+   "end": 42.625,
+   "prob": 1.0
+  },
+  {
+   "i": 118,
+   "w": "passos.",
+   "asr": "passos.",
+   "start": 42.625,
+   "end": 43.152,
+   "prob": 0.99
+  },
+  {
+   "i": 119,
+   "w": "Zeca",
+   "asr": "Zeca",
+   "start": 43.741,
+   "end": 44.055,
+   "prob": 0.93
+  },
+  {
+   "i": 120,
+   "w": "copiou",
+   "asr": "copiou",
+   "start": 44.055,
+   "end": 44.395,
+   "prob": 0.99
+  },
+  {
+   "i": 121,
+   "w": "na",
+   "asr": "na",
+   "start": 44.395,
+   "end": 44.635,
+   "prob": 0.98
+  },
+  {
+   "i": 122,
+   "w": "hora,",
+   "asr": "hora,",
+   "start": 44.635,
+   "end": 44.865,
+   "prob": 0.96
+  },
+  {
+   "i": 123,
+   "w": "contou",
+   "asr": "contou",
+   "start": 45.754,
+   "end": 46.156,
+   "prob": 1.0
+  },
+  {
+   "i": 124,
+   "w": "passos,",
+   "asr": "passos,",
+   "start": 46.156,
+   "end": 46.58,
+   "prob": 0.87
+  },
+  {
+   "i": 125,
+   "w": "olhou",
+   "asr": "olhou",
+   "start": 46.58,
+   "end": 46.89,
+   "prob": 1.0
+  },
+  {
+   "i": 126,
+   "w": "pro",
+   "asr": "pro",
+   "start": 46.89,
+   "end": 47.03,
+   "prob": 0.68
+  },
+  {
+   "i": 127,
+   "w": "céu",
+   "asr": "céu",
+   "start": 47.03,
+   "end": 47.255,
+   "prob": 1.0
+  },
+  {
+   "i": 128,
+   "w": "e",
+   "asr": "e",
+   "start": 47.255,
+   "end": 47.4,
+   "prob": 0.98
+  },
+  {
+   "i": 129,
+   "w": "girou",
+   "asr": "girou",
+   "start": 47.4,
+   "end": 47.735,
+   "prob": 0.99
+  },
+  {
+   "i": 130,
+   "w": "o",
+   "asr": "o",
+   "start": 47.735,
+   "end": 47.815,
+   "prob": 1.0
+  },
+  {
+   "i": 131,
+   "w": "mundo",
+   "asr": "mundo",
+   "start": 47.815,
+   "end": 48.035,
+   "prob": 0.99
+  },
+  {
+   "i": 132,
+   "w": "inteiro.",
+   "asr": "inteiro.",
+   "start": 48.035,
+   "end": 48.589,
+   "prob": 1.0
+  },
+  {
+   "i": 133,
+   "w": "E",
+   "asr": "E",
+   "start": 49.466,
+   "end": 49.555,
+   "prob": 0.98
+  },
+  {
+   "i": 134,
+   "w": "você,",
+   "asr": "você?",
+   "start": 49.555,
+   "end": 49.997,
+   "prob": 0.99
+  },
+  {
+   "i": 135,
+   "w": "1",
+   "asr": "1.",
+   "start": 50.509,
+   "end": 50.8,
+   "prob": 0.7
+  },
+  {
+   "i": 136,
+   "w": "andava",
+   "asr": "Andava",
+   "start": 50.934,
+   "end": 51.285,
+   "prob": 0.97
+  },
+  {
+   "i": 137,
+   "w": "só",
+   "asr": "só",
+   "start": 51.285,
+   "end": 51.485,
+   "prob": 0.99
+  },
+  {
+   "i": 138,
+   "w": "reto",
+   "asr": "reto.",
+   "start": 51.485,
+   "end": 51.88,
+   "prob": 1.0
+  },
+  {
+   "i": 139,
+   "w": "ou",
+   "asr": "Ou",
+   "start": 51.953,
+   "end": 52.13,
+   "prob": 0.82
+  },
+  {
+   "i": 140,
+   "w": "2",
+   "asr": "2.",
+   "start": 52.13,
+   "end": 52.465,
+   "prob": 0.95
+  },
+  {
+   "i": 141,
+   "w": "girava",
+   "asr": "Girava",
+   "start": 52.465,
+   "end": 52.785,
+   "prob": 0.97
+  },
+  {
+   "i": 142,
+   "w": "o",
+   "asr": "o",
+   "start": 52.785,
+   "end": 52.965,
+   "prob": 1.0
+  },
+  {
+   "i": 143,
+   "w": "mundo?",
+   "asr": "mundo.",
+   "start": 52.965,
+   "end": 53.227,
+   "prob": 1.0
+  },
+  {
+   "i": 144,
+   "w": "Comenta",
+   "asr": "Comenta",
+   "start": 53.806,
+   "end": 54.265,
+   "prob": 0.98
+  },
+  {
+   "i": 145,
+   "w": "1",
+   "asr": "1",
+   "start": 54.265,
+   "end": 54.585,
+   "prob": 0.57
+  },
+  {
+   "i": 146,
+   "w": "ou",
+   "asr": "ou",
+   "start": 54.585,
+   "end": 54.745,
+   "prob": 0.99
+  },
+  {
+   "i": 147,
+   "w": "2!",
+   "asr": "2.",
+   "start": 54.745,
+   "end": 55.29,
+   "prob": 1.0
+  }
+ ]
+}

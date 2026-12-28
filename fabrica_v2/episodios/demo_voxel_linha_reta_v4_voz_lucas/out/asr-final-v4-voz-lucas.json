@@ -1,0 +1,28 @@
+{
+ "sha256": "ae99f93a68778e91163a136c83b301c05851cc189f6fb765c94bb66cdee2c34d",
+ "iguais": 145,
+ "recortes": [
+  {
+   "roteiro": "por",
+   "passada_longa": "pro",
+   "frase": "ate a escada derrubar zeca degrau por degrau",
+   "recorte": {
+    "medium": "ate a escada derrubar zeca degrau por degrau",
+    "turbo": "ate a escada derrubar zeca degrau por degrau"
+   },
+   "ok": true
+  },
+  {
+   "roteiro": "pai",
+   "passada_longa": "pa",
+   "frase": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+   "recorte": {
+    "medium": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+    "turbo": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte"
+   },
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "texto": "e se voce so pudesse andar em linha reta zeca acordou preso na regra saiu da cama tentou pegar cafe e pa deu de cara no poste ai teve uma ideia genial andar de costas funcionou desviou ate de cone ate a escada derrubar zeca degrau pro degrau parece impossivel ne mas na natureza um bicho vence isso todo dia voce vai virar pa esse ano se nao quer comenta segue compartilha e curte e a formiga do deserto cataglyphis ela sai ate 200 metros do ninho o calor da areia apaga qualquer rastro de cheiro mas ela volta em linha reta e a integracao de caminho usa a luz do ceu de bussola e conta os passos zeca copiou na hora contou passos olhou pro ceu e girou o mundo inteiro e voce um andava so reto ou dois girava o mundo comenta um ou dois"
+}
