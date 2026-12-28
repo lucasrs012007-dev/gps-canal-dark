@@ -1,7 +1,7 @@
 # Demo voxel 3D: "E se você só pudesse andar em linha reta?"
 
-**V2, 60 fps**, guiada pela voz real (Lax, a mesma gravação da v1, com respiros). Não postar antes da auditoria (Gemini) e do OK do Lucas.
-Se a v2 ficar grotesca, o Gemini reprova e voltamos à v1: `out/demo-voxel-1080.mp4`, intacta (código no commit 12b77ad).
+**V3, 60 fps**: começo novo (trilha amarela e barreira), escada nova e câmeras novas (FOV 46), sobre a movimentação aprovada da v2. Voz e manifest não mudaram. Não postar antes da auditoria (Gemini) e do OK do Lucas.
+Se uma cena degradar, ela volta para a v2: `out/demo-voxel-v2-1080.mp4`, intacta (código no commit a3b9aea). A v1 está no commit 12b77ad.
 
 | Arquivo | Função |
 |---|---|
@@ -12,7 +12,8 @@ Se a v2 ficar grotesca, o Gemini reprova e voltamos à v1: `out/demo-voxel-1080.
 | `audio/sfx/creditos.json` | Origem e licença (CC0) de cada gravação. |
 | `vox.js`, `scene.js`, `player.html` | Biblioteca voxel, Zeca articulado (IK nas pernas, boné amassável, colisor) e cenas. |
 | `render.mjs`, `build.sh` | Render determinístico quadro a quadro, encode, folha 1 fps e gate. |
-| `qa-gate.mjs` | Gate PASS/FAIL; grava `out/relatorio-gate-v2.md`. |
+| `qa-gate.mjs` | Gate PASS/FAIL; grava `out/relatorio-gate-v3.md`. |
+| `tools/ref-v2-poses.json` | Poses e câmeras da v2; o gate prova que cama, maldição e movimentos aprovados não mudaram. |
 
 Refazer tudo (requer ffmpeg, Playwright, numpy e faster-whisper):
 `python3 tools/alinhar.py && python3 tools/respiros.py && node render.mjs --audit out/audit.json && python3 tools/mix.py && ./build.sh`

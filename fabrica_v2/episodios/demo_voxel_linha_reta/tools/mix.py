@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V2: mixa voz Lax + SFX CC0 + cama de rua em audio/master-audio.wav (48 kHz).
+"""V3: mixa voz Lax + SFX CC0 + cama de rua em audio/master-audio.wav (48 kHz).
 Voz -14 LUFS / pico -3 dB; ducking SO na cama; teto -1 dBTP. Tempos do audio-manifest.json."""
 import json, math, pathlib, re, subprocess, wave
 import numpy as np
@@ -34,8 +34,8 @@ def s(n):
 L = np.zeros(N); R = np.zeros(N); EV = []
 PUNCH = 2.5  # reforco pedido em poste, escada e cone
 TRIM = -5.5  # SFX altos, mas a voz fica na frente
-def put(t, n, gain, why, pitch=1.0, pan=0.0, dur=None, off=0.0, fade=.03, end=False, punch=False):
-    gain = gain + TRIM + (PUNCH if punch else 0)
+def put(t, n, gain, why, pitch=1.0, pan=0.0, dur=None, off=0.0, fade=.03, end=False, punch=False, extra=0):
+    gain = gain + TRIM + (PUNCH if punch else 0) + extra  # extra: +2 dB pedidos na v3 (cafe e risadinha)
     x = s(n)[int(off * SR):]
     if pitch != 1: x = np.interp(np.arange(0, len(x) - 1, pitch), np.arange(len(x)), x)
     if dur: x = x[:int(dur * SR)]
@@ -43,7 +43,7 @@ def put(t, n, gain, why, pitch=1.0, pan=0.0, dur=None, off=0.0, fade=.03, end=Fa
     if end: t -= len(x) / SR
     i = round(t * SR); j0 = max(0, -i); i = max(0, i); x = x[j0:j0 + max(0, N - i)] * db(gain); th = (pan + 1) * math.pi / 4
     L[i:i + len(x)] += x * math.cos(th) * 1.414 * .8; R[i:i + len(x)] += x * math.sin(th) * 1.414 * .8
-    EV.append({"t": round(max(0, t), 3), "sfx": n, "acao": why, "db": round(gain, 2), "punch": PUNCH if punch else 0, "pitch": round(pitch, 3), "dur": round(len(x) / SR, 3)})
+    EV.append({"t": round(max(0, t), 3), "sfx": n, "acao": why, "db": round(gain, 2), "punch": PUNCH if punch else 0, "extra": extra, "pitch": round(pitch, 3), "dur": round(len(x) / SR, 3)})
 AU = json.loads((EP / "out" / "audit.json").read_text()); FR = AU["frames"]; INF = AU["info"]
 def steps(shot, gain, why, n="passo", alt="toc"):  # pisada = fase da animacao cruzando multiplo de meio ciclo (lida da cena)
     k = 0; q = [f for f in FR if f["shot"] == shot]
@@ -53,22 +53,21 @@ def steps(shot, gain, why, n="passo", alt="toc"):  # pisada = fase da animacao c
         if math.floor(x) != math.floor(y):
             m = math.floor(max(x, y)); t = a["t"] + (b["t"] - a["t"]) * abs(m - x) / max(1e-9, abs(y - x)); put(t, n, gain, why, 1 + .06 * (k % 2)); put(t, alt, gain - 8, why, .8 + .05 * (k % 3)); k += 1
 B = C["curseButtons"]; H = C["poleHit"]
-# B1 gancho: boom + whoosh no quadro 0; bate, recua e insiste
-put(0, "boom", -5, "impacto quadro 0"); put(0, "whoosh", -6, "whoosh quadro 0", 1.1)
-for i, h in enumerate(C["hookHits"]):
-    e = (0, -5, -6)[i]; put(h, "bonk", -4 + e, "cara no poste", 1 + .06 * i, punch=True); put(h, "bonk_oco", -8 + e, "madeira oca", .8 + .06 * i, punch=True); put(h + .1, "slide", -20 + e, "bone volta com mola", 2.4, dur=.18)
-put(.18, "passaro", -13, "passarinhos girando", 1, .3); steps("1a", -11, "passinhos no poste"); steps("1b", -10, "passinhos no poste"); put(1.14, "whoosh_curto", -11, "corte de camera", 1, -.3)
+# B1 trilha: so passos, BOING/BEEP da barreira e whoosh da camera (nenhum impacto de poste)
+HK = INF["hook"]; steps("1", -5, "marcha na trilha"); put(HK["turn"], "whoosh_curto", -15, "vira pra barraquinha", 1.2, -.2, dur=.25)
+put(HK["hit"], "boing", -3, "BOING da barreira", .95, -.35); put(HK["hit"], "bip_re", -8, "BEEP da barreira", 1.3, -.35, dur=.13, fade=.02); put(HK["hit"] + .24, "bip_re", -11, "BEEP da barreira", 1.3, -.35, dur=.13, fade=.02)
+put(HK["hit"] + .34, "passo", -6, "volta pro trilho", .8); put(HK["whoosh"], "whoosh", -5, "camera abre: linha infinita", .8, .2)
 # B2: bocejo, edredom, senta, escorrega, pes no chao, anda
 w0 = C["wakeStart"]; put(w0, "bocejo", -13, "bocejo", 1.1, dur=.3); put(w0 + .24, "whoosh", -7, "edredom voa", .8, -.4); put(w0 + .42, "slide", -16, "senta na cama", 1.7, dur=.28); put(w0 + .68, "bloco", -14, "senta na cama", .7); put(w0 + .66, "baque", -16, "edredom cai no chao", 1.5, -.6, dur=.25)
 for x in (.80, .97): put(w0 + x, "bloco", -13, "escorrega ate a beira", .8)
 put(w0 + 1.13, "passo", -4, "pes no chao", .7); put(w0 + 1.13, "toc", -8, "pes no chao", .7); put(w0 + 1.15, "passo", -7, "pes no chao", .8)
 steps("2b", -7, "passos no quarto"); put(C["straightWord"], "bloco", -5, "seta 3D", 1.1); put(C["straightWord"], "whoosh_curto", -8, "seta 3D", 1.2)
 # B3
-cw = C["coffeeWord"]; put(C["coffeeStart"] - .02, "xicara", -8, "xicara no balcao", 1, .5); steps("3a", -9, "passos calcada"); put(word("virar"), "porta", -13, "corpo trava ao virar", 1.6, .2, dur=.45); put(cw - .34, "gole", -8, "gole no ar sem alcancar", 1.05, .5, dur=.42)
+cw = C["coffeeWord"]; put(C["coffeeStart"] - .02, "xicara", -8, "xicara no balcao", 1, .5, extra=2); steps("3a", -9, "passos calcada"); put(word("virar"), "porta", -13, "corpo trava ao virar", 1.6, .2, dur=.45); put(cw - .34, "gole", -8, "gole no ar sem alcancar", 1.05, .5, dur=.42, extra=2)
 put(cw + .14, "whoosh_curto", -10, "volta pro eixo"); steps("3b", -7, "passos ate o poste"); put(H - .16, "toc", -11, "freia no susto", 1.5, dur=.1); put(H, "whoosh_rev", -9, "subida pro impacto", end=True)
 put(H, "bonk", 0, "BONK madeira", punch=True); put(H, "bonk_oco", -4, "BONK madeira", .75, punch=True); put(H, "boom", -9, "peso do BONK", 1.2, dur=.6, punch=True); put(H + .05, "sino", -9, "sino da pancada", .8, punch=True); put(H + .12, "slide", -13, "bone desamassa com mola", 2.2, dur=.3); put(H + .3, "passaro", -9, "passarinhos", 1.05, -.3)
 for t in INF["recoil"]: put(t, "passo", -7, "recua cambaleando", .85); put(t, "toc", -13, "recua cambaleando", .8)
-put(C["laughStart"], "risada", -5, "risada humana", 1.0, .35, dur=1.0, fade=.25)
+put(C["laughStart"], "risada", -5, "risada humana", 1.0, .35, dur=1.0, fade=.25, extra=2)
 # B4
 wi = word("ideia"); put(wi, "plim", -6, "lampada acende", 1.1); put(wi, "pop", -6, "lampada acende"); put(wi - .06, "whoosh_curto", -13, "pulo da ideia", 1.3); put(wi + .36, "passo", -8, "aterrissa", .75); put(C["backwardsStart"], "whoosh_rev", -5, "marcha re", end=True)
 put(C["backwardsStart"], "bip_re", -13, "bip de re", 1, .2, dur=C["curseStart"] - C["backwardsStart"], fade=.05); steps("4b", -7, "passos de costas")
@@ -80,18 +79,18 @@ pai = word("pai"); put(pai - .22, "slide", -14, "bebe cai do ceu", 1.7, dur=.24)
 put(word("se", M["curse"]["first"]) - .04, "whoosh_curto", -9, "botoes entram", 1.1)
 for i, t in enumerate(B):
     p = 2 ** (i * 4 / 12); put(t, "pop", -1, f"botao {i + 1} acende", p); put(t, "pop_seco", -5, f"botao {i + 1} acende", p); put(t, "sino", -17, f"botao {i + 1} acende", .8 * p, dur=.35)
-# B6: um toc por degrau, escorregao, um baque por quicada, tombo, bloco no bone e risada humana no respiro
-sl, cr = C["slipStart"], C["stairsCrash"]
-for i, t in enumerate(INF["climbs"]): put(t, "toc", -4, "sobe degrau", .9 + i * .1, punch=True); put(t, "passo", -7, "sobe degrau", punch=True)
-put(sl, "slide", -6, "escorrega", 1.72, dur=cr - sl, punch=True)
-for i, t in enumerate(INF["bumps"][:-1]): put(t, "toc", -3, "bumbum no degrau", .75 - i * .05, punch=True); put(t, "bloco", -8, "bumbum no degrau", .7, punch=True)
-put(cr, "baque", 0, "queda", 1, punch=True); put(cr, "boom", -7, "queda", 1.1, dur=.7, punch=True); put(cr - .08, "pilha", -3, "blocos desabam", punch=True); [put(cr + x, "bloco", -7, "blocos desabam", p, q, punch=True) for x, p, q in ((.05, .8, -.5), (.13, 1.1, .5), (.21, .7, -.2), (.29, 1.2, .4))]
-sb = C["stairsBlock"]; put(sb, "bonk_oco", -7, "bloco cai no bone", 1.3, punch=True); put(sb + .52, "bloco", -13, "bloco rola", 1.1, .5); put(C["stairsLaugh"], "risada_tombo", -3, "risada humana do tombo", 1.0, -.25)
+# B6: anda de costas, calcanhar no vazio, tum-tum-tum-PA e risada humana no respiro
+sl, tum = C["slipStart"] - .04, INF["bumps"]; pa = tum[3]
+for i, t in enumerate(INF["passosCostas"]): put(t, "passo", -4, "anda de costas", .95 + i * .05, punch=True); put(t, "toc", -10, "anda de costas", .85, punch=True)
+put(INF["vazio"] + .07, "whoosh_curto", -13, "calcanhar no vazio", 1.3, .2, dur=.3); put(sl, "slide", -9, "cai da escada", 1.3, dur=pa - sl, punch=True)
+for i, t in enumerate(tum[:3]): put(t, "baque", -4, "tum no degrau", 1.45 - i * .1, .1 * i, dur=.3, punch=True); put(t, "toc", -4, "tum no degrau", .72 - i * .04, punch=True)
+put(pa, "baque", 1, "PA na calcada", .95, punch=True); put(pa, "boom", -4, "PA na calcada", 1.1, dur=.7, punch=True); put(pa, "bloco", -5, "PA na calcada", .6, punch=True); put(pa + .1, "passaro", -13, "passarinho", 1.05, .3)
+put(C["stairsLaugh"], "risada_tombo", -3, "risada humana do tombo", 1.0, -.25)
 # B7: levanta, arma, empurra
 ws, sp = C["worldStart"], C["worldSpinStart"] - .04; put(ws, "whoosh_curto", -9, "corte"); put(ws + .3, "bloco", -12, "fica de pe", .9); put(ws + .05, "engrenagem", -13, "engrenagem lenta", .8, dur=.9); put(sp, "whoosh_rev", -8, "arma o corpo", 1.0, end=True)
 put(sp - .1, "whoosh_giro", -3, "mundo gira", .95, -.3)
 for i in range(4): put(sp + .35 + i * .342, "whoosh_curto", -9, "empurra o ar", .85 + .05 * i, .5 if i % 2 else -.5)
-put(sp + .5, "whoosh", -7, "mundo gira", .8, .5); put(sp + 1.1, "whoosh", -8, "mundo gira", .9, -.5); put(sp, "engrenagem", -7, "engrenagens", 1.15, dur=1.7); steps("7b", -14, "pes empurram"); put(C["vote0"] - .32, "plim", -4, "PLIM", 1.25)
+put(sp + .5, "whoosh", -7, "mundo gira", .8, .5); put(sp + 1.1, "whoosh", -8, "mundo gira", .9, -.5); put(sp, "engrenagem", -7, "engrenagens", 1.15, dur=1.7); steps("7", -14, "pes empurram"); put(C["vote0"] - .32, "plim", -4, "PLIM", 1.25)
 # B8
 v0, v1, v2, fb = C["vote0"], C["vote1Start"], C["vote2Start"], C["finalBanner"]; put(v0, "whoosh", -9, "cards entram"); put(v0 + .05, "pop", -5, "card 1", .9, -.4); put(v0 + .12, "pop", -5, "card 2", 1.1, .4)
 put(v1, "pop", -2, "destaca 1", 1, -.5); put(v1, "sino", -7, "sino do 1", 1, -.4, dur=.9); put(v1 + .7, "whoosh_curto", -8, "banner desce"); put(v1 + .9, "porta", -13, "banner encaixa", 1.4, dur=.3); put(v2, "pop", -2, "destaca 2", 1.26, .5); put(v2, "buzina", -6, "buzina do 2", 1, .4)
