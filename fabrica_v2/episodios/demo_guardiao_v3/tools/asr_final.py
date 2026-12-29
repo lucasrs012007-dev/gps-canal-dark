@@ -7,16 +7,18 @@ import numpy as np
 from faster_whisper import WhisperModel
 EP = pathlib.Path(__file__).resolve().parent.parent; F = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else EP / "out" / "demo-guardiao-v3-1080.mp4"; S = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else EP / "out" / "asr-final-guardiao-v3.json"
 # homofonos em portugues: "hum"/"um" (h mudo) e "roubou"/"robo" (ou = o fechado); 65 por extenso
-norm = lambda s: {"1": "um", "hum": "um", "roubou": "robo", "65n": "65"}.get(k := re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower())), k)
+norm = lambda s: {"1": "um", "hum": "um", "roubou": "robo", "waldir": "valdir"}.get(k := re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower())), k)
 x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(F), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
-T = lambda m, y: [norm(w.word) for s in m.transcribe(y, language="pt", word_timestamps=True)[0] for w in s.words if norm(w.word)]
+def T(m, y):
+    l = [k for s in m.transcribe(y, language="pt", word_timestamps=True)[0] for w in s.words for k in ([norm(w.word)] if norm(w.word) != "65n" else ["65", "n"]) if k]
+    return ["newtons" if k == "n" and i and l[i - 1] == "65" else k for i, k in enumerate(l)]  # "65 N" e so o jeito de escrever 65 newtons
 M = json.loads((EP / "audio-manifest.json").read_text()); W = M["words"]; r = [norm(w["w"]) for w in W]
 med = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=2); a = T(med, x); dif = [o for o in difflib.SequenceMatcher(None, r, a, autojunk=False).get_opcodes() if o[0] != "equal"]; ig = len(r) - sum(i2 - i1 for _, i1, i2, _, _ in dif)
 rec = []; tur = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=2) if dif else None
 for _, i1, i2, j1, j2 in dif:
     p, q = min(i1, len(r) - 1), max(i2, i1 + 1)
-    while p > 0 and W[p]["start"] - W[p - 1]["end"] < .2: p -= 1
-    while q < len(r) and W[q]["start"] - W[q - 1]["end"] < .2: q += 1
+    while p > 0 and W[p]["start"] - W[p - 1]["end"] < .2 and W[p]["trecho"] == W[p - 1]["trecho"]: p -= 1
+    while q < len(r) and W[q]["start"] - W[q - 1]["end"] < .2 and W[q]["trecho"] == W[q - 1]["trecho"]: q += 1
     ini = (W[p - 1]["end"] + W[p]["start"]) / 2 if p else 0; fim = (W[q - 1]["end"] + W[q]["start"]) / 2 if q < len(r) else len(x) / 16000; y = np.pad(x[int(ini * 16000):int(fim * 16000)], (6000, 8000)); t = {"medium": T(med, y), "turbo": T(tur, y)}
     rec.append({"roteiro": " ".join(r[i1:i2]), "passada_longa": " ".join(a[j1:j2]), "frase": " ".join(r[p:q]), "recorte": {k: " ".join(v) for k, v in t.items()}, "ok": all(v == r[p:q] for v in t.values())})
 c = M["curse"]; mal = " ".join(r[c["first"]:c["first"] + c["count"]]); o = {"sha256": hashlib.sha256(F.read_bytes()).hexdigest(), "iguais": ig, "palavras": len(r), "maldicao_na_passada_longa": f" {mal} " in f" {' '.join(a)} ", "recortes": rec, "ok": all(k["ok"] for k in rec), "texto": " ".join(a)}

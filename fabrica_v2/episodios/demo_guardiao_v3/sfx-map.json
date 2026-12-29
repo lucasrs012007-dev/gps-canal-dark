@@ -4,7 +4,7 @@
   "voz_pico_dbtp": -3.1,
   "ajuste_master_db": 0.0,
   "cama_lufs": -28.8,
-  "master_lufs": -13.4,
+  "master_lufs": -13.5,
   "master_tp": -1.7,
   "duracao": 34.68333333333333,
   "nivel_min_100ms_db": -32.6,
@@ -188,22 +188,22 @@
   {
    "w": "verdade",
    "t": 9.83,
-   "db": 12.3
+   "db": 12.6
   },
   {
    "w": "para",
    "t": 10.25,
-   "db": 17.5
+   "db": 18.6
   },
   {
    "w": "na",
    "t": 10.43,
-   "db": 17.9
+   "db": 18.6
   },
   {
    "w": "força:",
    "t": 10.53,
-   "db": 0.6
+   "db": 4.3
   },
   {
    "w": "no",
@@ -418,17 +418,17 @@
   {
    "w": "ainda",
    "t": 24.76,
-   "db": 6.4
+   "db": 7.5
   },
   {
    "w": "tá",
    "t": 25.0,
-   "db": 8.2
+   "db": 8.9
   },
   {
    "w": "quente.",
    "t": 25.12,
-   "db": 3.7
+   "db": 4.0
   },
   {
    "w": "A",
@@ -1201,7 +1201,7 @@
    "t": 10.157,
    "sfx": "whoosh_rev",
    "acao": "golpe da prova chega",
-   "db": -13.0,
+   "db": -18.0,
    "pitch": 0.95,
    "dur": 0.493
   },
@@ -1209,7 +1209,7 @@
    "t": 10.2,
    "sfx": "servo",
    "acao": "CAMADA servo do golpe da prova",
-   "db": -18.0,
+   "db": -23.0,
    "pitch": 1.0,
    "dur": 0.19
   },
@@ -1249,7 +1249,7 @@
    "t": 10.565,
    "sfx": "corta_ar",
    "acao": "CAMADA rajada do golpe da prova: o ar chega",
-   "db": -9.0,
+   "db": -14.0,
    "pitch": 0.75,
    "dur": 0.45
   },
@@ -1257,7 +1257,7 @@
    "t": 10.565,
    "sfx": "vento",
    "acao": "CAMADA rajada do golpe da prova: corpo",
-   "db": -9.0,
+   "db": -14.0,
    "pitch": 1.0,
    "dur": 0.5
   },
@@ -1265,7 +1265,7 @@
    "t": 10.577,
    "sfx": "tecido",
    "acao": "CAMADA tecido do golpe da prova: bone, cachecol e camisa",
-   "db": -11.0,
+   "db": -16.0,
    "pitch": 1.0,
    "dur": 0.9
   },
@@ -1273,7 +1273,7 @@
    "t": 10.605,
    "sfx": "susto",
    "acao": "CAMADA susto do Zeca no golpe da prova",
-   "db": -16.0,
+   "db": -21.0,
    "pitch": 1.05,
    "dur": 0.42
   },
@@ -1281,7 +1281,7 @@
    "t": 10.65,
    "sfx": "trava",
    "acao": "almofada segura o punho",
-   "db": -7.0,
+   "db": -6.0,
    "pitch": 0.9,
    "dur": 0.4
   },
@@ -1289,9 +1289,9 @@
    "t": 10.65,
    "sfx": "baque",
    "acao": "almofada afunda",
-   "db": -9.0,
-   "pitch": 0.9,
-   "dur": 0.889
+   "db": -10.0,
+   "pitch": 0.7,
+   "dur": 1.143
   },
   {
    "t": 10.7,
@@ -2065,7 +2065,7 @@
    "t": 24.64,
    "sfx": "jato",
    "acao": "solta vapor",
-   "db": -5.0,
+   "db": -10.0,
    "pitch": 1.05,
    "dur": 0.952
   },
