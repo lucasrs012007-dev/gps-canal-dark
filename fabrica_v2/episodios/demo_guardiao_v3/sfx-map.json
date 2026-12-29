@@ -7,10 +7,15 @@
   "master_lufs": -13.5,
   "master_tp": -1.7,
   "duracao": 34.68333333333333,
-  "nivel_min_100ms_db": -32.6,
-  "nivel_min_em_s": 2.2,
+  "nivel_min_100ms_db": -34.4,
+  "nivel_min_em_s": 10.9,
   "n_sfx": 285,
-  "ducking": "somente cama",
+  "ducking": "cama; e SFX acima de 200 Hz so na frase para na forca (-6 e -20 dB)",
+  "vao_forca_s": [
+   9.13,
+   10.0,
+   10.95
+  ],
   "ar_antes_s": 0.085,
   "silencios": [
    [
@@ -178,37 +183,37 @@
   {
    "w": "colaborativo",
    "t": 9.13,
-   "db": 11.4
+   "db": 16.5
   },
   {
    "w": "de",
    "t": 9.71,
-   "db": 14.7
+   "db": 20.4
   },
   {
    "w": "verdade",
    "t": 9.83,
-   "db": 12.6
+   "db": 22.0
   },
   {
    "w": "para",
    "t": 10.25,
-   "db": 18.6
+   "db": 36.6
   },
   {
    "w": "na",
    "t": 10.43,
-   "db": 18.7
+   "db": 36.1
   },
   {
    "w": "força:",
    "t": 10.53,
-   "db": 5.6
+   "db": 19.4
   },
   {
    "w": "no",
    "t": 11.02,
-   "db": 10.6
+   "db": 11.0
   },
   {
    "w": "rosto,",

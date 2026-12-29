@@ -1,0 +1,61 @@
+{
+ "sha256": "c14d6c11f0e9891599cc40a1c203fb444a1a3e0abfab6178ef6e6c15a5ff12f1",
+ "iguais": 85,
+ "palavras": 87,
+ "maldicao_na_passada_longa": false,
+ "recortes": [
+  {
+   "roteiro": "",
+   "passada_longa": "o",
+   "frase": "robo colaborativo de verdade para na forca",
+   "recorte": {
+    "medium": "robo colaborativo de verdade para a nafusa",
+    "turbo": "robo colaborativo de verdade para na forca"
+   },
+   "com_contexto": {
+    "medium": "um robo colaborativo de verdade para na forca"
+   },
+   "ok": true
+  },
+  {
+   "roteiro": "virar",
+   "passada_longa": "vir a",
+   "frase": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+   "recorte": {
+    "medium": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+    "turbo": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte"
+   },
+   "com_contexto": {},
+   "ok": true
+  },
+  {
+   "roteiro": "",
+   "passada_longa": "assim",
+   "frase": "a prefeita ligou o guardiao dela",
+   "recorte": {
+    "medium": "a prefeita ligou assim o guardiao dela",
+    "turbo": "a prefeita ligou assim o guardiao dela"
+   },
+   "com_contexto": {
+    "medium": "a prefeita ligou assim o guardiao dela",
+    "turbo": "a prefeita ligou assim o guardiao dela faltou o guardiao"
+   },
+   "ok": false
+  },
+  {
+   "roteiro": "falta",
+   "passada_longa": "faltou",
+   "frase": "falta o meu o valdir me entregou hoje",
+   "recorte": {
+    "medium": "faltam o meu o valdir me entregou",
+    "turbo": "falta o meu o valdir me entregou hoje"
+   },
+   "com_contexto": {
+    "medium": "falta o meu o valdir me entregou hoje ainda ta quente"
+   },
+   "ok": true
+  }
+ ],
+ "ok": false,
+ "texto": "nenhum guardiao acerta quem montou o nucleo dele o punho parou a um dedo do meu nariz ele nao travou por pena de mim travou um robo o colaborativo de verdade para na forca no rosto o limite e 65 newtons o meu nucleo so reconhece uma assinatura voce vai vir a pai esse ano se nao quer comenta segue compartilha e curte a prefeita ligou assim o guardiao dela faltou o meu o valdir me entregou hoje ainda ta quente a tampa soltou engrenagem a marca do meu avo"
+}

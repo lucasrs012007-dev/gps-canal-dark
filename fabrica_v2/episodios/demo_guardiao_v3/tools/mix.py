@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Demo "O nucleo do guardiao" v3: vozes (Lucas e Fernanda) + SFX CC0 reais + cama de vento de neve em audio/master-audio.wav (48 kHz estereo) e sfx-map.json.
-Voz -14 LUFS / pico -3 dB; ducking SO na cama; teto -1 dBTP. Tempos do audio-manifest.json; se out/audit.json existir, usa info.eventos (whips, passosElite, vapor)."""
+Voz -14 LUFS / pico -3 dB; ducking na cama e, so na frase "para na forca", nos SFX medios; teto -1 dBTP. Tempos do audio-manifest.json; se out/audit.json existir, usa info.eventos (whips, passosElite, vapor)."""
 import json, math, os, pathlib, re, subprocess, wave
 import numpy as np
 SR = 48000; EP = pathlib.Path(__file__).resolve().parent.parent; A = EP / "audio"
@@ -135,6 +135,10 @@ k = int(.08 * SR); env = np.sqrt(np.convolve(v ** 2, np.ones(k) / k, "same")); b
 env_s = np.ones(N)
 for a_, b_ in SIL: env_s *= 1 - (1 - db(-17)) * np.clip((tt - a_) / .03, 0, 1) * np.clip((b_ - tt) / .06 + 1, 0, 1)
 L *= env_s; R *= env_s; bed *= env_s
+# "para na forca" cai em cima do soco da prova: ali os SFX acima de 200 Hz descem 20 dB (6 dB no comeco da frase) e o peso grave fica, so 3 dB abaixo
+i = next(k for k, w in enumerate(W) if w["w"].startswith("for")); FA = (W[i - 5]["start"], W[i - 2]["start"] - .25, W[i]["end"] + .06); jan = lambda a, b: np.clip((tt - a) / .05, 0, 1) * np.clip((b - tt) / .1 + 1, 0, 1)
+wf = jan(FA[1], FA[2]); vao = db(-20 * wf - 6 * jan(FA[0], FA[1]) * (1 - wf)); gl, gr, gb = faixa(L, lp=200), faixa(R, lp=200), faixa(bed, lp=200)
+L = gl * db(-3 * wf) + (L - gl) * vao; R = gr * db(-3 * wf) + (R - gr) * vao; bed = gb * db(-3 * wf) + (bed - gb) * vao
 def st(l, r): return np.stack([l, r], 1).ravel()
 fim = np.ones(N); k = int(.09 * SR); fim[-k:] = np.cos(np.linspace(0, math.pi / 2, k)) ** 2; bedE = bed; bedD = np.roll(bed, 331)
 pre = st((v + L + bedE) * fim, (v + R + bedD) * fim); m = lim(pre, -1.7, 2)[:2 * N]; m = np.pad(m, (0, 2 * N - len(m))); I, P = meter(m, 2); ajuste = min(0., -13.3 - I); m *= db(ajuste)  # master dentro de -14 +-1 LUFS
@@ -143,6 +147,6 @@ with wave.open(str(out), "wb") as w_: w_.setnchannels(2); w_.setsampwidth(2); w_
 nivel = lambda x: 20 * np.log10(np.sqrt((x[:len(x) // (SR // 10) * (SR // 10)].reshape(-1, SR // 10) ** 2).mean(1)) + 1e-9); lv = nivel(m.reshape(-1, 2).mean(1))
 fv, fx = faixa(v, 300, 4000), faixa((L + R) / 2 + bed, 300, 4000); rms = lambda x, a, b: np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9
 rel = [{"w": q["w"], "t": q["start"], "db": round(float(20 * np.log10(rms(fv, q["start"], q["end"]) / rms(fx, q["start"], q["end"]))), 1)} for q in W]
-rep = {"voz_lufs": vi, "voz_pico_dbtp": vp, "ajuste_master_db": round(ajuste, 2), "cama_lufs": bi, "master_lufs": I, "master_tp": P, "duracao": N / SR, "nivel_min_100ms_db": round(float(lv.min()), 1), "nivel_min_em_s": round(float(lv.argmin()) / 10, 1), "n_sfx": len(EV), "ducking": "somente cama", "ar_antes_s": AR, "silencios": SIL, "cama_sfx": "vento_neve", "eventos_da_cena": {a: len(b) for a, b in EXTRA.items()}, "voz_x_resto_min_db": min(rel, key=lambda q: q["db"])}
+rep = {"voz_lufs": vi, "voz_pico_dbtp": vp, "ajuste_master_db": round(ajuste, 2), "cama_lufs": bi, "master_lufs": I, "master_tp": P, "duracao": N / SR, "nivel_min_100ms_db": round(float(lv.min()), 1), "nivel_min_em_s": round(float(lv.argmin()) / 10, 1), "n_sfx": len(EV), "ducking": "cama; e SFX acima de 200 Hz so na frase para na forca (-6 e -20 dB)", "vao_forca_s": [round(q, 3) for q in FA], "ar_antes_s": AR, "silencios": SIL, "cama_sfx": "vento_neve", "eventos_da_cena": {a: len(b) for a, b in EXTRA.items()}, "voz_x_resto_min_db": min(rel, key=lambda q: q["db"])}
 (EP / "sfx-map.json").write_text(json.dumps({"mix": rep, "voz_x_resto_300_4000hz": rel, "eventos": sorted(EV, key=lambda e: e["t"])}, ensure_ascii=False, indent=1)); print(json.dumps(rep, ensure_ascii=False)); print("voz x resto (dB):", " ".join(f"{q['w']}{q['db']:+.0f}" for q in rel))
 if os.environ.get("NIVEIS"): print("nivel por 100 ms:", " ".join(f"{x:.0f}" for x in lv))
