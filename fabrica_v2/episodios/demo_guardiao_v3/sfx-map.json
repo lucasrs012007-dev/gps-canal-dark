@@ -1,0 +1,2761 @@
+{
+ "mix": {
+  "voz_lufs": -14.0,
+  "voz_pico_dbtp": -3.1,
+  "ajuste_master_db": 0.0,
+  "cama_lufs": -28.8,
+  "master_lufs": -13.4,
+  "master_tp": -1.7,
+  "duracao": 34.68333333333333,
+  "nivel_min_100ms_db": -32.6,
+  "nivel_min_em_s": 2.2,
+  "n_sfx": 285,
+  "ducking": "somente cama",
+  "ar_antes_s": 0.085,
+  "silencios": [
+   [
+    1.1300000000000001,
+    1.29
+   ],
+   [
+    4.5,
+    4.7
+   ],
+   [
+    33.72,
+    33.89
+   ]
+  ],
+  "cama_sfx": "vento_neve",
+  "eventos_da_cena": {
+   "passosElite": 4,
+   "pousos": 1,
+   "whips": 25,
+   "vapor": 3
+  },
+  "voz_x_resto_min_db": {
+   "w": "O",
+   "t": 3.88,
+   "db": -0.2
+  }
+ },
+ "voz_x_resto_300_4000hz": [
+  {
+   "w": "Nenhum",
+   "t": 0.09,
+   "db": 9.0
+  },
+  {
+   "w": "guardião",
+   "t": 0.36,
+   "db": 16.7
+  },
+  {
+   "w": "acerta",
+   "t": 0.66,
+   "db": 3.0
+  },
+  {
+   "w": "quem",
+   "t": 1.04,
+   "db": 8.3
+  },
+  {
+   "w": "montou",
+   "t": 1.21,
+   "db": 11.5
+  },
+  {
+   "w": "o",
+   "t": 1.47,
+   "db": 6.9
+  },
+  {
+   "w": "núcleo",
+   "t": 1.55,
+   "db": 12.0
+  },
+  {
+   "w": "dele.",
+   "t": 1.82,
+   "db": 6.1
+  },
+  {
+   "w": "O",
+   "t": 3.88,
+   "db": -0.2
+  },
+  {
+   "w": "punho",
+   "t": 4.04,
+   "db": 8.9
+  },
+  {
+   "w": "parou",
+   "t": 4.28,
+   "db": 2.1
+  },
+  {
+   "w": "a",
+   "t": 4.5,
+   "db": 17.3
+  },
+  {
+   "w": "um",
+   "t": 4.6,
+   "db": 25.2
+  },
+  {
+   "w": "dedo",
+   "t": 4.73,
+   "db": 11.6
+  },
+  {
+   "w": "do",
+   "t": 4.96,
+   "db": 4.3
+  },
+  {
+   "w": "meu",
+   "t": 5.06,
+   "db": 7.1
+  },
+  {
+   "w": "nariz.",
+   "t": 5.18,
+   "db": 7.3
+  },
+  {
+   "w": "Ele",
+   "t": 5.82,
+   "db": 12.1
+  },
+  {
+   "w": "não",
+   "t": 5.96,
+   "db": 11.6
+  },
+  {
+   "w": "travou",
+   "t": 6.18,
+   "db": 8.9
+  },
+  {
+   "w": "por",
+   "t": 6.52,
+   "db": 2.5
+  },
+  {
+   "w": "pena",
+   "t": 6.66,
+   "db": 5.0
+  },
+  {
+   "w": "de",
+   "t": 6.9,
+   "db": 0.3
+  },
+  {
+   "w": "mim.",
+   "t": 7.02,
+   "db": 0.3
+  },
+  {
+   "w": "TRAVOU:",
+   "t": 7.39,
+   "db": 7.7
+  },
+  {
+   "w": "um!",
+   "t": 8.16,
+   "db": 3.9
+  },
+  {
+   "w": "Robô",
+   "t": 8.63,
+   "db": 4.6
+  },
+  {
+   "w": "colaborativo",
+   "t": 9.13,
+   "db": 11.4
+  },
+  {
+   "w": "de",
+   "t": 9.71,
+   "db": 14.7
+  },
+  {
+   "w": "verdade",
+   "t": 9.83,
+   "db": 12.3
+  },
+  {
+   "w": "para",
+   "t": 10.25,
+   "db": 17.5
+  },
+  {
+   "w": "na",
+   "t": 10.43,
+   "db": 17.9
+  },
+  {
+   "w": "força:",
+   "t": 10.53,
+   "db": 0.6
+  },
+  {
+   "w": "no",
+   "t": 11.02,
+   "db": 10.4
+  },
+  {
+   "w": "rosto,",
+   "t": 11.16,
+   "db": 11.4
+  },
+  {
+   "w": "o",
+   "t": 11.44,
+   "db": 10.3
+  },
+  {
+   "w": "limite",
+   "t": 11.52,
+   "db": 7.2
+  },
+  {
+   "w": "é",
+   "t": 11.8,
+   "db": 16.0
+  },
+  {
+   "w": "65",
+   "t": 11.9,
+   "db": 2.4
+  },
+  {
+   "w": "newtons.",
+   "t": 12.64,
+   "db": 5.5
+  },
+  {
+   "w": "O",
+   "t": 13.16,
+   "db": 6.5
+  },
+  {
+   "w": "meu",
+   "t": 13.24,
+   "db": 16.9
+  },
+  {
+   "w": "núcleo",
+   "t": 13.38,
+   "db": 10.3
+  },
+  {
+   "w": "só",
+   "t": 13.68,
+   "db": 21.1
+  },
+  {
+   "w": "reconhece",
+   "t": 13.82,
+   "db": 15.0
+  },
+  {
+   "w": "uma",
+   "t": 14.26,
+   "db": 14.7
+  },
+  {
+   "w": "assinatura.",
+   "t": 14.46,
+   "db": 14.2
+  },
+  {
+   "w": "Você",
+   "t": 15.25,
+   "db": 8.5
+  },
+  {
+   "w": "vai",
+   "t": 15.44,
+   "db": 18.3
+  },
+  {
+   "w": "virar",
+   "t": 15.58,
+   "db": 16.4
+  },
+  {
+   "w": "pai",
+   "t": 15.9,
+   "db": 10.3
+  },
+  {
+   "w": "esse",
+   "t": 16.12,
+   "db": 12.2
+  },
+  {
+   "w": "ano,",
+   "t": 16.36,
+   "db": 12.4
+  },
+  {
+   "w": "se",
+   "t": 16.58,
+   "db": 3.7
+  },
+  {
+   "w": "não",
+   "t": 16.7,
+   "db": 20.8
+  },
+  {
+   "w": "quer",
+   "t": 16.82,
+   "db": 19.4
+  },
+  {
+   "w": "comenta,",
+   "t": 17.0,
+   "db": 4.7
+  },
+  {
+   "w": "segue,",
+   "t": 17.48,
+   "db": 6.5
+  },
+  {
+   "w": "compartilha",
+   "t": 18.04,
+   "db": 10.7
+  },
+  {
+   "w": "e",
+   "t": 18.81,
+   "db": 10.9
+  },
+  {
+   "w": "curte.",
+   "t": 18.96,
+   "db": 3.3
+  },
+  {
+   "w": "A",
+   "t": 20.45,
+   "db": 12.4
+  },
+  {
+   "w": "prefeita",
+   "t": 20.55,
+   "db": 9.8
+  },
+  {
+   "w": "ligou",
+   "t": 20.91,
+   "db": 4.8
+  },
+  {
+   "w": "o",
+   "t": 21.36,
+   "db": 1.0
+  },
+  {
+   "w": "guardião",
+   "t": 21.41,
+   "db": 6.0
+  },
+  {
+   "w": "dela.",
+   "t": 21.81,
+   "db": 2.1
+  },
+  {
+   "w": "Falta",
+   "t": 22.85,
+   "db": 11.5
+  },
+  {
+   "w": "o",
+   "t": 23.1,
+   "db": 13.5
+  },
+  {
+   "w": "meu,",
+   "t": 23.16,
+   "db": 10.7
+  },
+  {
+   "w": "o",
+   "t": 23.38,
+   "db": 5.0
+  },
+  {
+   "w": "Valdir",
+   "t": 23.5,
+   "db": 8.2
+  },
+  {
+   "w": "me",
+   "t": 23.8,
+   "db": 10.0
+  },
+  {
+   "w": "entregou",
+   "t": 23.9,
+   "db": 7.5
+  },
+  {
+   "w": "hoje,",
+   "t": 24.26,
+   "db": 12.9
+  },
+  {
+   "w": "ainda",
+   "t": 24.76,
+   "db": 6.4
+  },
+  {
+   "w": "tá",
+   "t": 25.0,
+   "db": 8.2
+  },
+  {
+   "w": "quente.",
+   "t": 25.12,
+   "db": 3.7
+  },
+  {
+   "w": "A",
+   "t": 27.32,
+   "db": 17.2
+  },
+  {
+   "w": "tampa",
+   "t": 27.4,
+   "db": 8.5
+  },
+  {
+   "w": "soltou.",
+   "t": 27.7,
+   "db": 2.1
+  },
+  {
+   "w": "Engrenagem.",
+   "t": 29.73,
+   "db": 6.4
+  },
+  {
+   "w": "A",
+   "t": 32.12,
+   "db": 7.2
+  },
+  {
+   "w": "marca",
+   "t": 32.26,
+   "db": 11.5
+  },
+  {
+   "w": "do",
+   "t": 32.56,
+   "db": 4.3
+  },
+  {
+   "w": "meu",
+   "t": 32.64,
+   "db": 12.9
+  },
+  {
+   "w": "avô.",
+   "t": 32.77,
+   "db": 7.1
+  }
+ ],
+ "eventos": [
+  {
+   "t": 0,
+   "sfx": "servo",
+   "acao": "servo arma o 1o punho",
+   "db": -13.0,
+   "pitch": 0.9,
+   "dur": 0.5
+  },
+  {
+   "t": 0,
+   "sfx": "rangido",
+   "acao": "ombro range",
+   "db": -15.0,
+   "pitch": 0.9,
+   "dur": 0.45
+  },
+  {
+   "t": 0,
+   "sfx": "vapor",
+   "acao": "vapor das juntas",
+   "db": -17.0,
+   "pitch": 0.9,
+   "dur": 0.8
+  },
+  {
+   "t": 0.27,
+   "sfx": "whoosh_rev",
+   "acao": "1o punho chega",
+   "db": -9.0,
+   "pitch": 0.9,
+   "dur": 0.52
+  },
+  {
+   "t": 0.45,
+   "sfx": "pistao",
+   "acao": "pistao empurra",
+   "db": -13.0,
+   "pitch": 1.1,
+   "dur": 0.34
+  },
+  {
+   "t": 0.505,
+   "sfx": "vento",
+   "acao": "VENTO GRAVE do 1o punho",
+   "db": 6.0,
+   "pitch": 0.5,
+   "dur": 1.0
+  },
+  {
+   "t": 0.505,
+   "sfx": "vento_neve",
+   "acao": "VENTO GRAVE do 1o punho: corpo",
+   "db": 3.0,
+   "pitch": 0.42,
+   "dur": 1.0
+  },
+  {
+   "t": 0.665,
+   "sfx": "corta_ar",
+   "acao": "VENTO GRAVE do 1o punho: rajada",
+   "db": -2.0,
+   "pitch": 0.5,
+   "dur": 0.7
+  },
+  {
+   "t": 0.705,
+   "sfx": "canhao",
+   "acao": "VENTO GRAVE do 1o punho: pressao",
+   "db": -6.0,
+   "pitch": 0.55,
+   "dur": 0.6
+  },
+  {
+   "t": 0.705,
+   "sfx": "corta_ar",
+   "acao": "CAMADA rajada do 1o punho: o ar chega",
+   "db": -2.0,
+   "pitch": 0.75,
+   "dur": 0.45
+  },
+  {
+   "t": 0.705,
+   "sfx": "vento",
+   "acao": "CAMADA rajada do 1o punho: corpo",
+   "db": -2.0,
+   "pitch": 1.0,
+   "dur": 0.5
+  },
+  {
+   "t": 0.717,
+   "sfx": "tecido",
+   "acao": "CAMADA tecido do 1o punho: bone, cachecol e camisa",
+   "db": -4.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 0.745,
+   "sfx": "susto",
+   "acao": "CAMADA susto do Zeca no 1o punho",
+   "db": -9.0,
+   "pitch": 1.05,
+   "dur": 0.42
+  },
+  {
+   "t": 0.79,
+   "sfx": "bloco",
+   "acao": "1o punho esmaga o boneco de neve",
+   "db": -3.0,
+   "pitch": 0.55,
+   "dur": 0.25
+  },
+  {
+   "t": 0.79,
+   "sfx": "baque",
+   "acao": "1o punho esmaga o boneco de neve",
+   "db": -2.0,
+   "pitch": 0.75,
+   "dur": 1.067
+  },
+  {
+   "t": 0.79,
+   "sfx": "boom",
+   "acao": "1o punho: peso",
+   "db": -7.0,
+   "pitch": 0.95,
+   "dur": 0.6
+  },
+  {
+   "t": 0.79,
+   "sfx": "caixa_quebra",
+   "acao": "neve estoura",
+   "db": -8.0,
+   "pitch": 0.8,
+   "dur": 0.5
+  },
+  {
+   "t": 0.85,
+   "sfx": "plateia_susto2",
+   "acao": "plateia leva susto",
+   "db": -13.0,
+   "pitch": 1.05,
+   "dur": 0.9
+  },
+  {
+   "t": 0.98,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 1.09,
+   "sfx": "pisada2",
+   "acao": "blocos de neve caem",
+   "db": -14.0,
+   "pitch": 1.4,
+   "dur": 0.571
+  },
+  {
+   "t": 1.46,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.15,
+   "dur": 0.3
+  },
+  {
+   "t": 1.55,
+   "sfx": "brasa_puxa",
+   "acao": "nucleo do guardiao pulsa",
+   "db": -14.0,
+   "pitch": 1.1,
+   "dur": 0.7
+  },
+  {
+   "t": 1.55,
+   "sfx": "faisca",
+   "acao": "nucleo do guardiao pulsa",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.4
+  },
+  {
+   "t": 1.95,
+   "sfx": "engrenagem",
+   "acao": "engrenagem do peito",
+   "db": -16.0,
+   "pitch": 0.9,
+   "dur": 0.45
+  },
+  {
+   "t": 2.3,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 2.49,
+   "sfx": "servo",
+   "acao": "guardiao vira para o Zeca",
+   "db": -12.0,
+   "pitch": 0.75,
+   "dur": 0.6
+  },
+  {
+   "t": 2.81,
+   "sfx": "pisada",
+   "acao": "guardiao firma o pe",
+   "db": -7.0,
+   "pitch": 0.95,
+   "dur": 0.5
+  },
+  {
+   "t": 2.81,
+   "sfx": "metal_grave",
+   "acao": "guardiao firma o pe",
+   "db": -10.0,
+   "pitch": 0.8,
+   "dur": 0.4
+  },
+  {
+   "t": 3.25,
+   "sfx": "maquina",
+   "acao": "guardiao carrega o 2o punho",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.8
+  },
+  {
+   "t": 3.33,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.25,
+   "dur": 0.3
+  },
+  {
+   "t": 3.4,
+   "sfx": "vapor",
+   "acao": "chamines sopram",
+   "db": -13.0,
+   "pitch": 1.1,
+   "dur": 0.6
+  },
+  {
+   "t": 3.56,
+   "sfx": "susto",
+   "acao": "Zeca engole o ar: medo",
+   "db": -10.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 3.68,
+   "sfx": "servo",
+   "acao": "CAMADA servo do 2o punho",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 0.36
+  },
+  {
+   "t": 3.78,
+   "sfx": "whoosh_rev",
+   "acao": "2o punho chega",
+   "db": -7.0,
+   "pitch": 0.9,
+   "dur": 0.52
+  },
+  {
+   "t": 3.8,
+   "sfx": "rangido",
+   "acao": "braco recua ate o fim",
+   "db": -13.0,
+   "pitch": 1.1,
+   "dur": 0.2
+  },
+  {
+   "t": 3.915,
+   "sfx": "vento",
+   "acao": "VENTO GRAVE do 2o punho",
+   "db": 8.0,
+   "pitch": 0.5,
+   "dur": 1.3
+  },
+  {
+   "t": 3.915,
+   "sfx": "vento_neve",
+   "acao": "VENTO GRAVE do 2o punho: corpo",
+   "db": 5.0,
+   "pitch": 0.42,
+   "dur": 1.3
+  },
+  {
+   "t": 4.044,
+   "sfx": "pistao",
+   "acao": "2o punho dispara",
+   "db": -10.0,
+   "pitch": 1.4,
+   "dur": 0.25
+  },
+  {
+   "t": 4.175,
+   "sfx": "corta_ar",
+   "acao": "VENTO GRAVE do 2o punho: rajada",
+   "db": 0.0,
+   "pitch": 0.5,
+   "dur": 0.7
+  },
+  {
+   "t": 4.215,
+   "sfx": "canhao",
+   "acao": "VENTO GRAVE do 2o punho: pressao",
+   "db": -4.0,
+   "pitch": 0.55,
+   "dur": 0.6
+  },
+  {
+   "t": 4.215,
+   "sfx": "corta_ar",
+   "acao": "CAMADA rajada do 2o punho: o ar chega",
+   "db": 0.0,
+   "pitch": 0.75,
+   "dur": 0.45
+  },
+  {
+   "t": 4.215,
+   "sfx": "vento",
+   "acao": "CAMADA rajada do 2o punho: corpo",
+   "db": 0.0,
+   "pitch": 1.0,
+   "dur": 0.5
+  },
+  {
+   "t": 4.227,
+   "sfx": "tecido",
+   "acao": "CAMADA tecido do 2o punho: bone, cachecol e camisa",
+   "db": -2.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 4.255,
+   "sfx": "susto",
+   "acao": "CAMADA susto do Zeca no 2o punho",
+   "db": -7.0,
+   "pitch": 1.05,
+   "dur": 0.42
+  },
+  {
+   "t": 4.3,
+   "sfx": "trava",
+   "acao": "TRAVA: clank enorme",
+   "db": 1.0,
+   "pitch": 0.8,
+   "dur": 0.09
+  },
+  {
+   "t": 4.3,
+   "sfx": "trava",
+   "acao": "TRAVA: corpo do clank",
+   "db": 0.0,
+   "pitch": 0.8,
+   "dur": 0.6
+  },
+  {
+   "t": 4.3,
+   "sfx": "metal_grave",
+   "acao": "TRAVA: metal pesado",
+   "db": -1.0,
+   "pitch": 0.9,
+   "dur": 0.7
+  },
+  {
+   "t": 4.3,
+   "sfx": "bigorna",
+   "acao": "TRAVA: estalo de aco",
+   "db": -5.0,
+   "pitch": 0.8,
+   "dur": 0.08
+  },
+  {
+   "t": 4.3,
+   "sfx": "porta_aco",
+   "acao": "TRAVA: corpo do robo treme",
+   "db": -5.0,
+   "pitch": 1.0,
+   "dur": 0.5
+  },
+  {
+   "t": 4.3,
+   "sfx": "boom",
+   "acao": "TRAVA: peso",
+   "db": -8.0,
+   "pitch": 1.1,
+   "dur": 0.35
+  },
+  {
+   "t": 4.32,
+   "sfx": "ar_curto",
+   "acao": "ar cortado no rosto",
+   "db": -17.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 4.35,
+   "sfx": "corta_ar",
+   "acao": "rajada passa pelo Zeca",
+   "db": -8.0,
+   "pitch": 0.9,
+   "dur": 0.525
+  },
+  {
+   "t": 4.42,
+   "sfx": "servo",
+   "acao": "motor forcando",
+   "db": -15.0,
+   "pitch": 0.62,
+   "dur": 1.95
+  },
+  {
+   "t": 4.6,
+   "sfx": "maquina",
+   "acao": "motor forcando",
+   "db": -13.0,
+   "pitch": 0.7,
+   "dur": 1.77
+  },
+  {
+   "t": 4.64,
+   "sfx": "ar_curto",
+   "acao": "vapor da junta",
+   "db": -20.0,
+   "pitch": 0.8,
+   "dur": 0.75
+  },
+  {
+   "t": 4.73,
+   "sfx": "rangido",
+   "acao": "metal range de tanta forca",
+   "db": -16.0,
+   "pitch": 0.8,
+   "dur": 1.64
+  },
+  {
+   "t": 4.83,
+   "sfx": "rangido_fino",
+   "acao": "tensao",
+   "db": -21.0,
+   "pitch": 0.75,
+   "dur": 1.25
+  },
+  {
+   "t": 5.05,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 5.53,
+   "sfx": "jato",
+   "acao": "vapor da junta",
+   "db": -19.0,
+   "pitch": 0.9,
+   "dur": 0.6
+  },
+  {
+   "t": 6.26,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.15,
+   "dur": 0.3
+  },
+  {
+   "t": 6.31,
+   "sfx": "plateia_susto2",
+   "acao": "plateia prende o ar",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 1.3
+  },
+  {
+   "t": 6.37,
+   "sfx": "estalo",
+   "acao": "curto",
+   "db": -7.0,
+   "pitch": 0.9,
+   "dur": 0.222
+  },
+  {
+   "t": 6.37,
+   "sfx": "faisca",
+   "acao": "faiscas do nucleo",
+   "db": 1.0,
+   "pitch": 1.0,
+   "dur": 0.95
+  },
+  {
+   "t": 6.47,
+   "sfx": "desliga",
+   "acao": "guardiao desliga",
+   "db": -7.0,
+   "pitch": 0.8,
+   "dur": 1.05
+  },
+  {
+   "t": 6.5,
+   "sfx": "solda",
+   "acao": "curto no peito",
+   "db": -9.0,
+   "pitch": 1.1,
+   "dur": 0.45
+  },
+  {
+   "t": 6.922,
+   "sfx": "whoosh_rev",
+   "acao": "placa cai",
+   "db": -10.0,
+   "pitch": 1.0,
+   "dur": 0.468
+  },
+  {
+   "t": 6.99,
+   "sfx": "metal_grave",
+   "acao": "ombros caem",
+   "db": -13.0,
+   "pitch": 0.7,
+   "dur": 0.5
+  },
+  {
+   "t": 7.16,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 7.39,
+   "sfx": "porta",
+   "acao": "placa bate",
+   "db": -3.0,
+   "pitch": 0.9,
+   "dur": 1.0
+  },
+  {
+   "t": 7.39,
+   "sfx": "baque",
+   "acao": "placa bate",
+   "db": -3.0,
+   "pitch": 1.0,
+   "dur": 0.8
+  },
+  {
+   "t": 7.39,
+   "sfx": "porta_aco",
+   "acao": "placa bate",
+   "db": -8.0,
+   "pitch": 1.2,
+   "dur": 0.5
+  },
+  {
+   "t": 7.49,
+   "sfx": "corrente",
+   "acao": "corrente da placa",
+   "db": -11.0,
+   "pitch": 1.0,
+   "dur": 0.75
+  },
+  {
+   "t": 7.62,
+   "sfx": "estalo",
+   "acao": "mostrador girando",
+   "db": -19.0,
+   "pitch": 1.1,
+   "dur": 0.182
+  },
+  {
+   "t": 7.76,
+   "sfx": "estalo",
+   "acao": "mostrador girando",
+   "db": -17.0,
+   "pitch": 1.16,
+   "dur": 0.172
+  },
+  {
+   "t": 7.86,
+   "sfx": "cadeado",
+   "acao": "corrente assenta",
+   "db": -15.0,
+   "pitch": 0.9,
+   "dur": 0.556
+  },
+  {
+   "t": 7.86,
+   "sfx": "engrenagem",
+   "acao": "mostrador girando",
+   "db": -12.0,
+   "pitch": 1.6,
+   "dur": 0.3
+  },
+  {
+   "t": 7.89,
+   "sfx": "estalo",
+   "acao": "mostrador girando",
+   "db": -15.0,
+   "pitch": 1.22,
+   "dur": 0.164
+  },
+  {
+   "t": 7.95,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.25,
+   "dur": 0.3
+  },
+  {
+   "t": 8.01,
+   "sfx": "estalo",
+   "acao": "mostrador girando",
+   "db": -13.0,
+   "pitch": 1.28,
+   "dur": 0.156
+  },
+  {
+   "t": 8.11,
+   "sfx": "folha",
+   "acao": "folha vira 1",
+   "db": -1.0,
+   "pitch": 0.9,
+   "dur": 0.09
+  },
+  {
+   "t": 8.12,
+   "sfx": "estalo",
+   "acao": "folha vira 1",
+   "db": -10.0,
+   "pitch": 0.7,
+   "dur": 0.286
+  },
+  {
+   "t": 8.17,
+   "sfx": "sino",
+   "acao": "sino do 1",
+   "db": -21.0,
+   "pitch": 1.0,
+   "dur": 1.3
+  },
+  {
+   "t": 8.46,
+   "sfx": "plateia_ooh",
+   "acao": "plateia: ooh",
+   "db": -7.0,
+   "pitch": 1.0,
+   "dur": 0.8
+  },
+  {
+   "t": 8.56,
+   "sfx": "sino",
+   "acao": "sino do 1",
+   "db": -10.0,
+   "pitch": 1.26,
+   "dur": 1.0
+  },
+  {
+   "t": 8.66,
+   "sfx": "corrente",
+   "acao": "placa balanca",
+   "db": -18.0,
+   "pitch": 0.9,
+   "dur": 0.833
+  },
+  {
+   "t": 9.09,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 9.3,
+   "sfx": "liga",
+   "acao": "anel sensor liga",
+   "db": -14.0,
+   "pitch": 1.4,
+   "dur": 0.6
+  },
+  {
+   "t": 9.36,
+   "sfx": "sino",
+   "acao": "anel sensor liga",
+   "db": -22.0,
+   "pitch": 2.0,
+   "dur": 0.5
+  },
+  {
+   "t": 9.5,
+   "sfx": "servo",
+   "acao": "pulso gira",
+   "db": -18.0,
+   "pitch": 1.2,
+   "dur": 0.8
+  },
+  {
+   "t": 10.02,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.15,
+   "dur": 0.3
+  },
+  {
+   "t": 10.157,
+   "sfx": "whoosh_rev",
+   "acao": "golpe da prova chega",
+   "db": -13.0,
+   "pitch": 0.95,
+   "dur": 0.493
+  },
+  {
+   "t": 10.2,
+   "sfx": "servo",
+   "acao": "CAMADA servo do golpe da prova",
+   "db": -18.0,
+   "pitch": 1.0,
+   "dur": 0.19
+  },
+  {
+   "t": 10.365,
+   "sfx": "vento",
+   "acao": "VENTO GRAVE da prova dos 65N",
+   "db": 2.0,
+   "pitch": 0.5,
+   "dur": 0.7
+  },
+  {
+   "t": 10.365,
+   "sfx": "vento_neve",
+   "acao": "VENTO GRAVE da prova dos 65N: corpo",
+   "db": -1.0,
+   "pitch": 0.42,
+   "dur": 0.7
+  },
+  {
+   "t": 10.525,
+   "sfx": "corta_ar",
+   "acao": "VENTO GRAVE da prova dos 65N: rajada",
+   "db": -6.0,
+   "pitch": 0.5,
+   "dur": 0.7
+  },
+  {
+   "t": 10.565,
+   "sfx": "canhao",
+   "acao": "VENTO GRAVE da prova dos 65N: pressao",
+   "db": -10.0,
+   "pitch": 0.55,
+   "dur": 0.6
+  },
+  {
+   "t": 10.565,
+   "sfx": "corta_ar",
+   "acao": "CAMADA rajada do golpe da prova: o ar chega",
+   "db": -9.0,
+   "pitch": 0.75,
+   "dur": 0.45
+  },
+  {
+   "t": 10.565,
+   "sfx": "vento",
+   "acao": "CAMADA rajada do golpe da prova: corpo",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 0.5
+  },
+  {
+   "t": 10.577,
+   "sfx": "tecido",
+   "acao": "CAMADA tecido do golpe da prova: bone, cachecol e camisa",
+   "db": -11.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 10.605,
+   "sfx": "susto",
+   "acao": "CAMADA susto do Zeca no golpe da prova",
+   "db": -16.0,
+   "pitch": 1.05,
+   "dur": 0.42
+  },
+  {
+   "t": 10.65,
+   "sfx": "trava",
+   "acao": "almofada segura o punho",
+   "db": -7.0,
+   "pitch": 0.9,
+   "dur": 0.4
+  },
+  {
+   "t": 10.65,
+   "sfx": "baque",
+   "acao": "almofada afunda",
+   "db": -9.0,
+   "pitch": 0.9,
+   "dur": 0.889
+  },
+  {
+   "t": 10.7,
+   "sfx": "rangido",
+   "acao": "mola comprime",
+   "db": -15.0,
+   "pitch": 0.9,
+   "dur": 1.75
+  },
+  {
+   "t": 10.75,
+   "sfx": "maquina",
+   "acao": "motor empurra",
+   "db": -16.0,
+   "pitch": 0.8,
+   "dur": 1.65
+  },
+  {
+   "t": 10.85,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 11.162,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -16.0,
+   "pitch": 1.0,
+   "dur": 0.2
+  },
+  {
+   "t": 11.306,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -15.7,
+   "pitch": 1.07,
+   "dur": 0.187
+  },
+  {
+   "t": 11.433,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -15.4,
+   "pitch": 1.14,
+   "dur": 0.175
+  },
+  {
+   "t": 11.549,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -15.1,
+   "pitch": 1.21,
+   "dur": 0.165
+  },
+  {
+   "t": 11.658,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -14.8,
+   "pitch": 1.28,
+   "dur": 0.156
+  },
+  {
+   "t": 11.69,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.25,
+   "dur": 0.3
+  },
+  {
+   "t": 11.762,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -14.5,
+   "pitch": 1.35,
+   "dur": 0.148
+  },
+  {
+   "t": 11.861,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -14.2,
+   "pitch": 1.42,
+   "dur": 0.141
+  },
+  {
+   "t": 11.957,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -13.9,
+   "pitch": 1.49,
+   "dur": 0.134
+  },
+  {
+   "t": 12.051,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -13.6,
+   "pitch": 1.56,
+   "dur": 0.128
+  },
+  {
+   "t": 12.141,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -13.3,
+   "pitch": 1.63,
+   "dur": 0.123
+  },
+  {
+   "t": 12.214,
+   "sfx": "whoosh_rev",
+   "acao": "placa 65N cai",
+   "db": -14.0,
+   "pitch": 1.1,
+   "dur": 0.426
+  },
+  {
+   "t": 12.229,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -13.0,
+   "pitch": 1.7,
+   "dur": 0.118
+  },
+  {
+   "t": 12.316,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -12.7,
+   "pitch": 1.77,
+   "dur": 0.113
+  },
+  {
+   "t": 12.4,
+   "sfx": "tique",
+   "acao": "barra de forca sobe",
+   "db": -12.4,
+   "pitch": 1.84,
+   "dur": 0.109
+  },
+  {
+   "t": 12.4,
+   "sfx": "trava",
+   "acao": "65: trava",
+   "db": -3.0,
+   "pitch": 1.1,
+   "dur": 0.3
+  },
+  {
+   "t": 12.4,
+   "sfx": "sino",
+   "acao": "65: sino do limite",
+   "db": -15.0,
+   "pitch": 1.5,
+   "dur": 0.9
+  },
+  {
+   "t": 12.42,
+   "sfx": "jato",
+   "acao": "robo alivia a pressao",
+   "db": -14.0,
+   "pitch": 1.1,
+   "dur": 0.5
+  },
+  {
+   "t": 12.64,
+   "sfx": "porta",
+   "acao": "placa TRAVOU 65N bate",
+   "db": -6.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 12.64,
+   "sfx": "baque",
+   "acao": "placa TRAVOU 65N bate",
+   "db": -5.0,
+   "pitch": 0.9,
+   "dur": 0.889
+  },
+  {
+   "t": 12.76,
+   "sfx": "plateia_ooh",
+   "acao": "plateia: ooh",
+   "db": -13.0,
+   "pitch": 1.05,
+   "dur": 0.7
+  },
+  {
+   "t": 12.95,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 13.06,
+   "sfx": "brasa_puxa",
+   "acao": "nucleo pulsa",
+   "db": -16.0,
+   "pitch": 1.1,
+   "dur": 0.7
+  },
+  {
+   "t": 13.48,
+   "sfx": "chiado",
+   "acao": "luz escreve a assinatura",
+   "db": -22.0,
+   "pitch": 1.5,
+   "dur": 1.28
+  },
+  {
+   "t": 13.53,
+   "sfx": "estalo",
+   "acao": "luz escreve a assinatura",
+   "db": -21.0,
+   "pitch": 1.5,
+   "dur": 0.06
+  },
+  {
+   "t": 13.727,
+   "sfx": "estalo",
+   "acao": "luz escreve a assinatura",
+   "db": -21.0,
+   "pitch": 1.55,
+   "dur": 0.06
+  },
+  {
+   "t": 13.923,
+   "sfx": "estalo",
+   "acao": "luz escreve a assinatura",
+   "db": -21.0,
+   "pitch": 1.6,
+   "dur": 0.06
+  },
+  {
+   "t": 14.12,
+   "sfx": "estalo",
+   "acao": "luz escreve a assinatura",
+   "db": -21.0,
+   "pitch": 1.65,
+   "dur": 0.06
+  },
+  {
+   "t": 14.317,
+   "sfx": "estalo",
+   "acao": "luz escreve a assinatura",
+   "db": -21.0,
+   "pitch": 1.7,
+   "dur": 0.06
+  },
+  {
+   "t": 14.513,
+   "sfx": "estalo",
+   "acao": "luz escreve a assinatura",
+   "db": -21.0,
+   "pitch": 1.75,
+   "dur": 0.06
+  },
+  {
+   "t": 14.8,
+   "sfx": "sino",
+   "acao": "assinatura confere",
+   "db": -12.0,
+   "pitch": 1.6,
+   "dur": 0.7
+  },
+  {
+   "t": 14.8,
+   "sfx": "cadeado",
+   "acao": "assinatura confere",
+   "db": -10.0,
+   "pitch": 1.2,
+   "dur": 0.417
+  },
+  {
+   "t": 15.14,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.15,
+   "dur": 0.3
+  },
+  {
+   "t": 15.25,
+   "sfx": "boom",
+   "acao": "slam da maldicao",
+   "db": -8.0,
+   "pitch": 0.9,
+   "dur": 1.2
+  },
+  {
+   "t": 15.25,
+   "sfx": "boom_grave",
+   "acao": "slam da maldicao",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 1.3
+  },
+  {
+   "t": 15.25,
+   "sfx": "porta",
+   "acao": "slam da maldicao",
+   "db": -13.0,
+   "pitch": 0.8,
+   "dur": 1.125
+  },
+  {
+   "t": 15.25,
+   "sfx": "boom_grave",
+   "acao": "sub-drone",
+   "db": -15.0,
+   "pitch": 0.32,
+   "dur": 3.9
+  },
+  {
+   "t": 15.6,
+   "sfx": "whoosh_curto",
+   "acao": "bebe cai do ceu",
+   "db": -17.0,
+   "pitch": 1.5,
+   "dur": 0.3
+  },
+  {
+   "t": 15.9,
+   "sfx": "bloco",
+   "acao": "bebe pousa",
+   "db": -8.0,
+   "pitch": 0.9,
+   "dur": 0.152
+  },
+  {
+   "t": 15.9,
+   "sfx": "buzina",
+   "acao": "bebe pousa",
+   "db": -14.0,
+   "pitch": 1.7,
+   "dur": 0.353
+  },
+  {
+   "t": 16.25,
+   "sfx": "bloco",
+   "acao": "bebe quica",
+   "db": -14.0,
+   "pitch": 1.1,
+   "dur": 0.125
+  },
+  {
+   "t": 16.43,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 16.54,
+   "sfx": "whoosh_curto",
+   "acao": "botoes entram",
+   "db": -13.0,
+   "pitch": 1.1,
+   "dur": 0.409
+  },
+  {
+   "t": 17.0,
+   "sfx": "pop",
+   "acao": "botao 1 acende",
+   "db": -7.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 17.0,
+   "sfx": "pop_seco",
+   "acao": "botao 1 acende",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.12
+  },
+  {
+   "t": 17.0,
+   "sfx": "sino",
+   "acao": "botao 1 acende",
+   "db": -21.0,
+   "pitch": 0.8,
+   "dur": 0.35
+  },
+  {
+   "t": 17.48,
+   "sfx": "pop",
+   "acao": "botao 2 acende",
+   "db": -7.0,
+   "pitch": 1.26,
+   "dur": 0.238
+  },
+  {
+   "t": 17.48,
+   "sfx": "pop_seco",
+   "acao": "botao 2 acende",
+   "db": -12.0,
+   "pitch": 1.26,
+   "dur": 0.095
+  },
+  {
+   "t": 17.48,
+   "sfx": "sino",
+   "acao": "botao 2 acende",
+   "db": -21.0,
+   "pitch": 1.008,
+   "dur": 0.35
+  },
+  {
+   "t": 18.04,
+   "sfx": "pop",
+   "acao": "botao 3 acende",
+   "db": -7.0,
+   "pitch": 1.587,
+   "dur": 0.189
+  },
+  {
+   "t": 18.04,
+   "sfx": "pop_seco",
+   "acao": "botao 3 acende",
+   "db": -12.0,
+   "pitch": 1.587,
+   "dur": 0.076
+  },
+  {
+   "t": 18.04,
+   "sfx": "sino",
+   "acao": "botao 3 acende",
+   "db": -21.0,
+   "pitch": 1.27,
+   "dur": 0.35
+  },
+  {
+   "t": 18.96,
+   "sfx": "pop",
+   "acao": "botao 4 acende",
+   "db": -7.0,
+   "pitch": 2.0,
+   "dur": 0.15
+  },
+  {
+   "t": 18.96,
+   "sfx": "pop_seco",
+   "acao": "botao 4 acende",
+   "db": -12.0,
+   "pitch": 2.0,
+   "dur": 0.06
+  },
+  {
+   "t": 18.96,
+   "sfx": "sino",
+   "acao": "botao 4 acende",
+   "db": -21.0,
+   "pitch": 1.6,
+   "dur": 0.35
+  },
+  {
+   "t": 19.1,
+   "sfx": "whoosh_rev",
+   "acao": "suga para a noite",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.52
+  },
+  {
+   "t": 19.51,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.25,
+   "dur": 0.3
+  },
+  {
+   "t": 19.62,
+   "sfx": "boom_grave",
+   "acao": "corte para a noite",
+   "db": -13.0,
+   "pitch": 0.7,
+   "dur": 0.9
+  },
+  {
+   "t": 19.62,
+   "sfx": "porta_aco",
+   "acao": "corte para a noite",
+   "db": -14.0,
+   "pitch": 0.7,
+   "dur": 0.8
+  },
+  {
+   "t": 19.72,
+   "sfx": "maquina",
+   "acao": "laboratorio ronca",
+   "db": -18.0,
+   "pitch": 0.8,
+   "dur": 1.4
+  },
+  {
+   "t": 20.12,
+   "sfx": "corrente",
+   "acao": "casaco e correntes",
+   "db": -19.0,
+   "pitch": 1.2,
+   "dur": 0.625
+  },
+  {
+   "t": 20.57,
+   "sfx": "rangido_fino",
+   "acao": "mao na alavanca",
+   "db": -17.0,
+   "pitch": 1.2,
+   "dur": 0.32
+  },
+  {
+   "t": 20.91,
+   "sfx": "alavanca",
+   "acao": "puxa a alavanca",
+   "db": -2.0,
+   "pitch": 0.85,
+   "dur": 0.426
+  },
+  {
+   "t": 20.91,
+   "sfx": "disjuntor",
+   "acao": "contato eletrico",
+   "db": -4.0,
+   "pitch": 0.9,
+   "dur": 0.7
+  },
+  {
+   "t": 20.93,
+   "sfx": "faisca",
+   "acao": "faisca da alavanca",
+   "db": 0.0,
+   "pitch": 1.1,
+   "dur": 0.5
+  },
+  {
+   "t": 21.03,
+   "sfx": "liga",
+   "acao": "elite liga",
+   "db": -5.0,
+   "pitch": 0.8,
+   "dur": 1.7
+  },
+  {
+   "t": 21.03,
+   "sfx": "solda",
+   "acao": "solda e faiscas",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 0.6
+  },
+  {
+   "t": 21.11,
+   "sfx": "jato",
+   "acao": "vapor das chamines",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 1.0
+  },
+  {
+   "t": 21.28,
+   "sfx": "servo",
+   "acao": "elite se ergue",
+   "db": -14.0,
+   "pitch": 0.9,
+   "dur": 0.36
+  },
+  {
+   "t": 21.28,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 21.51,
+   "sfx": "vapor",
+   "acao": "vapor das chamines",
+   "db": -11.0,
+   "pitch": 0.9,
+   "dur": 1.5
+  },
+  {
+   "t": 21.81,
+   "sfx": "pisada",
+   "acao": "pisada do elite",
+   "db": 0.0,
+   "pitch": 0.85,
+   "dur": 1.529
+  },
+  {
+   "t": 21.81,
+   "sfx": "boom",
+   "acao": "BOOM da pisada",
+   "db": -5.0,
+   "pitch": 0.9,
+   "dur": 1.0
+  },
+  {
+   "t": 21.81,
+   "sfx": "metal_grave",
+   "acao": "pisada do elite",
+   "db": -4.0,
+   "pitch": 0.7,
+   "dur": 1.571
+  },
+  {
+   "t": 21.84,
+   "sfx": "bloco",
+   "acao": "pedras pulam",
+   "db": -14.0,
+   "pitch": 0.7,
+   "dur": 0.196
+  },
+  {
+   "t": 21.94,
+   "sfx": "pisada2",
+   "acao": "prefeita desce do palco",
+   "db": -15.0,
+   "pitch": 1.5,
+   "dur": 0.3
+  },
+  {
+   "t": 22.17,
+   "sfx": "plateia_viva",
+   "acao": "plateia comemora",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 0.85
+  },
+  {
+   "t": 22.23,
+   "sfx": "jato",
+   "acao": "bufa vapor",
+   "db": -10.0,
+   "pitch": 0.85,
+   "dur": 1.176
+  },
+  {
+   "t": 22.54,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.15,
+   "dur": 0.3
+  },
+  {
+   "t": 22.65,
+   "sfx": "disjuntor",
+   "acao": "peito vazio falha",
+   "db": -13.0,
+   "pitch": 1.1,
+   "dur": 0.5
+  },
+  {
+   "t": 22.7,
+   "sfx": "maquina",
+   "acao": "elite ronca vazio",
+   "db": -17.0,
+   "pitch": 0.6,
+   "dur": 1.7
+  },
+  {
+   "t": 23.16,
+   "sfx": "solda",
+   "acao": "peito vazio falha",
+   "db": -19.0,
+   "pitch": 0.9,
+   "dur": 0.2
+  },
+  {
+   "t": 23.24,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 23.37,
+   "sfx": "bloco",
+   "acao": "maos na caixa",
+   "db": -12.0,
+   "pitch": 0.7,
+   "dur": 0.196
+  },
+  {
+   "t": 23.4,
+   "sfx": "caixa_abre",
+   "acao": "tampa da caixa range",
+   "db": -2.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 23.5,
+   "sfx": "caixa_quebra",
+   "acao": "caixa abre",
+   "db": -4.0,
+   "pitch": 0.9,
+   "dur": 0.778
+  },
+  {
+   "t": 23.55,
+   "sfx": "baque",
+   "acao": "tampa da caixa cai",
+   "db": -15.0,
+   "pitch": 1.4,
+   "dur": 0.2
+  },
+  {
+   "t": 23.9,
+   "sfx": "bau",
+   "acao": "nucleo sai da caixa",
+   "db": -6.0,
+   "pitch": 0.9,
+   "dur": 0.667
+  },
+  {
+   "t": 23.9,
+   "sfx": "ar_curto",
+   "acao": "bafo de vapor",
+   "db": -16.0,
+   "pitch": 1.0,
+   "dur": 0.6
+  },
+  {
+   "t": 23.94,
+   "sfx": "corrente",
+   "acao": "metal raspa",
+   "db": -16.0,
+   "pitch": 1.1,
+   "dur": 0.4
+  },
+  {
+   "t": 24.0,
+   "sfx": "whoosh_curto",
+   "acao": "ergue o nucleo",
+   "db": -17.0,
+   "pitch": 0.8,
+   "dur": 0.562
+  },
+  {
+   "t": 24.35,
+   "sfx": "engrenagem",
+   "acao": "engrenagem gira por dentro",
+   "db": -10.0,
+   "pitch": 1.2,
+   "dur": 1.2
+  },
+  {
+   "t": 24.53,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.25,
+   "dur": 0.3
+  },
+  {
+   "t": 24.64,
+   "sfx": "jato",
+   "acao": "solta vapor",
+   "db": -5.0,
+   "pitch": 1.05,
+   "dur": 0.952
+  },
+  {
+   "t": 24.64,
+   "sfx": "vapor_longo",
+   "acao": "chiado de vapor",
+   "db": -15.0,
+   "pitch": 1.1,
+   "dur": 2.66
+  },
+  {
+   "t": 24.74,
+   "sfx": "chiado",
+   "acao": "metal quente chia",
+   "db": -14.0,
+   "pitch": 1.0,
+   "dur": 1.2
+  },
+  {
+   "t": 24.78,
+   "sfx": "tique",
+   "acao": "nucleo estala",
+   "db": -12.0,
+   "pitch": 1.2,
+   "dur": 0.167
+  },
+  {
+   "t": 25.06,
+   "sfx": "tique",
+   "acao": "nucleo estala",
+   "db": -13.0,
+   "pitch": 1.3,
+   "dur": 0.154
+  },
+  {
+   "t": 25.12,
+   "sfx": "ar_curto",
+   "acao": "baforada",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.667
+  },
+  {
+   "t": 25.26,
+   "sfx": "brasa",
+   "acao": "brasa acorda",
+   "db": -13.0,
+   "pitch": 1.0,
+   "dur": 0.4
+  },
+  {
+   "t": 25.53,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 25.74,
+   "sfx": "jato",
+   "acao": "baforada",
+   "db": -14.0,
+   "pitch": 1.2,
+   "dur": 0.4
+  },
+  {
+   "t": 25.89,
+   "sfx": "corrente",
+   "acao": "alca solta",
+   "db": -16.0,
+   "pitch": 1.2,
+   "dur": 0.3
+  },
+  {
+   "t": 25.94,
+   "sfx": "whoosh_curto",
+   "acao": "prefeita joga o nucleo",
+   "db": -10.0,
+   "pitch": 0.9,
+   "dur": 0.5
+  },
+  {
+   "t": 26.44,
+   "sfx": "bau",
+   "acao": "Zeca pega o nucleo",
+   "db": -5.0,
+   "pitch": 1.0,
+   "dur": 0.6
+  },
+  {
+   "t": 26.44,
+   "sfx": "baque",
+   "acao": "Zeca pega o nucleo",
+   "db": -7.0,
+   "pitch": 1.2,
+   "dur": 0.667
+  },
+  {
+   "t": 26.47,
+   "sfx": "chiado",
+   "acao": "calor nas maos do Zeca",
+   "db": -10.0,
+   "pitch": 1.1,
+   "dur": 0.7
+  },
+  {
+   "t": 26.5,
+   "sfx": "susto",
+   "acao": "Zeca sente o calor",
+   "db": -10.0,
+   "pitch": 1.1,
+   "dur": 0.35
+  },
+  {
+   "t": 26.66,
+   "sfx": "corrente",
+   "acao": "nucleo quica nas maos",
+   "db": -15.0,
+   "pitch": 1.2,
+   "dur": 0.2
+  },
+  {
+   "t": 26.88,
+   "sfx": "corrente",
+   "acao": "nucleo quica nas maos",
+   "db": -15.0,
+   "pitch": 1.2,
+   "dur": 0.2
+  },
+  {
+   "t": 27.09,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.15,
+   "dur": 0.3
+  },
+  {
+   "t": 27.2,
+   "sfx": "boom_grave",
+   "acao": "corte macro",
+   "db": -13.0,
+   "pitch": 0.6,
+   "dur": 1.0
+  },
+  {
+   "t": 27.2,
+   "sfx": "brasa",
+   "acao": "brasa estala",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 3.4
+  },
+  {
+   "t": 27.34,
+   "sfx": "cadeado",
+   "acao": "tampa treme",
+   "db": -10.0,
+   "pitch": 1.3,
+   "dur": 0.1
+  },
+  {
+   "t": 27.34,
+   "sfx": "tampa_gira",
+   "acao": "tampa treme",
+   "db": -9.0,
+   "pitch": 1.5,
+   "dur": 0.4
+  },
+  {
+   "t": 27.415,
+   "sfx": "cadeado",
+   "acao": "tampa treme",
+   "db": -9.0,
+   "pitch": 1.4,
+   "dur": 0.1
+  },
+  {
+   "t": 27.49,
+   "sfx": "cadeado",
+   "acao": "tampa treme",
+   "db": -8.0,
+   "pitch": 1.5,
+   "dur": 0.1
+  },
+  {
+   "t": 27.565,
+   "sfx": "cadeado",
+   "acao": "tampa treme",
+   "db": -7.0,
+   "pitch": 1.6,
+   "dur": 0.1
+  },
+  {
+   "t": 27.64,
+   "sfx": "cadeado",
+   "acao": "tampa treme",
+   "db": -6.0,
+   "pitch": 1.7,
+   "dur": 0.1
+  },
+  {
+   "t": 27.8,
+   "sfx": "tampa_solta",
+   "acao": "tampa solta",
+   "db": -2.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 27.8,
+   "sfx": "jato",
+   "acao": "pressao escapa",
+   "db": -5.0,
+   "pitch": 1.15,
+   "dur": 0.45
+  },
+  {
+   "t": 27.8,
+   "sfx": "pop",
+   "acao": "tampa solta",
+   "db": -10.0,
+   "pitch": 0.6,
+   "dur": 0.5
+  },
+  {
+   "t": 27.9,
+   "sfx": "whoosh_curto",
+   "acao": "tampa voa",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.5
+  },
+  {
+   "t": 28.22,
+   "sfx": "tampa_bate",
+   "acao": "tampa bate na neve",
+   "db": -2.0,
+   "pitch": 1.0,
+   "dur": 0.36
+  },
+  {
+   "t": 28.22,
+   "sfx": "metal_grave",
+   "acao": "tampa bate na neve",
+   "db": -7.0,
+   "pitch": 1.2,
+   "dur": 0.4
+  },
+  {
+   "t": 28.27,
+   "sfx": "tampa_gira",
+   "acao": "tampa gira ate parar",
+   "db": -13.0,
+   "pitch": 1.15,
+   "dur": 2.087
+  },
+  {
+   "t": 28.9,
+   "sfx": "pisada2",
+   "acao": "passo do elite",
+   "db": -5.0,
+   "pitch": 0.85,
+   "dur": 0.941
+  },
+  {
+   "t": 28.9,
+   "sfx": "boom_grave",
+   "acao": "passo do elite",
+   "db": -13.0,
+   "pitch": 1.0,
+   "dur": 0.4
+  },
+  {
+   "t": 28.9,
+   "sfx": "pisada",
+   "acao": "PASSO do elite chegando",
+   "db": -4.0,
+   "pitch": 0.8,
+   "dur": 0.6
+  },
+  {
+   "t": 28.9,
+   "sfx": "boom",
+   "acao": "PASSO do elite chegando",
+   "db": -10.0,
+   "pitch": 0.85,
+   "dur": 0.6
+  },
+  {
+   "t": 28.9,
+   "sfx": "metal_grave",
+   "acao": "PASSO do elite chegando",
+   "db": -10.0,
+   "pitch": 0.7,
+   "dur": 0.5
+  },
+  {
+   "t": 29.48,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 0.9,
+   "dur": 0.3
+  },
+  {
+   "t": 29.73,
+   "sfx": "brasa_puxa",
+   "acao": "brasa respira",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 1.6
+  },
+  {
+   "t": 29.83,
+   "sfx": "brasa",
+   "acao": "brasa estala",
+   "db": -9.0,
+   "pitch": 1.2,
+   "dur": 1.2
+  },
+  {
+   "t": 30.48,
+   "sfx": "engrenagem",
+   "acao": "engrenagem gira devagar",
+   "db": -11.0,
+   "pitch": 0.8,
+   "dur": 0.8
+  },
+  {
+   "t": 30.53,
+   "sfx": "whoosh_curto",
+   "acao": "whip-zoom",
+   "db": -14.0,
+   "pitch": 1.25,
+   "dur": 0.3
+  },
+  {
+   "t": 30.74,
+   "sfx": "pisada2",
+   "acao": "passo do elite",
+   "db": -5.0,
+   "pitch": 0.85,
+   "dur": 0.941
+  },
+  {
+   "t": 30.74,
+   "sfx": "boom_grave",
+   "acao": "passo do elite",
+   "db": -13.0,
+   "pitch": 1.0,
+   "dur": 0.4
+  },
+  {
+   "t": 30.74,
+   "sfx": "pisada",
+   "acao": "PASSO do elite chegando",
+   "db": -2.0,
+   "pitch": 0.8,
+   "dur": 0.6
+  },
+  {
+   "t": 30.74,
+   "sfx": "boom",
+   "acao": "PASSO do elite chegando",
+   "db": -8.0,
+   "pitch": 0.85,
+   "dur": 0.6
+  },
+  {
+   "t": 30.74,
+   "sfx": "metal_grave",
+   "acao": "PASSO do elite chegando",
+   "db": -8.0,
+   "pitch": 0.7,
+   "dur": 0.5
+  },
+  {
+   "t": 31.29,
+   "sfx": "sino",
+   "acao": "marca do avo acende",
+   "db": -14.0,
+   "pitch": 0.63,
+   "dur": 1.4
+  },
+  {
+   "t": 31.29,
+   "sfx": "metal_grave",
+   "acao": "marca do avo acende",
+   "db": -13.0,
+   "pitch": 1.5,
+   "dur": 0.7
+  },
+  {
+   "t": 31.34,
+   "sfx": "brasa_puxa",
+   "acao": "marca do avo acende: brasa sopra forte",
+   "db": -6.0,
+   "pitch": 0.75,
+   "dur": 2.133
+  },
+  {
+   "t": 32,
+   "sfx": "pisada2",
+   "acao": "passo do elite",
+   "db": -5.0,
+   "pitch": 0.85,
+   "dur": 0.941
+  },
+  {
+   "t": 32,
+   "sfx": "boom_grave",
+   "acao": "passo do elite",
+   "db": -13.0,
+   "pitch": 1.0,
+   "dur": 0.4
+  },
+  {
+   "t": 32.0,
+   "sfx": "pisada",
+   "acao": "PASSO do elite chegando",
+   "db": 0.0,
+   "pitch": 0.8,
+   "dur": 0.6
+  },
+  {
+   "t": 32.0,
+   "sfx": "boom",
+   "acao": "PASSO do elite chegando",
+   "db": -6.0,
+   "pitch": 0.85,
+   "dur": 0.6
+  },
+  {
+   "t": 32.0,
+   "sfx": "metal_grave",
+   "acao": "PASSO do elite chegando",
+   "db": -6.0,
+   "pitch": 0.7,
+   "dur": 0.5
+  },
+  {
+   "t": 32.09,
+   "sfx": "tique",
+   "acao": "metal estala",
+   "db": -11.0,
+   "pitch": 1.1,
+   "dur": 0.182
+  },
+  {
+   "t": 32.45,
+   "sfx": "corta_ar",
+   "acao": "whip-zoom",
+   "db": -12.0,
+   "pitch": 1.0,
+   "dur": 0.3
+  },
+  {
+   "t": 32.56,
+   "sfx": "brasa_puxa",
+   "acao": "suspiro",
+   "db": -12.0,
+   "pitch": 0.8,
+   "dur": 0.8
+  },
+  {
+   "t": 32.61,
+   "sfx": "tique",
+   "acao": "ultimo tique",
+   "db": -18.0,
+   "pitch": 0.9,
+   "dur": 0.222
+  },
+  {
+   "t": 32.77,
+   "sfx": "servo",
+   "acao": "elite arma o braco",
+   "db": -12.0,
+   "pitch": 0.7,
+   "dur": 0.5
+  },
+  {
+   "t": 32.87,
+   "sfx": "rangido",
+   "acao": "elite arma o braco",
+   "db": -13.0,
+   "pitch": 0.7,
+   "dur": 0.45
+  },
+  {
+   "t": 33.07,
+   "sfx": "vapor",
+   "acao": "elite bufa",
+   "db": -14.0,
+   "pitch": 0.8,
+   "dur": 0.35
+  },
+  {
+   "t": 33.09,
+   "sfx": "servo",
+   "acao": "CAMADA servo do golpe final",
+   "db": -9.0,
+   "pitch": 1.0,
+   "dur": 0.2
+  },
+  {
+   "t": 33.39,
+   "sfx": "whoosh_rev",
+   "acao": "golpe final: crescente seco",
+   "db": -3.0,
+   "pitch": 1.0,
+   "dur": 0.16
+  },
+  {
+   "t": 33.39,
+   "sfx": "rangido",
+   "acao": "golpe final: metal grita",
+   "db": -7.0,
+   "pitch": 1.6,
+   "dur": 0.16
+  },
+  {
+   "t": 33.39,
+   "sfx": "solda",
+   "acao": "golpe final: brasa sobe",
+   "db": -10.0,
+   "pitch": 1.4,
+   "dur": 0.16
+  },
+  {
+   "t": 33.39,
+   "sfx": "vento",
+   "acao": "VENTO GRAVE do golpe final",
+   "db": 8.0,
+   "pitch": 0.5,
+   "dur": 1.293
+  },
+  {
+   "t": 33.39,
+   "sfx": "vento_neve",
+   "acao": "VENTO GRAVE do golpe final: corpo",
+   "db": 5.0,
+   "pitch": 0.42,
+   "dur": 1.293
+  },
+  {
+   "t": 33.425,
+   "sfx": "corta_ar",
+   "acao": "VENTO GRAVE do golpe final: rajada",
+   "db": 0.0,
+   "pitch": 0.5,
+   "dur": 0.7
+  },
+  {
+   "t": 33.465,
+   "sfx": "canhao",
+   "acao": "VENTO GRAVE do golpe final: pressao",
+   "db": -4.0,
+   "pitch": 0.55,
+   "dur": 0.6
+  },
+  {
+   "t": 33.465,
+   "sfx": "corta_ar",
+   "acao": "CAMADA rajada do golpe final: o ar chega",
+   "db": 0.0,
+   "pitch": 0.75,
+   "dur": 0.45
+  },
+  {
+   "t": 33.465,
+   "sfx": "vento",
+   "acao": "CAMADA rajada do golpe final: corpo",
+   "db": 0.0,
+   "pitch": 1.0,
+   "dur": 0.5
+  },
+  {
+   "t": 33.477,
+   "sfx": "tecido",
+   "acao": "CAMADA tecido do golpe final: bone, cachecol e camisa",
+   "db": -2.0,
+   "pitch": 1.0,
+   "dur": 0.9
+  },
+  {
+   "t": 33.505,
+   "sfx": "susto",
+   "acao": "CAMADA susto do Zeca no golpe final",
+   "db": -7.0,
+   "pitch": 1.05,
+   "dur": 0.42
+  },
+  {
+   "t": 33.55,
+   "sfx": "trava",
+   "acao": "TRAVA final: clank seco no ar",
+   "db": 0.0,
+   "pitch": 0.72,
+   "dur": 0.12
+  },
+  {
+   "t": 33.55,
+   "sfx": "bigorna",
+   "acao": "TRAVA final: estalo de aco",
+   "db": -5.0,
+   "pitch": 0.7,
+   "dur": 0.08
+  },
+  {
+   "t": 33.55,
+   "sfx": "canhao",
+   "acao": "BOOM do golpe",
+   "db": 1.0,
+   "pitch": 0.8,
+   "dur": 1.133
+  },
+  {
+   "t": 33.55,
+   "sfx": "canhao",
+   "acao": "BOOM do golpe: estalo do corte",
+   "db": -5.0,
+   "pitch": 0.8,
+   "dur": 0.05
+  },
+  {
+   "t": 33.55,
+   "sfx": "boom",
+   "acao": "BOOM do golpe",
+   "db": -2.0,
+   "pitch": 0.75,
+   "dur": 1.133
+  },
+  {
+   "t": 33.55,
+   "sfx": "boom_grave",
+   "acao": "BOOM do golpe",
+   "db": 0.0,
+   "pitch": 0.6,
+   "dur": 1.133
+  },
+  {
+   "t": 33.55,
+   "sfx": "metal_grave",
+   "acao": "BOOM do golpe",
+   "db": -3.0,
+   "pitch": 0.5,
+   "dur": 1.133
+  },
+  {
+   "t": 33.55,
+   "sfx": "trava",
+   "acao": "corte seco",
+   "db": -9.0,
+   "pitch": 0.6,
+   "dur": 0.08
+  },
+  {
+   "t": 33.57,
+   "sfx": "corta_ar",
+   "acao": "rajada arranca o suor do Zeca",
+   "db": -3.0,
+   "pitch": 0.8,
+   "dur": 0.591
+  },
+  {
+   "t": 33.65,
+   "sfx": "vento",
+   "acao": "cauda: ventania na praca",
+   "db": -5.0,
+   "pitch": 0.8,
+   "dur": 1.033
+  },
+  {
+   "t": 33.85,
+   "sfx": "porta_aco",
+   "acao": "cauda: eco de metal",
+   "db": -8.0,
+   "pitch": 0.45,
+   "dur": 0.833
+  },
+  {
+   "t": 33.9,
+   "sfx": "servo",
+   "acao": "motor forcando, punho travado",
+   "db": -14.0,
+   "pitch": 0.55,
+   "dur": 0.783
+  }
+ ]
+}
