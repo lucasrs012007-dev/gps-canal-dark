@@ -198,42 +198,42 @@
   {
    "w": "na",
    "t": 10.43,
-   "db": 18.6
+   "db": 18.7
   },
   {
    "w": "força:",
    "t": 10.53,
-   "db": 4.3
+   "db": 5.6
   },
   {
    "w": "no",
    "t": 11.02,
-   "db": 10.4
+   "db": 10.6
   },
   {
    "w": "rosto,",
    "t": 11.16,
-   "db": 11.4
+   "db": 13.2
   },
   {
    "w": "o",
    "t": 11.44,
-   "db": 10.3
+   "db": 11.1
   },
   {
    "w": "limite",
    "t": 11.52,
-   "db": 7.2
+   "db": 5.7
   },
   {
    "w": "é",
    "t": 11.8,
-   "db": 16.0
+   "db": 12.9
   },
   {
    "w": "65",
    "t": 11.9,
-   "db": 2.4
+   "db": 2.3
   },
   {
    "w": "newtons.",
@@ -1217,7 +1217,7 @@
    "t": 10.365,
    "sfx": "vento",
    "acao": "VENTO GRAVE da prova dos 65N",
-   "db": 2.0,
+   "db": -4.0,
    "pitch": 0.5,
    "dur": 0.7
   },
@@ -1225,7 +1225,7 @@
    "t": 10.365,
    "sfx": "vento_neve",
    "acao": "VENTO GRAVE da prova dos 65N: corpo",
-   "db": -1.0,
+   "db": -7.0,
    "pitch": 0.42,
    "dur": 0.7
   },
@@ -1233,7 +1233,7 @@
    "t": 10.525,
    "sfx": "corta_ar",
    "acao": "VENTO GRAVE da prova dos 65N: rajada",
-   "db": -6.0,
+   "db": -12.0,
    "pitch": 0.5,
    "dur": 0.7
   },
@@ -1241,7 +1241,7 @@
    "t": 10.565,
    "sfx": "canhao",
    "acao": "VENTO GRAVE da prova dos 65N: pressao",
-   "db": -10.0,
+   "db": -16.0,
    "pitch": 0.55,
    "dur": 0.6
   },
@@ -1294,14 +1294,6 @@
    "dur": 1.143
   },
   {
-   "t": 10.7,
-   "sfx": "rangido",
-   "acao": "mola comprime",
-   "db": -15.0,
-   "pitch": 0.9,
-   "dur": 1.75
-  },
-  {
    "t": 10.75,
    "sfx": "maquina",
    "acao": "motor empurra",
@@ -1313,9 +1305,17 @@
    "t": 10.85,
    "sfx": "corta_ar",
    "acao": "whip-zoom",
-   "db": -12.0,
+   "db": -20.0,
    "pitch": 0.9,
    "dur": 0.3
+  },
+  {
+   "t": 10.95,
+   "sfx": "rangido",
+   "acao": "mola comprime",
+   "db": -15.0,
+   "pitch": 0.9,
+   "dur": 1.5
   },
   {
    "t": 11.162,
