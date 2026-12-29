@@ -1,0 +1,60 @@
+{
+ "sha256": "1c91336a68d593863935b6e724277f9b173169243c50aa28a89fc0c4648fb294",
+ "iguais": 87,
+ "palavras": 90,
+ "maldicao_na_passada_longa": false,
+ "recortes": [
+  {
+   "roteiro": "punho",
+   "passada_longa": "puio",
+   "frase": "o punho parou a um dedo do meu nariz",
+   "recorte": {
+    "medium": "o poio parou a um dedo do meu nariz",
+    "turbo": "o punho parou a um dedo do meu nariz"
+   },
+   "com_contexto": {
+    "medium": "o poio parou a um dedo do meu nariz travou o"
+   },
+   "controle_sem_sfx_na_palavra": {
+    "medium": "o poio parou a um dedo do meu nariz"
+   },
+   "ok": false
+  },
+  {
+   "roteiro": "compartilha",
+   "passada_longa": "compartilhe",
+   "frase": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+   "recorte": {
+    "medium": "voce vai virar pai esse ano se nao quer comenta segue compartilha e curte",
+    "turbo": "voce vai virar pai esse ano se nao quer comenta segue compartilhe e curte"
+   },
+   "com_contexto": {
+    "turbo": "voce vai virar pai esse ano se nao quer comenta segue compartilhe e curte"
+   },
+   "controle_sem_sfx_na_palavra": {
+    "turbo": "voce vai virar pai esse ano se nao quer comenta segue compartilhe e curte"
+   },
+   "ok": false
+  },
+  {
+   "roteiro": "falta",
+   "passada_longa": "faltou",
+   "frase": "falta o meu o valdir me entregou hoje",
+   "recorte": {
+    "medium": "faltam o meu o valdir me entregou",
+    "turbo": "falta o meu o valdir me entregou"
+   },
+   "com_contexto": {
+    "medium": "faltam o meu o valdir me entregou hoje ainda ta quente",
+    "turbo": "falta o meu o valdir me entregou hoje ainda ta quente"
+   },
+   "controle_sem_sfx_na_palavra": {
+    "medium": "faltam o meu o valdir me entregou hoje",
+    "turbo": "falta o meu o valdir me entregou"
+   },
+   "ok": false
+  }
+ ],
+ "ok": false,
+ "texto": "nenhum guardiao acerta quem montou o nucleo dele o puio parou a um dedo do meu nariz travou um ele nao travou por pena de mim robo colaborativo de verdade para na forca no rosto bater e proibido o limite e 65 newtons voce vai virar pai esse ano se nao quer comenta segue compartilhe e curte a prefeita ligou o guardiao dela faltou o meu o valdir me entregou hoje ainda ta quente o meu nucleo so reconhece uma assinatura a tampa soltou engrenagem a marca do meu avo"
+}
