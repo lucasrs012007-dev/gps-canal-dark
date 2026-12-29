@@ -1,0 +1,20 @@
+{
+ "sha256": "684d237551d504c5bb054eccca1b22190bb00d8ef26f0b705ad2958208c05e12",
+ "iguais": 61,
+ "palavras": 61,
+ "maldicao_na_passada_longa": true,
+ "recortes": [
+  {
+   "roteiro": "",
+   "passada_longa": "assim",
+   "frase": "a prefeita ligou o guardiao dela",
+   "recorte": {
+    "medium": "a prefeita ligou assim o guardiao dela",
+    "turbo": "a prefeita ligou a ser guardiao dela"
+   },
+   "ok": false
+  }
+ ],
+ "ok": false,
+ "texto": "nenhum guardiao acerta quem montou o nucleo dele o punho parou a um dedo do meu nariz travou um voce vai virar pai esse ano se nao quer comenta segue compartilha e curte a prefeita ligou assim o guardiao dela falta o meu ela disse o valdir me entregou hoje ainda ta quente a tampa soltou engrenagem a marca do meu avo"
+}

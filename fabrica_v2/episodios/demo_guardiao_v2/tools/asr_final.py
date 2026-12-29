@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Transcreve o MP4 final e compara com o roteiro (prova de voz inteligivel com SFX). Cada divergencia da passada longa e reconferida
+em recorte isolado da frase, tirado do mesmo MP4, por dois modelos; as duas transcricoes tem de bater com o roteiro.
+uso: asr_final.py [arquivo de video ou audio] [saida.json]   (o audio vai sempre como array decodificado pelo ffmpeg)"""
+import difflib, hashlib, json, pathlib, re, subprocess, sys, unicodedata
+import numpy as np
+from faster_whisper import WhisperModel
+EP = pathlib.Path(__file__).resolve().parent.parent; F = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else EP / "out" / "demo-guardiao-v2-1080.mp4"; S = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else EP / "out" / "asr-final-guardiao-v2.json"
+# "hum" e "um" soam iguais em portugues (h mudo)
+norm = lambda s: {"1": "um", "hum": "um"}.get(k := re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", s.lower())), k)
+x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(F), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+T = lambda m, y: [norm(w.word) for s in m.transcribe(y, language="pt", word_timestamps=True)[0] for w in s.words if norm(w.word)]
+M = json.loads((EP / "audio-manifest.json").read_text()); W = M["words"]; r = [norm(w["w"]) for w in W]
+med = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=2); a = T(med, x); dif = [o for o in difflib.SequenceMatcher(None, r, a, autojunk=False).get_opcodes() if o[0] != "equal"]; ig = len(r) - sum(i2 - i1 for _, i1, i2, _, _ in dif)
+rec = []; tur = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=2) if dif else None
+for _, i1, i2, j1, j2 in dif:
+    p, q = min(i1, len(r) - 1), max(i2, i1 + 1)
+    while p > 0 and W[p]["start"] - W[p - 1]["end"] < .2: p -= 1
+    while q < len(r) and W[q]["start"] - W[q - 1]["end"] < .2: q += 1
+    ini = (W[p - 1]["end"] + W[p]["start"]) / 2 if p else 0; fim = (W[q - 1]["end"] + W[q]["start"]) / 2 if q < len(r) else len(x) / 16000; y = np.pad(x[int(ini * 16000):int(fim * 16000)], (6000, 8000)); t = {"medium": T(med, y), "turbo": T(tur, y)}
+    rec.append({"roteiro": " ".join(r[i1:i2]), "passada_longa": " ".join(a[j1:j2]), "frase": " ".join(r[p:q]), "recorte": {k: " ".join(v) for k, v in t.items()}, "ok": all(v == r[p:q] for v in t.values())})
+c = M["curse"]; mal = " ".join(r[c["first"]:c["first"] + c["count"]]); o = {"sha256": hashlib.sha256(F.read_bytes()).hexdigest(), "iguais": ig, "palavras": len(r), "maldicao_na_passada_longa": f" {mal} " in f" {' '.join(a)} ", "recortes": rec, "ok": all(k["ok"] for k in rec), "texto": " ".join(a)}
+S.write_text(json.dumps(o, ensure_ascii=False, indent=1)); print("ASR", "ok" if o["ok"] else "DIVERGE", ig, "/", len(r), "maldicao", o["maldicao_na_passada_longa"], rec)
