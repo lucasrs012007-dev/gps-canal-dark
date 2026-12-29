@@ -1,6 +1,6 @@
 {
  "resultado": "PASS",
- "sha256_1080": "684d237551d504c5bb054eccca1b22190bb00d8ef26f0b705ad2958208c05e12",
+ "sha256_1080": "71ba582ece81879bd48beb26d6fde15aa7ad391fa4e4f4cdd1f79c6769d9487b",
  "fps": {
   "540": "60.00",
   "1080": "60.00"
@@ -9,12 +9,12 @@
   {
    "gate": "auditoria e desta versao da cena",
    "ok": true,
-   "detalhe": "1787 de 1787 quadros; hash 2e24bb16764b da fonte atual x 2e24bb16764b do audit (boca.js, cinema.js, guardiao.js, maldicao.js, nucleo.js, praca.js, prefeita.js, scene.js, util.js, vento.js, manifest e biblioteca)"
+   "detalhe": "1787 de 1787 quadros; hash 0ac398677636 da fonte atual x 0ac398677636 do audit (boca.js, cinema.js, guardiao.js, maldicao.js, nucleo.js, praca.js, prefeita.js, scene.js, util.js, vento.js, manifest e biblioteca)"
   },
   {
    "gate": "540: formato",
    "ok": true,
-   "detalhe": "540x960 h264 yuv420p; aac 313k 48000 Hz 2 canais; 21.3 MB"
+   "detalhe": "540x960 h264 yuv420p; aac 314k 48000 Hz 2 canais; 22.0 MB"
   },
   {
    "gate": "540: 60,00 fps constante, quadros contados",
@@ -34,7 +34,7 @@
   {
    "gate": "1080: formato",
    "ok": true,
-   "detalhe": "1080x1920 h264 yuv420p; aac 313k 48000 Hz 2 canais; 50.9 MB"
+   "detalhe": "1080x1920 h264 yuv420p; aac 314k 48000 Hz 2 canais; 52.7 MB"
   },
   {
    "gate": "1080: 60,00 fps constante, quadros contados",
@@ -117,14 +117,39 @@
    "detalhe": "peito varia em 100% dos 121 passos (media 0.0104u, max 0.0241u por quadro); punho max 0.0000u"
   },
   {
+   "gate": "PROVA: o vento chega ANTES do punho nos 3 golpes (0,08 s)",
+   "ok": true,
+   "detalhe": "1o punho: ar em 0.707s (83 ms antes), bone sai em 0.715s (75 ms antes), camisa 67 ms, cabelo 60 ms, 1o elo do cachecol 75 ms antes; PUNHO para em 0.790s e ainda estava a 3.98u quando o bone saiu | 2o punho: ar em 4.217s (83 ms antes), bone sai em 4.223s (77 ms antes), camisa 79 ms, cabelo 65 ms, 1o elo do cachecol 75 ms antes; PUNHO para em 4.300s e ainda estava a 3.25u quando o bone saiu | golpe final: ar em 28.667s (83 ms antes), bone sai em 28.677s (73 ms antes), camisa 75 ms, cabelo 65 ms, 1o elo do cachecol 75 ms antes; PUNHO para em 28.750s e ainda estava a 3.79u quando o bone saiu"
+  },
+  {
+   "gate": "vento: bone inclina 25 graus e sobe; cachecol em onda com atraso entre elos",
+   "ok": true,
+   "detalhe": "1o punho: 27.3 graus, sobe 0.15u, atraso entre elos 40/37/35/31/31 ms; 2o punho: 28.1 graus, sobe 0.15u, atraso entre elos 25/42/38/25/44 ms; golpe final: 28.5 graus, sobe 0.15u, atraso entre elos 33/29/33/35/29 ms"
+  },
+  {
+   "gate": "antecipacao: olho arregala, pupila encolhe e corpo recua antes da trava; pes deslizam depois",
+   "ok": true,
+   "detalhe": "1o punho: olho 1.47x, pupila 52%, nariz recua 0.18u, pes deslizam 0.12u; 2o punho: olho 1.8x, pupila 52%, nariz recua 0.18u, pes deslizam 0.23u; golpe final: olho 1.83x, pupila 52%, nariz recua 0.20u, pes deslizam 0.24u"
+  },
+  {
+   "gate": "trava seca sem quique; golpe final 1,6x mais rapido",
+   "ok": true,
+   "detalhe": "punho anda no maximo 0.0000u nos 0,3 s depois da trava; curso de 0,256 s no 2o punho e 0.16 s no final = 1.60x; pico medido 97.8 e 163.9 u/s = 1.68x"
+  },
+  {
+   "gate": "som em camadas na ordem: servo, whoosh, rajada, tecido, susto, clank, silencio",
+   "ok": true,
+   "detalhe": "1o punho: 0.000 > 0.270 > 0.705 > 0.717 > 0.745 > 0.790 > silencio 1.13 a 1.29s; 2o punho: 3.680 > 3.780 > 4.215 > 4.227 > 4.255 > 4.300 > silencio 4.50 a 4.70s; golpe final: 28.290 > 28.590 > 28.665 > 28.677 > 28.705 > 28.750 > silencio 28.92 a 29.09s"
+  },
+  {
    "gate": "vento nos 2 punhos e no golpe final: bone, cachecol e particulas",
    "ok": true,
-   "detalhe": "1o punho (0.79s): vento 0.82, bone inclina 14 graus, cachecol levanta 63 graus, choque + riscos + rasteira + suor; 2o punho (4.3s): vento 1.50, bone inclina 21 graus, cachecol levanta 82 graus, choque + riscos + rasteira + suor; golpe final (28.75s): vento 1.42, bone inclina 22 graus, cachecol levanta 81 graus, choque + riscos + rasteira + suor"
+   "detalhe": "1o punho (0.79s): vento 0.88, bone inclina 27 graus, cachecol levanta 65 graus, choque + riscos + rasteira + suor; 2o punho (4.3s): vento 1.40, bone inclina 28 graus, cachecol levanta 83 graus, choque + riscos + rasteira + suor; golpe final (28.75s): vento 1.44, bone inclina 28 graus, cachecol levanta 81 graus, choque + riscos + rasteira + suor"
   },
   {
    "gate": "Zeca com medo junto do soco: tremor, recuo e olho arregalado",
    "ok": true,
-   "detalhe": "1o punho: cabeca anda 0.11u, treme em 81% dos quadros, olho abre 1.74x; 2o punho: cabeca anda 0.27u, treme em 100% dos quadros, olho abre 1.65x; golpe final: cabeca anda 0.43u, treme em 96% dos quadros, olho abre 1.70x"
+   "detalhe": "1o punho: cabeca anda 0.28u, treme em 85% dos quadros, olho abre 1.74x; 2o punho: cabeca anda 0.31u, treme em 100% dos quadros, olho abre 1.80x; golpe final: cabeca anda 0.33u, treme em 96% dos quadros, olho abre 1.80x"
   },
   {
    "gate": "som de vento grave em cada punho e no golpe",
@@ -134,12 +159,12 @@
   {
    "gate": "1o punho acerta o boneco de neve, nunca o Zeca",
    "ok": true,
-   "detalhe": "folga minima punho e corpo do robo x Zeca 0.166u em 143 quadros; Zeca x boneco 0.021u"
+   "detalhe": "folga minima punho e corpo do robo x Zeca 0.371u em 95 quadros; Zeca x boneco 0.021u"
   },
   {
    "gate": "soco: motion blur ligado",
    "ok": true,
-   "detalhe": "43 quadros com o punho a mais de 0,05u por quadro (pico 0.73u), subquadros de 4 a 10"
+   "detalhe": "39 quadros com o punho a mais de 0,05u por quadro (pico 1.35u), subquadros de 3 a 10"
   },
   {
    "gate": "placa TRAVOU: vira de 0 para 1 na palavra e fica legivel",
@@ -179,22 +204,22 @@
   {
    "gate": "golpe final de 0,16s, corte seco e BOOM",
    "ok": true,
-   "detalhe": "punho do elite de 28.59 a 28.75s (0.16s): pico de 40.02 u/s contra 0.16 antes; S08a > S08b em 28.750s sem whip; BOOM com 5 camadas (1 dB); no corte final o punho esta a 0.72u do nariz e nunca encosta (min 0.72u)"
+   "detalhe": "punho do elite de 28.59 a 28.75s (0.16s): pico de 59.31 u/s contra 0.16 antes; S08a > S08b em 28.750s sem whip; BOOM com 5 camadas (1 dB); punho travado a 0.25u do nariz do corte ao fim (0.250 a 0.250u), nunca encosta"
   },
   {
    "gate": "lip-sync: boca abre em cada palavra e fecha no silencio",
    "ok": true,
-   "detalhe": "55 de 61 palavras com quem fala em cena, 55 abrem a boca; 757 quadros de silencio, 0 com boca aberta; 0 quadros com a boca errada falando; abertura varia 0.18u em media dentro da palavra"
+   "detalhe": "53 de 61 palavras com quem fala em cena, 53 abrem a boca; 757 quadros de silencio, 0 com boca aberta; 0 quadros com a boca errada falando; abertura varia 0.18u em media dentro da palavra"
   },
   {
    "gate": "emocao separada da boca: olho e sobrancelha mudam sozinhos",
    "ok": true,
-   "detalhe": "com a boca fechada (850 quadros) o rosto ainda muda em 200; correlacao entre abertura da boca e do olho 0.05 (independente abaixo de 0,35)"
+   "detalhe": "com a boca fechada (831 quadros) o rosto ainda muda em 206; correlacao entre abertura da boca e do olho 0.07 (independente abaixo de 0,35)"
   },
   {
    "gate": "clipping: nenhuma peca atravessa outra (SAT, limite 0,005 u)",
    "ok": true,
-   "detalhe": "zeca_elite folga 0.086u em 29.72s (602 q); nucleo_elite folga 0.021u em 29.58s (537 q); boneco_zeca folga 0.021u em 0.23s (48 q); zeca_robo folga 0.000u em 4.72s (716 q); zeca_nucleo folga 0.000u em 22.53s (537 q); zeca_caixa folga 0.000u em 21.27s (84 q); prefeita_robo folga 0.000u em 16.98s (357 q); prefeita_alavanca folga 0.000u em 20.13s (357 q); pes folga 0.000u em 0.00s (1396 q)"
+   "detalhe": "zeca_elite folga 0.000u em 29.18s (602 q); nucleo_elite folga 0.000u em 28.92s (537 q); boneco_zeca folga 0.021u em 0.23s (48 q); zeca_robo folga 0.000u em 4.37s (666 q); zeca_nucleo folga 0.000u em 22.53s (537 q); zeca_caixa folga 0.000u em 21.27s (84 q); prefeita_robo folga 0.000u em 16.98s (357 q); prefeita_alavanca folga 0.000u em 20.13s (357 q); pes folga 0.000u em 0.00s (1396 q)"
   },
   {
    "gate": "zero colisao de texto",
@@ -219,12 +244,12 @@
   {
    "gate": "nenhum plano > 3,3s",
    "ok": true,
-   "detalhe": "23 planos; o mais longo e S04b com 3.06s"
+   "detalhe": "24 planos; o mais longo e S04b com 3.06s"
   },
   {
    "gate": "camera sem teleporte dentro do plano",
    "ok": true,
-   "detalhe": "1496 passos; mediana 0.0233u, p99 0.133u, max 0.292u (S01a, 0.83s) e 4.08 graus (S07c, 27.25s) por quadro; limites 0,35u e 5 graus; fora da conta 0,11s de cada lado dos cortes (whip-zoom, max 0.25u)"
+   "detalhe": "1482 passos; mediana 0.0246u, p99 0.157u, max 0.318u (S01a, 0.83s) e 4.08 graus (S07c, 27.25s) por quadro; limites 0,35u e 5 graus; fora da conta 0,11s de cada lado dos cortes (whip-zoom, max 0.31u)"
   },
   {
    "gate": "camera e pose nunca paradas por mais de 0,15s",
@@ -234,17 +259,17 @@
   {
    "gate": "sombra ativa e cena 3D em todos os quadros",
    "ok": true,
-   "detalhe": "min 508 cubos com sombra e 976 em cena"
+   "detalhe": "min 514 cubos com sombra e 982 em cena"
   },
   {
    "gate": "ANTI-ESTATICO: nenhuma janela de 0,50s congelada (frame-diff a cada 0,25s)",
    "ok": true,
-   "detalhe": "0 janelas congeladas de 1757 (com a legenda: 0); serie de 0,25 em 0,25s: min 15.13 em 12.00s, mediana 30.10; em todos os 1772 quadros: min 15.07 em 13.33s, mediana 30.07; janela mais parada em 13.65s (pico 18.24, soma 106.2); limiares 1.5 e 20"
+   "detalhe": "0 janelas congeladas de 1757 (com a legenda: 0); serie de 0,25 em 0,25s: min 15.97 em 12.00s, mediana 31.84; em todos os 1772 quadros: min 15.11 em 13.33s, mediana 30.94; janela mais parada em 13.65s (pico 17.99, soma 103.0); limiares 1.5 e 20"
   },
   {
    "gate": "ANTI-ESTATICO: controle (quadro parado deste video tem de ser reprovado)",
    "ok": true,
-   "detalhe": "quadro de 2s parado: reprovado, como deve (diferenca max 0.014, soma max 0.08); quadro de 14s parado: reprovado, como deve (diferenca max 0.014, soma max 0.07); quadro de 26s parado com grao: reprovado, como deve (diferenca max 0.890, soma max 13.04)"
+   "detalhe": "quadro de 2s parado: reprovado, como deve (diferenca max 0.014, soma max 0.05); quadro de 14s parado: reprovado, como deve (diferenca max 0.015, soma max 0.04); quadro de 26s parado com grao: reprovado, como deve (diferenca max 0.898, soma max 13.06)"
   },
   {
    "gate": "sem quadro preto",
@@ -259,37 +284,37 @@
   {
    "gate": "540: loudness -14 +-1 LUFS e pico <= -1 dBTP no MP4",
    "ok": true,
-   "detalhe": "-13.8 LUFS, -1.6 dBTP"
+   "detalhe": "-13.7 LUFS, -1.5 dBTP"
   },
   {
    "gate": "1080: loudness -14 +-1 LUFS e pico <= -1 dBTP no MP4",
    "ok": true,
-   "detalhe": "-13.8 LUFS, -1.6 dBTP"
+   "detalhe": "-13.7 LUFS, -1.5 dBTP"
   },
   {
    "gate": "som ate o fim, sem trecho mudo (> 0,3s abaixo de -50 dB)",
    "ok": true,
-   "detalhe": "maior trecho mudo 0.00s; nivel minimo -36.8 dB em 10.92s; cauda do BOOM: -11 dB em 29,0s, -12 em 29,4s, -24 em 29,6s"
+   "detalhe": "maior trecho mudo 0.00s; nivel minimo -36.8 dB em 10.92s; cauda do BOOM: -23 dB em 29,0s, -12 em 29,4s, -24 em 29,6s"
   },
   {
    "gate": "voz na frente dos SFX (300 a 4000 Hz, palavra a palavra)",
    "ok": true,
-   "detalhe": "mediana +9.3 dB; as mais disputadas: quente. 0.6 dB, o 1.6 dB, O 2.2 dB, disse. 2.2 dB, soltou. 2.4 dB (minimo aceito -1 dB, so em pancada no mesmo instante da palavra)"
+   "detalhe": "mediana +9.3 dB; as mais disputadas: O 0.2 dB, quente. 0.6 dB, o 1.6 dB, disse. 2.2 dB, parou 2.4 dB (minimo aceito -1 dB, so em pancada no mesmo instante da palavra)"
   },
   {
    "gate": "roteiro sonoro no tempo da acao",
    "ok": true,
-   "detalhe": "35 de 35 momentos com som a ate 11 ms; whips com whoosh: 21 de 21; 217 disparos"
+   "detalhe": "35 de 35 momentos com som a ate 11 ms; whips com whoosh: 21 de 21; 234 disparos"
   },
   {
    "gate": "SFX em todos os planos",
    "ok": true,
-   "detalhe": "S01a:15 S01b:4 S01c:4 S01d:8 S02a:20 S02b:3 S02c:8 S03a:11 S03b:8 S03c:8 S04a:9 S04b:15 S05a:13 S05b:8 S05c:4 S05d:3 S06a:10 S06b:9 S07a:22 S07b:9 S07c:16 S08a:11 S08b:12"
+   "detalhe": "S01a:19 S01b:4 S01c:4 S01d:6 S01e:7 S02a:23 S02b:3 S02c:8 S03a:11 S03b:8 S03c:8 S04a:9 S04b:15 S05a:13 S05b:8 S05c:4 S05d:3 S06a:10 S06b:9 S07a:22 S07b:9 S07c:16 S08a:17 S08b:17"
   },
   {
    "gate": "SFX: gravacoes reais CC0, todas com credito",
    "ok": true,
-   "detalhe": "54 gravacoes usadas, 217 disparos; fora de proposito os 3 da biblioteca feitos em sintetizador (whoosh, plim, boing)"
+   "detalhe": "56 gravacoes usadas, 234 disparos; fora de proposito os 3 da biblioteca feitos em sintetizador (whoosh, plim, boing)"
   },
   {
    "gate": "codigo sem sorteio, relogio, emoji ou travessao",
@@ -314,598 +339,598 @@
   "serie": [
    {
     "t": 0,
-    "sem_legenda": 22.458,
-    "com_legenda": 24.607
+    "sem_legenda": 22.402,
+    "com_legenda": 24.556
    },
    {
     "t": 0.25,
-    "sem_legenda": 21.357,
-    "com_legenda": 22.632
+    "sem_legenda": 21.374,
+    "com_legenda": 22.647
    },
    {
     "t": 0.5,
-    "sem_legenda": 25.046,
-    "com_legenda": 27.058
+    "sem_legenda": 31.839,
+    "com_legenda": 33.291
    },
    {
     "t": 0.75,
-    "sem_legenda": 53.911,
-    "com_legenda": 52.719
+    "sem_legenda": 53.51,
+    "com_legenda": 52.537
    },
    {
     "t": 1,
-    "sem_legenda": 75.066,
-    "com_legenda": 75.161
+    "sem_legenda": 66.507,
+    "com_legenda": 67.435
    },
    {
     "t": 1.25,
-    "sem_legenda": 45.744,
-    "com_legenda": 46.094
+    "sem_legenda": 43.841,
+    "com_legenda": 43.708
    },
    {
     "t": 1.5,
-    "sem_legenda": 74.414,
-    "com_legenda": 76.233
+    "sem_legenda": 75.754,
+    "com_legenda": 77.631
    },
    {
     "t": 1.75,
-    "sem_legenda": 28.323,
-    "com_legenda": 27.368
+    "sem_legenda": 29.452,
+    "com_legenda": 28.396
    },
    {
     "t": 2,
-    "sem_legenda": 28.884,
-    "com_legenda": 30.699
+    "sem_legenda": 30.266,
+    "com_legenda": 32.087
    },
    {
     "t": 2.25,
-    "sem_legenda": 73.405,
-    "com_legenda": 70.131
+    "sem_legenda": 68.462,
+    "com_legenda": 65.904
    },
    {
     "t": 2.5,
-    "sem_legenda": 26.63,
-    "com_legenda": 26.589
+    "sem_legenda": 30.052,
+    "com_legenda": 29.325
    },
    {
     "t": 2.75,
-    "sem_legenda": 24.576,
-    "com_legenda": 24.493
+    "sem_legenda": 28.368,
+    "com_legenda": 27.87
    },
    {
     "t": 3,
-    "sem_legenda": 29.905,
-    "com_legenda": 29.375
+    "sem_legenda": 32.679,
+    "com_legenda": 32.129
    },
    {
     "t": 3.25,
-    "sem_legenda": 26.682,
-    "com_legenda": 25.63
+    "sem_legenda": 61.282,
+    "com_legenda": 61.921
    },
    {
     "t": 3.5,
-    "sem_legenda": 25.15,
-    "com_legenda": 23.76
+    "sem_legenda": 55.375,
+    "com_legenda": 54.351
    },
    {
     "t": 3.75,
-    "sem_legenda": 65.652,
-    "com_legenda": 66.231
+    "sem_legenda": 76.884,
+    "com_legenda": 75.603
    },
    {
     "t": 4,
-    "sem_legenda": 29.603,
-    "com_legenda": 28.688
+    "sem_legenda": 48.467,
+    "com_legenda": 46.267
    },
    {
     "t": 4.25,
-    "sem_legenda": 35.494,
-    "com_legenda": 36.509
+    "sem_legenda": 44.44,
+    "com_legenda": 46.539
    },
    {
     "t": 4.5,
-    "sem_legenda": 35.806,
-    "com_legenda": 37.031
+    "sem_legenda": 41.174,
+    "com_legenda": 43.496
    },
    {
     "t": 4.75,
-    "sem_legenda": 31.399,
-    "com_legenda": 31.917
+    "sem_legenda": 34.922,
+    "com_legenda": 35.354
    },
    {
     "t": 5,
-    "sem_legenda": 58.487,
-    "com_legenda": 59.611
+    "sem_legenda": 63.979,
+    "com_legenda": 64.42
    },
    {
     "t": 5.25,
-    "sem_legenda": 27.46,
-    "com_legenda": 26.399
+    "sem_legenda": 31.054,
+    "com_legenda": 29.753
    },
    {
     "t": 5.5,
-    "sem_legenda": 25.795,
-    "com_legenda": 24.292
+    "sem_legenda": 26.499,
+    "com_legenda": 24.76
    },
    {
     "t": 5.75,
-    "sem_legenda": 25.028,
-    "com_legenda": 26.072
+    "sem_legenda": 24.871,
+    "com_legenda": 25.848
    },
    {
     "t": 6,
-    "sem_legenda": 22.093,
-    "com_legenda": 22.532
+    "sem_legenda": 22.921,
+    "com_legenda": 23.286
    },
    {
     "t": 6.25,
-    "sem_legenda": 63.536,
-    "com_legenda": 65.373
+    "sem_legenda": 65.119,
+    "com_legenda": 66.778
    },
    {
     "t": 6.5,
-    "sem_legenda": 19.969,
-    "com_legenda": 21.423
+    "sem_legenda": 20.669,
+    "com_legenda": 22.108
    },
    {
     "t": 6.75,
-    "sem_legenda": 24.381,
-    "com_legenda": 25.294
+    "sem_legenda": 25.505,
+    "com_legenda": 26.38
    },
    {
     "t": 7,
-    "sem_legenda": 25.48,
-    "com_legenda": 26.368
+    "sem_legenda": 25.933,
+    "com_legenda": 26.781
    },
    {
     "t": 7.25,
-    "sem_legenda": 19.693,
-    "com_legenda": 20.533
+    "sem_legenda": 19.286,
+    "com_legenda": 20.007
    },
    {
     "t": 7.5,
-    "sem_legenda": 28.523,
-    "com_legenda": 28.892
+    "sem_legenda": 28.336,
+    "com_legenda": 28.616
    },
    {
     "t": 7.75,
-    "sem_legenda": 66.629,
-    "com_legenda": 67.732
+    "sem_legenda": 66.546,
+    "com_legenda": 67.762
    },
    {
     "t": 8,
-    "sem_legenda": 22.103,
-    "com_legenda": 22.178
+    "sem_legenda": 22.066,
+    "com_legenda": 22.22
    },
    {
     "t": 8.25,
-    "sem_legenda": 25.461,
-    "com_legenda": 27.26
+    "sem_legenda": 25.589,
+    "com_legenda": 27.537
    },
    {
     "t": 8.5,
-    "sem_legenda": 26.284,
-    "com_legenda": 25.792
+    "sem_legenda": 26.986,
+    "com_legenda": 26.473
    },
    {
     "t": 8.75,
-    "sem_legenda": 25.749,
-    "com_legenda": 25.321
+    "sem_legenda": 26.325,
+    "com_legenda": 25.829
    },
    {
     "t": 9,
-    "sem_legenda": 36.43,
-    "com_legenda": 36.815
+    "sem_legenda": 36.31,
+    "com_legenda": 36.6
    },
    {
     "t": 9.25,
-    "sem_legenda": 62.797,
-    "com_legenda": 63.854
+    "sem_legenda": 63.485,
+    "com_legenda": 64.513
    },
    {
     "t": 9.5,
-    "sem_legenda": 28.013,
-    "com_legenda": 28.239
+    "sem_legenda": 28.341,
+    "com_legenda": 28.599
    },
    {
     "t": 9.75,
-    "sem_legenda": 26.49,
-    "com_legenda": 27.721
+    "sem_legenda": 26.695,
+    "com_legenda": 27.873
    },
    {
     "t": 10,
-    "sem_legenda": 25.566,
-    "com_legenda": 26.148
+    "sem_legenda": 25.7,
+    "com_legenda": 26.245
    },
    {
     "t": 10.25,
-    "sem_legenda": 69.537,
-    "com_legenda": 67.774
+    "sem_legenda": 69.64,
+    "com_legenda": 67.889
    },
    {
     "t": 10.5,
-    "sem_legenda": 35.734,
-    "com_legenda": 35.008
+    "sem_legenda": 35.381,
+    "com_legenda": 34.663
    },
    {
     "t": 10.75,
-    "sem_legenda": 24.823,
-    "com_legenda": 23.761
+    "sem_legenda": 24.859,
+    "com_legenda": 23.768
    },
    {
     "t": 11,
-    "sem_legenda": 31.706,
-    "com_legenda": 29.968
+    "sem_legenda": 32.205,
+    "com_legenda": 30.432
    },
    {
     "t": 11.25,
-    "sem_legenda": 26.571,
-    "com_legenda": 26.164
+    "sem_legenda": 27.481,
+    "com_legenda": 26.984
    },
    {
     "t": 11.5,
-    "sem_legenda": 26.194,
-    "com_legenda": 25.281
+    "sem_legenda": 26.589,
+    "com_legenda": 25.525
    },
    {
     "t": 11.75,
-    "sem_legenda": 80.188,
-    "com_legenda": 80.997
+    "sem_legenda": 79.94,
+    "com_legenda": 81.014
    },
    {
     "t": 12,
-    "sem_legenda": 15.13,
-    "com_legenda": 15.653
+    "sem_legenda": 15.965,
+    "com_legenda": 16.416
    },
    {
     "t": 12.25,
-    "sem_legenda": 17.094,
-    "com_legenda": 18.534
+    "sem_legenda": 16.922,
+    "com_legenda": 18.375
    },
    {
     "t": 12.5,
-    "sem_legenda": 24.223,
-    "com_legenda": 23.434
+    "sem_legenda": 21.085,
+    "com_legenda": 21.138
    },
    {
     "t": 12.75,
-    "sem_legenda": 28.719,
-    "com_legenda": 29.998
+    "sem_legenda": 25.461,
+    "com_legenda": 27.546
    },
    {
     "t": 13,
-    "sem_legenda": 33.463,
-    "com_legenda": 33.448
+    "sem_legenda": 33.007,
+    "com_legenda": 33.003
    },
    {
     "t": 13.25,
-    "sem_legenda": 24.139,
-    "com_legenda": 26.433
+    "sem_legenda": 24.595,
+    "com_legenda": 27.104
    },
    {
     "t": 13.5,
-    "sem_legenda": 18.686,
-    "com_legenda": 18.801
+    "sem_legenda": 18.828,
+    "com_legenda": 19.209
    },
    {
     "t": 13.75,
-    "sem_legenda": 16.67,
-    "com_legenda": 16.191
+    "sem_legenda": 16.686,
+    "com_legenda": 16.228
    },
    {
     "t": 14,
-    "sem_legenda": 18.652,
-    "com_legenda": 21.227
+    "sem_legenda": 18.644,
+    "com_legenda": 21.237
    },
    {
     "t": 14.25,
-    "sem_legenda": 18.38,
-    "com_legenda": 17.759
+    "sem_legenda": 17.938,
+    "com_legenda": 17.368
    },
    {
     "t": 14.5,
-    "sem_legenda": 25.04,
-    "com_legenda": 26.964
+    "sem_legenda": 24.609,
+    "com_legenda": 26.518
    },
    {
     "t": 14.75,
-    "sem_legenda": 18.284,
-    "com_legenda": 20.284
+    "sem_legenda": 18.281,
+    "com_legenda": 20.316
    },
    {
     "t": 15,
-    "sem_legenda": 17.556,
-    "com_legenda": 16.935
+    "sem_legenda": 17.851,
+    "com_legenda": 17.228
    },
    {
     "t": 15.25,
-    "sem_legenda": 18.125,
-    "com_legenda": 21.347
+    "sem_legenda": 18.472,
+    "com_legenda": 21.618
    },
    {
     "t": 15.5,
-    "sem_legenda": 21.989,
-    "com_legenda": 23.555
+    "sem_legenda": 21.962,
+    "com_legenda": 23.346
    },
    {
     "t": 15.75,
-    "sem_legenda": 21.922,
-    "com_legenda": 21.412
+    "sem_legenda": 21.861,
+    "com_legenda": 21.33
    },
    {
     "t": 16,
-    "sem_legenda": 34.445,
-    "com_legenda": 34.765
+    "sem_legenda": 34.14,
+    "com_legenda": 34.481
    },
    {
     "t": 16.25,
-    "sem_legenda": 68.092,
-    "com_legenda": 66.196
+    "sem_legenda": 67.535,
+    "com_legenda": 65.663
    },
    {
     "t": 16.5,
-    "sem_legenda": 30.124,
-    "com_legenda": 29.182
+    "sem_legenda": 29.487,
+    "com_legenda": 28.631
    },
    {
     "t": 16.75,
-    "sem_legenda": 30.608,
-    "com_legenda": 31.252
+    "sem_legenda": 30.957,
+    "com_legenda": 31.649
    },
    {
     "t": 17,
-    "sem_legenda": 31.85,
-    "com_legenda": 30.559
+    "sem_legenda": 32.981,
+    "com_legenda": 31.554
    },
    {
     "t": 17.25,
-    "sem_legenda": 40.611,
-    "com_legenda": 41.716
+    "sem_legenda": 41.046,
+    "com_legenda": 41.967
    },
    {
     "t": 17.5,
-    "sem_legenda": 55.212,
-    "com_legenda": 53.189
+    "sem_legenda": 54.804,
+    "com_legenda": 52.726
    },
    {
     "t": 17.75,
-    "sem_legenda": 64.838,
-    "com_legenda": 63.566
+    "sem_legenda": 65.374,
+    "com_legenda": 64.114
    },
    {
     "t": 18,
-    "sem_legenda": 25.689,
-    "com_legenda": 27.28
+    "sem_legenda": 25.154,
+    "com_legenda": 26.765
    },
    {
     "t": 18.25,
-    "sem_legenda": 32.126,
-    "com_legenda": 33.631
+    "sem_legenda": 31.916,
+    "com_legenda": 33.368
    },
    {
     "t": 18.5,
-    "sem_legenda": 28.498,
-    "com_legenda": 31.639
+    "sem_legenda": 28.48,
+    "com_legenda": 31.64
    },
    {
     "t": 18.75,
-    "sem_legenda": 65.099,
-    "com_legenda": 64.599
+    "sem_legenda": 65.567,
+    "com_legenda": 65.074
    },
    {
     "t": 19,
-    "sem_legenda": 35.805,
-    "com_legenda": 36.091
+    "sem_legenda": 34.435,
+    "com_legenda": 34.845
    },
    {
     "t": 19.25,
-    "sem_legenda": 33.76,
-    "com_legenda": 34.412
+    "sem_legenda": 32.841,
+    "com_legenda": 33.578
    },
    {
     "t": 19.5,
-    "sem_legenda": 74.7,
-    "com_legenda": 72.997
+    "sem_legenda": 74.248,
+    "com_legenda": 72.624
    },
    {
     "t": 19.75,
-    "sem_legenda": 52.144,
-    "com_legenda": 52.488
+    "sem_legenda": 52.734,
+    "com_legenda": 53.107
    },
    {
     "t": 20,
-    "sem_legenda": 28.329,
-    "com_legenda": 27.072
+    "sem_legenda": 27.933,
+    "com_legenda": 26.684
    },
    {
     "t": 20.25,
-    "sem_legenda": 33.859,
-    "com_legenda": 33.744
+    "sem_legenda": 33.849,
+    "com_legenda": 33.737
    },
    {
     "t": 20.5,
-    "sem_legenda": 35.162,
-    "com_legenda": 34.522
+    "sem_legenda": 34.346,
+    "com_legenda": 33.81
    },
    {
     "t": 20.75,
-    "sem_legenda": 51.206,
-    "com_legenda": 50.066
+    "sem_legenda": 51.295,
+    "com_legenda": 50.129
    },
    {
     "t": 21,
-    "sem_legenda": 33.867,
-    "com_legenda": 33.914
+    "sem_legenda": 33.643,
+    "com_legenda": 33.717
    },
    {
     "t": 21.25,
-    "sem_legenda": 30.732,
-    "com_legenda": 32.43
+    "sem_legenda": 31.026,
+    "com_legenda": 32.923
    },
    {
     "t": 21.5,
-    "sem_legenda": 43.664,
-    "com_legenda": 42.873
+    "sem_legenda": 42.791,
+    "com_legenda": 42.263
    },
    {
     "t": 21.75,
-    "sem_legenda": 32.894,
-    "com_legenda": 33.586
+    "sem_legenda": 33.07,
+    "com_legenda": 33.747
    },
    {
     "t": 22,
-    "sem_legenda": 45.532,
-    "com_legenda": 43.59
+    "sem_legenda": 45.224,
+    "com_legenda": 43.223
    },
    {
     "t": 22.25,
-    "sem_legenda": 42.016,
-    "com_legenda": 41.548
+    "sem_legenda": 42.163,
+    "com_legenda": 41.564
    },
    {
     "t": 22.5,
-    "sem_legenda": 29.191,
-    "com_legenda": 28.148
+    "sem_legenda": 29.228,
+    "com_legenda": 28.186
    },
    {
     "t": 22.75,
-    "sem_legenda": 26.796,
-    "com_legenda": 27.802
+    "sem_legenda": 25.903,
+    "com_legenda": 26.676
    },
    {
     "t": 23,
-    "sem_legenda": 30.711,
-    "com_legenda": 29.741
+    "sem_legenda": 30.514,
+    "com_legenda": 29.206
    },
    {
     "t": 23.25,
-    "sem_legenda": 28.648,
-    "com_legenda": 29.836
+    "sem_legenda": 31.495,
+    "com_legenda": 32.576
    },
    {
     "t": 23.5,
-    "sem_legenda": 27.867,
-    "com_legenda": 26.478
+    "sem_legenda": 30.25,
+    "com_legenda": 28.835
    },
    {
     "t": 23.75,
-    "sem_legenda": 49.26,
-    "com_legenda": 49.94
+    "sem_legenda": 48.707,
+    "com_legenda": 49.479
    },
    {
     "t": 24,
-    "sem_legenda": 28.7,
-    "com_legenda": 29.823
+    "sem_legenda": 28.826,
+    "com_legenda": 29.899
    },
    {
     "t": 24.25,
-    "sem_legenda": 34.3,
-    "com_legenda": 34.486
+    "sem_legenda": 34.351,
+    "com_legenda": 34.538
    },
    {
     "t": 24.5,
-    "sem_legenda": 36.892,
-    "com_legenda": 36.228
+    "sem_legenda": 37.59,
+    "com_legenda": 36.683
    },
    {
     "t": 24.75,
-    "sem_legenda": 30.065,
-    "com_legenda": 31.006
+    "sem_legenda": 30.487,
+    "com_legenda": 31.296
    },
    {
     "t": 25,
-    "sem_legenda": 31.404,
-    "com_legenda": 30.836
+    "sem_legenda": 32.066,
+    "com_legenda": 31.507
    },
    {
     "t": 25.25,
-    "sem_legenda": 30.096,
-    "com_legenda": 30.831
+    "sem_legenda": 30.243,
+    "com_legenda": 31.071
    },
    {
     "t": 25.5,
-    "sem_legenda": 59.612,
-    "com_legenda": 60.061
+    "sem_legenda": 58.995,
+    "com_legenda": 59.561
    },
    {
     "t": 25.75,
-    "sem_legenda": 36.093,
-    "com_legenda": 35.462
+    "sem_legenda": 36.013,
+    "com_legenda": 35.504
    },
    {
     "t": 26,
-    "sem_legenda": 29.674,
-    "com_legenda": 28.519
+    "sem_legenda": 30.133,
+    "com_legenda": 29.386
    },
    {
     "t": 26.25,
-    "sem_legenda": 35.873,
-    "com_legenda": 37.51
+    "sem_legenda": 36.558,
+    "com_legenda": 38.597
    },
    {
     "t": 26.5,
-    "sem_legenda": 43.646,
-    "com_legenda": 43.421
+    "sem_legenda": 44.577,
+    "com_legenda": 44.224
    },
    {
     "t": 26.75,
-    "sem_legenda": 41.526,
-    "com_legenda": 39.838
+    "sem_legenda": 42.339,
+    "com_legenda": 40.582
    },
    {
     "t": 27,
-    "sem_legenda": 33.01,
-    "com_legenda": 30.944
+    "sem_legenda": 32.996,
+    "com_legenda": 30.928
    },
    {
     "t": 27.25,
-    "sem_legenda": 30.988,
-    "com_legenda": 31.679
+    "sem_legenda": 30.967,
+    "com_legenda": 31.658
    },
    {
     "t": 27.5,
     "sem_legenda": 47.525,
-    "com_legenda": 45.76
+    "com_legenda": 45.763
    },
    {
     "t": 27.75,
-    "sem_legenda": 63.649,
-    "com_legenda": 62.692
+    "sem_legenda": 63.779,
+    "com_legenda": 62.791
    },
    {
     "t": 28,
-    "sem_legenda": 25.053,
-    "com_legenda": 25.88
+    "sem_legenda": 25.844,
+    "com_legenda": 26.554
    },
    {
     "t": 28.25,
-    "sem_legenda": 20.997,
-    "com_legenda": 22.535
+    "sem_legenda": 20.578,
+    "com_legenda": 22.085
    },
    {
     "t": 28.5,
-    "sem_legenda": 54.783,
-    "com_legenda": 55.762
+    "sem_legenda": 71.456,
+    "com_legenda": 73.497
    },
    {
     "t": 28.75,
-    "sem_legenda": 42.812,
-    "com_legenda": 43.13
+    "sem_legenda": 53.775,
+    "com_legenda": 54.163
    },
    {
     "t": 29,
-    "sem_legenda": 45.416,
-    "com_legenda": 44.279
+    "sem_legenda": 48.65,
+    "com_legenda": 48.397
    },
    {
     "t": 29.25,
-    "sem_legenda": 29.459,
-    "com_legenda": 29.047
+    "sem_legenda": 33.116,
+    "com_legenda": 32.37
    },
    {
     "t": 29.5,
-    "sem_legenda": 23.329,
-    "com_legenda": 23.337
+    "sem_legenda": 24.774,
+    "com_legenda": 24.524
    }
   ]
  }
